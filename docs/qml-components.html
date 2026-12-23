@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QML components · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -101,12 +101,17 @@
 <p>Studio machines are shown by <code>MachinePanel</code>: a MachineModule backed by a Machine. It keeps the
 level, pan, ❚❚, effects, sound, REC and takes, the STEP cursor and the LIVE pads; the keys held
 are the machine's (<code>Machine.heldKeys</code>, <code>heldPads</code>).</p>
+<p>BACK goes first to the panel's own mode (<code>backKey()</code>, true when it took it: the chords' LEARN
+ends), then ends SELECT, closes the open MODS or FXs, or undoes on the grid.</p>
 <p><code>MachinePage</code> is the page around any panel: it forwards the step keys, ▲ ▼ and the
 header hand-off to its <code>panel</code>. An external keyboard plays the machine on screen
 (<code>studio.playedMachine</code>). <code>BassPage</code>, <code>LeadPage</code> and
 <code>ChordsPage</code> only declare their panel.</p>
 <h3 id="drummachinepanel">DrumMachinePanel</h3>
 <p>The step grid. In LIVE, the pads are the rows and key 9 adds the accent.</p>
+<p><code>DrumsPage</code> holds a panel per drum machine, each in a Loader. The panel on screen is built with
+the page; the others are built by the window's warm-up (<code>warmNext()</code>, one a tick) or when shown,
+and once built they stay. All three machines play whether their panel is built or not.</p>
 <h3 id="monomachinepanel">MonoMachinePanel</h3>
 <p>A mono <code>PianoRoll</code> with <code>pattern: machine</code>.</p>
 <ul>
@@ -125,11 +130,28 @@ header hand-off to its <code>panel</code>. An external keyboard plays the machin
 <li><strong>CHORDS / NOTES / SLOTS tabs:</strong> <code>ChordRoll</code>, a poly <code>PianoRoll</code> on the same steps, and
   <code>ChordSlots</code>. Key 2 pressed again on the page turns them (<code>Ravving::pageKeyRepeated</code>); ◀ ▶
   turn the bar page as on every grid. The step keys and ▲ ▼ work on the view on screen.</li>
-<li><strong>CHORD SET</strong>, and the chord keys played as pads, which also fill an armed slot.</li>
-<li><strong>LIVE follows the tab:</strong> on CHORDS and SLOTS, pads 1–7 are the degrees' chords. On NOTES, all
-  16 pads play single scale notes, and ▲ ▼ change the octave. With STEP on, ▲ ▼ walk the rows
-  and SELECT writes the chord or note.</li>
+<li><strong>The strip over the chord keys</strong> (<code>ChordSetStrip</code>, a <code>ToolBar</code>): what the keys do, LEARN (a
+  <code>Chip</code> on the machine's <code>learning</code>) and CHORD SET, a button with the set's name that opens
+  CHORD SETS (<code>ChordSetPicker</code>). The name carries • while the set plays chords the library does
+  not keep (<code>chordSetEdited</code>, or <code>chordSetStored</code> false).</li>
+<li><strong>The chord keys</strong> (the machine's <code>degreeChords</code>) play as pads, which also fill an armed slot.</li>
 </ul>
+<h4 id="chordmachinepanels-learn">ChordMachinePanel's LEARN</h4>
+<p><strong>LEARN</strong> puts <code>ChordLearnPanel</code> in the views' place and dims the tabs.</p>
+<ul>
+<li>A tap on a chord key or step keys 1–7 arms that degree (<code>learnKeyDown()</code> / <code>learnKeyUp()</code>),
+  and a hold takes the notes played meanwhile.</li>
+<li>Step keys 9–16 add or take the armed degree's scale notes, from its root to the octave
+  (<code>toggleLearnNote()</code>).</li>
+<li>The step LEDs show 1–7 as the degrees (the armed one white, a changed one in the accent:
+  <code>changedDegrees</code>) and 9–16 lit where the chord has the note.</li>
+<li>The armed chord key is ringed, and a changed degree's key lit in the accent.</li>
+<li>BACK ends LEARN before anything else (<code>backKey()</code>), and so does leaving the page.</li>
+</ul>
+<h4 id="chordmachinepanels-live">ChordMachinePanel's LIVE</h4>
+<p><strong>LIVE follows the tab:</strong> on CHORDS and SLOTS, pads 1–7 are the degrees' chords. On NOTES, all
+16 pads play single scale notes, and ▲ ▼ change the octave. With STEP on, ▲ ▼ walk the rows
+and SELECT writes the chord or note.</p>
 <h3 id="samplermachinepanel">SamplerMachinePanel</h3>
 <ul>
 <li><strong><code>SampleScreen</code>:</strong> the slot's waveform and trim handles, and a KnobGroup itself. A tap on it,
@@ -141,6 +163,595 @@ header hand-off to its <code>panel</code>. An external keyboard plays the machin
 <li><strong>LIVE:</strong> pads 1–8 are the slots and key 9 the accent. Knobs 1–3 are the selected row's mute,
   solo and level.</li>
 </ul>
+<h3 id="livepanel">LivePanel</h3>
+<p>LIVE IN, the sixth's machine that plays the input jacks (a LiveMachine).</p>
+<ul>
+<li><strong><code>LevelTrace</code>:</strong> an input's level as it goes, the RECORDER's graph and TAPE's during a take.
+  It draws a bar per reading (<code>add(level, taken)</code>, <code>levelOf(dB)</code>: −60 dB flat, 0 dB full), the
+  newest on the right, red near full scale, yellow hot, the accent for a take's readings.</li>
+<li><strong><code>LiveInputColumn</code></strong> down the left: the IN meter, CLIP and the JACK chips (<code>JackPicker</code>).</li>
+<li><strong>The strip's INPUT…</strong> (<code>stripActions</code>, an <code>ActionButton</code>) opens its <code>InputModsPopup</code> (below),
+  with KEYS TO.</li>
+<li><strong><code>InstrumentPanel</code></strong> (below) in the middle: the rig band with LIVE / MUTED at its end, the
+  board and the scenes, its status line saying who holds the jack while LIVE IN waits. Under it
+  is the <code>Spectrum</code> with its 100, 1k and 5k marks (read while the panel shows it: <code>spectrumShown</code>).</li>
+<li><strong>The status line</strong> also says where a LINE's keys go (<code>studio.keysOut.playing</code>, <code>nameOf</code>).</li>
+<li><strong><code>InputMuteButton</code>:</strong> an input's LIVE / MUTED (its <code>holder</code>'s <code>silenced</code>), red while muted:
+  LIVE IN's on its page's band (step key 16) and on its MIXER strip in place of ❚❚; TAPE's in
+  a lane's dialog, <code>TapeLanePopup</code> (<code>TapeRecorder.silenced</code>).</li>
+</ul>
+<h3 id="instrumentpanel">InstrumentPanel</h3>
+<p>A rig, its pedals and its scenes, on its <code>rig</code>, a BoardRig: always a RigLoop's <code>rig</code> (an
+input's <code>InputChannel.rigLoop.rig</code>, a TAPE lane's <code>TapeMachine.focusRigLoop.rig</code>, an
+instrument's <code>Machine.rigLoop.rig</code>). LIVE IN's page, the RECORDER's (<code>studio.input.input</code>)
+and the samplers' INPUT (<code>studio.takeInput.input</code>) show their own channel's on the page
+itself; <code>RigPopup</code> shows a lane's or an instrument's.</p>
+<ul>
+<li><strong><code>history</code></strong> is whose steps ↶ ↷ take back: the board's own by default, TAPE for a lane, the
+  RigLoop for an instrument.</li>
+<li><strong>It owns</strong> the focused pedal, the fixed pots' <code>PickUp</code> and the rig's second press.
+  <code>LiveRigPicker</code>, <code>LivePedalPicker</code> and <code>PedalLookPopup</code> are its own.</li>
+<li><strong>Its keys are the same everywhere:</strong> each place forwards them while the rig has them, and
+  the panel does the rest.<ul>
+<li><code>stepKey</code> (step keys 1–8 the pedals, 9–12 the scenes, 13 BYPASS; false for the others, the
+  owner's)</li>
+<li><code>sideKey</code> (◀ ▶ the pedal in focus; with ALT held the rigs, <code>stepRig(dx, false)</code>)</li>
+<li><code>switchFocused</code> (SELECT), <code>knobTurned</code> and <code>knobMoved</code></li>
+</ul>
+</li>
+<li><strong><code>stepLeds</code></strong> lights the step keys to match (16 colours, 14–16 dark for the owner). It hears
+  <code>pedalFocused</code> when a pedal is tapped.</li>
+</ul>
+<h4 id="instrumentpanels-places">InstrumentPanel's places</h4>
+<ul>
+<li><strong>The places:</strong> LIVE IN's page hands it its MachinePage's keys (its <code>stepLeds</code>, with 16 LIVE /
+  MUTED, are the page's).</li>
+<li>The RECORDER, the samplers' INPUT and <code>RigPopup</code> wrap their content in <strong><code>RigKeys</code></strong>, which
+  holds the handlers. It takes the step keys always, and ◀ ▶, SELECT and knobs 1–3 while <code>knobs</code>
+  (the RECORDER's number key 3, the take's ▼, or a tap on a pedal; always in RigPopup).</li>
+<li>The keys it leaves (14–16, the big knob, the rest while the knobs are the place's) bubble on
+  to the place around it: the input tab, a recording heard, the take.</li>
+<li>While it has the focus it lights the step keys with the rig's <code>stepLeds</code> in place of the
+  page's (<code>Interaction.stepLedsOwner</code>, which Main.qml reads first, no playhead over them).</li>
+</ul>
+<h4 id="instrumentpanels-band">InstrumentPanel's band</h4>
+<ul>
+<li><strong>The band:</strong> RIG ◀ name ▾ ▶ (<code>pickRig</code>), the focused pedal's ← button ▾ →, LOOK…, then
+  whatever the owner puts inside (LIVE IN's LIVE / MUTED).</li>
+<li><strong>The name</strong> is <code>rigName</code>'s, a <code>RigName</code>, the one place a rig is named:<ul>
+<li>NO RIG with nothing on the board, which is also <code>empty</code>;</li>
+<li>NEW RIG for pedals that are no rig's yet;</li>
+<li>else the rig's name, with a • after it while <code>rigEdited</code>.</li>
+</ul>
+</li>
+<li><strong>Over <code>rigEdited</code></strong>, ◀ ▶ wait for a second press of the same arrow (<code>rigLeavePending</code>, a
+  <code>SecondPress</code>): the name says NOT SAVED · AGAIN? and an <code>ArmBar</code> runs out in the arrow. ALT +
+  ◀ ▶ on the device step the rigs without asking (<code>stepRig(dx, false)</code>).</li>
+</ul>
+<h4 id="instrumentpanels-clear-and-pedal-arrows">InstrumentPanel's CLEAR and pedal arrows</h4>
+<ul>
+<li><strong>CLEAR</strong>, at the band's end, is a <code>ConfirmButton</code>. Its second tap takes every pedal off with
+  <code>PedalBoard::takeAll()</code>, one step of <code>history</code> that leaves the rig and its level too
+  (NO RIG, 0 dB). An undo brings back the pedals, the rig and its level.</li>
+<li><strong>The focused pedal's ← →</strong> (arrows, where the carets pick) move it a place earlier or later
+  (<code>PedalBoard.movePedal</code>), and the focus goes along. Its button opens <code>LivePedalPicker</code> (the
+  library's <code>pedals</code> rows, by kind): another pedal in its place, or NO PEDAL
+  (<code>PedalBoard.placePedal</code>). A pedal added goes to its kind's place.</li>
+<li><strong>A pedal and the scenes:</strong> one added is on in every scene. One swapped in is on in the
+  scene in use and takes over the other scenes' on and off.</li>
+</ul>
+<h4 id="instrumentpanels-board">InstrumentPanel's board</h4>
+<ul>
+<li><strong><code>LiveBoard</code>:</strong> eight places, a <code>StompBox</code> each for the board's <code>pedals</code> rows (keyed by
+  place, so a knob moved makes no delegate again under the finger) and the places left after
+  them. An entry's look goes over the library's name and colour; the next empty place adds a
+  pedal.</li>
+<li><strong>A pedal slid up</strong> (a <code>DragHandler</code> per place, y only) follows the finger and fades. Let go
+  past <code>removeAt</code> of its height, or flicked, it goes on up and <code>removeRequested(slot)</code>
+  (<code>PedalBoard::removePedal</code>), else it drops back.</li>
+</ul>
+<h4 id="instrumentpanels-pedals-and-cables">InstrumentPanel's pedals and cables</h4>
+<ul>
+<li><strong>A pedal that needs another</strong> (VOCODER and TALKBOX: VOX SYNTH) brings it along when
+  placed, while the board has a place for both (<code>PedalBoard.placeCount</code>, the board's <code>slots</code>).
+  A row's <code>waitsFor</code> is its box's <code>waiting</code>: NEEDS VOX SYNTH, the pedal on but passed by
+  until the other stands before it. Off, it says OFF.</li>
+<li><strong>A pedal in the key:</strong> a <code>keyed</code> row's box has the key for its <code>note</code>
+  (<code>Session.keyName</code>), as HARD TUNE's C NATURAL MINOR.</li>
+<li><strong>A pedal freezing its sound:</strong> a <code>frozen</code> row's box is <code>frozen</code>, its <code>PedalLight</code> saying HELD
+  in place of ON (HOLD on the panel, <code>PedalBoard.freezing</code>).</li>
+<li><strong><code>PedalCables</code>:</strong> drawn behind the row under the board, taking no space: a cable from the
+  input to the first pedal's jack, from each pedal's output to the next one's input, and out.
+  The lifted pedal's cables follow it and fade with it.</li>
+</ul>
+<h4 id="instrumentpanels-footer">InstrumentPanel's footer</h4>
+<ul>
+<li><strong>Under the board</strong> is <code>BoardFooter</code>, on its <code>rigPanel</code>. It has the owner's <code>status</code> line and
+  ↶ ↷ on <code>history</code> (the board's own, unless the owner gives its own: a TAPE lane's dialog gives
+  the project's).</li>
+<li><strong>In the status line's place</strong>, while a board key is held past its hold time, is its
+  <code>heldLine</code>:<ul>
+<li>SCENE B held · back to A when you let go</li>
+<li>BYPASS held · the rig is back when you let go</li>
+<li>ECHO on while held</li>
+<li>SMEAR held · let go to free it</li>
+</ul>
+</li>
+<li><strong>Then SCENE A–D</strong>, <code>Chip</code>s on <code>PedalBoard.playedScene</code> (a scene key held shows its own; a
+  tap <code>pickScene</code>).</li>
+<li><strong>A pedal's held line</strong> says what its row's <code>on</code> is: a VOCODER switched on lacking its carrier
+  reads on.</li>
+<li><strong>At the output end</strong> LEVEL, a <code>Stepper</code> on <code>PedalBoard.level</code> (0.5 dB a press,
+  <code>setLevel</code>), and BYPASS beside it, a <code>Chip</code> on <code>PedalBoard.bypassed</code> (<code>switchBypass</code>,
+  <code>bypassed</code>). BYPASS takes the whole rig out and back to compare, nothing on the board
+  changed; it is lit and the board dims to half while the rig is out.</li>
+</ul>
+<h4 id="livepanels-and-instrumentpanels-popups">LivePanel's and InstrumentPanel's popups</h4>
+<ul>
+<li><strong><code>LiveRigPicker</code>:</strong> the rigs (a ChoicePopup on the channel's <code>rigs</code> rows): MINE first, then
+  the templates by <code>group</code>, each with its <code>about</code>.<ul>
+<li>Its actions:<ul>
+<li>SAVE (<code>saveRig</code>: over the user's rig picked; SAVE AS COPY on a template, the copy's
+  name said on the notice line)</li>
+<li>SAVE CURRENT AS NEW (a NamePopup, then <code>saveRigAs</code>)</li>
+<li>NEW (<code>newRig</code>)</li>
+<li>DELETE (<code>removeRig</code>, armed by a first tap for 3 s)</li>
+</ul>
+</li>
+<li>Over <code>rigEdited</code>, a pick and NEW wait for a second press (a <code>SecondPress</code>, its countdown
+  on the rig or on NEW, the notice saying why).</li>
+<li>SOURCE (<code>Words.librarySources</code>): DEVICE is the above. ONLINE lists <code>store.rigs</code> and a
+  stick <code>usb.stickRigs</code> (<code>usb.readRigs(device)</code>), by <code>key</code>.</li>
+<li>A pick there tries the rig (<code>tryRig</code>, with <code>store.rig(key)</code> / <code>usb.stickRig(key)</code>),
+  remembered as <code>triedKey</code> so the dialog opens on it again.</li>
+<li>They offer SAVE TO DEVICE (<code>keepRig</code>), and a stick also SAVE CURRENT TO STICK
+  (<code>usb.saveRig(device, boardFile(name))</code>) and DELETE (<code>usb.removeStickFile</code>).</li>
+<li>GET MORE… on every source.</li>
+</ul>
+</li>
+</ul>
+<h4 id="inputmodspopup">InputModsPopup</h4>
+<ul>
+<li><strong><code>InputModsPopup</code>:</strong> an input's set-up in one place (INPUT · LIVE IN, INPUT · TAPE · GUITAR,
+  INPUT · RECORDER, INPUT · RECORD INTO …). It is opened by INPUT… on LIVE IN's and TAPE's
+  strips, the RECORDER's deck row and the samplers' take dialog (over it).<ul>
+<li>It is a <code>Dialog</code> holding <code>InputMods</code> on the place's <code>channel</code>, an <code>InputChannel</code>, so each
+  place shows and sets its own values.</li>
+<li>Given an <code>inputRecorder</code> (the RECORDER's, the take's) it turns the channel's <code>metering</code> on
+  as it opens and off as it closes or goes with its page (<code>ownsMeters</code>; LIVE IN's and TAPE's
+  panels meter while shown).</li>
+<li>It waits while another user holds the input (<code>editable</code>, <code>waitNote</code>) and keeps a lender's
+  instrument on its jack (<code>jackEditable</code>).</li>
+<li>Closing it, or its going, stops SET LEVEL. RECORD says <code>recordPressed</code>: the RECORDER and
+  the take start or stop their take with it.</li>
+</ul>
+</li>
+<li><strong>InputModsPopup's keys:</strong><ul>
+<li>the knobs work on the card in focus (▲ INPUT, ▼ CLEAN, or a tap);</li>
+<li>the big knob is GAIN in half-dB steps;</li>
+<li>◀ ▶ step the source (not on TAPE, whose lanes pick it);</li>
+<li>SELECT is SET LEVEL (shown pressed while SELECT is held and the keys are the dialog's,
+  <code>keysHere</code>);</li>
+<li>closing stops SET LEVEL.</li>
+</ul>
+</li>
+</ul>
+<h4 id="inputmods">InputMods</h4>
+<ul>
+<li><strong><code>InputMods</code>:</strong> the MODS' rows, top to bottom:<ul>
+<li>the source chips (<code>SourceChip</code>; off with <code>showSources</code>, as on TAPE, whose lanes pick it)
+  and <code>ChannelJackLights</code>;</li>
+<li>JACK (<code>JackPicker</code>) with what to plug where (<code>PlugHint</code>), or <code>waitNote</code> in its place while
+  another user holds the input (<code>editable</code> off: the controls wait);</li>
+<li>the place's own rows (<code>rows</code>, shown while <code>rowsShown</code>): LIVE IN's KEYS TO;</li>
+<li>the <code>InputMeter</code>, marked at <code>levelTarget</code> and at the gate's threshold less the trim (the
+  meter reads the capture, before TRIM);</li>
+<li>a line saying what SET LEVEL found (<code>levelState</code>, <code>levelPeak</code>, <code>levelAtLimit</code>;
+  <code>notLiveNote</code> while the channel isn't live);</li>
+<li>SET LEVEL (<code>startSetLevel</code>; while it listens, the seconds left and STOP: <code>cancelLevel</code>);</li>
+<li>the two <code>ParamCard</code>s on the channel's <code>cards</code>: INPUT (GAIN, TRIM) and CLEAN (LOW CUT,
+  GATE).</li>
+</ul>
+</li>
+<li><strong>LIVE IN's KEYS TO</strong> shows for a source that takes keys (<code>InputSources.takesKeys</code>: a LINE).
+  It is a <code>KeysToRow</code> (a <code>KeysPicker</code> with its caption and hint, IN KEY's modes) on the
+  channel's <code>keysTo</code>, <code>keysChannel</code> and <code>keysInKey</code> (an <code>InKey</code> mode), written with <code>setKeys</code>
+  and <code>setKeysInKey</code>.<ul>
+<li>The controllers' keys play the line's synth there while LIVE IN is on screen.</li>
+<li>Its caption says KEYS TO · NOT PLUGGED IN while the picker is <code>missing</code>.</li>
+</ul>
+</li>
+</ul>
+<h4 id="pedallookpopup">PedalLookPopup</h4>
+<ul>
+<li><strong><code>PedalLookPopup</code>:</strong> the focused pedal's look (<code>PedalBoard.setLook</code>), beside the pedal drawn
+  as it will stand. NAME (a NamePopup), COLOUR (16 swatches) and STICKER (the library's
+  <code>stickers</code>) each offer the pedal's own first.<ul>
+<li>◀ ▶ step the colour, ▲ ▼ the sticker, SELECT renames.</li>
+<li>A sticker goes on that kind of pedal everywhere and for good (NONE peels it), and is no
+  step of the board's undo.</li>
+</ul>
+</li>
+</ul>
+<h3 id="livepanels-keys">LivePanel's keys</h3>
+<ul>
+<li>Step keys 1–8 switch the pedals and 16 is LIVE / MUTED.</li>
+<li>Step keys 9–12 pick the scenes A–D: the one in use lit, the others dim, all dark with no
+  pedals. Step key 13 is BYPASS, lit while the rig is out of the sound. Step key 14 is HOLD
+  (FREEZE, <code>PedalBoard.freezing</code>): lit while the pedals freeze, dim while one can
+  (<code>canFreeze</code>), dark otherwise.</li>
+<li>The keys' places are the board's (<code>PedalBoard.sceneKey</code>, <code>bypassKey</code>, <code>freezeKey</code>,
+  <code>placeCount</code>, <code>sceneCount</code>), read through InstrumentPanel.</li>
+<li>Keys 1–14 act as they go down (<code>liveKeyDown()</code> → <code>InstrumentPanel.keyDown()</code> →
+  <code>PedalBoard.keyDown()</code>); their release is <code>keyUp()</code>: within the hold time what the key did
+  stays, held longer it goes back. The key held past it lights white (<code>heldLong</code>).</li>
+<li>A release that went to another page is caught on <code>ravving</code>'s held keys (<code>releaseKey()</code>). The
+  panel lets go of a key still held on its board as it goes, or as another board takes its
+  place. Key 16 acts on its release (<code>stepKey()</code>); 15 does nothing.</li>
+<li>◀ ▶ move the focus, SELECT switches the focused pedal, and knobs 1–3 turn its knobs
+  through a <code>PickUp</code>.</li>
+</ul>
+<h3 id="tapepanel">TapePanel</h3>
+<p>TAPE, the sixth's machine of recordings placed in the section's bars (a TapeMachine). Its strip
+has:</p>
+<ul>
+<li>REC (<code>showRecord</code>), ❚❚ and LOOP | ONCE (<code>Machine.playsSections</code>);</li>
+<li>MODS (its <code>sound</code> is the <code>TapeRecorder</code>: TAPE's input's INPUT and CLEAN cards, as LIVE IN's,
+  and TAKE's LANDS AS PLAYED or HEARD);</li>
+<li>RIG · its name beside FXs (<code>stripSoundActions</code>: a <code>RigButton</code> on the lane in focus's rig);</li>
+<li>S and M in a group of their own;</li>
+<li>but no STEP or LIVE (<code>playsNotes</code> false).</li>
+</ul>
+<p>The nameplate reads the lane in focus, and a pick from anywhere (a tap, a key, a region placed)
+puts its lane in focus.</p>
+<h4 id="tapepanels-recording">TapePanel's recording</h4>
+<ul>
+<li><strong>Recording:</strong> REC, or the device's RECORD key (<code>Session.toggleTake</code>), records the input into
+  the lane in focus: while it plays, from where it is; stopped, after a bar of count-in, from bar 1.<ul>
+<li>The panel hands its focus to <code>TapeRecorder.setLane</code> while no take runs, and lets the input
+  go when it closes, leaving no lane behind and its metering off.</li>
+<li>TAPE's input plays that lane's instrument, heard through its rig.</li>
+<li>It records pass after pass of the loop until REC again or STOP, the last pass kept where
+  they meet. It lands as one undo step, where it was played (<code>landing</code>).</li>
+<li>The device's RECORD acts on its press here (<code>recordsOnPress</code>): a tap starts or ends the
+  take, and a take started by a press held past a long press ends as the key is let go.</li>
+<li>The take grows on its lane (<code>TapeTakeBand</code>: the lane's colour, a red edge, ● REC, its wave
+  as it is written, <code>TapeRecorder.takeWave</code> in a <code>LiveWave</code>, where its region will draw its
+  file). The record light turns red, and a take refused or lost says why in a toast.</li>
+</ul>
+</li>
+</ul>
+<h4 id="tapepanels-toolbar">TapePanel's toolbar</h4>
+<ul>
+<li><strong>The toolbar</strong> (<code>TapeToolBar</code>) is given the panel's <code>TapeView</code> as <code>view</code>, which it pages,
+  follows and zooms itself. <code>cursorAt</code> is the cursor's place across the bars on screen.<ul>
+<li>‹ BARS 1–4 / 8 ›: a screen before or after, unable where the section ends. While it plays a
+  view moved by hand holds, and the counter turns FOLLOW ↻. Turned onto the bars that play,
+  the view follows again.</li>
+<li>⟲ (<code>loopBar</code>: the bar braced on the ruler).</li>
+<li>The bars, with no label: AUTO, then + and − as the pattern pages': + a bar at the end
+  (<code>TapeMachine.addBar</code>), − the cursor's bar out on a second tap (a <code>ConfirmButton</code>,
+  <code>Machine.removeBar</code>).</li>
+<li>Each whenever it can, 1 to 8 bars, AUTO on or off, neither while a take runs. A length set
+  follows them.</li>
+<li>AUTO leaves the bars as they are, and a take reaching the last bar adds one at a time
+  (<code>TapeMachine.growBar</code>). It then stops at the eighth's end or records over from bar 1, as
+  SETTINGS · TAPE says.</li>
+<li>SNAP (<code>snaps</code>).</li>
+<li>The zoom's − +, with no label (more or fewer bars on screen, the cursor staying where it
+  is).</li>
+<li>↶ ↷.</li>
+</ul>
+</li>
+</ul>
+<h4 id="tapepanels-view">TapePanel's view</h4>
+<ul>
+<li><strong>The view</strong> (<code>TapeView</code>, the panel's):<ul>
+<li>the zoom: any whole number of bars on screen, never more than the section has. It is 4 at
+  first, and the toolbar's − + step through 1, 2, 4, 8.</li>
+<li>the first bar shown (any bar).</li>
+</ul>
+</li>
+<li>During a swipe or a pinch the lanes draw the view as the fingers hold it, frame by frame and
+  off whole bars (<code>drawnFirst</code>, <code>drawnBars</code>). Let go, it settles on the whole bars nearest, its
+  middle kept, and the lanes glide there (160 ms).</li>
+<li>The machine's <code>viewBar</code> (followed while it plays, the bar ⟲ loops) stays on screen: off it,
+  the view turns to the screen it is on.</li>
+<li>A view moved by hand sets <code>viewBar</code> to the bar playing when it is on screen, else to the first
+  bar shown, so while it plays the view holds until FOLLOW ↻.</li>
+</ul>
+<h4 id="tapeviewgestures">TapeViewGestures</h4>
+<ul>
+<li><strong><code>TapeViewGestures</code>:</strong> under the regions and the empty stretches.<ul>
+<li>One finger slid sideways on an empty stretch or a region moves the view under it.</li>
+<li>Two fingers pinched anywhere on the lanes' frame (<code>pinchArea</code>: the heads too) zoom it, the
+  bar between them staying there.</li>
+<li>Both as the fingers move: the view holds still against the music meanwhile and is set
+  (<code>viewBar</code>) once they lift.</li>
+<li>A region held a moment takes its own drags, the ruler its own.</li>
+</ul>
+</li>
+</ul>
+<h4 id="tapelanes">TapeLanes</h4>
+<ul>
+<li><strong><code>TapeLanes</code>:</strong> one well, given the <code>recorder</code> (the take under way is read from it).<ul>
+<li>Each lane shown (<code>laneCount</code>: one at first) is one row a quarter of the room tall, from its
+  head to the end of the bars.</li>
+<li>The rows are told apart by alternating dark shades (in the skin's ink), the lane in focus
+  lighter and outlined whole.</li>
+<li>Over the rows: the bar and beat lines and the <code>TapeRuler</code> (<code>ruler</code>; <code>cursorBeat</code> and
+  <code>playBeat</code> are aliases onto it).</li>
+<li>It says <code>laneFocused</code>, <code>cursorPlaced</code> and <code>regionPicked</code>.</li>
+</ul>
+</li>
+</ul>
+<h4 id="tapelanes-heads">TapeLanes' heads</h4>
+<ul>
+<li><strong>The head</strong> (<code>TapeLaneHeads</code>, under LANES beside the ruler) wears the lane's colour as a tag,
+  as its regions do. There is a head per row of the tape's <code>lanes</code> model, its state read through
+  the roles. As the drum grid's row heads, it is on one line:<ul>
+<li>its source ▾ (its <code>name</code> in place of the source once given one, the source then small over
+  it), which says <code>sourceAsked</code> (TapeLanes' <code>laneSourceAsked</code>: the panel opens the lane's
+  <code>TapeLanePopup</code>);</li>
+<li>M, <code>setLaneMuted</code>;</li>
+<li>S, <code>setLaneSoloed</code> (held: that lane soloed alone);</li>
+<li>two small dials for touch (<code>StoredKnob</code>s), VOL, <code>setLaneLevel</code>, and PAN, <code>setLanePan</code>,
+  their values in the bubble as they turn;</li>
+<li>DRY in its corner (after the source, on a named lane) while its rig rests, its row's
+  <code>resting</code>.</li>
+</ul>
+</li>
+<li><strong>Knobs 1 and 2</strong> are the lane in focus's (<code>knobsHere</code>, <code>turn</code>, <code>move</code>, through a hidden
+  <code>KnobGroup</code> on its head's dials) until a group of the band is tapped.</li>
+</ul>
+<h4 id="tapelanes-taps-and-lanes">TapeLanes' taps and lanes</h4>
+<ul>
+<li>The ruler underlines the bar playing and braces the bar ⟲ loops while it is on. A tap on it
+  puts the cursor there (<code>snapped</code>) and makes that bar the looped one (<code>viewBar</code>), keeping the
+  pick.</li>
+<li>A finger slid along the ruler takes the cursor with it, off the snap, within the page
+  (<code>TapeRuler.slid</code>), and lifted makes the cursor's bar the looped one (<code>lifted</code>); the panel
+  answers them through <code>lanesView.ruler</code>.</li>
+<li>A tap on a region picks it, puts its lane in focus and the cursor where it was tapped.</li>
+<li>A tap on an empty stretch puts the cursor there and the focus on that lane, and picks
+  nothing.</li>
+<li>Regions on a silent lane (muted, or another lane soloed and not it) are dimmed. An empty lane shows nothing but its row.</li>
+<li>Under the last lane, + LANE adds a lane and puts it in focus (<code>addLane</code>, four at most). The
+  − beside it takes the last away (<code>removeLaneAt</code> on it) while nothing is on it in any section
+  and no take runs (<code>canRemoveLane</code>). Both are undone as a step, and the focus stays on a lane shown.</li>
+</ul>
+<h4 id="taperuler">TapeRuler</h4>
+<ul>
+<li><strong><code>TapeRuler</code>:</strong> over the bars, from their top to under the last lane, above the regions:<ul>
+<li>the strip: bar numbers, the playing one underlined, and the brace over the bar ⟲ loops
+  (<code>loopedBar</code>, <code>loopShown</code>). It says <code>tapped(beat)</code>, <code>slid(beat)</code>, <code>lifted()</code>, the beat not
+  snapped;</li>
+<li>the cursor (<code>cursorBeat</code>: a flag and an ink line);</li>
+<li>the edge a drag waits at (<code>edgeWaiting</code>, TapeDrag's);</li>
+<li>the playhead (<code>playBeat</code>: a head on the strip, the skin's glow).</li>
+<li>Only the strip takes touches. TapeLanes keeps the looped bar's lighter wash, under the
+  regions.</li>
+</ul>
+</li>
+</ul>
+<h4 id="taperegion">TapeRegion</h4>
+<ul>
+<li><strong><code>TapeRegion</code>:</strong> a region in its lane's colour (<code>TapeNames.laneTone</code>: one per lane whatever
+  it records, four of Okabe and Ito's colour-blind-safe set, not the focus blue).<ul>
+<li>Its window of the recording (<code>FileWave</code>: <code>fileStart</code> to <code>fileEnd</code> of <code>file</code>, the recording
+  where it was found) is drawn taller or shorter with its gain.</li>
+<li>A take's wave is read once its file is written (<code>saving</code> false), as it plays from memory
+  before.</li>
+<li>Its fades (<code>TapeFades</code>) are drawn over the wave.</li>
+<li>Its tap takes an exclusive grab, so the lane under it never sees it; a plain drag slides the
+  lanes (TapeViewGestures takes it over).</li>
+<li>Narrower than 48 px it only picks. One loading says so; one that cannot be read is crossed
+  out, with why.</li>
+</ul>
+</li>
+</ul>
+<h4 id="taperegions-drags">TapeRegion's drags</h4>
+<ul>
+<li>Held still for 0.4 s (<code>holdMs</code>) it lifts (<code>armed</code>: lighter, framed), and a drag then moves it
+  (<code>move</code>). It moves a lane once the finger is past 0.6 of one, and let go on another lane it
+  puts that one in focus (<code>laneFocused</code>).</li>
+<li>Once it moves nothing takes the finger over (a second finger resting on the lanes is no pinch).</li>
+<li>Picked, it wears a grip at each end, and held, a drag from an end (its outer third, at least
+  28 px, the full height) trims it (<code>trimStart</code>, <code>trimEnd</code>, on the snap).</li>
+<li>Picked, it also wears a round grip at the top of each fade (at its top corners while it has
+  none, filled once it has one).</li>
+<li>A drag from a grip (26 px either side of it, in the top 30 px or two fifths of its height),
+  with no hold, sets that fade (<code>setFadeIn</code>, <code>setFadeOut</code>, not snapped; <code>fadeDragged</code>). Its
+  length shows at the finger.</li>
+<li><code>beginEdit()</code> … <code>endEdit()</code> make a drag one step; its place shows at the finger (<code>ValueTip</code>)
+  over an outline of where it was.</li>
+</ul>
+<h4 id="taperegions-edge-push-and-tapefades">TapeRegion's edge push and TapeFades</h4>
+<ul>
+<li>A drag held within 40 px of the bars' left or right edge pushes the view that way after
+  0.25 s. It pushes frame by frame (half a screen a second at the zone's inner side, two at the
+  very edge).</li>
+<li>It carries the region on, until the view reaches the section's first or last bar; that edge
+  is lit in the skin's accent meanwhile. Let go, the view settles on whole bars.</li>
+<li>Pushed past the last bar a region stops there whole (<code>move</code>: the latest start on the snap that
+  still ends by then; only one longer than the section is cut).</li>
+<li><strong><code>TapeFades</code>:</strong> a region's fades as <code>TapeRegion</code> draws them over its wave; nothing for a
+  region without fades.<ul>
+<li>The fade in rises from its bottom left corner, the fade out falls to its bottom right.</li>
+<li>Each goes along its curve (<code>FadeCurve</code>'s t + curve·(t² − t), 17 points).</li>
+<li>The stretch above a curve is shaded.</li>
+</ul>
+</li>
+</ul>
+<h4 id="tapeband">TapeBand</h4>
+<ul>
+<li><strong><code>TapeBand</code></strong> (given the <code>recorder</code>; its <code>input</code> is <code>recorder.input</code>):<ul>
+<li>the picked region's START, END (on the snap, bounded by its recording and the section's
+  end) and GAIN (its name is on the region, its lane on TAPE's plate) as one <code>KnobGroup</code>;</li>
+<li>FADE IN, FADE OUT and CURVE as a second (the lengths on a square law of the travel, from
+  none to the whole region, read as <code>TapeNames.fadeTime</code>; CURVE −1…1, read as
+  <code>TapeNames.fadeCurve</code>);</li>
+<li>NUDGE − + (a <code>Stepper</code>, held to repeat: its recording slides a millisecond a press under
+  it, its edges staying on the grid, for a take that landed a little off; the total shown);</li>
+<li>what the keys do to it (two lines);</li>
+<li>TO SAMPLER… (<code>toSamplerAsked</code>: the panel's <code>SamplerSlotPicker</code>, then
+  <code>TapeMachine.toSampler</code>: the region written as it plays, its window, gain and fades, into
+  the slot or pad picked; a toast says where);</li>
+<li>TO TRACKS (<code>TapeMachine.toTracks</code>: written the same way into the music player's
+  recordings; a toast says it is there, or why not);</li>
+<li>SPLIT at the cursor (while it is inside the region);</li>
+<li>DELETE (a <code>ConfirmButton</code>: AGAIN?, a first tap forgotten when another region is picked;
+  undo brings it back).</li>
+</ul>
+</li>
+</ul>
+<h4 id="tapeband-with-none-picked-and-its-knobs">TapeBand with none picked, and its knobs</h4>
+<ul>
+<li><strong>With none picked:</strong><ul>
+<li>how to pick one and where a lane's input is set (its head's ▾);</li>
+<li>or, while a take runs, the input's level as it goes (<code>LevelTrace</code>, as the RECORDER's), in
+  the accent while the take records. It takes a reading each time TAPE's input is metered,
+  which it is while TAPE is on screen.</li>
+</ul>
+</li>
+<li><strong>Its knobs</strong> (<code>StoredKnob</code>) show the machine's values and write only a turn (<code>moved</code>, a
+  device knob through <code>KnobGroup.targetTurned</code>), never a dial's own clamp.</li>
+<li><strong>A group has the device knobs</strong> only once tapped (<code>knobsTaken</code>; until then they are the lane
+  heads'). It also has them once ▼ brought them down with a region picked (<code>knobsIn</code>: START, END
+  and GAIN; ▼ again, <code>fadesIn</code>: the fades). The fixed pots pick up again for each region.</li>
+</ul>
+<h4 id="tapepanels-dialogs">TapePanel's dialogs</h4>
+<ul>
+<li><strong>INPUT…</strong> on its strip (<code>stripActions</code>) opens TAPE's <code>InputModsPopup</code> (see LivePanel) on
+  <code>TapeRecorder.input</code>, without the source chips (a lane's RECORDS picks the source). It is
+  titled with the source of the lane that takes the input: its JACK, GAIN, TRIM, LOW CUT, GATE
+  and SET LEVEL.</li>
+</ul>
+<h4 id="tapelanepopup">TapeLanePopup</h4>
+<ul>
+<li><strong><code>TapeLanePopup</code>:</strong> a lane's dialog (LANE N), opened by the panel (<code>openLane</code>) from its
+  head's source ▾, on that lane put in focus first, so REC's lane (<code>TapeRecorder.lane</code>), the
+  input's source and <code>focusLaneKeysTo</code> are its. Titled as the plate says the lane
+  (<code>TapeNames.laneTitle</code>): LANE N · LINE, or LANE N · EX-800 once named.</li>
+</ul>
+<h4 id="tapelanepopups-rows">TapeLanePopup's rows</h4>
+<p>Each row on its band:</p>
+<ul>
+<li>NAME: RENAME… (or SELECT) asks the lane's name in a <code>NamePopup</code> (no RANDOM,
+  <code>maximumLength</code> 12), <code>setLaneName</code>; NO NAME gives it none (<code>focusLaneName</code> empty).</li>
+<li>RECORDS: a chip per source (<code>instruments</code>, the lane's lit in its colour); a tap
+  (<code>setLaneInstrument</code>, or ◀ ▶) switches the lane and the dialog stays on the new source's
+  rows; with what to plug where. The lane a take records keeps its source while the input is
+  <code>locked</code>.</li>
+<li>JACK: <code>JackPicker</code> on <code>TapeRecorder.input</code> (the jack kept per source, held while a take
+  runs) and <code>ChannelJackLights</code>; on another lane than the take's, only why it waits.</li>
+</ul>
+<h4 id="tapelanepopups-monitor-and-header">TapeLanePopup's MONITOR and header</h4>
+<ul>
+<li>MONITOR: TAPE's input as heard, one for every lane, before the lane in focus's own VOL. Its
+  controls: MUTED (<code>InputMuteButton</code> on <code>TapeRecorder.silenced</code>), PAN (<code>setInputPan</code>, read as
+  <code>Words.pan</code>) and VOL (<code>setInputVolume</code>, dB), one <code>KnobGroup</code> of <code>StoredKnob</code>s. It
+  <code>borrowed</code> the knobs while open (knob 1 PAN, knob 2 VOL), handed on by the dialog's content.</li>
+<li>KEYS TO, for a source that takes keys (<code>InputSources.takesKeys</code>: a LINE): a <code>KeysToRow</code> on
+  <code>focusLaneKeysTo</code>, <code>focusLaneKeysChannel</code> and <code>focusLaneKeysInKey</code>. It writes them with
+  <code>setLaneKeys</code> and <code>setLaneKeysInKey</code>.</li>
+<li>REMOVE LANE, in its header: a <code>ConfirmButton</code> (<code>removeLaneAt</code>, which puts the focus on the
+  lane in its place). It waits on the last lane and while the recorder is not idle
+  (<code>canRemoveLanes</code>, TapeMachine's rule). It is disarmed when the dialog opens and closes.</li>
+<li>BACK or ✕ closes it.</li>
+</ul>
+<h4 id="taperigpopup">TapeRigPopup</h4>
+<ul>
+<li><strong><code>TapeRigPopup</code>:</strong> the rig of the lane in focus (<code>TapeMachine.focusRigLoop</code>, a <code>RigLoop</code>) in a
+  <code>RigPopup</code>.</li>
+<li>Its title is LANE N · INSTRUMENT · RIG (<code>TapeNames.laneTitle</code>). It is bound to the lane in
+    focus, so a rename or a lane put back by ↶ shows at once. It closes when the focus moves.</li>
+<li>↶ ↷ are the project's (<code>history</code>: TAPE; a lane's board is the section's). The status line
+    says the lane plays dry while it has no rig.</li>
+</ul>
+<h4 id="tapepanels-other-parts">TapePanel's other parts</h4>
+<ul>
+<li><strong><code>TapeTakeBand</code>:</strong> the take under way on its lane, as its region will look once it lands:<ul>
+<li>the lane's tone;</li>
+<li>its level so far (<code>wave</code>, left then right, <code>binWidth</code> pixels a pair) in a <code>LiveWave</code> where
+  and as <code>TapeRegion</code> draws its file's wave;</li>
+<li>a red edge and ● REC while it records.</li>
+</ul>
+</li>
+<li><strong><code>TapeDrag</code>:</strong> a region's drag under way (TapeLanes owns one).<ul>
+<li>It places the region from the beat under the finger (where along the region the finger
+  took it kept), so the region stays there as the view moves under it.</li>
+<li>It pushes the view on while the finger waits at an edge (<code>edgeWaiting</code>, <code>pushed</code>,
+  <code>pushEnded</code>).</li>
+<li>A fade's drag (<code>faded</code>) sets its length from the grip's place and pushes nothing.</li>
+</ul>
+</li>
+<li><strong><code>TapeNames</code>:</strong> how TAPE names what it shows.</li>
+<li>A lane's colour, and an instrument's label.</li>
+<li>A lane's label (<code>laneLabel</code>, on the heads): its name, else its instrument's.</li>
+<li>A lane's title (<code>laneTitle</code>, LANE N · its label): the nameplate's, and the lane and RIG
+    dialogs' titles.</li>
+<li>A beat as bar.beat.16th.</li>
+<li>A fade's length (<code>fadeTime</code>: OFF, ms, s) and curve (<code>fadeCurve</code>: LINEAR, FAST n, SLOW n).</li>
+</ul>
+<h4 id="tapekeys-and-samplerslotpicker">TapeKeys and SamplerSlotPicker</h4>
+<ul>
+<li><strong><code>TapeKeys</code>:</strong> a QtObject the panel holds (<code>deviceKeys</code>): what the device's keys and knobs do
+  on TAPE's page (<code>stepLeds</code>, <code>stepKey</code>, <code>moveView</code>, <code>moveSelection</code>, <code>writeSelection</code>,
+  <code>undoEdit</code>, <code>knobTurned</code>, <code>knobMoved</code>, <code>bandKeys</code>, <code>fadeKeys</code>).<ul>
+<li>It is given the tape, the view, the names, the band and the lane heads, and the panel's
+  <code>focusLane</code>, <code>cursorBeat</code>, <code>playBeat</code>, <code>snapUnit</code> and <code>editorHasKnobs</code>.</li>
+<li><code>stepLeds</code> lights the tape's <code>focusSteps</code>, which the panel's lane in focus and cursor's
+  bar, given to the tape, decide.</li>
+<li>It says <code>cursorAsked(beat)</code> and <code>laneAsked(lane)</code> for the panel to set.</li>
+<li>The panel's own key functions (MachinePanel's) hand on to it.</li>
+</ul>
+</li>
+<li><strong><code>SamplerSlotPicker</code>:</strong> where a sound goes into a sampler, shared with the RECORDER's TO SLOT
+  SAMPLER / TO PADS. It is a <code>ChoicePopup</code> with:<ul>
+<li>a chip per sampler (<code>samplers</code>: the SLOT SAMPLERs, then the PAD SAMPLERs, named by
+  <code>Words.samplerName</code>);</li>
+<li>the grid of the one lit, its slots or its pads with what each holds (read from its
+  <code>sampleSlots</code> or <code>pads</code> rows as it opens and as another sampler is picked).</li>
+<li><code>ask(key)</code> opens it on a sampler ("" the one shown last), a pick says
+  <code>slotPicked(machine, slot)</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="tapepanels-keys">TapePanel's keys</h3>
+<p>They live in <code>TapeKeys</code>, the panel's <code>deviceKeys</code>.</p>
+<ul>
+<li>Step keys 1–16 are the 16ths of the bar the cursor is in. They are lit in the lane's colour
+  where the lane in focus has sound, grey on the cursor and white on the playhead (the page's
+  <code>stepLeds</code>; <code>playsNotes</code> false makes them pads). A press puts the cursor there and picks the
+  region under it.</li>
+<li>◀ ▶ move a picked region a snap earlier or later (never past the section's edges), else the
+  cursor a bar; the page turns with it.</li>
+<li>ALT + ◀ ▶ put a copy of the picked region right before or after it, pick the copy and put the
+  cursor on it. The copy (<code>duplicate</code>):<ul>
+<li>touches it to the frame, so the two play as one;</li>
+<li>goes over what is there;</li>
+<li>is made only if it fits whole inside the section.</li>
+</ul>
+</li>
+</ul>
+<h4 id="tapepanels-lane-keys-and-knobs">TapePanel's lane keys and knobs</h4>
+<ul>
+<li>▲ ▼ move the lane in focus. Past lane 1 the focus goes up the page.</li>
+<li>Past the last lane, with a region picked, the band takes the knobs (<code>deviceKeys.bandKeys</code>,
+  <code>TapeBand.knobsIn</code>: its group borrows them). ▼ once more gives them to its FADE IN, FADE OUT
+  and CURVE (<code>deviceKeys.fadeKeys</code>, <code>TapeBand.fadesIn</code>).</li>
+<li>▲ takes them back a step at a time, and a lane or region tapped, or the pick let go, takes
+  them back at once. With none picked ▼ stops at the last lane.</li>
+<li>SELECT picks the recording under the cursor on the lane in focus; nothing there, the pick
+  stays. SPLIT (the band's button) cuts the picked one at the cursor (<code>split</code> cuts where it is
+  asked, not on the snap).</li>
+<li>BACK lets go of the pick, then undoes.</li>
+<li>Knobs 1 and 2 turn the lane in focus's VOL and PAN (its head's). The knobs turn the band's
+  knobs (1–3) once its group is tapped or ▼ took them there (<code>TapeBand.turn</code>, <code>move</code>: the fixed pots pick up
+  first).</li>
+</ul>
+<h3 id="the-ravving-qml-module">The Ravving QML module</h3>
 <p>All of <code>qml/</code> is one QML module, <code>Ravving</code>, built into the binary by <code>qt_add_qml_module</code>. It's
 compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 <code>loadFromModule("Ravving", "Main")</code>.</p>
@@ -159,20 +770,28 @@ compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 </thead>
 <tbody>
 <tr>
-<td><code>Rave</code> (singleton)</td>
-<td>the skins (each machine's and page's colours), instruments strip, scales, chord sets, music helpers</td>
+<td><code>Words</code> (singleton)</td>
+<td>the display names of keys, translated where drawn (<code>param</code>, <code>paramGroup</code>, <code>effect</code>, <code>choice</code>, <code>group</code>, <code>drumRow</code>, <code>tuning</code>, <code>stringInstrument</code>, <code>inputJackLabel</code>: VOICE · JACK 4, the source's name from <code>InputSources</code>), <code>kli18nc</code> to mark a key, <code>num</code> (a number in the interface's language), <code>pan</code> (a PAN dial's C, L40, R100), <code>librarySources</code> (a picker's SOURCE row), <code>stripName</code> and <code>controlName</code> (MIDI learn's names); QML so a language change refreshes them. The skins are <code>Skins</code>' and the section colours <code>Theme</code>'s (Ravving.Theme), the instruments <code>studio.instruments</code>, the note names <code>Music</code>'s</td>
+</tr>
+<tr>
+<td><code>InputSources</code> (C++ singleton, <code>src/inputsourcenames.h</code>)</td>
+<td>the input's sources on the backend's <code>InputSources</code> table (<code>mic</code>, <code>guitar</code>, <code>line</code>): <code>labels</code> (each as the screens say it, VOICE, GUITAR, LINE, by key and by <code>voice</code>, LIVE IN's and TAPE's name for <code>mic</code>; announced again on a language change, so <code>InputSources.labels[key]</code> in a binding follows it), <code>keyOf(name)</code>, <code>isStereo(name)</code>, <code>takesKeys(name)</code>; the RECORDER's tabs, the samplers' INPUT, LIVE REC's INPUT, the recordings' list and TAPE's lanes read it</td>
+</tr>
+<tr>
+<td><code>Music</code> (C++ singleton, <code>src/music.h</code>)</td>
+<td>the note names and the scales: <code>rootNames</code> (the ROOT picker's, a list model: root, name), <code>scaleLabels</code> (the SCALE picker's, a list model: scale, label, in the interface's language), <code>scaleSteps(scale)</code>, <code>scaleLabel(scale)</code>, <code>usesFlats(root, scale)</code>, <code>pitchName(note, flats)</code>, <code>noteName(midi, flats)</code> ("E♭3"), <code>isBlackKey(midi)</code>, <code>inScale(midi, root, scale)</code>, <code>snapToScale(midi, root, scale)</code> (the nearest note in it, the lower of two as near: <code>Scales::snap()</code>, the LEAD's ribbon), <code>scaleRange(low, high, root, scale, chromatic)</code>; pure functions on the backend's <code>Scales</code> table and <code>KeySpelling</code>: a caller passes the key, and <code>Session.flatKey</code> for the spelling</td>
 </tr>
 <tr>
 <td><code>Session</code> (singleton)</td>
-<td>global state: key, scale, tempo, swing, transport clock, live FX, mute/solo (<code>muted</code>, <code>soloed</code>, <code>isSilenced()</code>, the toggles: <code>studio.mix</code>'s); the views instead of the page (<code>mixView</code>, <code>songView</code>, <code>playerView</code>, <code>recorderView</code>, <code>settingsView</code>, <code>modsView</code>, one at a time); <code>sectionWaiting</code> / <code>sectionBlink</code> for a section waiting for its bar; the modal layers up (<code>overlays</code>, <code>inputBlocked</code>)</td>
+<td>global state: <code>keyHeld(name)</code> (a device key held now, from <code>ravving.keyHeld</code> and <code>heldRevision</code>, so a binding follows the keys), key, scale (an index in <code>Scales</code>; <code>flatKey</code> whether it is spelled with flats, <code>keyName</code> the key in capitals as the header spells it, "E♭ MAJOR": what a pedal in the key shows), tempo, swing, transport clock, live FX, mute/solo (<code>muted</code>, <code>soloed</code>, <code>isSilenced()</code>, the toggles: <code>studio.mix</code>'s); the views instead of the page (<code>mixView</code> with <code>mixPicked</code> and <code>closeMixer()</code>, <code>songView</code>, <code>playerView</code>, <code>recorderView</code>, <code>settingsView</code>, <code>modsView</code>, one at a time); <code>sectionWaiting</code> / <code>sectionBlink</code> for a section waiting for its bar; the modal layers up (<code>overlays</code>, <code>inputBlocked</code>)</td>
 </tr>
 <tr>
 <td><code>RaveHeader</code></td>
-<td>the top bar shared by all pages; the ROOT and SCALE pickers without captions; the project's name on an engraved plate between SCALE and EDIT (200 px at most, a long name loses its middle; "•" while unsaved); a faint vertical meter of the master's level beside the MASTER dial (always drawn, so the dial never moves); SAVE asks the project's name the first time (<code>NamePopup</code>) and otherwise wants a second press within three seconds (AGAIN?), held it keeps a version in the timeline (NAME THIS SAVE, when the timeline can), SAVE AS NEW always asks; PROJECT ▾ has NEW, SAVE AS NEW, EXPORT (<code>exportRequested</code> → Main.qml's <code>ExportPopup</code>), IMPORT (a <code>ChoicePopup</code> of the .ravv bundles found: <code>studio.exporter.importable()</code>, imported and opened unless the session is unsaved) and DELETE</td>
+<td>the top bar shared by all pages; the ROOT and SCALE pickers without captions; the project's name on an engraved plate between SCALE and EDIT (200 px at most, a long name loses its middle; "•" while unsaved); a faint vertical <code>Meter</code> of the master's level beside the MASTER dial (always drawn, so the dial never moves); SAVE asks the project's name the first time (<code>NamePopup</code>) and otherwise wants a second press within three seconds (AGAIN?), held it keeps a version in the timeline (NAME THIS SAVE, when the timeline can), SAVE AS NEW always asks; PROJECT ▾ lists the saved projects and the demos (a ChoicePopup on <code>studio.projects.rows</code>, each project's glyph its <code>iconSource</code>) and has NEW, SAVE AS NEW, EXPORT (<code>exportRequested</code> → Main.qml's <code>ExportPopup</code>), IMPORT (a <code>ChoicePopup</code> of the .ravv bundles found: <code>studio.exporter.importable()</code>, imported and opened unless the session is unsaved) and DELETE</td>
 </tr>
 <tr>
 <td><code>NamePopup</code></td>
-<td>a name asked of the user: one text field with Qt's on-screen keyboard under it (as WifiPopup), OK / CANCEL, SELECT keeps, BACK cancels</td>
+<td>a name asked of the user: one text field with Qt's on-screen keyboard under it (as WifiPopup), OK / CANCEL, SELECT keeps, BACK cancels; <code>maximumLength</code> the most characters it takes (40)</td>
 </tr>
 <tr>
 <td><code>ExportPopup</code></td>
@@ -184,7 +803,7 @@ compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 </tr>
 <tr>
 <td><code>SettingsPage</code></td>
-<td>SETTINGS, a full-window page (<code>Session.settingsView</code>, the control center's SETTINGS card), laid out as design-system B24: a sidebar of <code>SideBarItem</code> rows (GENERAL, KEYS, LOOK first, then the groups PLAYING: LIVE FX, LIVE REC · OUTSIDE: CONNECTIONS, PROFILE · HELP &amp; ABOUT at the foot) and the pane with the category's name, its line and the ✕, scrolling. Each category is a <code>SettingsCategory</code> file (<code>GeneralSettings</code>, <code>KeysSettings</code>, <code>LookSettings</code>, <code>LiveFxSettings</code>, <code>LiveRecSettings</code>, <code>ConnectionSettings</code>, <code>ProfileSettings</code>, <code>AboutSettings</code>) saying its <code>group</code>, <code>glyph</code> and entries (<code>entryCount</code>, <code>entryItem()</code>, <code>select()</code>, <code>enterEntry()</code> for a text field); built of <code>SettingsSection</code> (a heading and a hairline), the kit's <code>FormRow</code> and <code>OnOffChip</code>, <code>SettingsChoices</code> (a row of choices), <code>SettingsNote</code> and <code>SettingsInfo</code>. Sidebar: ▲ ▼ the category, SELECT or ▶ into it, BACK closes; in a category: ▲ ▼ its entries, SELECT acts, BACK or ◀ back</td>
+<td>SETTINGS, a full-window page (<code>Session.settingsView</code>, the control center's SETTINGS card), laid out as design-system B24: a sidebar of <code>SideBarItem</code> rows (GENERAL, KEYS, LOOK first, then the groups PLAYING: METRONOME, TAPE, LIVE FX, LIVE REC · OUTSIDE: CONNECTIONS, MIDI, PROFILE · HELP &amp; ABOUT at the foot) and the pane with the category's name, its line and the ✕, scrolling. Each category is a <code>SettingsCategory</code> file (<code>GeneralSettings</code>, <code>KeysSettings</code>, <code>LookSettings</code>, <code>MetronomeSettings</code>, <code>TapeSettings</code> (AUTO TAKES: what an AUTO take does at the end of 8 bars, STOP or RECORD OVER, on <code>TapeRecorder.autoEnd</code>), <code>LiveFxSettings</code>, <code>LiveRecSettings</code>, <code>ConnectionSettings</code>, <code>ProfileSettings</code>, <code>AboutSettings</code>) saying its <code>group</code>, <code>glyph</code> and entries (<code>entryCount</code>, <code>entryItem()</code>, <code>select()</code>, <code>enterEntry()</code> for a text field); built of <code>SettingsSection</code> (a heading and a hairline), the kit's <code>FormRow</code> and <code>OnOffChip</code>, <code>SettingsChoices</code> (a row of choices), <code>SettingsNote</code> and <code>SettingsInfo</code>. Sidebar: ▲ ▼ the category, SELECT or ▶ into it, BACK closes; in a category: ▲ ▼ its entries, SELECT acts, BACK or ◀ back</td>
 </tr>
 <tr>
 <td><code>MusicPlayerPage</code></td>
@@ -192,11 +811,11 @@ compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 </tr>
 <tr>
 <td><code>InstrumentChip</code>, <code>Caption</code>, <code>LedDisplay</code></td>
-<td>header parts; a chip is its machine's name over an indicator row (SoundLamp, clear with nothing to play, then S and M, the block set's 8 px <code>volume-off</code>, <code>pause</code> and <code>record</code> icons at the letters' height, and L, each in a fixed spot, clear while off), and draws its machine's track level as a slim bar along its bottom (the mixer's colours), only while the machine sounds, from the header's <code>meters</code> (<code>studio.meters()</code> read ten times a second; the pads' second track counts too)</td>
+<td>header parts; a chip is its machine's name over an indicator row (SoundLamp, clear with nothing to play, then S and M, the block set's 8 px <code>volume-off</code>, <code>pause</code> and <code>record</code> icons at the letters' height, and L, each in a fixed spot, clear while off), and at its far right a ramp-shaped <code>Meter</code> (<code>wedge</code>: ◢, 2 px wide at its foot and 8 px at its top, a faint track the level fills from the foot, taller and wider as it gets louder, over the same ramp filled dimmer to its machine's fader <code>level</code>, <code>setting</code>: the volume set) of its machine's track as heard (after its fader and mute: a muted machine reads silent), −60…0 dBFS in its skin's <code>glow</code>, red over −6 dB, no peak hold or easing (it jumps to each reading, so silence draws nothing), from the header's <code>meters</code> (<code>studio.meters()</code> read ten times a second; the pads' second track counts too); along its foot, its machine's <code>pan</code> off the centre: a line from the middle towards L or R (half the foot's width at a full pan) over a faint centre tick, hidden while centred (|pan| &lt; 0.01, as PAN reads C)</td>
 </tr>
 <tr>
 <td><code>Machine</code> (sound sources)</td>
-<td><code>soundSources</code> / <code>soundSource</code> / <code>chooseSoundSource()</code>: kits.json <code>sources</code> after the machine's own engine (<code>sourceName</code>); <code>engineConfig()</code> is the chosen one, saved as <code>soundSource</code> in the state; the studio restarts the engine on a change (<code>Studio::restartEngine</code>: <code>JackWiring::removeSynth</code> forgets the old ports, <code>SoundEngine::stop</code> ends its process, a new engine is started and wired with the same DRIVE insert). <code>soundControlsApply</code> hides the SOUND MODIFIERS on another source</td>
+<td><code>soundSources</code> (a list model: name, kind, group, folder, family, genre, maker, font) / <code>soundSource</code> / <code>chooseSoundSource()</code>: kits.json <code>sources</code> after the machine's own engine (<code>sourceName</code>); <code>sounds</code>, the sound picker's list model (MY SOUNDS, then the machine's choices: <a href="backend.html">backend.md</a>); <code>engineConfig()</code> is the chosen one, saved as <code>soundSource</code> in the state; the studio restarts the engine on a change (<code>Studio::restartEngine</code>: <code>JackWiring::removeSynth</code> forgets the old ports, <code>SoundEngine::stop</code> ends its process, a new engine is started and wired with the same DRIVE insert). <code>soundControlsApply</code> hides the SOUND MODIFIERS on another source</td>
 </tr>
 <tr>
 <td><code>MachinePanel</code> (STEP entry)</td>
@@ -211,16 +830,32 @@ compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 <td>machine panel parts</td>
 </tr>
 <tr>
+<td><code>RigButton</code>, <code>RigPopup</code></td>
+<td>a rig from wherever it is used. <code>RigButton</code> (an ActionButton on a RigLoop, <code>loop</code>: <code>Machine.rigLoop</code>, <code>TapeMachine.focusRigLoop</code>): RIG · and the rig's name as <code>RigName</code> says it, · DRY while the loop is <code>resting</code> (it has a rig and no seat: the effects' host already plays as many rigs as it holds), · BYPASS while its board is <code>bypassed</code>; on TAPE's strip and first on an instrument's SOUND EFFECTS bar, before the effects' chips (the rig plays before them; a separator between the two) (<code>FxChain.rigLoop</code>, <code>MachinePanel</code> gives it <code>Machine.rigLoop</code>; no button where there is none: LIVE IN, TAPE, the RECORDER). <code>RigPopup</code> (a Dialog): LIVE IN's <code>InstrumentPanel</code> on its <code>loop</code>'s rig, titled <code>ownerName</code> · RIG, with ↶ ↷ from <code>history</code> (anything with <code>canUndo</code>, <code>canRedo</code>, <code>undo()</code>, <code>redo()</code>: the loop itself unless set, as TAPE sets itself for a lane), LEVEL, BYPASS, and a status line: <code>emptyNote</code> with no rig and no pedal, why it plays dry while the loop rests. Its keys, as LIVE IN's (<code>InstrumentPanel</code>'s): ◀ ▶ the pedal in focus (ALT: the rigs), SELECT switches it, knobs 1–3 its knobs, step keys 1–8 the pedals, 9–12 the scenes and 13 BYPASS, lit to match in place of the page's (its content is a <code>RigKeys</code>), BACK closes. <code>FxChain</code> makes its own the first time RIG is pressed (a Loader); on the bar RIG is the first stop (◀ ▶), SELECT or ▼ open it</td>
+</tr>
+<tr>
+<td><code>RigKeys</code></td>
+<td>the device's keys on a rig, one FocusScope each place wraps its content in and gives the focus (the RECORDER, the samplers' INPUT, <code>RigPopup</code>): <code>rig</code> (an <code>InstrumentPanel</code>) takes the step keys always (<code>stepKey</code>: 1–8 the pedals, 9–12 the scenes, 13 BYPASS), and ◀ ▶ (<code>sideKey</code>, ALT the rigs), SELECT (<code>switchFocused</code>) and knobs 1–3 while <code>knobs</code>; the rest bubble on to the place (<code>event.accepted = false</code>: 14–16, the big knob, those keys while the knobs are the place's). While it has the focus, <code>Interaction.stepLedsOwner</code> is its rig: the step keys show the rig's <code>stepLeds</code>; <code>here</code> says the keys are its own (<code>InstrumentPanel.stepKeysHere</code>)</td>
+</tr>
+<tr>
 <td><code>StepGrid</code></td>
-<td>drum/slot rows × 16 steps (+ ACC); drums, sampler and the PAD SAMPLER's lane</td>
+<td>drum/slot rows × 16 steps (+ ACC); drums, sampler and the PAD SAMPLER's lane. It draws its <code>pattern</code>'s <code>grid</code> (a StepRows, or the lane's StepLane): its rows from the model (<code>withAccents</code> with ACC shown: each row's <code>row</code>, a StepRow, and <code>accent</code>; the selected row's StepRow reaches the grid as <code>selectedCells</code> through a <code>Binding</code> in that row), each cell's <code>lit</code>, <code>chance</code>, <code>ratchets</code> and <code>playOn</code> from the roles (a shaped hit's <code>StepShape</code>), the ACC row the accents'; SELECT's readout reads <code>shapeSettings()</code> again on the grid's <code>revision</code> and the pattern's <code>shapesRevision</code>. Each row's <code>StepRowHeader</code> (name, M, S, the level knob) binds to its <code>stepRow</code>'s <code>muted</code>, <code>soloed</code> and <code>level</code></td>
+</tr>
+<tr>
+<td><code>MachineSoundPicker</code></td>
+<td>a machine's sound picker (a ChoicePopup; the kit picker on DRUMS): on the device it lists <code>Machine.sounds</code> (MY SOUNDS, then the machine's choices, each told apart by <code>pick</code>); a saved sound loads here, a choice goes to the page (<code>choiceMade</code>); THIS SECTION (<code>forSection</code>) greys MY SOUNDS and the choices the section cannot have (<code>itemEnabled</code>); off the device (a stick, ONLINE) the soundfonts offered, and a font brought in is taken once <code>sounds</code> lists it (<code>rowOf</code>); SAVE SOUND, DELETE, PREVIEW; PIN (<code>pinned</code>, a ProfileChip at the sources' row's end, <code>pickers/soundPinned</code>): a choice leaves it open (<code>closeOnChoose</code> off, and the offers brought in too)</td>
 </tr>
 <tr>
 <td><code>PianoRoll</code></td>
-<td>notes × 16 steps, mono (a MonoMachine: bass, lead) or poly (a ChordMachine's NOTES view: <code>noteSets</code>, <code>toggleNote</code>), ACCENT/SLIDE lanes. Two fingers pinch to zoom (rows kept 18–56 px tall, so the range follows the scale and the height) and drag to scroll; with a <code>zoomKey</code> the zoom is kept in the profile when the pinch ends and restored when the roll comes back; a scroll only moves the view and OCT − / + leaves the view where it is (the scroll makes up for the owner's lowNote moving). ▲ ▼ select a note row (<code>currentNote</code>; a tap or a note played live selects too) and a step key writes that note. <code>heldNotes</code> lights the rows played live; a held note without a row shows as an edge marker ("▲ G4" / "▼ E2") or, outside the scale, a lit line between its neighbours with its name Gestures: a one-finger drag scrolls the rows (DragHandler, the gesture locked to its first axis) or pages the bars sideways (one bar per 120 px, the content following the finger), two fingers pinch to zoom and scroll; a tap toggles a cell. The row count is set by the zoom (<code>rowCount</code>), so scrolling never resizes the rows or the ACC / SLIDE lanes (fixed 20 px)</td>
+<td>notes × 16 steps, mono (a MonoMachine: bass, lead) or poly (a ChordMachine's NOTES view: <code>toggleNote</code>), ACCENT/SLIDE lanes; its cells and lanes are delegates of the machine's <code>steps</code> model. Two fingers pinch to zoom (rows kept 18–56 px tall, so the range follows the scale and the height) and drag to scroll; with a <code>zoomKey</code> the zoom is kept in the profile when the pinch ends and restored when the roll comes back; a scroll only moves the view and OCT − / + leaves the view where it is (the scroll makes up for the owner's lowNote moving). ▲ ▼ select a note row (<code>currentNote</code>; a tap or a note played live selects too) and a step key writes that note. <code>heldNotes</code> lights the rows played live; a held note without a row shows as an edge marker ("▲ G4" / "▼ E2") or, outside the scale, a lit line between its neighbours with its name Gestures: a one-finger drag scrolls the rows (DragHandler, the gesture locked to its first axis) or pages the bars sideways (one bar per 120 px, the content following the finger), two fingers pinch to zoom and scroll; a tap toggles a cell. The row count is set by the zoom (<code>rowCount</code>), so scrolling never resizes the rows or the ACC / SLIDE lanes (fixed 20 px)</td>
 </tr>
 <tr>
 <td><code>ModsPage</code>, <code>ModsGroup</code></td>
 <td>the full MODS page (<code>Session.modsView</code>, a long press on a machine's MODS), headed by the engine (<code>Machine.activeEngineName</code>), the sound the nameplate shows and the instrument: the sound's <code>SoundControls.pages</code> as a grid of groups of up to three, each a <code>KnobGroup</code> of dials (<code>Knob</code>), sliders (<code>Fader</code>), on/off switches (<code>KnobSwitch</code>) and choices (<code>WaveCycler</code>) reading <code>readout()</code> in the engine's units. The three knobs drive the lit group; ◀ ▶ and the big knob the group before or after, ▲ ▼ the row above or below, BACK leaves</td>
+</tr>
+<tr>
+<td><code>ModuleSections</code></td>
+<td>a MachineModule's MODS, FXs and FEEL as the strip's buttons toggle them (<code>toggle(section)</code>): opened, the section's first group of dials takes the focus (the first MODS or FEEL card, the first effect's card, the FX bar with no effect); closed, what had the focus before the first section opened gets it back while it is still shown, else the editor (<code>restoreFocus()</code>, from MachineModule's <code>sectionOpen</code>)</td>
 </tr>
 <tr>
 <td><code>WaveCycler</code></td>
@@ -228,11 +863,39 @@ compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 </tr>
 <tr>
 <td><code>ChordRoll</code></td>
-<td>scale degrees × 16 steps on a ChordMachine; runs joined; custom voicings ★ on their lowest degree; a selected degree row (▲ ▼, step keys), held degrees lit</td>
+<td>scale degrees × 16 steps on a ChordMachine (its rows the machine's <code>degreeChords</code>, its cells its <code>steps</code>); runs joined; custom voicings ★ on their lowest degree; a selected degree row (▲ ▼, step keys), held degrees lit</td>
+</tr>
+<tr>
+<td><code>ChordSetStrip</code></td>
+<td>the CHORDS page's strip over the chord keys for a ChordMachine (<code>machine</code>): the keys' caption (LEARN's while learning), LEARN (a <code>Chip</code>) and CHORD SET (an <code>ActionButton</code>: the set's name, • while it is edited or not in the library) opening its <code>ChordSetPicker</code>; RENAME there asks the new name in a <code>NamePopup</code> and calls <code>renameChordSet()</code></td>
+</tr>
+<tr>
+<td><code>ChordSetPicker</code></td>
+<td>CHORD SETS, a <code>ChoicePopup</code> on the machine's <code>chordSets</code> (by <code>id</code>): the groups BASICS, COLOUR, STYLES and MY SETS, FIND and ★ as in the presets, each set's seven chords in the key in use as its subtitle (in mixed case: <code>subtitleFont</code>), a group that hides the set in use goes back to ALL as it opens (<code>revealCurrent</code>); a choice puts it in use (<code>useShownChordSet</code>). SOURCE (<code>Words.librarySources</code>): the machine's <code>shownChordSets</code> follows it (<code>showChordSets(source, rows)</code>: <code>store.chordSets</code> ONLINE, <code>usb.stickChordSets</code> on a stick after <code>usb.readChordSets(device)</code>, the library's on DEVICE). On DEVICE, RENAME and DELETE work on a highlighted set of the user's: RENAME says <code>renameRequested(id, name)</code>, DELETE wants a second tap within three seconds (AGAIN?) and calls <code>removeChordSet()</code>. ONLINE and a stick have SAVE TO DEVICE (<code>keepShownChordSet</code>); a stick also SAVE CURRENT TO STICK (<code>usb.saveChordSet(device, chordSetFile())</code>) and DELETE (the set's file, when it holds it alone: <code>usb.removeStickFile</code>); GET MORE… on every source. Each source's empty list says why</td>
+</tr>
+<tr>
+<td><code>ChordLearnPanel</code></td>
+<td>LEARN's well (a <code>Frame</code>) in the CHORDS views' place: the armed degree's numeral and chord name (<code>learnNumeral</code>, <code>learnChordName</code>), its notes (those being played while a keyboard plays: <code>learnNotes</code>, else <code>learnChord</code>), a line on what to do (or that six notes is the most, <code>learnFull</code>), RESET (the degree's own chord back: <code>resetDegree()</code>, enabled by <code>learnDegreeEdited</code>), SAVE SET… (a <code>NamePopup</code> offering <code>suggestedSetName()</code>, then <code>saveChordSet()</code>; enabled while the set is edited or not in the library) and a <code>PianoKeys</code> of three octaves from an octave under the degree's root, a tap adding or taking a note (<code>toggleLearnNote()</code>)</td>
+</tr>
+<tr>
+<td><code>PianoKeys</code></td>
+<td>a piano keyboard drawn flat for picking notes by touch: <code>octaves</code> octaves from the C at or under <code>lowNote</code>, then that last C; the notes of <code>scale</code> (semitones from <code>root</code>) carry a dot and the root a ring; <code>lit</code> notes are filled in the skin's glow (in <code>Theme.colors.outOfKey</code> when out of the scale, as <code>PianoRoll</code> marks them), <code>held</code> notes outlined in the ink; the C keys named; a tap says <code>tapped(note)</code> (while <code>tappable</code>); <code>keyAt(x, y)</code> gives the key under a point and how far down it (<code>{ note, depth }</code>, a black key over the white ones beside it), for a layer that plays the keys itself (the touch surface's <code>TouchPlayArea</code>)</td>
+</tr>
+<tr>
+<td><code>TouchSurfacePanel</code></td>
+<td>the touch surface (Main.qml, over every screen): a <code>Drawer</code> on the bottom edge, parented to the overlay, full width and 42 % of the height, pulled up from the edge (<code>dragMargin</code> 16 px; <code>interactive</code> only while closed, and not while a dialog or the on-screen keyboard is up), put away by its grip (a tap or a pull down) or BACK (<code>Hardware.ahead</code> while it is open and no dialog is up: it hears the keys before the page). Not modal and not dimmed: the page above keeps working, it never takes the focus (the device's keys stay the page's), and a second finger does not cancel the first. Its strip: KEYS / PADS (picked again as <code>studio.playedMachine</code> changes: PADS on a drum machine and both samplers), OCT for the keys (−3 to +3, the profile's <code>touchSurface/octave</code>; while it is up and no finger is on the keys, a held note off them (<code>studio.midiIn.heldNotes</code>) moves OCT to the lowest held note's octave), FULL VELOCITY (<code>studio.midiIn.setOption(controller, "velocity", 127 or 0)</code>: the controller's fixed velocity), KEYBOARD TRANSPOSED ±N while the controller that played last is transposed (<code>studio.midiIn.lastTranspose</code>; the keys lit are <code>heldNotes</code>, as pressed) and what it plays. In the played machine's skin. Closed, or switched between keys and pads, every note it holds comes up (<code>TouchSurface::releaseAll()</code>); <code>reach</code> (how far up it is) lifts the toasts; a small bar at the bottom centre while it is closed</td>
+</tr>
+<tr>
+<td><code>TouchPlayArea</code></td>
+<td>the touch surface's playing layer, the keys' and the pads': a <code>MultiPointTouchArea</code> (ten points) whose fingers each hold a note on <code>surface</code> (<code>press</code> at <code>velocityAt(depth)</code>, <code>release</code> when lifted or cancelled); <code>hitTest(x, y)</code> is the owner's (<code>{ note, depth }</code> or null); with <code>slides</code> a finger moved onto another key plays it (a glissando), without it holds what it struck; <code>forget()</code> after the surface let its notes go</td>
+</tr>
+<tr>
+<td><code>TouchPads</code></td>
+<td>the touch surface's pads: <code>TouchSurface.pads</code> as sixteen <code>CapFace</code>s in two rows of eight (pad 1 bottom left), each its number and what it plays (<code>drums</code>: the drum of its note's role, <code>Words.drumRow</code>; else the note's name), sinking and lit while its note is in <code>held</code> (<code>MidiInput::heldNotes</code>: any controller's); a <code>TouchPlayArea</code> without slides</td>
 </tr>
 <tr>
 <td><code>ChordSlots</code></td>
-<td>the SLOTS view: four cards (chord, numeral, bars); tap arms, hold empties, the bars button cycles 1/2/4/8</td>
+<td>the SLOTS view: four cards (the machine's <code>chordSlots</code> rows: chord, numeral, bars); tap arms, hold empties, the bars button cycles 1/2/4/8</td>
 </tr>
 <tr>
 <td><code>Ribbon</code></td>
@@ -240,7 +903,7 @@ compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 </tr>
 <tr>
 <td><code>KeyCap</code>, <code>Chip</code>, <code>Knob</code></td>
-<td>the controls: drum key, LED pill toggle, labelled dial (a QQC Dial for the touch handling, drawn by <code>DialFace</code>: the ring, the body and the pointer all in Qt Quick Shapes on the curve renderer, in one frame, so nothing drifts by a sub-pixel; crisp from 26 px up; groove, accent value arc from the start or from the centre for ranges around zero, body, pointer)</td>
+<td>the controls: drum key, LED pill toggle, labelled dial (a QQC Dial for the touch handling, drawn by <code>DialFace</code>: the groove and the accent value arc (from the start, or from the centre for ranges around zero) by a fragment shader, <code>controls/shaders/dialarc.frag</code>, from the dial's size each frame, with round caps, antialiased (a Shape on the software scene graph); the body a disc and the pointer a turned bar, on whole pixels; crisp from 26 px up; <code>domed</code> draws the body as a cap lit from above on its own shadow, a pedal's knobs)</td>
 </tr>
 <tr>
 <td><code>KnobGroup</code>, <code>KnobBadge</code></td>
@@ -248,19 +911,19 @@ compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 </tr>
 <tr>
 <td><code>ComboBox</code></td>
-<td>a drop-down (ROOT, SCALE, CHORD SETS) whose list opens as a dialog centred on the screen (the dialog card, a title, 48 px rows) that the device works while open: arrows / big knob move, SELECT picks and closes, BACK closes; the focus goes back where it was</td>
+<td>a drop-down (ROOT, SCALE) whose list opens as a dialog centred on the screen (the dialog card, a title, 48 px rows) that the device works while open: arrows / big knob move, SELECT picks and closes, BACK closes; the focus goes back where it was</td>
 </tr>
 <tr>
 <td><code>ControlCenter</code>, <code>ControlCard</code>, <code>LevelSlider</code>, <code>Icon</code></td>
-<td>the menu drawer's control center: cards (a glyph, title, detail; toggle cards lamp-lit while on), the iOS-style pill slider (relative drag, a KnobGroup target), the pixel UI icons (assets/icons, Theme.iconSet)</td>
+<td>the menu drawer's control center: cards (a glyph, title, detail; toggle cards lamp-lit while on; the time and date across the drawer under SYSTEM, <code>now</code> read on the minute while <code>active</code>), the iOS-style pill slider (relative drag, a KnobGroup target), the pixel UI icons (assets/icons, Theme.iconSet)</td>
 </tr>
 <tr>
 <td><code>MachineStrip</code></td>
-<td>a machine's strip (nameplate, role, PAN, VOL, REC, ❚❚, MODS and FXs on a machine's page (<code>showMods</code>, <code>modsToggled</code>, <code>fxToggled</code>), STEP and a hairline on a machine's page (<code>showStepModes</code>, <code>stepModeEdited</code>), LIVE, Q after a hairline where the machine records live hits (<code>showQuantise</code>, <code>quantiseEdited</code>), S, M; a KnobGroup for PAN and VOL), the top of every MachineModule and the MIXER's rows; <code>level</code>/<code>pan</code>/<code>paused</code> come in, edits go out (<code>levelEdited</code>…)</td>
+<td>a machine's strip (nameplate, role, PAN, VOL, REC (<code>showRecord</code>: <code>playsNotes</code> unless the module says otherwise), ❚❚ and LOOP</td>
 </tr>
 <tr>
 <td><code>MixerPage</code></td>
-<td>the MIXER: every machine folded to its MachineStrip on its own skin, one under another, a slim meter of its track (<code>Studio::meters()</code>, 20 times a second while on screen) under each; ▲ ▼ / step keys pick a machine (its strip takes knobs 1–2), SELECT mutes, ALT + SELECT solos, a nameplate opens the page. <code>Session.mixView</code> is its switch: ✱, the header's EDIT / MIX, the control center</td>
+<td>the MIXER: every machine folded to its MachineStrip on its own skin, one under another, a slim meter of its track (<code>Studio::meters()</code>, 20 times a second while on screen) under each; ▲ ▼ / step keys pick a machine (its strip takes knobs 1–2), SELECT mutes, ALT + SELECT solos, a nameplate opens the page. It opens on the machine the keys play (<code>studio.playedMachine</code>); the one picked is <code>Session.mixPicked</code> while it is up: a controller's keys play it (Main.qml's <code>playedMachine</code> binding) and <code>Session.closeMixer()</code> (✱, BACK, the header's MIX) leaves onto its page. Each strip is an instrument's cell as its header chip is: <code>Theme.colors.instrumentSurface</code> rimmed in <code>instrumentEdge</code>, the picked one 2 px in its skin's glow. <code>Session.mixView</code> is its switch: ✱, the header's EDIT / MIX, the control center</td>
 </tr>
 <tr>
 <td><code>SongPage</code></td>
@@ -272,27 +935,47 @@ compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 </tr>
 <tr>
 <td><code>ChoicePopup</code></td>
-<td>ravving's picker (kits, presets, samples, projects) on the kit's <code>ChoiceDialog</code> (the grid, the device's cursor, the actions, hold to preview, an <code>EmptyNote</code> for an empty grid through <code>emptyText</code>): names wrap to two lines, subtitles elide in the middle; it adds SOURCE (the presets dialog: DEVICE, ONLINE and the USB sticks) and the owner's options on a row under the header, and the organised form: GROUP (ALL, ★ FAVOURITES, each group with its count, a group's folders set in under it) on a sidebar down the left (ChoiceDialog's <code>sideEntries</code>: <code>SideBarItem</code> rows, scrolling; ◀ from the grid's first column onto it, ▲ ▼ / the big knob walk it, SELECT shows a group, ▶ back), the facets' chip rows (GENRE, MAKER: knob 2 walks the first) under the sources, ★ favourites kept in the profile</td>
+<td>ravving's picker (kits, presets, samples, projects) on the kit's <code>ChoiceDialog</code> (the grid, the device's cursor, the actions, hold to preview, an <code>EmptyNote</code> for an empty grid through <code>emptyText</code>): names wrap to two lines, subtitles elide in the middle; it adds the MACHINE row (the sixth instrument's machines, on the dialog the held machine's nameplate opens: a tap on another closes it and <code>Session.pickSixth()</code> holds that one, then opens its own dialog) and SOURCE (the presets dialog: DEVICE, ONLINE and the USB sticks) with the owner's options, each a <code>KeyChipRow</code> under the header, <code>StoreRefresh</code> after the source chips while <code>catalogSource</code> (ONLINE) is the source shown (built by a Loader only then), and the organised form: GROUP (ALL, ★ FAVOURITES, each group with its count, a group's folders set in under it) on a sidebar down the left (ChoiceDialog's <code>sideModel</code>, the filter's: <code>SideBarItem</code> rows, scrolling; ◀ from the grid's first column onto it, ▲ ▼ / the big knob walk it, SELECT shows a group, ▶ back), the facets' chip rows (GENRE, MAKER: knob 2 walks the first) under the sources, ★ favourites kept in the profile, and FIND at the sidebar's top (ChoiceDialog's <code>searchable</code>: every word typed, folded, in an item's name, subtitle or group; typing searches ALL, the sidebar counting the matches per group, and emptying it gives the group back). FIND, the groups and their counts, the favourites and the facets are worked out in C++ by the dialog's <code>filter</code> (a <code>ChoiceFilter</code>), which the popup sets (<code>filter.group</code>; <code>setFavourites()</code>, <code>setFacetRoles()</code>, <code>setFacetPicks()</code> from its handlers) and reads through its list models (<code>sideModel</code>, <code>facetModel</code>)</td>
+</tr>
+<tr>
+<td><code>KeyChipRow</code></td>
+<td>a band of chips to pick one of a few <code>{key, label}</code> entries (ChoicePopup's MACHINE and SOURCE rows): shown with two or more, the current one lit, <code>picked(key)</code>; <code>afterChips</code> right after the chips (ONLINE's REFRESH); items declared inside go at its far right and show the band alone too</td>
+</tr>
+<tr>
+<td><code>StoreRefresh</code></td>
+<td>REFRESH for a list from the online catalog: the ⟳ REFRESH <code>ActionButton</code> (<code>store.refresh(true)</code>, <code>refreshed()</code>; disabled while <code>store.refreshing</code>), then one line: "fetching the list…", the store's <code>notice</code> in orange after a failed fetch (the cached list stays), else "list from" <code>store.fetched</code>. In GET MORE's header, and on a ChoicePopup's SOURCE band after the chips while its <code>catalogSource</code> is the source shown (the presets, TEMPLATES, the sound and kit pickers)</td>
 </tr>
 <tr>
 <td><code>StorePopup</code></td>
-<td>GET MORE (<code>store</code>, Store), the FILES browser's design on the kit's browsing parts: the catalog's kinds down the left (<code>KindList</code>: PACKS, PATTERNS, SOUNDS, TEMPLATES, SKINS, SOUNDFONTS, PROJECTS, with counts; the list's age and the updates waiting at its foot), the kind's entries at the right (<code>BrowseList</code> of <code>FileRow</code>s: name; group · author · version · size · tags; a line about it; FIND on the <code>PathRow</code> keeps those holding every word typed) each with GET, UPDATE (an older version is on the device) or REMOVE (a <code>ConfirmButton</code>), the download's progress and status under the list (<code>OutcomeLine</code>, with STOP), REFRESH in the header; <code>show(kind, group)</code> opens it on a kind with a group's rows first, answered to <code>Interaction.getMoreRequested</code> (the pickers' GET MORE…) by ControlCenter; the list is fetched on opening unless fetched in the last two minutes. ◀ ▶ kinds, ▲ ▼ rows, SELECT gets / updates (a second SELECT removes), BACK closes</td>
+<td>GET MORE (<code>store</code>, Store), the FILES browser's design on the kit's browsing parts: the catalog's kinds down the left (<code>KindList</code>: PACKS, PATTERNS, SOUNDS, TEMPLATES, SKINS, SOUNDFONTS, PROJECTS, with counts; the updates waiting at its foot), the kind's entries at the right (<code>BrowseList</code> of <code>FileRow</code>s: name; group · author · version · size · tags; a line about it; FIND on the <code>PathRow</code> keeps those holding every word typed) each with GET, UPDATE (an older version is on the device) or REMOVE (a <code>ConfirmButton</code>), the download's progress and status under the list (<code>OutcomeLine</code>, with STOP), <code>StoreRefresh</code> in the header; <code>show(kind, group)</code> opens it on a kind with a group's rows first, answered to <code>Interaction.getMoreRequested</code> (the pickers' GET MORE…) by ControlCenter; the list is fetched on opening unless fetched in the last two minutes. ◀ ▶ kinds, ▲ ▼ rows, SELECT gets / updates (a second SELECT removes), BACK closes</td>
 </tr>
 <tr>
-<td><code>InputPopup</code>, <code>InputMeter</code></td>
-<td>INPUT: MIC / GUITAR / LINE, GAIN, MONITOR and its LEVEL, ● REC, and EFFECTS (OFF or a preset, its three knobs); the knobs work on one row, ▲ ▼ pick INPUT or EFFECTS, ◀ ▶ the mode or the preset (+ big knob for fine gain); the input's peak meter (−60…0 dBFS, yellow from −18, red from −6, held peak, CLIP)</td>
+<td><code>InputPopup</code>, <code>InputSetup</code>, <code>InputMeter</code>, <code>JackLights</code>, <code>JackPicker</code></td>
+<td>INPUT, the samplers' take on its own channel (<code>studio.takeInput.input</code>): <code>InputSetup</code> (VOICE / GUITAR / LINE, GAIN, MONITOR and its LEVEL, ● REC, the jacks and JACK 4 / 5 (<code>JackPicker</code>, LIVE IN's and TAPE's lane dialog too; held while a take runs or the source is LIVE IN's instrument); the fixed pots pick up first (<code>PickUp</code>, reset as INPUT opens); the RECORDER's page has it too, its sources as its tabs), INPUT… (the take's <code>InputModsPopup</code>, over it: TRIM, LOW CUT, GATE and SET LEVEL; the RECORDER's deck row has its own), its <code>InstrumentPanel</code> (the rig band, board and scenes; no rig at first) and FXs (an <code>FxChain</code> on the take's track, without REVERB and DELAY); the knobs work on one row, ▲ ▼ pick the input or the rig; on the input ◀ ▶ the source and SELECT the take, on the rig ◀ ▶ and SELECT the rig's as on LIVE IN; the step keys the rig's on either row, lit in place of the page's (a <code>RigKeys</code> inside its content) (+ big knob for fine gain); the input's peak meter (−60…0 dBFS, yellow from −18, red from −6, held peak, CLIP, and the owner's <code>marks</code>, <code>{db, color}</code> lines); a light per jack (<code>levels</code>, the one a mono source reads marked IN USE, a stereo one's LEFT and RIGHT), shared with LIVE IN's INPUT…</td>
+</tr>
+<tr>
+<td><code>KeysPicker</code></td>
+<td>where the MIDI keyboards' keys play an external instrument: a button with the MIDI device's name (NO DEVICE with none) whose tap lists <code>studio.keysOut.devices</code> in a <code>ChoicePopup</code> (made as it shows: NO DEVICE first, the one picked and unplugged last, marked), and CH − n + (a <code>Stepper</code>, 1 to 16) once a device is picked. It keeps nothing: <code>device</code> and <code>channel</code> given, <code>picked(device, channel)</code> said; the name and whether it is plugged are asked again on <code>KeysOut.devicesChanged</code>, and <code>missing</code> (one picked, not plugged in now) is for the owner's caption. <code>KeysToRow</code> puts it on a row with its caption (KEYS TO · NOT PLUGGED IN while <code>missing</code>), and a hint (how to start, what to do while it is away, else the owner's <code>playingHint</code>); under them, while a device is picked, IN KEY: three <code>Chip</code>s, OFF / SNAP / FILTER (<code>inKey</code> given as <code>InKey.Off</code>, <code>InKey.Snap</code> or <code>InKey.Filter</code>, <code>inKeyPicked(inKey)</code> said for another one), and a hint naming the key and what the mode does: TAPE's lane dialog for a LINE lane and <code>LiveInputPopup</code> for LIVE IN's LINE</td>
+</tr>
+<tr>
+<td><code>RowHint</code>, <code>PlugHint</code>, <code>SourceChip</code>, <code>ChannelJackLights</code></td>
+<td>the rows TAPE's lane dialog and <code>InputMods</code> share: <code>RowHint</code> ends a row with a dimmed hint of two lines (<code>KeysToRow</code>'s hints too); <code>PlugHint</code> is the one saying what to plug where for a <code>source</code> (<code>override</code> in its place, why it waits); <code>SourceChip</code> a source's chip; <code>ChannelJackLights</code> an <code>InputChannel</code>'s <code>JackLights</code> (its levels, stereo for a line, else its jack lit)</td>
+</tr>
+<tr>
+<td><code>FileWave</code></td>
+<td>a sound file's waveform, a window of it (<code>start</code>, <code>end</code> in seconds): libravving's <code>WaveFormItem</code>, made at run time where libravving runs (nothing drawn in the screenshot tour)</td>
 </tr>
 <tr>
 <td><code>SampleScreen</code></td>
-<td>the sampler slot's screen: libravving's <code>WaveFormItem</code> (made at run time), trim handles, darkened trimmed-out parts, a take's time and meter while recording</td>
+<td>the sampler slot's screen: its <code>FileWave</code>, trim handles, darkened trimmed-out parts, a take's time and meter while recording, and an <code>inputNote</code> in its corner (LIVE IN MUTED: <code>studio.takeInput.mutedLenderName</code>)</td>
 </tr>
 <tr>
 <td><code>PadSamplerPanel</code></td>
-<td>the PAD SAMPLER (MPC-style): PadGrid + the pad's SampleScreen, tools (LOAD, ● REC with SMART stop, CLEAR, COPY, ERASE, 16 LVL, CHOP, AUTO CHOP), Pad Play chips, the live PAD FX row, one tab card (TRIM · MIX · AMP ENV · TUNE · PLAY · FILTER · FLT ENV) on knobs 1–3, the lane (a StepGrid of the selected pad + ACC); ◀ ▶ tabs, ▲ ▼ lane → pads → strip; LIVE = the 16 step keys are the pads</td>
+<td>the PAD SAMPLER (MPC-style): PadGrid + the pad's SampleScreen, tools (LOAD, ● REC with SMART stop, CLEAR, COPY, ERASE, 16 LVL, CHOP, AUTO CHOP), Pad Play chips, the live PAD FX row, one tab card (TRIM · MIX · AMP ENV · TUNE · PLAY · FILTER · FLT ENV) on knobs 1–3, the lane (a StepGrid of the selected pad + ACC, its <code>grid</code> the machine's <code>grid.lane</code>, which the machine keeps on the selected pad); UNMUTE ALL shows while <code>grid.mutedCount</code> is above 0; ◀ ▶ tabs, ▲ ▼ lane → pads → strip; LIVE = the 16 step keys are the pads</td>
 </tr>
 <tr>
 <td><code>PadGrid</code></td>
-<td>a pad that sounds beams (its colour pulsing over it, the border lit: the machine's <code>playing</code>); the MPC's 4 × 4 pads (13–16 top, 1–4 bottom): number, name, 16 hit dots, pad colour, mute tint, selection, held flash, latched-loop ring; tap / hold / long press</td>
+<td>a pad that sounds beams (its colour pulsing over it, the border lit: its row's <code>playing</code> in the machine's <code>pads</code>, the model the grid's Repeater shows); the MPC's 4 × 4 pads (13–16 top, 1–4 bottom): number, name, 16 hit dots, pad colour, mute tint, selection, held flash, latched-loop ring; tap / hold / long press. The dots and the ♪ count read <code>stepRows</code> (the machine's <code>grid</code>): each pad's StepRow (gathered from the model's <code>row</code> role by an Instantiator: <code>padRows</code>), its cells' <code>lit</code> and its <code>hits</code></td>
 </tr>
 <tr>
 <td><code>WaveEditorPopup</code></td>
@@ -300,7 +983,7 @@ compiled with qmlcachegen (bytecode, and typed bindings as C++), and loaded with
 </tr>
 <tr>
 <td><code>RavePage</code></td>
-<td>page base: a FocusScope receiving the hardware</td>
+<td>page base: a FocusScope receiving the hardware; <code>warmNext()</code> builds a page's next part off screen for the window's warm-up (false once none is left; a page built whole has none)</td>
 </tr>
 </tbody>
 </table>
@@ -313,19 +996,50 @@ switching, the chord cursor.</p>
 <li>the chassis: <code>Page</code> for a full page, <code>Pane</code> for a machine's module;</li>
 <li>the header band and the strips: <code>ToolBar</code>;</li>
 <li>the wells: <code>Frame</code>; the separators: <code>ToolSeparator</code>.</li>
-<li><strong>The base types with behaviour of their own</strong> come from <code>Ravving.Controls</code> (<code>controls/</code>).</li>
-<li>buttons: <code>ActionButton</code>, <code>Chip</code>, <code>StripButton</code>, <code>ConfirmButton</code> and <code>SecondPress</code>,
-    <code>CloseButton</code>;</li>
-<li>the knob layer: <code>Knob</code> and its <code>DialFace</code>, <code>Fader</code>, <code>KnobSwitch</code>, <code>LevelSlider</code>,
-    <code>KnobGroup</code>, <code>PickUp</code>, <code>KnobBadge</code>, <code>WheelNotches</code> (a desktop's wheel over a dial or a
-    number display);</li>
-<li>readouts: <code>Meter</code>, <code>KeyCap</code>, <code>Nameplate</code>, <code>Plate</code>, <code>LedDisplay</code>, <code>Toast</code>, <code>EmptyNote</code>,
-    <code>ArmBar</code>, <code>Icon</code>;</li>
-<li>dialogs and their parts: <code>Dialog</code>, <code>DialogHeader</code>, <code>ChoiceDialog</code>, <code>ComboBox</code>,
-    <code>SideBarItem</code> (a sidebar row: SETTINGS, ChoiceDialog's groups), <code>Caption</code>;</li>
-<li><code>KeyedListModel</code> (C++), the list model the lists keep their rows with.</li>
 <li><strong>The machine parts</strong> (key caps, nameplates, grids) are drawn in QML from each machine's
-  skin in <code>Rave.machineSkins</code>.</li>
+  skin in <code>Skins.machines</code>.</li>
+</ul>
+<h3 id="the-base-types">The base types</h3>
+<p><strong>The base types with behaviour of their own</strong> come from <code>Ravving.Controls</code> (<code>controls/</code>).</p>
+<ul>
+<li>buttons: <code>ActionButton</code>, <code>Chip</code>, <code>StripButton</code>, <code>ConfirmButton</code> and <code>SecondPress</code>,
+  <code>CloseButton</code>;</li>
+<li>the knob layer: <code>Knob</code> and its <code>DialFace</code>, <code>Fader</code>, <code>KnobSwitch</code>, <code>LevelSlider</code>,
+  <code>KnobGroup</code>, <code>PickUp</code>, <code>KnobBadge</code>, <code>WheelNotches</code> (a desktop's wheel over a dial or a
+  number display);</li>
+<li>readouts: <code>Meter</code>, <code>KeyCap</code>, <code>Nameplate</code>, <code>Plate</code>, <code>LedDisplay</code>, <code>Toast</code>, <code>EmptyNote</code>,
+  <code>ArmBar</code>, <code>Icon</code>;</li>
+<li><code>StompBox</code>, a pedal drawn as on a floor (LIVE IN's board): its <code>SoftShadow</code>, its
+  <code>PowderCoat</code> finish (grain, a wide rounded edge, a sheen) and its <code>Screw</code>s
+  (<code>images/screw.svg</code>). It has domed knobs and a chrome footswitch in a hex nut
+  (<code>images/footswitch.svg</code>);</li>
+<li>under a <code>StompBox</code>'s name, its <code>note</code> (a pedal's key) and its <code>PedalLight</code>: ON, HELD (its
+  sound frozen: <code>frozen</code>), OFF, or NEEDS and the pedal named in <code>waiting</code>, with a yellow light and
+  the box dimmed;</li>
+<li><code>KeyedListModel</code> (C++), the model a list written in QML keeps its rows with.</li>
+</ul>
+<h3 id="the-dialog-base-types">The dialog base types</h3>
+<ul>
+<li>dialogs and their parts: <code>Dialog</code>, <code>DialogHeader</code>, <code>ChoiceDialog</code>, <code>ComboBox</code>,
+  <code>SideBarItem</code> (a sidebar row: SETTINGS, ChoiceDialog's groups), <code>KindList</code> (a browsing
+  dialog's kinds: its <code>model</code> the backend's <code>kinds</code>, a list model with <code>key</code>, <code>label</code> and
+  <code>count</code>), <code>Caption</code>;</li>
+<li><code>ChoiceDialog</code>'s items are a backend list model (<code>model</code>) or a list written in QML
+  (<code>items</code>, kept in a <code>KeyedListModel</code>). <code>subtitleFont</code>, the subtitles' type step, is the
+  micro caps unless case is meaning (the chord sets' chords: Cm7 and CM7 are two chords).</li>
+<li>Either way the items reach the grid through its <code>filter</code>, a <code>ChoiceFilter</code> (C++, a
+  QSortFilterProxyModel: FIND, and for ChoicePopup the groups, favourites and facets).</li>
+<li>The filter also keeps what is found among the items as list models:<ul>
+<li><code>sideModel</code> (the sidebar's rows: ALL, ★, each group and its folders, with their counts),
+  which ChoiceDialog's sidebar shows (<code>sideModel</code>, <code>sideTitle</code>, <code>sideCurrent</code>);</li>
+<li><code>facetModel</code> (a row per facet, its <code>values</code> a list model of their own), which
+  ChoicePopup's facet rows and their <code>FacetChips</code> show.</li>
+</ul>
+</li>
+<li>The dialog hands the filter the device's cursor (<code>highlighted</code>) and reads back the item under
+  it (<code>highlightedItem</code>, read again whenever the rows shown change).</li>
+<li><code>itemEnabled</code> (a function of an item) greys items by what changes while the dialog is open,
+  without listing them again.</li>
 </ul>
   </article>
 </main>

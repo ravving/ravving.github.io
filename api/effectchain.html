@@ -5,9 +5,9 @@
 <!-- effectchain.cpp -->
   <meta name="description" content="The effects chain every machine has, in signal order: DRIVE, COMPRESSOR, REVERB, EQ, PAN, SIDECHAIN, DELAY, each with its knobs.">
   <meta name="keywords" content="namespace">
-  <title>EffectChain Namespace | ravving C++ API 0.7.0</title>
+  <title>EffectChain Namespace | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -94,12 +94,13 @@
 <tr><td class="memItemLeft rightAlign topAlign"> double </td><td class="memItemRight bottomAlign"><b><a href="effectchain.html#defaultValue" translate="no">defaultValue</a></b>(const QString &amp;<i>effect</i>, const QString &amp;<i>knob</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const QList&lt;EffectChain::Effect&gt; &amp;</td><td class="memItemRight bottomAlign"><b><a href="effectchain.html#effects" translate="no">effects</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="effectchain.html#isShared" translate="no">isShared</a></b>(const QString &amp;<i>effect</i>, const QString &amp;<i>knob</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="effectchain.html#toRow" translate="no">toRow</a></b>(const QVariantMap &amp;<i>effect</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="effectchain.html#toVariant" translate="no">toVariant</a></b>()</td></tr>
 </table></div>
 <!-- $$$EffectChain-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
-<p>This is the one definition of the chain: <a href="trackeffects.html" translate="no">TrackEffects</a> applies it, and QML reads it as <code translate="no">studio.effectChain</code> (<a href="effectchain.html#toVariant" translate="no">toVariant</a>()). Knob values are 0..1 everywhere; what they mean is <a href="trackeffects.html" translate="no">TrackEffects</a>' and <a href="globaleffects.html" translate="no">GlobalEffects</a>' business. A shared knob (REVERB SIZE, DELAY TIME and FDBK) belongs to the studio's one reverb or delay, which every machine sends into, so it has the same value on every machine. Read-only data; thread-safe.</p>
+<p>This is the one definition of the chain: <a href="trackeffects.html" translate="no">TrackEffects</a> applies it, and QML reads it as <code translate="no">studio.effectChain</code> (<a href="effectchain.html#toVariant" translate="no">toVariant</a>(), each effect a row: <a href="effectchain.html#toRow" translate="no">toRow</a>()). Knob values are 0..1 everywhere; what they mean is <a href="trackeffects.html" translate="no">TrackEffects</a>' and <a href="globaleffects.html" translate="no">GlobalEffects</a>' business. A shared knob (REVERB SIZE, DELAY TIME and FDBK) belongs to the studio's one reverb or delay, which every machine sends into, so it has the same value on every machine. Read-only data; thread-safe.</p>
 </div>
 <!-- @@@EffectChain -->
 <div class="classes">
@@ -132,9 +133,15 @@
 <!-- @@@isShared -->
 </div>
 <div class="fnitem">
+<!-- $$$toRow[overload1]$$$toRowconstQVariantMap& -->
+<h3 class="fn" translate="no" id="toRow"><span class="type">QVariantMap</span> EffectChain::<span class="name">toRow</span>(const <span class="type">QVariantMap</span> &amp;<i>effect</i>)</h3>
+<p>Returns <i translate="no">effect</i> (one of <a href="effectchain.html#toVariant" translate="no">toVariant</a>()) as a row of the chain's list models: its <code translate="no">name</code> and <code translate="no">knobs</code>, its card's <code translate="no">title</code> (its name) and <code translate="no">params</code> (its knobs' names).</p>
+<!-- @@@toRow -->
+</div>
+<div class="fnitem">
 <!-- $$$toVariant[overload1]$$$toVariant -->
 <h3 class="fn" translate="no" id="toVariant"><span class="type">QVariantList</span> EffectChain::<span class="name">toVariant</span>()</h3>
-<p>Returns the chain for QML: a list of maps with <code translate="no">name</code> and <code translate="no">knobs</code> (maps with <code translate="no">name</code>, <code translate="no">defaultValue</code> and <code translate="no">shared</code>).</p>
+<p>Returns the chain as a list of maps with <code translate="no">name</code> and <code translate="no">knobs</code> (maps with <code translate="no">name</code>, <code translate="no">defaultValue</code> and <code translate="no">shared</code>); each is a row of <code translate="no">studio.effectChain</code> through <a href="effectchain.html#toRow" translate="no">toRow</a>().</p>
 <!-- @@@toVariant -->
 </div>
 </div>

@@ -5,9 +5,9 @@
 <!-- liverecordings.cpp -->
   <meta name="description" content="The input takes kept as played (InputRecorder::record(true)), published to QML as studio&lt;@op&gt;.&lt;/@op&gt;input&lt;@op&gt;.&lt;/@op&gt;recordings.">
   <meta name="keywords" content="class">
-  <title>LiveRecordings Class | ravving C++ API 0.7.0</title>
+  <title>LiveRecordings Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -90,14 +90,15 @@
 <h2 id="properties">Properties</h2>
 <ul>
 <li class="fn" translate="no"><b><a href="liverecordings.html#busy-prop" translate="no">busy</a></b> : bool</li>
-<li class="fn" translate="no"><b><a href="liverecordings.html#items-prop" translate="no">items</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="liverecordings.html#items-prop" translate="no">items</a></b> : RowsModel* const</li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#LiveRecordings" translate="no">LiveRecordings</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#busy-prop" translate="no">busy</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#edit" translate="no">edit</a></b>(const QString &amp;<i>path</i>, qreal <i>start</i>, qreal <i>end</i>, bool <i>normalise</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#items-prop" translate="no">items</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#items-prop" translate="no">itemRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#items" translate="no">items</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#move" translate="no">move</a></b>(const QString &amp;<i>path</i>, const QString &amp;<i>place</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#refresh" translate="no">refresh</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#remove" translate="no">remove</a></b>(const QString &amp;<i>path</i>)</td></tr>
@@ -106,7 +107,7 @@
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#busy-prop" translate="no">busyChanged</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#items-prop" translate="no">changed</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#changed" translate="no">changed</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="liverecordings.html#edited" translate="no">edited</a></b>(const QString &amp;<i>file</i>)</td></tr>
 </table></div>
 <h2 id="static-public-members">Static Public Members</h2>
@@ -137,16 +138,12 @@
 <!-- @@@busy -->
 </div>
 <div class="fnitem">
-<!-- $$$items-prop$$$items$$$changed -->
-<h3 class="fn" translate="no" id="items-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">items</span> : <span class="type">QVariantList</span></h3>
-<p>both folders' audio files, newest first, as maps with <code translate="no">name</code>, <code translate="no">path</code>, <code translate="no">seconds</code>, <code translate="no">addedMs</code>, <code translate="no">input</code> (the input it came from: <code translate="no">mic</code>, <code translate="no">guitar</code>, <code translate="no">line</code>, or empty for any other file) and <code translate="no">place</code> (<code translate="no">samples</code> or <code translate="no">tracks</code>).</p>
+<!-- $$$items-prop$$$itemRows -->
+<h3 class="fn" translate="no" id="items-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">items</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>both folders' audio files, newest first, with the roles <code translate="no">name</code>, <code translate="no">path</code>, <code translate="no">seconds</code>, <code translate="no">addedMs</code>, <code translate="no">input</code> (the input it came from: <code translate="no">mic</code>, <code translate="no">guitar</code>, <code translate="no">line</code>, or empty for any other file) and <code translate="no">place</code> (<code translate="no">samples</code> or <code translate="no">tracks</code>).</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>items</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>changed</b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>itemRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@items -->
 </div>
@@ -158,6 +155,12 @@
 <h3 class="fn" translate="no" id="LiveRecordings"><code class="details extra" translate="no">[explicit]</code> LiveRecordings::<span class="name">LiveRecordings</span>(<span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
 <p>Reads both folders and starts watching them, with the given <i translate="no">parent</i>.</p>
 <!-- @@@LiveRecordings -->
+</div>
+<div class="fnitem">
+<!-- $$$changed[overload1]$$$changed -->
+<h3 class="fn" translate="no" id="changed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> LiveRecordings::<span class="name">changed</span>()</h3>
+<p>The recordings changed: one came, was edited or went (items).</p>
+<!-- @@@changed -->
 </div>
 <div class="fnitem">
 <!-- $$$edit[overload1]$$$editconstQString&qrealqrealbool -->
@@ -177,6 +180,12 @@
 <h3 class="fn" translate="no" id="folderOf"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> LiveRecordings::<span class="name">folderOf</span>(const <span class="type">QString</span> &amp;<i>place</i>)</h3>
 <p>Returns the folder of <i translate="no">place</i>; empty for an unknown place.</p>
 <!-- @@@folderOf -->
+</div>
+<div class="fnitem">
+<!-- $$$items[overload1]$$$items -->
+<h3 class="fn" translate="no" id="items"><span class="type">QVariantList</span> LiveRecordings::<span class="name">items</span>() const</h3>
+<p>Returns the recordings, as maps with the roles <a href="liverecordings.html#items-prop" translate="no">itemRows</a>() has (for C++).</p>
+<!-- @@@items -->
 </div>
 <div class="fnitem">
 <!-- $$$move[overload1]$$$moveconstQString&constQString& -->

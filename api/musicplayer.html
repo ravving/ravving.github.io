@@ -5,9 +5,9 @@
 <!-- musicplayer.cpp -->
   <meta name="description" content="Plays a queue of the library's tracks (MusicLibrary) one after the other through Qt Multimedia; published to QML as studio&lt;@op&gt;.&lt;/@op&gt;music.">
   <meta name="keywords" content="class">
-  <title>MusicPlayer Class | ravving C++ API 0.7.0</title>
+  <title>MusicPlayer Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -100,7 +100,8 @@
 <li class="fn" translate="no"><b><a href="musicplayer.html#paused-prop" translate="no">paused</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="musicplayer.html#playing-prop" translate="no">playing</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="musicplayer.html#position-prop" translate="no">position</a></b> : qreal</li>
-<li class="fn" translate="no"><b><a href="musicplayer.html#queue-prop" translate="no">queue</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="musicplayer.html#queue-prop" translate="no">queue</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="musicplayer.html#queued-prop" translate="no">queued</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="musicplayer.html#repeat-prop" translate="no">repeat</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="musicplayer.html#volume-prop" translate="no">volume</a></b> : qreal</li>
 </ul>
@@ -127,7 +128,9 @@
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#playing-prop" translate="no">playing</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#position-prop" translate="no">position</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#previous" translate="no">previous</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#queue-prop" translate="no">queue</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#queue" translate="no">queue</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#queue-prop" translate="no">queueRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#queued-prop" translate="no">queued</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#removeAt" translate="no">removeAt</a></b>(int <i>i</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#repeat-prop" translate="no">repeat</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="musicplayer.html#resume" translate="no">resume</a></b>()</td></tr>
@@ -290,18 +293,28 @@
 <!-- @@@position -->
 </div>
 <div class="fnitem">
-<!-- $$$queue-prop$$$queue$$$queueChanged -->
-<h3 class="fn" translate="no" id="queue-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">queue</span> : <span class="type">QVariantList</span></h3>
-<p>This property holds the queue, as tracks in the library's form (<a href="musiclibrary.html#tracks-prop" translate="no">MusicLibrary::tracks</a>).</p>
+<!-- $$$queue-prop$$$queueRows -->
+<h3 class="fn" translate="no" id="queue-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">queue</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the queue, as tracks with the library's roles (<a href="musiclibrary.html#tracks" translate="no">MusicLibrary::tracks</a>) and <code translate="no">queueKey</code> (a number each, as a track may be queued twice).</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>queue</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>queueRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@queue -->
+</div>
+<div class="fnitem">
+<!-- $$$queued-prop$$$queued$$$queueChanged -->
+<h3 class="fn" translate="no" id="queued-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">queued</span> : <span class="type">int</span></h3>
+<p>how many tracks are queued.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>queued</b></span>() const</td></tr>
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="musicplayer.html#queueChanged" translate="no">queueChanged</a></b></span>()</td></tr>
 </table></div>
-<!-- @@@queue -->
+<!-- @@@queued -->
 </div>
 <div class="fnitem">
 <!-- $$$repeat-prop$$$repeat$$$setRepeatbool$$$repeatChanged -->
@@ -406,10 +419,16 @@
 </div><!-- @@@previous -->
 </div>
 <div class="fnitem">
+<!-- $$$queue[overload1]$$$queue -->
+<h3 class="fn" translate="no" id="queue"><span class="type">QVariantList</span> MusicPlayer::<span class="name">queue</span>() const</h3>
+<p>Returns the queue, as maps with the roles <a href="musicplayer.html#queue-prop" translate="no">queueRows</a>() has (for C++).</p>
+<!-- @@@queue -->
+</div>
+<div class="fnitem">
 <!-- $$$queueChanged -->
 <h3 class="fn" translate="no" id="queueChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MusicPlayer::<span class="name">queueChanged</span>()</h3>
 <p>Emitted when the queue, the index or the current track changed.</p>
-<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="musicplayer.html#current-prop" translate="no">current</a>, <a href="musicplayer.html#index-prop" translate="no">index</a>, and <a href="musicplayer.html#queue-prop" translate="no">queue</a>. </p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="musicplayer.html#current-prop" translate="no">current</a>, <a href="musicplayer.html#index-prop" translate="no">index</a>, and <a href="musicplayer.html#queued-prop" translate="no">queued</a>. </p>
 </div><!-- @@@queueChanged -->
 </div>
 <div class="fnitem">

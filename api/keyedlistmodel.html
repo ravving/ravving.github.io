@@ -5,9 +5,9 @@
 <!-- keyedlistmodel.cpp -->
   <meta name="description" content="A list model that applies each new list of maps as the fewest row changes, so QML views keep their delegates.">
   <meta name="keywords" content="class">
-  <title>KeyedListModel Class | ravving C++ API 0.7.0</title>
+  <title>KeyedListModel Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -99,6 +99,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="keyedlistmodel.html#get" translate="no">get</a></b>(int <i>row</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="keyedlistmodel.html#items-prop" translate="no">items</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="keyedlistmodel.html#key-prop" translate="no">key</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="keyedlistmodel.html#rowOf" translate="no">rowOf</a></b>(const QVariant &amp;<i>key</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="keyedlistmodel.html#items-prop" translate="no">setItems</a></b>(const QVariantList &amp;<i>items</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="keyedlistmodel.html#key-prop" translate="no">setKey</a></b>(const QString &amp;<i>key</i>)</td></tr>
 </table></div>
@@ -120,7 +121,7 @@
 <p>Give it a list of maps (items, a QVariantList from the backend or a JS array) and the <a href="keyedlistmodel.html#key-prop" translate="no">key</a> field that names a row. Each new list is matched against the current rows by key: a row that stays keeps its delegate (and its scroll position), a changed one gets <code translate="no">dataChanged</code>, new rows are inserted, missing ones removed and moved ones moved. Setting the whole list again (a rescan, a filter) does not rebuild the view as a plain array model does.</p>
 <pre class="cpp plain" translate="no"><code class="text">
  ListView {
-     model: KeyedListModel { key: &quot;path&quot;; items: usb.entries(&quot;samples&quot;) }
+     model: KeyedListModel { key: &quot;path&quot;; items: picker.found }
      delegate: Rectangle { required property var modelData; required property int index }
  }
 </code></pre>
@@ -207,6 +208,13 @@
 <p>Returns the number of rows; 0 for a valid <i translate="no">parent</i> (the model is flat).</p>
 <div class="admonition note"><p><b>Note: </b>Getter function for property <a href="keyedlistmodel.html#count-prop" translate="no">count</a>. </p>
 </div><!-- @@@rowCount -->
+</div>
+<div class="fnitem">
+<!-- $$$rowOf[overload1]$$$rowOfconstQVariant& -->
+<h3 class="fn" translate="no" id="rowOf"><code class="details extra" translate="no">[invokable]</code> <span class="type">int</span> KeyedListModel::<span class="name">rowOf</span>(const <span class="type">QVariant</span> &amp;<i>key</i>) const</h3>
+<p>Returns the row whose <a href="keyedlistmodel.html#key-prop" translate="no">key</a> field is <i translate="no">key</i>; -1 when none is.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@rowOf -->
 </div>
 </article>
 </main>

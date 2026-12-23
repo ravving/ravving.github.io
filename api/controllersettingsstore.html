@@ -5,9 +5,9 @@
 <!-- controllersettings.cpp -->
   <meta name="description" content="The controllers' settings (ControllerSettings), one per ControllerId: the one reader and writer of the ravving&lt;@op&gt;/&lt;/@op&gt;midi settings file.">
   <meta name="keywords" content="class">
-  <title>ControllerSettingsStore Class | ravving C++ API 0.7.0</title>
+  <title>ControllerSettingsStore Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -91,6 +91,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> ControllerSettings </td><td class="memItemRight bottomAlign"><b><a href="controllersettingsstore.html#defaultsFor" translate="no">defaultsFor</a></b>(const ControllerId &amp;<i>id</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllersettingsstore.html#forget" translate="no">forget</a></b>(const ControllerId &amp;<i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const ControllerSettings &amp;</td><td class="memItemRight bottomAlign"><b><a href="controllersettingsstore.html#settings" translate="no">settings</a></b>(const ControllerId &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllersettingsstore.html#tellKinds" translate="no">tellKinds</a></b>(ConnectionRegistry *<i>registry</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllersettingsstore.html#update" translate="no">update</a></b>(const ControllerId &amp;<i>id</i>, const std::function&lt;void (ControllerSettings &amp;)&gt; &amp;<i>change</i>)</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
@@ -135,6 +136,12 @@
 <h3 class="fn" translate="no" id="settings">const <span class="type"><a href="controllersettings.html" translate="no">ControllerSettings</a></span> &amp;ControllerSettingsStore::<span class="name">settings</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>) const</h3>
 <p>Returns the controller <i translate="no">id</i>'s settings, read from the file over its defaults the first time. The reference is good until the controller is forgotten (<a href="controllersettingsstore.html#forget" translate="no">forget</a>()).</p>
 <!-- @@@settings -->
+</div>
+<div class="fnitem">
+<!-- $$$tellKinds[overload1]$$$tellKindsConnectionRegistry* -->
+<h3 class="fn" translate="no" id="tellKinds"><span class="type">void</span> ControllerSettingsStore::<span class="name">tellKinds</span>(<span class="type"><a href="connectionregistry.html" translate="no">ConnectionRegistry</a></span> *<i>registry</i>)</h3>
+<p>Has <i translate="no">registry</i> tell its controllers from its sound modules by these settings (ControllerSettings::plays: the profile's, else a controller, until the user picks), now and as they change. Called before anything else follows <a href="controllersettingsstore.html#changed" translate="no">changed</a>(), a device turned into a sound module is no controller by the time the others read its change.</p>
+<!-- @@@tellKinds -->
 </div>
 <div class="fnitem">
 <!-- $$$update[overload1]$$$updateconstControllerId&conststd::function<void(ControllerSettings&)>& -->

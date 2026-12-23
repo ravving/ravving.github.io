@@ -5,9 +5,9 @@
 <!-- mousewatcher.cpp -->
   <meta name="description" content="Shows the pointer only while a mouse is plugged in.">
   <meta name="keywords" content="class">
-  <title>MouseWatcher Class | ravving C++ API 0.7.0</title>
+  <title>MouseWatcher Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -92,9 +92,14 @@
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="mousewatcher.html#MouseWatcher" translate="no">MouseWatcher</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="mousewatcher.html#MouseWatcher-1" translate="no">MouseWatcher</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="mousewatcher.html#MouseWatcher-2" translate="no">MouseWatcher</a></b>(const MouseWatcher &amp;)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="mousewatcher.html#MouseWatcher" translate="no">MouseWatcher</a></b>(MouseWatcher &amp;&amp;)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual </td><td class="memItemRight bottomAlign"><b><a href="mousewatcher.html#dtor.MouseWatcher" translate="no">~MouseWatcher</a></b>() override</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="mousewatcher.html#hasMouse-prop" translate="no">hasMouse</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mousewatcher.html#refresh" translate="no">refresh</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> MouseWatcher &amp;</td><td class="memItemRight bottomAlign"><b><a href="mousewatcher.html#operator-eq" translate="no">operator=</a></b>(MouseWatcher &amp;&amp;)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> MouseWatcher &amp;</td><td class="memItemRight bottomAlign"><b><a href="mousewatcher.html#operator-eq-1" translate="no">operator=</a></b>(const MouseWatcher &amp;)</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -103,7 +108,7 @@
 <!-- $$$MouseWatcher-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
-<p>The device is a touch screen, so <code translate="no">start.sh</code> blanks the root window's cursor and ravving's windows inherit it. While a mouse or trackpad is present, an application override cursor (an arrow) makes the pointer visible; it is restored when the mouse goes.</p>
+<p>The device is a touch screen: no cursor of any kind is shown while it is touched. <code translate="no">start.sh</code> blanks the root window's cursor, but an item may still set its own (a text field's I-beam, the desktop frame's resize arrows), and the pointer follows every touch. So the watcher keeps one application override cursor from the start: blank without a mouse, which wins over every item's, and an arrow while a mouse or trackpad is present.</p>
 <p>The devices are those QInputDevice::devices() reports (X11's XInput hierarchy, updated on hot-plug); X11's virtual core and XTEST pointers and the touch screen do not count. The list is polled every two seconds because Qt has no signal for it.</p>
 </div>
 <!-- @@@MouseWatcher -->
@@ -127,10 +132,28 @@
 <div class="func">
 <h2>Member Function Documentation</h2>
 <div class="fnitem">
-<!-- $$$MouseWatcher[overload1]$$$MouseWatcherQObject* -->
-<h3 class="fn" translate="no" id="MouseWatcher"><code class="details extra" translate="no">[explicit]</code> MouseWatcher::<span class="name">MouseWatcher</span>(<span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
-<p>Logs the input devices, starts the two-second poll and checks once, with the given <i translate="no">parent</i>.</p>
+<!-- $$$MouseWatcher$$$MouseWatcherQObject* -->
+<h3 class="fn" translate="no" id="MouseWatcher-1"><code class="details extra" translate="no">[explicit]</code> MouseWatcher::<span class="name">MouseWatcher</span>(<span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Logs the input devices, hides the pointer, starts the two-second poll and checks once, with the given <i translate="no">parent</i>.</p>
 <!-- @@@MouseWatcher -->
+</div>
+<div class="fnitem">
+<!-- $$$MouseWatcher$$$MouseWatcherconstMouseWatcher& -->
+<h3 class="fn" translate="no" id="MouseWatcher-2"><code class="details extra" translate="no">[<a href="https://en.cppreference.com/w/cpp/language/function#Deleted_functions" translate="no">delete</a>]</code> MouseWatcher::<span class="name">MouseWatcher</span>(const <span class="type"><a href="mousewatcher.html" translate="no">MouseWatcher</a></span> &amp;)</h3>
+<p>Copy-constructs an instance of <span translate="no">MouseWatcher</span>. This function is deleted.</p>
+<!-- @@@MouseWatcher -->
+</div>
+<div class="fnitem">
+<!-- $$$MouseWatcher[overload1]$$$MouseWatcherMouseWatcher&& -->
+<h3 class="fn" translate="no" id="MouseWatcher"><code class="details extra" translate="no">[<a href="https://en.cppreference.com/w/cpp/language/function#Deleted_functions" translate="no">delete</a>]</code> MouseWatcher::<span class="name">MouseWatcher</span>(<span class="type"><a href="mousewatcher.html" translate="no">MouseWatcher</a></span> &amp;&amp;)</h3>
+<p>Move-constructs an instance of <span translate="no">MouseWatcher</span>. This function is deleted.</p>
+<!-- @@@MouseWatcher -->
+</div>
+<div class="fnitem">
+<!-- $$$~MouseWatcher[overload1]$$$~MouseWatcher -->
+<h3 class="fn" translate="no" id="dtor.MouseWatcher"><code class="details extra" translate="no">[override virtual noexcept]</code> MouseWatcher::<span class="name">~MouseWatcher</span>()</h3>
+<p>Gives the override cursor back.</p>
+<!-- @@@~MouseWatcher -->
 </div>
 <div class="fnitem">
 <!-- $$$refresh[overload1]$$$refresh -->
@@ -138,6 +161,19 @@
 <p>Checks the input devices now and shows or hides the pointer to match; the poll calls it every two seconds.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@refresh -->
+</div>
+<div class="fnitem">
+<!-- $$$operator=[overload1]$$$operator=MouseWatcher&& -->
+<h3 class="fn" translate="no" id="operator-eq"><code class="details extra" translate="no">[<a href="https://en.cppreference.com/w/cpp/language/function#Deleted_functions" translate="no">delete</a>]</code> <span class="type"><a href="mousewatcher.html" translate="no">MouseWatcher</a></span> &amp;MouseWatcher::<span class="name">operator=</span>(<span class="type"><a href="mousewatcher.html" translate="no">MouseWatcher</a></span> &amp;&amp;)</h3>
+<p>Move-assigns <i translate="no">other</i> to this <span translate="no">MouseWatcher</span> instance. This function is deleted.</p>
+<!-- @@@operator= -->
+</div>
+<div class="fnitem">
+<!-- $$$operator=$$$operator=constMouseWatcher& -->
+<h3 class="fn" translate="no" id="operator-eq-1"><code class="details extra" translate="no">[<a href="https://en.cppreference.com/w/cpp/language/function#Deleted_functions" translate="no">delete</a>]</code> <span class="type"><a href="mousewatcher.html" translate="no">MouseWatcher</a></span> &amp;MouseWatcher::<span class="name">operator=</span>(const <span class="type"><a href="mousewatcher.html" translate="no">MouseWatcher</a></span> &amp;)</h3>
+<p>Copy-assigns <i translate="no">other</i> to this <span translate="no">MouseWatcher</span> instance. This function is deleted.</p>
+<!-- @@@operator= -->
+</div>
 </div>
 </article>
 </main>
@@ -148,4 +184,3 @@
 </footer>
 </body>
 </html>
-</div>

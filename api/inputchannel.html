@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- inputchannel.cpp -->
+  <meta name="description" content="One user's input played: its set-up (InputSettings) on the jacks, through its own stage and pedals, into its track's lane. LIVE IN's (LiveMachine::input) is the first.">
+  <meta name="keywords" content="class">
+  <title>InputChannel Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>InputChannel</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">InputChannel Class</h1>
+<!-- $$$InputChannel-brief -->
+<p>One user's input played: its set-up (<a href="inputsettings.html" translate="no">InputSettings</a>) on the jacks, through its own stage and pedals, into its track's lane. LIVE IN's (<a href="livemachine.html#input-prop" translate="no">LiveMachine::input</a>) is the first. <a href="#details">More...</a></p>
+<!-- @@@InputChannel -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;inputchannel.h&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="inputchannel-members.html">List of all members, including inherited members</a></li>
+<li>InputChannel is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<div class="table"><table class="propsummary" translate="no">
+<tr><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="inputchannel.html#cards-prop" translate="no">cards</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#clipped-prop" translate="no">clipped</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#gain-prop" translate="no">gain</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#gate-prop" translate="no">gate</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#gateOpen-prop" translate="no">gateOpen</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#holderName-prop" translate="no">holderName</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#inputLevel-prop" translate="no">inputLevel</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#jack-prop" translate="no">jack</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#jackLevels-prop" translate="no">jackLevels</a></b> : QList&lt;qreal&gt;</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#key-prop" translate="no">key</a></b> : const QString</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#keysChannel-prop" translate="no">keysChannel</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#keysInKey-prop" translate="no">keysInKey</a></b> : InKey::Mode</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#keysTo-prop" translate="no">keysTo</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#levelAtLimit-prop" translate="no">levelAtLimit</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#levelPeak-prop" translate="no">levelPeak</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#levelSeconds-prop" translate="no">levelSeconds</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#levelState-prop" translate="no">levelState</a></b> : QString</li>
+</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="inputchannel.html#levelTarget-prop" translate="no">levelTarget</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#locked-prop" translate="no">locked</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#lowCut-prop" translate="no">lowCut</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#maxGain-prop" translate="no">maxGain</a></b> : const qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#metering-prop" translate="no">metering</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#minGain-prop" translate="no">minGain</a></b> : const qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#outputLevel-prop" translate="no">outputLevel</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#rigLoop-prop" translate="no">rigLoop</a></b> : RigLoop* const</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#source-prop" translate="no">source</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#sourceLabel-prop" translate="no">sourceLabel</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#sources-prop" translate="no">sources</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#spectrum-prop" translate="no">spectrum</a></b> : QList&lt;qreal&gt;</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#spectrumPeaks-prop" translate="no">spectrumPeaks</a></b> : QList&lt;qreal&gt;</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#spectrumShown-prop" translate="no">spectrumShown</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#status-prop" translate="no">status</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#trim-prop" translate="no">trim</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="inputchannel.html#values-prop" translate="no">values</a></b> : QVariantMap</li>
+</ul>
+</td></tr>
+</table></div>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#InputChannel" translate="no">InputChannel</a></b>(const QString &amp;<i>key</i>, const QString &amp;<i>name</i>, QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#InputChannel-1" translate="no">InputChannel</a></b>(const QString &amp;<i>key</i>, const QString &amp;<i>name</i>, const QString &amp;<i>group</i>, QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#cancelLevel" translate="no">cancelLevel</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#cards-prop" translate="no">cardRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#cards" translate="no">cards</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#clearClip" translate="no">clearClip</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#clipped-prop" translate="no">clipped</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#gain-prop" translate="no">gain</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#gate-prop" translate="no">gate</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#gateOpen-prop" translate="no">gateOpen</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#holderName-prop" translate="no">holderName</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#inputLevel-prop" translate="no">inputLevel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#jack-prop" translate="no">jack</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;qreal&gt; </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#jackLevels-prop" translate="no">jackLevels</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#jacks" translate="no">jacks</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#key-prop" translate="no">key</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#keysChannel-prop" translate="no">keysChannel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> InKey::Mode </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#keysInKey-prop" translate="no">keysInKey</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> KeysTarget </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#keysTarget" translate="no">keysTarget</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#keysTo-prop" translate="no">keysTo</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#labelOf" translate="no">labelOf</a></b>(const QString &amp;<i>source</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#levelAtLimit-prop" translate="no">levelAtLimit</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#levelPeak-prop" translate="no">levelPeak</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#levelSeconds-prop" translate="no">levelSeconds</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#levelState-prop" translate="no">levelState</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#levelTarget-prop" translate="no">levelTarget</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#locked-prop" translate="no">locked</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#lowCut-prop" translate="no">lowCut</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#maxGain-prop" translate="no">maxGain</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#metering-prop" translate="no">metering</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#minGain-prop" translate="no">minGain</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#outputLevel-prop" translate="no">outputLevel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#playing" translate="no">playing</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#readout" translate="no">readout</a></b>(const QString &amp;<i>cardKnob</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RigLoop *</td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#rigLoop-prop" translate="no">rigLoop</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#sendPorts" translate="no">sendPorts</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#gain-prop" translate="no">setGain</a></b>(qreal <i>gain</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#gate-prop" translate="no">setGate</a></b>(qreal <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#setHeard" translate="no">setHeard</a></b>(double <i>volumeDb</i>, double <i>pan</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#setHeardPorts" translate="no">setHeardPorts</a></b>(const QStringList &amp;<i>ports</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#setInput" translate="no">setInput</a></b>(Inputs *<i>inputs</i>, JackWiring *<i>wiring</i>, FxHost *<i>host</i>, int <i>track</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#jack-prop" translate="no">setJack</a></b>(int <i>jack</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#setKeys" translate="no">setKeys</a></b>(const QString &amp;<i>device</i>, int <i>channel</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#setKeysInKey" translate="no">setKeysInKey</a></b>(InKey::Mode <i>inKey</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#setLocked" translate="no">setLocked</a></b>(bool <i>locked</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#lowCut-prop" translate="no">setLowCut</a></b>(qreal <i>hertz</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#metering-prop" translate="no">setMetering</a></b>(bool <i>metering</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#setMuted" translate="no">setMuted</a></b>(bool <i>muted</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#source-prop" translate="no">setSource</a></b>(const QString &amp;<i>source</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#spectrumShown-prop" translate="no">setSpectrumShown</a></b>(bool <i>shown</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#trim-prop" translate="no">setTrim</a></b>(qreal <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#setValue" translate="no">setValue</a></b>(const QString &amp;<i>card</i>, const QString &amp;<i>knob</i>, double <i>value</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#setWanted" translate="no">setWanted</a></b>(bool <i>wanted</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const InputSettings &amp;</td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#settings" translate="no">settings</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#settingsGroup" translate="no">settingsGroup</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#source-prop" translate="no">source</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#sourceLabel-prop" translate="no">sourceLabel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#sources-prop" translate="no">sourceRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#sources" translate="no">sources</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;qreal&gt; </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#spectrum-prop" translate="no">spectrum</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;qreal&gt; </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#spectrumPeaks-prop" translate="no">spectrumPeaks</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#spectrumShown-prop" translate="no">spectrumShown</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#startSetLevel" translate="no">startSetLevel</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#status-prop" translate="no">status</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#trim-prop" translate="no">trim</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#values-prop" translate="no">values</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#wanted" translate="no">wanted</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#wantsJacksBack" translate="no">wantsJacksBack</a></b>() const</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#keysChanged" translate="no">keysChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#levelAtLimit-prop" translate="no">levelChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#locked-prop" translate="no">lockedChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#metering-prop" translate="no">meteringChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#clipped-prop" translate="no">metersChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#gain-prop" translate="no">settingsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#source-prop" translate="no">sourceChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#spectrum-prop" translate="no">spectrumChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#spectrumShown-prop" translate="no">spectrumShownChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputchannel.html#status-prop" translate="no">statusChanged</a></b>()</td></tr>
+</table></div>
+<!-- $$$InputChannel-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>While it is wanted (<a href="inputchannel.html#setWanted" translate="no">setWanted</a>()) it takes the jacks its source uses (an <a href="inputpath.html" translate="no">InputPath</a> as the user <a href="inputchannel.html#key-prop" translate="no">key</a>()) and, holding them, puts its source's gain on them (<a href="inputpath.html#setGain" translate="no">InputPath::setGain</a>()), opens its <a href="livestage.html" translate="no">LiveStage</a> and wires the jacks through the stage into its lane (<a href="jackwiring.html#setInputChain" translate="no">JackWiring::setInputChain</a>(), chain <a href="inputchannel.html#key-prop" translate="no">key</a>()): from there on it is a lane like the others'. While another user holds a jack it needs, status is <code translate="no">waiting</code> (<a href="inputchannel.html#holderName-prop" translate="no">holderName</a>() says who) and the jack is taken the moment it is free. Not wanted, the stage glides out, and the jacks go back after it.</p>
+<p>Its <a href="inputchannel.html#sources" translate="no">sources</a>() are <code translate="no">guitar</code> and <code translate="no">voice</code>, mono, each from the jack it is plugged into (jack: 4 or 5), and <code translate="no">line</code>, stereo (jack 4 left, jack 5 right). It takes only the jacks its source uses (<a href="inputline.html" translate="no">InputLine</a>), so a guitar on jack 4 plays here while a mic on jack 5 is another user's; a voice wants the card's mic bias, which reaches both jacks (<a href="inputline.html#setBias" translate="no">InputLine::setBias</a>()). Each source keeps its own card gain, the stage's trim, low cut and gate, and its rig (the one picked last and its board as played since: <a href="rigloop.html#state" translate="no">RigLoop::state</a>()) in its <a href="inputsettings.html" translate="no">InputSettings</a>, written under <a href="inputchannel.html#settingsGroup" translate="no">settingsGroup</a>() once they rest (500 ms). The rig itself is its loop's (<a href="inputchannel.html#rigLoop-prop" translate="no">rigLoop</a>: <a href="rigloop.html#rig-prop" translate="no">RigLoop::rig</a>, the rigs offered for the source); none is picked at first (the plain sound).</p>
+<p>A source that is an instrument with a MIDI input of its own (a <code translate="no">line</code>: <a href="inputsources.html#takesKeys" translate="no">InputSources::takesKeys</a>()) also keeps the MIDI device and channel a controller's keys play it on (<a href="inputchannel.html#keysTo-prop" translate="no">keysTo</a>, <a href="inputchannel.html#keysChannel-prop" translate="no">keysChannel</a>, <a href="inputchannel.html#setKeys" translate="no">setKeys</a>()): <a href="inputchannel.html#keysTarget" translate="no">keysTarget</a>() is that while such a source is plugged, for its owner to answer <a href="machine.html#keysTarget" translate="no">Machine::keysTarget</a>() with (LIVE IN does; <a href="keysout.html" translate="no">KeysOut</a> sends the notes). The channel itself sends no MIDI.</p>
+<p>The stage is wired once, both jacks into it and its outputs into the lane, and stays wired: a link made or taken away can cost the whole graph a cycle, so wanting it or not and changing jack change nothing in the graph. Not wanted, the stage is closed (silence out); the jack a mono source plays is picked inside the stage (<a href="livecore.html#setSide" translate="no">LiveCore::setSide</a>(), a crossfade). At the start the stage opens once those links are made (<a href="jackwiring.html#wired" translate="no">JackWiring::wired</a>()). <a href="inputchannel.html#setMuted" translate="no">setMuted</a>() glides the sound out at the stage without letting the jacks go.</p>
+<p>The meters (<a href="inputchannel.html#inputLevel-prop" translate="no">inputLevel</a>, <a href="inputchannel.html#outputLevel-prop" translate="no">outputLevel</a>, clipped, <a href="inputchannel.html#gateOpen-prop" translate="no">gateOpen</a>) and the spectrum are read only while metering is on (whoever shows them sets it; put away it goes off, and on again once the channel plays, if it was still asked for): nothing is polled otherwise.</p>
+<p>Without an input (<a href="inputchannel.html#setInput" translate="no">setInput</a>() not called) status is <code translate="no">off</code>. Without wiring (a desktop, a test) the jacks are taken and given back as on the device, and nothing is wired. With wiring but no stage (JACK refused its client) it takes no jack: status stays <code translate="no">off</code> and an issue says why. The settings work in every case.</p>
+</div>
+<!-- @@@InputChannel -->
+<div class="prop">
+<h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$cards-prop$$$cardRows -->
+<h3 class="fn" translate="no" id="cards-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">cards</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>its MODS, as <a href="soundcontrols.html" translate="no">SoundControls</a> gives a sound's: INPUT (GAIN, TRIM) and CLEAN (LOW CUT, GATE), a list model with the roles <code translate="no">title</code> and <code translate="no">params</code>.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>cardRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@cards -->
+</div>
+<div class="fnitem">
+<!-- $$$clipped-prop$$$clipped$$$metersChanged -->
+<h3 class="fn" translate="no" id="clipped-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">clipped</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the capture reached full scale since <a href="inputchannel.html#clearClip" translate="no">clearClip</a>(): the gain is too high.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>clipped</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>metersChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@clipped -->
+</div>
+<div class="fnitem">
+<!-- $$$gain-prop$$$gain$$$setGainqreal$$$settingsChanged -->
+<h3 class="fn" translate="no" id="gain-prop"><span class="name">gain</span> : <span class="type">qreal</span></h3>
+<p>This property holds the card's gain for this source, in dB (<a href="inputchannel.html#minGain-prop" translate="no">minGain</a> to <a href="inputchannel.html#maxGain-prop" translate="no">maxGain</a>).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>gain</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setGain</b></span>(qreal <i>gain</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>settingsChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@gain -->
+</div>
+<div class="fnitem">
+<!-- $$$gate-prop$$$gate$$$setGateqreal$$$settingsChanged -->
+<h3 class="fn" translate="no" id="gate-prop"><span class="name">gate</span> : <span class="type">qreal</span></h3>
+<p>This property holds the stage's gate threshold for this source, in dBFS (<a href="livecore.html#GateOff-var" translate="no">LiveCore::GateOff</a> is off).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>gate</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setGate</b></span>(qreal <i>db</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#gain-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@gate -->
+</div>
+<div class="fnitem">
+<!-- $$$gateOpen-prop$$$gateOpen$$$metersChanged -->
+<h3 class="fn" translate="no" id="gateOpen-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">gateOpen</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the gate lets the sound through.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>gateOpen</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#clipped-prop" translate="no">metersChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@gateOpen -->
+</div>
+<div class="fnitem">
+<!-- $$$holderName-prop$$$holderName$$$statusChanged -->
+<h3 class="fn" translate="no" id="holderName-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">holderName</span> : <span class="type">QString</span></h3>
+<p>who holds the line while status is <code translate="no">waiting</code> (<a href="inputline.html#nameOf" translate="no">InputLine::nameOf</a>()); &quot;&quot; otherwise.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>holderName</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#status-prop" translate="no">statusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@holderName -->
+</div>
+<div class="fnitem">
+<!-- $$$inputLevel-prop$$$inputLevel$$$metersChanged -->
+<h3 class="fn" translate="no" id="inputLevel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">inputLevel</span> : <span class="type">qreal</span></h3>
+<p>This property holds the capture's peak since the last reading, 0 to 1.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>inputLevel</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#clipped-prop" translate="no">metersChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@inputLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$jack-prop$$$jack$$$setJackint$$$settingsChanged -->
+<h3 class="fn" translate="no" id="jack-prop"><span class="name">jack</span> : <span class="type">int</span></h3>
+<p>This property holds the jack a mono source (guitar, voice) is plugged into: 4 or 5, kept per source. A line takes both whatever it says.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>jack</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setJack</b></span>(int <i>jack</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#gain-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@jack -->
+</div>
+<div class="fnitem">
+<!-- $$$jackLevels-prop$$$jackLevels$$$metersChanged -->
+<h3 class="fn" translate="no" id="jackLevels-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">jackLevels</span> : <span class="type">QList</span>&lt;<span class="type">qreal</span>&gt;</h3>
+<p>each input jack's peak since the last reading, in dBFS (jack 4, then 5; -200 for silence), whichever the source reads: where the sound really is.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QList&lt;qreal&gt; </td><td class="memItemRight bottomAlign"><span class="name"><b>jackLevels</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#clipped-prop" translate="no">metersChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@jackLevels -->
+</div>
+<div class="fnitem">
+<!-- $$$key-prop$$$key -->
+<h3 class="fn" translate="no" id="key-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">key</span> : const <span class="type">QString</span></h3>
+<p>This property holds the user it plays for: its <a href="inputline.html" translate="no">InputLine</a> user, its chains' names and its settings group.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>key</b></span>() const</td></tr>
+</table></div>
+<!-- @@@key -->
+</div>
+<div class="fnitem">
+<!-- $$$keysChannel-prop$$$keysChannel$$$keysChanged -->
+<h3 class="fn" translate="no" id="keysChannel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">keysChannel</span> : <span class="type">int</span></h3>
+<p>This property holds the MIDI channel that instrument listens on, 1 to 16, kept per source. Set by <a href="inputchannel.html#setKeys" translate="no">setKeys</a>().</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>keysChannel</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#keysChanged" translate="no">keysChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@keysChannel -->
+</div>
+<div class="fnitem">
+<!-- $$$keysInKey-prop$$$keysInKey$$$keysChanged -->
+<h3 class="fn" translate="no" id="keysInKey-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">keysInKey</span> : <span class="type"><a href="inkey.html#Mode-enum" translate="no">InKey::Mode</a></span></h3>
+<p>what becomes of a key outside the project's key on that instrument (IN KEY, <a href="inkey.html#Mode-enum" translate="no">InKey::Mode</a>), kept per source; off by default. Set by <a href="inputchannel.html#setKeysInKey" translate="no">setKeysInKey</a>().</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> InKey::Mode </td><td class="memItemRight bottomAlign"><span class="name"><b>keysInKey</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#keysChanged" translate="no">keysChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@keysInKey -->
+</div>
+<div class="fnitem">
+<!-- $$$keysTo-prop$$$keysTo$$$keysChanged -->
+<h3 class="fn" translate="no" id="keysTo-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">keysTo</span> : <span class="type">QString</span></h3>
+<p>This property holds the MIDI device a controller's keys play this source's instrument on (a <a href="keystarget.html" translate="no">KeysTarget</a>'s device, one of <a href="keysout.html#devices-prop" translate="no">KeysOut::devices</a>' ids), kept per source; &quot;&quot; for none. Set by <a href="inputchannel.html#setKeys" translate="no">setKeys</a>().</p>
+<p>Every channel has KEYS TO (keysTo, <a href="inputchannel.html#keysChannel-prop" translate="no">keysChannel</a>, <a href="inputchannel.html#keysInKey-prop" translate="no">keysInKey</a>), as it has the rest of a source's settings: a channel's source can be any of them, and each source keeps its own. Only a source that takes keys (<a href="inputsources.html#takesKeys" translate="no">InputSources::takesKeys</a>(): a line) uses them (<a href="inputchannel.html#keysTarget" translate="no">keysTarget</a>()), and only the pages showing a line read them (LIVE IN's INPUT…, its panel's line).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>keysTo</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#keysChanged" translate="no">keysChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@keysTo -->
+</div>
+<div class="fnitem">
+<!-- $$$levelAtLimit-prop$$$levelAtLimit$$$levelChanged -->
+<h3 class="fn" translate="no" id="levelAtLimit-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">levelAtLimit</span> : <span class="type">bool</span></h3>
+<p>This property holds whether SET LEVEL's gain was stopped by the card's range: the peaks are not at the target.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>levelAtLimit</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>levelChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@levelAtLimit -->
+</div>
+<div class="fnitem">
+<!-- $$$levelPeak-prop$$$levelPeak$$$levelChanged -->
+<h3 class="fn" translate="no" id="levelPeak-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">levelPeak</span> : <span class="type">qreal</span></h3>
+<p>where the loudest peak SET LEVEL heard sits at the gain it set, in dBFS, once done (<a href="inputchannel.html#levelTarget-prop" translate="no">levelTarget</a>(), unless <a href="inputchannel.html#levelAtLimit-prop" translate="no">levelAtLimit</a>).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>levelPeak</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#levelAtLimit-prop" translate="no">levelChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@levelPeak -->
+</div>
+<div class="fnitem">
+<!-- $$$levelSeconds-prop$$$levelSeconds$$$levelChanged -->
+<h3 class="fn" translate="no" id="levelSeconds-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">levelSeconds</span> : <span class="type">int</span></h3>
+<p>how many seconds SET LEVEL still listens (rounded up).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>levelSeconds</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#levelAtLimit-prop" translate="no">levelChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@levelSeconds -->
+</div>
+<div class="fnitem">
+<!-- $$$levelState-prop$$$levelState$$$levelChanged -->
+<h3 class="fn" translate="no" id="levelState-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">levelState</span> : <span class="type">QString</span></h3>
+<p>what SET LEVEL is doing or did: &quot;&quot; (nothing, or cancelled), <code translate="no">listening</code>, <code translate="no">set</code> (the gain brings the loudest peak to <a href="inputchannel.html#levelTarget-prop" translate="no">levelTarget</a>(), or as near as the gain goes: <a href="inputchannel.html#levelAtLimit-prop" translate="no">levelAtLimit</a>), <code translate="no">quiet</code> (nothing heard: the gain as it was), <code translate="no">hot</code> (full scale even at the least gain, or after <a href="levelfinder.html#MaxDrops-var" translate="no">LevelFinder::MaxDrops</a> drops).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>levelState</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#levelAtLimit-prop" translate="no">levelChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@levelState -->
+</div>
+<div class="fnitem">
+<!-- $$$levelTarget-prop$$$levelTarget$$$sourceChanged -->
+<h3 class="fn" translate="no" id="levelTarget-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">levelTarget</span> : <span class="type">qreal</span></h3>
+<p>where SET LEVEL puts the source's loudest peak, in dBFS (<a href="inputsettings.html#levelTargetOf" translate="no">InputSettings::levelTargetOf</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>levelTarget</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#source-prop" translate="no">sourceChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@levelTarget -->
+</div>
+<div class="fnitem">
+<!-- $$$locked-prop$$$locked$$$lockedChanged -->
+<h3 class="fn" translate="no" id="locked-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">locked</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the source and the jack stay as they are (<a href="inputchannel.html#setLocked" translate="no">setLocked</a>(): a take runs).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>locked</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>lockedChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@locked -->
+</div>
+<div class="fnitem">
+<!-- $$$lowCut-prop$$$lowCut$$$setLowCutqreal$$$settingsChanged -->
+<h3 class="fn" translate="no" id="lowCut-prop"><span class="name">lowCut</span> : <span class="type">qreal</span></h3>
+<p>This property holds the stage's low cut for this source, in Hz (<a href="livecore.html#LowCutOff-var" translate="no">LiveCore::LowCutOff</a> is off).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>lowCut</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setLowCut</b></span>(qreal <i>hertz</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#gain-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@lowCut -->
+</div>
+<div class="fnitem">
+<!-- $$$maxGain-prop$$$maxGain -->
+<h3 class="fn" translate="no" id="maxGain-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">maxGain</span> : const <span class="type">qreal</span></h3>
+<p>This property holds the card's highest gain, in dB.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>maxGain</b></span>() const</td></tr>
+</table></div>
+<!-- @@@maxGain -->
+</div>
+<div class="fnitem">
+<!-- $$$metering-prop$$$metering$$$setMeteringbool$$$meteringChanged -->
+<h3 class="fn" translate="no" id="metering-prop"><span class="name">metering</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the meters (every 80 ms) are read, and the spectrum (about 30 times a second) while <a href="inputchannel.html#spectrumShown-prop" translate="no">spectrumShown</a>; the panel or dialog showing them sets it while it is shown.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>metering</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setMetering</b></span>(bool <i>metering</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>meteringChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@metering -->
+</div>
+<div class="fnitem">
+<!-- $$$minGain-prop$$$minGain -->
+<h3 class="fn" translate="no" id="minGain-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">minGain</span> : const <span class="type">qreal</span></h3>
+<p>This property holds the card's lowest gain, in dB.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>minGain</b></span>() const</td></tr>
+</table></div>
+<!-- @@@minGain -->
+</div>
+<div class="fnitem">
+<!-- $$$outputLevel-prop$$$outputLevel$$$metersChanged -->
+<h3 class="fn" translate="no" id="outputLevel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">outputLevel</span> : <span class="type">qreal</span></h3>
+<p>This property holds the stage's output peak since the last reading, 0 to 1 (never above -1 dBFS).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>outputLevel</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#clipped-prop" translate="no">metersChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@outputLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$rigLoop-prop$$$rigLoop -->
+<h3 class="fn" translate="no" id="rigLoop-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">rigLoop</span> : <span class="type"><a href="rigloop.html" translate="no">RigLoop</a></span>* const</h3>
+<p>its rig in the sound: the <a href="rigloop.html" translate="no">RigLoop</a> that plays its board in its rack, between its stage's head and tail. The rig itself is the loop's (<a href="rigloop.html#rig-prop" translate="no">RigLoop::rig</a>, a <a href="boardrig.html" translate="no">BoardRig</a>: the board, the rigs offered for the source plugged, the one picked), and what a rig's screen works on; the rig picked and the board as played are kept with the source's settings, each source its own. Its pedals' library and tempo are its host's (<a href="rigloop.html#setHost" translate="no">RigLoop::setHost</a>(), given with <a href="inputchannel.html#setInput" translate="no">setInput</a>()): the source's rig as played last is on the board from the start, and played once there is a library.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RigLoop *</td><td class="memItemRight bottomAlign"><span class="name"><b>rigLoop</b></span>() const</td></tr>
+</table></div>
+<!-- @@@rigLoop -->
+</div>
+<div class="fnitem">
+<!-- $$$source-prop$$$source$$$setSourceconstQString&$$$sourceChanged -->
+<h3 class="fn" translate="no" id="source-prop"><span class="name">source</span> : <span class="type">QString</span></h3>
+<p>what is plugged (one of <a href="inputchannel.html#sources" translate="no">sources</a>()): its own gain and settings come with it.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>source</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setSource</b></span>(const QString &amp;<i>source</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>sourceChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@source -->
+</div>
+<div class="fnitem">
+<!-- $$$sourceLabel-prop$$$sourceLabel$$$sourceChanged -->
+<h3 class="fn" translate="no" id="sourceLabel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">sourceLabel</span> : <span class="type">QString</span></h3>
+<p>This property holds the source as the screens say it (<a href="inputchannel.html#labelOf" translate="no">labelOf</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>sourceLabel</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#source-prop" translate="no">sourceChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@sourceLabel -->
+</div>
+<div class="fnitem">
+<!-- $$$sources-prop$$$sourceRows -->
+<h3 class="fn" translate="no" id="sources-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">sources</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the sources it plays (<code translate="no">guitar</code>, <code translate="no">voice</code>, <code translate="no">line</code>): a list model with the roles <code translate="no">key</code> and <code translate="no">name</code> (<a href="inputchannel.html#labelOf" translate="no">labelOf</a>(), given again on a language change).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>sourceRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@sources -->
+</div>
+<div class="fnitem">
+<!-- $$$spectrum-prop$$$spectrum$$$spectrumChanged -->
+<h3 class="fn" translate="no" id="spectrum-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">spectrum</span> : <span class="type">QList</span>&lt;<span class="type">qreal</span>&gt;</h3>
+<p>This property holds the spectrum of what goes out to the lane: <a href="spectrumbands.html#Bands-var" translate="no">SpectrumBands::Bands</a> levels in dBFS (<a href="spectrumbands.html#FloorDb-var" translate="no">SpectrumBands::FloorDb</a> to 0), the lowest first, read about 30 times a second while metering and <a href="inputchannel.html#spectrumShown-prop" translate="no">spectrumShown</a> are on; empty otherwise, and without a stage.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QList&lt;qreal&gt; </td><td class="memItemRight bottomAlign"><span class="name"><b>spectrum</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>spectrumChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@spectrum -->
+</div>
+<div class="fnitem">
+<!-- $$$spectrumPeaks-prop$$$spectrumPeaks$$$spectrumChanged -->
+<h3 class="fn" translate="no" id="spectrumPeaks-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">spectrumPeaks</span> : <span class="type">QList</span>&lt;<span class="type">qreal</span>&gt;</h3>
+<p>each band's held peak, in dBFS, as spectrum is read.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QList&lt;qreal&gt; </td><td class="memItemRight bottomAlign"><span class="name"><b>spectrumPeaks</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#spectrum-prop" translate="no">spectrumChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@spectrumPeaks -->
+</div>
+<div class="fnitem">
+<!-- $$$spectrumShown-prop$$$spectrumShown$$$setSpectrumShownbool$$$spectrumShownChanged -->
+<h3 class="fn" translate="no" id="spectrumShown-prop"><span class="name">spectrumShown</span> : <span class="type">bool</span></h3>
+<p>This property holds whether something draws the spectrum (LIVE IN's panel sets it while it is shown). The spectrum is read only while this and <a href="inputchannel.html#metering-prop" translate="no">metering</a> are both on: the meters alone (a set-up dialog's, TAPE's band) never pay for its FFT and the stage's scope copy.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>spectrumShown</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setSpectrumShown</b></span>(bool <i>shown</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>spectrumShownChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@spectrumShown -->
+</div>
+<div class="fnitem">
+<!-- $$$status-prop$$$status$$$statusChanged -->
+<h3 class="fn" translate="no" id="status-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">status</span> : <span class="type">QString</span></h3>
+<p><code translate="no">off</code> (not held, or no input), <code translate="no">live</code> (holding the line) or <code translate="no">waiting</code> (another user holds it: <a href="inputchannel.html#holderName-prop" translate="no">holderName</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>status</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>statusChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@status -->
+</div>
+<div class="fnitem">
+<!-- $$$trim-prop$$$trim$$$setTrimqreal$$$settingsChanged -->
+<h3 class="fn" translate="no" id="trim-prop"><span class="name">trim</span> : <span class="type">qreal</span></h3>
+<p>This property holds the stage's trim for this source, in dB (<a href="livecore.html#MinTrimDb-var" translate="no">LiveCore::MinTrimDb</a> to <a href="livecore.html#MaxTrimDb-var" translate="no">LiveCore::MaxTrimDb</a>).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>trim</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setTrim</b></span>(qreal <i>db</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#gain-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@trim -->
+</div>
+<div class="fnitem">
+<!-- $$$values-prop$$$values$$$settingsChanged -->
+<h3 class="fn" translate="no" id="values-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">values</span> : <span class="type">QVariantMap</span></h3>
+<p>This property holds the MODS' knobs, 0 to 1, by card and knob (<code translate="no">values.INPUT.GAIN</code>): gain and trim linear in dB, the low cut by octaves from <a href="livecore.html#LowCutOff-var" translate="no">LiveCore::LowCutOff</a> (off) to <a href="livecore.html#MaxLowCut-var" translate="no">LiveCore::MaxLowCut</a>, the gate from <a href="livecore.html#MinGateDb-var" translate="no">LiveCore::MinGateDb</a> to <a href="livecore.html#MaxGateDb-var" translate="no">LiveCore::MaxGateDb</a> with off at 0.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><span class="name"><b>values</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputchannel.html#gain-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@values -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$InputChannel[overload1]$$$InputChannelconstQString&constQString&QObject* -->
+<h3 class="fn" translate="no" id="InputChannel">InputChannel::<span class="name">InputChannel</span>(const <span class="type">QString</span> &amp;<i>key</i>, const <span class="type">QString</span> &amp;<i>name</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs the input of the user <i translate="no">key</i> (an <a href="inputline.html" translate="no">InputLine</a> user, its chains' and its stage's names, and its settings group: <code translate="no">live</code> for LIVE IN), named <i translate="no">name</i> on screen, with the given <i translate="no">parent</i>: its settings read, silent until <a href="inputchannel.html#setInput" translate="no">setInput</a>() and <a href="inputchannel.html#setWanted" translate="no">setWanted</a>().</p>
+<!-- @@@InputChannel -->
+</div>
+<div class="fnitem">
+<!-- $$$InputChannel$$$InputChannelconstQString&constQString&constQString&QObject* -->
+<h3 class="fn" translate="no" id="InputChannel-1">InputChannel::<span class="name">InputChannel</span>(const <span class="type">QString</span> &amp;<i>key</i>, const <span class="type">QString</span> &amp;<i>name</i>, const <span class="type">QString</span> &amp;<i>group</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs the input of the user <i translate="no">key</i>, named <i translate="no">name</i> on screen, its settings kept under <i translate="no">group</i> (the RECORDER's is <code translate="no">input</code>), with the given <i translate="no">parent</i>.</p>
+<!-- @@@InputChannel -->
+</div>
+<div class="fnitem">
+<!-- $$$cancelLevel[overload1]$$$cancelLevel -->
+<h3 class="fn" translate="no" id="cancelLevel"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> InputChannel::<span class="name">cancelLevel</span>()</h3>
+<p>Stops SET LEVEL; the gain stays where it is. Also forgets what the last one said.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@cancelLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$cards[overload1]$$$cards -->
+<h3 class="fn" translate="no" id="cards"><span class="type">QVariantList</span> InputChannel::<span class="name">cards</span>() const</h3>
+<p>Returns its MODS' cards as maps with <code translate="no">title</code> and <code translate="no">params</code> (cards).</p>
+<!-- @@@cards -->
+</div>
+<div class="fnitem">
+<!-- $$$clearClip[overload1]$$$clearClip -->
+<h3 class="fn" translate="no" id="clearClip"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> InputChannel::<span class="name">clearClip</span>()</h3>
+<p>Puts the clip light out.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@clearClip -->
+</div>
+<div class="fnitem">
+<!-- $$$jacks[overload1]$$$jacks -->
+<h3 class="fn" translate="no" id="jacks"><span class="type">int</span> InputChannel::<span class="name">jacks</span>() const</h3>
+<p>Returns the jacks (<a href="inputline.html#Jack-enum" translate="no">InputLine::Jack</a> bits) its source uses: a line's two, a mono source's one.</p>
+<!-- @@@jacks -->
+</div>
+<div class="fnitem">
+<!-- $$$keysChanged -->
+<h3 class="fn" translate="no" id="keysChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> InputChannel::<span class="name">keysChanged</span>()</h3>
+<p>Emitted when <a href="inputchannel.html#keysTo-prop" translate="no">keysTo</a>, <a href="inputchannel.html#keysChannel-prop" translate="no">keysChannel</a>, <a href="inputchannel.html#keysInKey-prop" translate="no">keysInKey</a> or <a href="inputchannel.html#keysTarget" translate="no">keysTarget</a>() changed: <a href="inputchannel.html#setKeys" translate="no">setKeys</a>(), <a href="inputchannel.html#setKeysInKey" translate="no">setKeysInKey</a>(), or another source plugged (each has its own).</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="inputchannel.html#keysChannel-prop" translate="no">keysChannel</a>, <a href="inputchannel.html#keysInKey-prop" translate="no">keysInKey</a>, and <a href="inputchannel.html#keysTo-prop" translate="no">keysTo</a>. </p>
+</div><!-- @@@keysChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$keysTarget[overload1]$$$keysTarget -->
+<h3 class="fn" translate="no" id="keysTarget"><span class="type"><a href="keystarget.html" translate="no">KeysTarget</a></span> InputChannel::<span class="name">keysTarget</span>() const</h3>
+<p>Returns where a controller's keys go while this channel is the one played: <a href="inputchannel.html#keysTo-prop" translate="no">keysTo</a>, <a href="inputchannel.html#keysChannel-prop" translate="no">keysChannel</a> and <a href="inputchannel.html#keysInKey-prop" translate="no">keysInKey</a> while the plugged source is an instrument with a MIDI input (<a href="inputsources.html#takesKeys" translate="no">InputSources::takesKeys</a>(): a line), none otherwise (a guitar and a voice are played by hand, whatever they kept).</p>
+<!-- @@@keysTarget -->
+</div>
+<div class="fnitem">
+<!-- $$$labelOf[overload1]$$$labelOfconstQString& -->
+<h3 class="fn" translate="no" id="labelOf"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> InputChannel::<span class="name">labelOf</span>(const <span class="type">QString</span> &amp;<i>source</i>) const</h3>
+<p>Returns <i translate="no">source</i> (one of <a href="inputchannel.html#sources" translate="no">sources</a>()) as the screens say it: GUITAR, VOICE, LINE (<a href="inputsources.html#label" translate="no">InputSources::label</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@labelOf -->
+</div>
+<div class="fnitem">
+<!-- $$$playing[overload1]$$$playing -->
+<h3 class="fn" translate="no" id="playing"><span class="type">bool</span> InputChannel::<span class="name">playing</span>() const</h3>
+<p>Returns whether it plays: wanted (<a href="inputchannel.html#setWanted" translate="no">setWanted</a>()), and holding the line.</p>
+<!-- @@@playing -->
+</div>
+<div class="fnitem">
+<!-- $$$readout[overload1]$$$readoutconstQString& -->
+<h3 class="fn" translate="no" id="readout"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> InputChannel::<span class="name">readout</span>(const <span class="type">QString</span> &amp;<i>cardKnob</i>) const</h3>
+<p>Returns <i translate="no">cardKnob</i>'s value as the knob shows it (<code translate="no">&quot;INPUT/GAIN&quot;</code>: &quot;12 dB&quot;; the low cut in Hz, the gate in dB, OFF at their bottom).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@readout -->
+</div>
+<div class="fnitem">
+<!-- $$$sendPorts[overload1]$$$sendPorts -->
+<h3 class="fn" translate="no" id="sendPorts"><span class="type">QStringList</span> InputChannel::<span class="name">sendPorts</span>() const</h3>
+<p>Returns its head's outputs (left, right): the source after the MODS, before the rig and the FXs (TAPE records them dry); empty without a stage.</p>
+<!-- @@@sendPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$setHeard[overload1]$$$setHearddoubledouble -->
+<h3 class="fn" translate="no" id="setHeard"><span class="type">void</span> InputChannel::<span class="name">setHeard</span>(<span class="type">double</span> <i>volumeDb</i>, <span class="type">double</span> <i>pan</i>)</h3>
+<p>Sets what is heard of it, at the stage's tail: <i translate="no">volumeDb</i> (<a href="livecore.html#setVolumeDb" translate="no">LiveCore::setVolumeDb</a>()) and <i translate="no">pan</i> (<a href="livecore.html#setPan" translate="no">LiveCore::setPan</a>()). What its head sends (a take, the effects) is left as it is.</p>
+<!-- @@@setHeard -->
+</div>
+<div class="fnitem">
+<!-- $$$setHeardPorts[overload1]$$$setHeardPortsconstQStringList& -->
+<h3 class="fn" translate="no" id="setHeardPorts"><span class="type">void</span> InputChannel::<span class="name">setHeardPorts</span>(const <span class="type">QStringList</span> &amp;<i>ports</i>)</h3>
+<p>Sends its stage's tail into <i translate="no">ports</i> (left, right) instead of its track's lane: TAPE's input is heard through the deck, on the lane in focus (<a href="tapedeck.html#heardPorts" translate="no">TapeDeck::heardPorts</a>()). Empty: its track's lane again.</p>
+<!-- @@@setHeardPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$setInput[overload1]$$$setInputInputs*JackWiring*FxHost*int -->
+<h3 class="fn" translate="no" id="setInput"><span class="type">void</span> InputChannel::<span class="name">setInput</span>(<span class="type"><a href="inputs.html" translate="no">Inputs</a></span> *<i>inputs</i>, <span class="type"><a href="jackwiring.html" translate="no">JackWiring</a></span> *<i>wiring</i>, <span class="type"><a href="fxhost.html" translate="no">FxHost</a></span> *<i>host</i>, <span class="type">int</span> <i>track</i>)</h3>
+<p>Plays the device's <i translate="no">inputs</i> (whose line it takes) through its own stage into the lane of <i translate="no">track</i>, wired by <i translate="no">wiring</i>, its rig's pedals and tempo those of <i translate="no">host</i> (the effects' host; null, none: <a href="rigloop.html#setHost" translate="no">RigLoop::setHost</a>()) and played in the host's rack named by its key (one with no such rack has no pedals of its own); the stage's JACK clients open here, and only with a <i translate="no">wiring</i> (none on a desktop). Called once.</p>
+<!-- @@@setInput -->
+</div>
+<div class="fnitem">
+<!-- $$$setKeys[overload1]$$$setKeysconstQString&int -->
+<h3 class="fn" translate="no" id="setKeys"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> InputChannel::<span class="name">setKeys</span>(const <span class="type">QString</span> &amp;<i>device</i>, <span class="type">int</span> <i>channel</i>)</h3>
+<p>Keeps <i translate="no">device</i> (one of <a href="keysout.html#devices-prop" translate="no">KeysOut::devices</a>' ids; &quot;&quot;: none) and <i translate="no">channel</i> (1 to 16, clamped) as what a controller's keys play the plugged source's instrument on (<a href="inputchannel.html#keysTo-prop" translate="no">keysTo</a>, <a href="inputchannel.html#keysChannel-prop" translate="no">keysChannel</a>), kept with the source's other settings. It is taken while the channel is locked too: it changes nothing on the jacks.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setKeys -->
+</div>
+<div class="fnitem">
+<!-- $$$setKeysInKey[overload1]$$$setKeysInKeyInKey::Mode -->
+<h3 class="fn" translate="no" id="setKeysInKey"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> InputChannel::<span class="name">setKeysInKey</span>(<span class="type"><a href="inkey.html#Mode-enum" translate="no">InKey::Mode</a></span> <i>inKey</i>)</h3>
+<p>Keeps what becomes of a controller's key outside the project's key on the plugged source's instrument (<i translate="no">inKey</i>, IN KEY), with the source's other settings, in no history.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>See also </b><a href="inputchannel.html#keysInKey-prop" translate="no">keysInKey</a>().</p>
+<!-- @@@setKeysInKey -->
+</div>
+<div class="fnitem">
+<!-- $$$setLocked[overload1]$$$setLockedbool -->
+<h3 class="fn" translate="no" id="setLocked"><span class="type">void</span> InputChannel::<span class="name">setLocked</span>(<span class="type">bool</span> <i>locked</i>)</h3>
+<p>Keeps the source and the jack as they are while <i translate="no">locked</i> (its owner's take runs: a take is recorded from one source on one jack); <a href="inputchannel.html#source-prop" translate="no">setSource</a>() and <a href="inputchannel.html#jack-prop" translate="no">setJack</a>() do nothing meanwhile.</p>
+<p><b>See also </b><a href="inputchannel.html#locked-prop" translate="no">locked</a>().</p>
+<!-- @@@setLocked -->
+</div>
+<div class="fnitem">
+<!-- $$$setMuted[overload1]$$$setMutedbool -->
+<h3 class="fn" translate="no" id="setMuted"><span class="type">void</span> InputChannel::<span class="name">setMuted</span>(<span class="type">bool</span> <i>muted</i>)</h3>
+<p>Glides the sound out at the stage when <i translate="no">muted</i>, back in when not; the jacks are not let go by it (<a href="inputchannel.html#setWanted" translate="no">setWanted</a>() does that).</p>
+<!-- @@@setMuted -->
+</div>
+<div class="fnitem">
+<!-- $$$setValue[overload1]$$$setValueconstQString&constQString&double -->
+<h3 class="fn" translate="no" id="setValue"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> InputChannel::<span class="name">setValue</span>(const <span class="type">QString</span> &amp;<i>card</i>, const <span class="type">QString</span> &amp;<i>knob</i>, <span class="type">double</span> <i>value</i>)</h3>
+<p>Sets <i translate="no">knob</i> of <i translate="no">card</i> (<a href="inputchannel.html#cards" translate="no">cards</a>()) to <i translate="no">value</i>, 0 to 1 (<a href="inputchannel.html#values-prop" translate="no">values</a>()); the GATE's bottom is off.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setValue -->
+</div>
+<div class="fnitem">
+<!-- $$$setWanted[overload1]$$$setWantedbool -->
+<h3 class="fn" translate="no" id="setWanted"><span class="type">void</span> InputChannel::<span class="name">setWanted</span>(<span class="type">bool</span> <i>wanted</i>)</h3>
+<p>Takes the jacks and plays when <i translate="no">wanted</i>, lets go when not (after the stage's glide out).</p>
+<p><b>See also </b><a href="inputchannel.html#wanted" translate="no">wanted</a>().</p>
+<!-- @@@setWanted -->
+</div>
+<div class="fnitem">
+<!-- $$$settings[overload1]$$$settings -->
+<h3 class="fn" translate="no" id="settings">const <span class="type"><a href="inputsettings.html" translate="no">InputSettings</a></span> &amp;InputChannel::<span class="name">settings</span>() const</h3>
+<p>Returns its set-up, as it is now.</p>
+<!-- @@@settings -->
+</div>
+<div class="fnitem">
+<!-- $$$settingsGroup[overload1]$$$settingsGroup -->
+<h3 class="fn" translate="no" id="settingsGroup"><span class="type">QString</span> InputChannel::<span class="name">settingsGroup</span>() const</h3>
+<p>Returns the settings group its set-up is kept under (QSettings <code translate="no">ravving</code> / the group).</p>
+<!-- @@@settingsGroup -->
+</div>
+<div class="fnitem">
+<!-- $$$sources[overload1]$$$sources -->
+<h3 class="fn" translate="no" id="sources"><span class="type">QStringList</span> InputChannel::<span class="name">sources</span>() const</h3>
+<p>Returns the sources it plays: <code translate="no">guitar</code>, <code translate="no">voice</code>, <code translate="no">line</code> (sources).</p>
+<!-- @@@sources -->
+</div>
+<div class="fnitem">
+<!-- $$$startSetLevel[overload1]$$$startSetLevel -->
+<h3 class="fn" translate="no" id="startSetLevel"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> InputChannel::<span class="name">startSetLevel</span>()</h3>
+<p>SET LEVEL: listens to the source for <a href="levelfinder.html#ListenMs-var" translate="no">LevelFinder::ListenMs</a>, then sets the gain that brings its loudest peak to <a href="inputchannel.html#levelTarget-prop" translate="no">levelTarget</a>() (<a href="levelfinder.html" translate="no">LevelFinder</a>). Returns false, doing nothing, while it does not play (put away, waiting for a jack, no stage). Cancelled by <a href="inputchannel.html#cancelLevel" translate="no">cancelLevel</a>(), another source or jack, a gain turned by hand, or put away; the gain is then as it is.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@startSetLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$wanted[overload1]$$$wanted -->
+<h3 class="fn" translate="no" id="wanted"><span class="type">bool</span> InputChannel::<span class="name">wanted</span>() const</h3>
+<p>Returns whether it is wanted (<a href="inputchannel.html#setWanted" translate="no">setWanted</a>()).</p>
+<p><b>See also </b><a href="inputchannel.html#setWanted" translate="no">setWanted</a>().</p>
+<!-- @@@wanted -->
+</div>
+<div class="fnitem">
+<!-- $$$wantsJacksBack[overload1]$$$wantsJacksBack -->
+<h3 class="fn" translate="no" id="wantsJacksBack"><span class="type">bool</span> InputChannel::<span class="name">wantsJacksBack</span>() const</h3>
+<p>Returns whether it would play once the recorders gave its jacks back: it is wanted, and no user other than a recorder (the RECORDER, the samplers' take) holds one of them (LIVE REC's stays LIVE REC's). A lender's want (<a href="inputs.html#lendersWant" translate="no">Inputs::lendersWant</a>()) is this: a recorder yields its jack only to a channel that would play it.</p>
+<!-- @@@wantsJacksBack -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

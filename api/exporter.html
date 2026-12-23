@@ -5,9 +5,9 @@
 <!-- exporter.cpp -->
   <meta name="description" content="The project's exports, published to QML as studio&lt;@op&gt;.&lt;/@op&gt;exporter: a track (an audio file) or a bundle (a &lt;@op&gt;.&lt;/@op&gt;ravv zip), both into the library's exports folder (Paths::exports()), where the music player finds them.">
   <meta name="keywords" content="class">
-  <title>Exporter Class | ravving C++ API 0.7.0</title>
+  <title>Exporter Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -92,9 +92,13 @@
 <li class="fn" translate="no"><b><a href="exporter.html#busy-prop" translate="no">busy</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="exporter.html#canExportAudio-prop" translate="no">canExportAudio</a></b> : const bool</li>
 <li class="fn" translate="no"><b><a href="exporter.html#folder-prop" translate="no">folder</a></b> : const QString</li>
-<li class="fn" translate="no"><b><a href="exporter.html#formats-prop" translate="no">formats</a></b> : const QStringList</li>
-</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="exporter.html#formats-prop" translate="no">formats</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="exporter.html#importable-prop" translate="no">importable</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="exporter.html#lastFile-prop" translate="no">lastFile</a></b> : QString</li>
+</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="exporter.html#maxLoopBars-prop" translate="no">maxLoopBars</a></b> : const int</li>
+<li class="fn" translate="no"><b><a href="exporter.html#maxLoops-prop" translate="no">maxLoops</a></b> : const int</li>
+<li class="fn" translate="no"><b><a href="exporter.html#maxSongBars-prop" translate="no">maxSongBars</a></b> : const int</li>
 <li class="fn" translate="no"><b><a href="exporter.html#phase-prop" translate="no">phase</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="exporter.html#progress-prop" translate="no">progress</a></b> : qreal</li>
 <li class="fn" translate="no"><b><a href="exporter.html#suggestedBars-prop" translate="no">suggestedBars</a></b> : int</li>
@@ -112,12 +116,17 @@
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#exportAudio" translate="no">exportAudio</a></b>(const QVariant &amp;<i>metadata</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#exportProject" translate="no">exportProject</a></b>(const QVariant &amp;<i>metadata</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#exportProjectFile" translate="no">exportProjectFile</a></b>(const QString &amp;<i>projectPath</i>, const QVariant &amp;<i>metadata</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#findImportable" translate="no">findImportable</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#finishRecording" translate="no">finishRecording</a></b>(const QString &amp;<i>rawFile</i>, const QVariant &amp;<i>metadata</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#folder-prop" translate="no">folder</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#formats-prop" translate="no">formats</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="exporter.html#formats-prop" translate="no">formatRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#importProject" translate="no">importProject</a></b>(const QString &amp;<i>file</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#importable" translate="no">importable</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="exporter.html#importable-prop" translate="no">importableRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#lastFile-prop" translate="no">lastFile</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#maxLoopBars-prop" translate="no">maxLoopBars</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#maxLoops-prop" translate="no">maxLoops</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#maxSongBars-prop" translate="no">maxSongBars</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#phase-prop" translate="no">phase</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#progress-prop" translate="no">progress</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="exporter.html#setComputers" translate="no">setComputers</a></b>(Computers *<i>computers</i>)</td></tr>
@@ -184,14 +193,24 @@
 <!-- @@@folder -->
 </div>
 <div class="fnitem">
-<!-- $$$formats-prop$$$formats -->
-<h3 class="fn" translate="no" id="formats-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">formats</span> : const <span class="type">QStringList</span></h3>
-<p>This property holds the track formats (<a href="audiofile.html#exportFormats" translate="no">AudioFile::exportFormats</a>()).</p>
+<!-- $$$formats-prop$$$formatRows -->
+<h3 class="fn" translate="no" id="formats-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">formats</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the track formats (<a href="audiofile.html#exportFormats" translate="no">AudioFile::exportFormats</a>()), with the role <code translate="no">format</code>.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>formats</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>formatRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@formats -->
+</div>
+<div class="fnitem">
+<!-- $$$importable-prop$$$importableRows -->
+<h3 class="fn" translate="no" id="importable-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">importable</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the bundles IMPORT offers, as importable() found them at the last <a href="exporter.html#findImportable" translate="no">findImportable</a>(), with the roles <code translate="no">name</code>, <code translate="no">path</code>, <code translate="no">artist</code>, <code translate="no">location</code> and <code translate="no">modified</code>.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>importableRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@importable -->
 </div>
 <div class="fnitem">
 <!-- $$$lastFile-prop$$$lastFile$$$lastFileChanged -->
@@ -206,6 +225,36 @@
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>lastFileChanged</b></span>()</td></tr>
 </table></div>
 <!-- @@@lastFile -->
+</div>
+<div class="fnitem">
+<!-- $$$maxLoopBars-prop$$$maxLoopBars -->
+<h3 class="fn" translate="no" id="maxLoopBars-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">maxLoopBars</span> : const <span class="type">int</span></h3>
+<p>This property holds the most bars of a LOOP export (its BARS): 64.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>maxLoopBars</b></span>() const</td></tr>
+</table></div>
+<!-- @@@maxLoopBars -->
+</div>
+<div class="fnitem">
+<!-- $$$maxLoops-prop$$$maxLoops -->
+<h3 class="fn" translate="no" id="maxLoops-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">maxLoops</span> : const <span class="type">int</span></h3>
+<p>This property holds the most times a LOOP export plays them (its LOOPS): 16.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>maxLoops</b></span>() const</td></tr>
+</table></div>
+<!-- @@@maxLoops -->
+</div>
+<div class="fnitem">
+<!-- $$$maxSongBars-prop$$$maxSongBars -->
+<h3 class="fn" translate="no" id="maxSongBars-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">maxSongBars</span> : const <span class="type">int</span></h3>
+<p>This property holds the most bars a SONG export takes: <a href="sections.html#MaxSongBars-var" translate="no">Sections::MaxSongBars</a> (4096). A longer song (one saved with more than <a href="sections.html#MaxSongEntries-var" translate="no">Sections::MaxSongEntries</a> entries) is exported up to there.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>maxSongBars</b></span>() const</td></tr>
+</table></div>
+<!-- @@@maxSongBars -->
 </div>
 <div class="fnitem">
 <!-- $$$phase-prop$$$phase$$$phaseChanged -->
@@ -313,6 +362,13 @@
 <!-- @@@failed -->
 </div>
 <div class="fnitem">
+<!-- $$$findImportable[overload1]$$$findImportable -->
+<h3 class="fn" translate="no" id="findImportable"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> Exporter::<span class="name">findImportable</span>()</h3>
+<p>Looks for the bundles to import again (<a href="exporter.html#importable" translate="no">importable</a>()), into the importable list.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@findImportable -->
+</div>
+<div class="fnitem">
 <!-- $$$finishRecording[overload1]$$$finishRecordingconstQString&constQVariant& -->
 <h3 class="fn" translate="no" id="finishRecording"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> Exporter::<span class="name">finishRecording</span>(const <span class="type">QString</span> &amp;<i>rawFile</i>, const <span class="type">QVariant</span> &amp;<i>metadata</i>)</h3>
 <p>Finishes an existing recording, <i translate="no">rawFile</i> (a WAV), as a track export: written whole in <i translate="no">metadata</i>'s format under its name in the exports folder (the raw file is removed), tagged, with its cover and sidecar, and copied or sent as the metadata says. busy, phase and <a href="exporter.html#finished" translate="no">finished</a>() work as for <a href="exporter.html#exportAudio" translate="no">exportAudio</a>(), with kind <code translate="no">track</code>. Returns <code translate="no">false</code>, after emitting <a href="exporter.html#failed" translate="no">failed</a>(), when it cannot start.</p>
@@ -334,10 +390,9 @@
 </div>
 <div class="fnitem">
 <!-- $$$importable[overload1]$$$importable -->
-<h3 class="fn" translate="no" id="importable"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantList</span> Exporter::<span class="name">importable</span>() const</h3>
+<h3 class="fn" translate="no" id="importable"><span class="type">QVariantList</span> Exporter::<span class="name">importable</span>() const</h3>
 <p>Returns the <code translate="no">.ravv</code> bundles found in the exports folder, the library's root (where received files land) and on every mounted USB stick (its <code translate="no">ravving/projects</code> folder and its root), as maps with <code translate="no">name</code>, <code translate="no">path</code>, <code translate="no">title</code>, <code translate="no">artist</code>, <code translate="no">modified</code> and <code translate="no">location</code> (<code translate="no">device</code> or the stick's label).</p>
-<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
-</div><!-- @@@importable -->
+<!-- @@@importable -->
 </div>
 <div class="fnitem">
 <!-- $$$setComputers[overload1]$$$setComputersComputers* -->

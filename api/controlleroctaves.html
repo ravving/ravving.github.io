@@ -5,9 +5,9 @@
 <!-- controlleroctave.cpp -->
   <meta name="description" content="The controllers with an octave of their own (studio&lt;@op&gt;.&lt;/@op&gt;octaves), linked to the current machine's octave: setOctave() goes to each linked one, and their own changes come back as octaveRequested(). Each controller can be unlinked by name (setLinked(), kept in the ravving&lt;@op&gt;/&lt;/@op&gt;midi settings beside MidiInput's); unlinked, its octave buttons shift its own notes only. ControllerDrivers attaches each driver while it runs (a ControllerHub); add() links any other ControllerOctave. GUI thread only.">
   <meta name="keywords" content="class">
-  <title>ControllerOctaves Class | ravving C++ API 0.7.0</title>
+  <title>ControllerOctaves Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -90,22 +90,22 @@
 </ul>
 <h2 id="properties">Properties</h2>
 <ul>
-<li class="fn" translate="no"><b><a href="controlleroctaves.html#controllers-prop" translate="no">controllers</a></b> : QStringList</li>
+<li class="fn" translate="no"><b><a href="controlleroctaves.html#controllers-prop" translate="no">controllers</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="controlleroctaves.html#octaves-prop" translate="no">octaves</a></b> : QVariantMap</li>
-<li class="fn" translate="no"><b><a href="controlleroctaves.html#unlinked-prop" translate="no">unlinked</a></b> : QStringList</li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#ControllerOctaves" translate="no">ControllerOctaves</a></b>(ControllerSettingsStore *<i>store</i>, QObject *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#add" translate="no">add</a></b>(ControllerOctave *<i>controller</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#controllers-prop" translate="no">controllers</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#controllerRows" translate="no">controllerRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#controllers" translate="no">controllers</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#linked" translate="no">linked</a></b>(const QString &amp;<i>name</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#octaves-prop" translate="no">octaves</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#remove" translate="no">remove</a></b>(ControllerOctave *<i>controller</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#resetOctave" translate="no">resetOctave</a></b>(const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#setLinked" translate="no">setLinked</a></b>(const QString &amp;<i>name</i>, bool <i>linked</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#setOctave" translate="no">setOctave</a></b>(int <i>octave</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#unlinked-prop" translate="no">unlinked</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#unlinked" translate="no">unlinked</a></b>() const</td></tr>
 </table></div>
 <h2 id="reimplemented-public-functions">Reimplemented Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -114,7 +114,7 @@
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#controllers-prop" translate="no">controllersChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#controllersChanged" translate="no">controllersChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#octaveRequested" translate="no">octaveRequested</a></b>(int <i>octave</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controlleroctaves.html#octaves-prop" translate="no">octavesChanged</a></b>()</td></tr>
 </table></div>
@@ -126,16 +126,12 @@
 <div class="prop">
 <h2>Property Documentation</h2>
 <div class="fnitem">
-<!-- $$$controllers-prop$$$controllers$$$controllersChanged -->
-<h3 class="fn" translate="no" id="controllers-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">controllers</span> : <span class="type">QStringList</span></h3>
-<p>This property holds the names of the controllers with an octave, connected now.</p>
+<!-- $$$controllers-prop$$$controllerRows -->
+<h3 class="fn" translate="no" id="controllers-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">controllers</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the controllers with an octave, connected now, as a list model (<a href="controlleroctaves.html#controllerRows" translate="no">controllerRows</a>()): the roles <code translate="no">name</code> and <code translate="no">linked</code> (to ravving's octave: <a href="controlleroctaves.html#linked" translate="no">linked</a>()).</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>controllers</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>controllersChanged</b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="controlleroctaves.html#controllerRows" translate="no">controllerRows</a></b></span>() const</td></tr>
 </table></div>
 <!-- @@@controllers -->
 </div>
@@ -152,20 +148,6 @@
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>octavesChanged</b></span>()</td></tr>
 </table></div>
 <!-- @@@octaves -->
-</div>
-<div class="fnitem">
-<!-- $$$unlinked-prop$$$unlinked$$$controllersChanged -->
-<h3 class="fn" translate="no" id="unlinked-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">unlinked</span> : <span class="type">QStringList</span></h3>
-<p>This property holds the names among controllers whose octave is not linked to ravving's.</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>unlinked</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="controlleroctaves.html#controllers-prop" translate="no">controllersChanged</a></b></span>()</td></tr>
-</table></div>
-<!-- @@@unlinked -->
 </div>
 </div>
 <div class="func">
@@ -188,6 +170,25 @@
 <p>Reimplements: <a href="controllerhub.html#attach" translate="no">ControllerHub::attach</a>(QObject *driver).</p>
 <p>Links <i translate="no">driver</i> if it has an octave of its own (<a href="controlleroctaves.html#add" translate="no">add</a>()).</p>
 <!-- @@@attach -->
+</div>
+<div class="fnitem">
+<!-- $$$controllerRows -->
+<h3 class="fn" translate="no" id="controllerRows"><span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span> *ControllerOctaves::<span class="name">controllerRows</span>() const</h3>
+<p>Returns the controllers as a list model (controllers).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="controlleroctaves.html#controllers" translate="no">controllers</a>. </p>
+</div><!-- @@@controllerRows -->
+</div>
+<div class="fnitem">
+<!-- $$$controllers[overload1]$$$controllers -->
+<h3 class="fn" translate="no" id="controllers"><span class="type">QStringList</span> ControllerOctaves::<span class="name">controllers</span>() const</h3>
+<p>Returns the names of the controllers with an octave, connected now.</p>
+<!-- @@@controllers -->
+</div>
+<div class="fnitem">
+<!-- $$$controllersChanged[overload1]$$$controllersChanged -->
+<h3 class="fn" translate="no" id="controllersChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ControllerOctaves::<span class="name">controllersChanged</span>()</h3>
+<p>Emitted when a controller with an octave of its own came or went, or was linked or unlinked (<a href="controlleroctaves.html#controllers" translate="no">controllers</a>(), the <a href="controlleroctaves.html#controllers" translate="no">controllers</a> rows).</p>
+<!-- @@@controllersChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$detach[overload1]$$$detachQObject* -->
@@ -238,6 +239,13 @@
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@setOctave -->
 </div>
+<div class="fnitem">
+<!-- $$$unlinked[overload1]$$$unlinked -->
+<h3 class="fn" translate="no" id="unlinked"><span class="type">QStringList</span> ControllerOctaves::<span class="name">unlinked</span>() const</h3>
+<p>Returns the names among <a href="controlleroctaves.html#controllers" translate="no">controllers</a>() whose octave is not linked to ravving's.</p>
+<!-- @@@unlinked -->
+</div>
+</div>
 </article>
 </main>
 <footer class="api-footer">
@@ -247,4 +255,3 @@
 </footer>
 </body>
 </html>
-</div>

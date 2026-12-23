@@ -5,9 +5,9 @@
 <!-- hardwareinput.cpp -->
   <meta name="description" content="The Hardware attached object: the device's knobs and buttons for one item, the way Keys gives it the keyboard.">
   <meta name="keywords" content="class">
-  <title>HardwareAttached Class | ravving C++ API 0.7.0</title>
+  <title>HardwareAttached Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -88,17 +88,21 @@
 </ul>
 <h2 id="properties">Properties</h2>
 <ul>
+<li class="fn" translate="no"><b><a href="hardwareattached.html#ahead-prop" translate="no">ahead</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="hardwareattached.html#enabled-prop" translate="no">enabled</a></b> : bool</li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#HardwareAttached" translate="no">HardwareAttached</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#deliver" translate="no">deliver</a></b>(HardwareEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#ahead-prop" translate="no">isAhead</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#enabled-prop" translate="no">isEnabled</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#ahead-prop" translate="no">setAhead</a></b>(bool <i>ahead</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#enabled-prop" translate="no">setEnabled</a></b>(bool <i>enabled</i>)</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#ahead-prop" translate="no">aheadChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#backPressed" translate="no">backPressed</a></b>(HardwareEvent *<i>event</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#bigKnobDown" translate="no">bigKnobDown</a></b>(HardwareEvent *<i>event</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#bigKnobUp" translate="no">bigKnobUp</a></b>(HardwareEvent *<i>event</i>)</td></tr>
@@ -122,6 +126,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#numberPressed" translate="no">numberPressed</a></b>(HardwareEvent *<i>event</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#playPressed" translate="no">playPressed</a></b>(HardwareEvent *<i>event</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#pressed" translate="no">pressed</a></b>(HardwareEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#recordDown" translate="no">recordDown</a></b>(HardwareEvent *<i>event</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#recordPressed" translate="no">recordPressed</a></b>(HardwareEvent *<i>event</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#rightPressed" translate="no">rightPressed</a></b>(HardwareEvent *<i>event</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareattached.html#selectPressed" translate="no">selectPressed</a></b>(HardwareEvent *<i>event</i>)</td></tr>
@@ -142,12 +147,28 @@
      Hardware.onUpPressed: event =&gt; { if (atTop) event.accepted = false }  // bubble up
  }
 </code></pre>
-<p><a href="hardwareattached.html#deliver" translate="no">deliver</a>() emits the specific signal (<a href="hardwareattached.html#knob2Down" translate="no">knob2Down</a>, <a href="hardwareattached.html#leftPressed" translate="no">leftPressed</a>…) when a handler is connected to it, then the generic one (<a href="hardwareattached.html#knobTurned" translate="no">knobTurned</a> or <a href="hardwareattached.html#knobMoved" translate="no">knobMoved</a> for knobs) and finally <a href="hardwareattached.html#pressed" translate="no">pressed</a>() while the event is still not accepted. Buttons are delivered on release, except <a href="hardwareattached.html#stepDown" translate="no">stepDown</a>(). Only connected signals run, so an item handles only what it declares.</p>
-<p>Created by Hardware::qmlAttachedProperties() for each item that uses <code translate="no">Hardware</code>, and owned by that item.</p>
+<p><a href="hardwareattached.html#deliver" translate="no">deliver</a>() emits the specific signal (<a href="hardwareattached.html#knob2Down" translate="no">knob2Down</a>, <a href="hardwareattached.html#leftPressed" translate="no">leftPressed</a>…) when a handler is connected to it, then the generic one (<a href="hardwareattached.html#knobTurned" translate="no">knobTurned</a> or <a href="hardwareattached.html#knobMoved" translate="no">knobMoved</a> for knobs) and finally <a href="hardwareattached.html#pressed" translate="no">pressed</a>() while the event is still not accepted. Buttons are delivered on release, except <a href="hardwareattached.html#stepDown" translate="no">stepDown</a>() and <a href="hardwareattached.html#recordDown" translate="no">recordDown</a>(). Only connected signals run, so an item handles only what it declares.</p>
+<p>Created by <a href="hardware.html#qmlAttachedProperties" translate="no">Hardware::qmlAttachedProperties</a>() for each item that uses <code translate="no">Hardware</code>, and owned by that item.</p>
 </div>
 <!-- @@@HardwareAttached -->
 <div class="prop">
 <h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$ahead-prop$$$isAhead$$$setAheadbool$$$aheadChanged -->
+<h3 class="fn" translate="no" id="ahead-prop"><span class="name">ahead</span> : <span class="type">bool</span></h3>
+<p>This property holds whether this item's handlers see each event before the focused item's.</p>
+<p>For a layer that never takes the focus (so the page under it keeps the keys), such as the touch surface's drawer: while <code translate="no">true</code> and its item is visible, <a href="hardware.html#dispatch" translate="no">Hardware::dispatch</a>() offers it each event first, the item made ahead last first; what its handlers do not accept goes on to the focused item as usual. Bind it to the layer being up. <code translate="no">false</code> by default.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>isAhead</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setAhead</b></span>(bool <i>ahead</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>aheadChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@ahead -->
+</div>
 <div class="fnitem">
 <!-- $$$enabled-prop$$$isEnabled$$$setEnabledbool$$$enabledChanged -->
 <h3 class="fn" translate="no" id="enabled-prop"><span class="name">enabled</span> : <span class="type">bool</span></h3>
@@ -193,7 +214,7 @@
 <div class="fnitem">
 <!-- $$$deliver[overload1]$$$deliverHardwareEvent* -->
 <h3 class="fn" translate="no" id="deliver"><span class="type">bool</span> HardwareAttached::<span class="name">deliver</span>(<span class="type"><a href="hardwareevent.html" translate="no">HardwareEvent</a></span> *<i>event</i>)</h3>
-<p>Runs this item's handlers for <i translate="no">event</i> in the order the class description gives, and returns whether one of them accepted it. Returns <code translate="no">false</code> at once when the object is not enabled. Called on the GUI thread by Hardware::dispatch() and Hardware::deliverTo().</p>
+<p>Runs this item's handlers for <i translate="no">event</i> in the order the class description gives, and returns whether one of them accepted it. Returns <code translate="no">false</code> at once when the object is not enabled. Called on the GUI thread by <a href="hardware.html#dispatch" translate="no">Hardware::dispatch</a>() and <a href="hardware.html#deliverTo" translate="no">Hardware::deliverTo</a>().</p>
 <!-- @@@deliver -->
 </div>
 <div class="fnitem">
@@ -311,9 +332,15 @@
 <!-- @@@pressed -->
 </div>
 <div class="fnitem">
+<!-- $$$recordDown[overload1]$$$recordDownHardwareEvent* -->
+<h3 class="fn" translate="no" id="recordDown"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> HardwareAttached::<span class="name">recordDown</span>(<span class="type"><a href="hardwareevent.html" translate="no">HardwareEvent</a></span> *<i>event</i>)</h3>
+<p>Emitted when RECORD goes down (<code translate="no">SWITCH_RECORD_PRESSED</code>); <i translate="no">event</i> carries the CUIA command. <a href="hardwareattached.html#recordPressed" translate="no">recordPressed</a>() follows on release.</p>
+<!-- @@@recordDown -->
+</div>
+<div class="fnitem">
 <!-- $$$recordPressed[overload1]$$$recordPressedHardwareEvent* -->
 <h3 class="fn" translate="no" id="recordPressed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> HardwareAttached::<span class="name">recordPressed</span>(<span class="type"><a href="hardwareevent.html" translate="no">HardwareEvent</a></span> *<i>event</i>)</h3>
-<p>Emitted when RECORD is released; <i translate="no">event</i> carries the CUIA command.</p>
+<p>Emitted when RECORD is released; <i translate="no">event</i> carries the CUIA command and how long it was held (<a href="hardwareevent.html#heldMs-prop" translate="no">HardwareEvent::heldMs</a>).</p>
 <!-- @@@recordPressed -->
 </div>
 <div class="fnitem">

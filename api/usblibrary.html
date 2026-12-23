@@ -5,9 +5,9 @@
 <!-- usblibrary.cpp -->
   <meta name="description" content="Lists what a USB stick holds for ravving and copies it either way; published to QML as usb.">
   <meta name="keywords" content="class">
-  <title>UsbLibrary Class | ravving C++ API 0.7.0</title>
+  <title>UsbLibrary Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -71,6 +71,7 @@
 <li class="level1"><a href="#properties">Properties</a></li>
 <li class="level1"><a href="#public-functions">Public Functions</a></li>
 <li class="level1"><a href="#signals">Signals</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
 <li class="level1"><a href="#details">Detailed Description</a></li>
 </ul>
 </div>
@@ -93,12 +94,18 @@
 <li class="fn" translate="no"><b><a href="usblibrary.html#batchTotal-prop" translate="no">batchTotal</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="usblibrary.html#busy-prop" translate="no">busy</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="usblibrary.html#device-prop" translate="no">device</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="usblibrary.html#kinds-prop" translate="no">kinds</a></b> : QVariantList</li>
-</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="usblibrary.html#kinds-prop" translate="no">kinds</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="usblibrary.html#label-prop" translate="no">label</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="usblibrary.html#progress-prop" translate="no">progress</a></b> : qreal</li>
 <li class="fn" translate="no"><b><a href="usblibrary.html#scanning-prop" translate="no">scanning</a></b> : bool</li>
+</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="usblibrary.html#shown-prop" translate="no">shown</a></b> : FolderRows* const</li>
+<li class="fn" translate="no"><b><a href="usblibrary.html#soundfonts-prop" translate="no">soundfonts</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="usblibrary.html#status-prop" translate="no">status</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="usblibrary.html#stickChordSets-prop" translate="no">stickChordSets</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="usblibrary.html#stickPatterns-prop" translate="no">stickPatterns</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="usblibrary.html#stickRigs-prop" translate="no">stickRigs</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="usblibrary.html#stickTemplates-prop" translate="no">stickTemplates</a></b> : RowsModel* const</li>
 </ul>
 </td></tr>
 </table></div>
@@ -115,21 +122,40 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#deviceEntries" translate="no">deviceEntries</a></b>(const QString &amp;<i>kind</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#entries" translate="no">entries</a></b>(const QString &amp;<i>kind</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#exportEntry" translate="no">exportEntry</a></b>(const QString &amp;<i>kind</i>, const QString &amp;<i>path</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#holdsPattern" translate="no">holdsPattern</a></b>(const QString &amp;<i>machineKey</i>, const QString &amp;<i>device</i>, const QString &amp;<i>name</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#holdsTemplates" translate="no">holdsTemplates</a></b>(const QString &amp;<i>device</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#importAll" translate="no">importAll</a></b>(const QString &amp;<i>kind</i>, const QString &amp;<i>browse</i> = QString())</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#importEntry" translate="no">importEntry</a></b>(const QString &amp;<i>kind</i>, const QString &amp;<i>path</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#importTarget" translate="no">importTarget</a></b>(const QString &amp;<i>kind</i>, const QString &amp;<i>path</i>) const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#kinds-prop" translate="no">kinds</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#kindLabel" translate="no">kindLabel</a></b>(const QString &amp;<i>key</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#kinds-prop" translate="no">kindRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#kinds" translate="no">kinds</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#label-prop" translate="no">label</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#loadPattern" translate="no">loadPattern</a></b>(const QString &amp;<i>machineKey</i>, const QString &amp;<i>path</i>, bool <i>withSound</i> = false, bool <i>withMods</i> = false, bool <i>withBars</i> = true)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#patternPresets" translate="no">patternPresets</a></b>(const QString &amp;<i>machineKey</i>, const QString &amp;<i>device</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#presetFile" translate="no">presetFile</a></b>(const QString &amp;<i>type</i>, const QString &amp;<i>machineKey</i>, const QString &amp;<i>name</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#progress-prop" translate="no">progress</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#readChordSets" translate="no">readChordSets</a></b>(const QString &amp;<i>device</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#readPatterns" translate="no">readPatterns</a></b>(const QString &amp;<i>machineKey</i>, const QString &amp;<i>device</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#readRigs" translate="no">readRigs</a></b>(const QString &amp;<i>device</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#readTemplates" translate="no">readTemplates</a></b>(const QString &amp;<i>device</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#removeStickFile" translate="no">removeStickFile</a></b>(const QString &amp;<i>path</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#removeStickPreset" translate="no">removeStickPreset</a></b>(const QString &amp;<i>path</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#saveChordSet" translate="no">saveChordSet</a></b>(const QString &amp;<i>device</i>, const QVariantMap &amp;<i>set</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#savePattern" translate="no">savePattern</a></b>(const QString &amp;<i>machineKey</i>, const QString &amp;<i>device</i>, const QString &amp;<i>name</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#saveRig" translate="no">saveRig</a></b>(const QString &amp;<i>device</i>, const QVariantMap &amp;<i>rig</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#scan" translate="no">scan</a></b>(const QString &amp;<i>device</i> = QString())</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#scanning-prop" translate="no">scanning</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#setPresetExchange" translate="no">setPresetExchange</a></b>(const PresetExchange *<i>presets</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> FolderRows *</td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#shown-prop" translate="no">shown</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#soundfonts-prop" translate="no">soundfontRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#status-prop" translate="no">status</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#stickChordSet" translate="no">stickChordSet</a></b>(const QString &amp;<i>key</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#stickChordSets-prop" translate="no">stickChordSetRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#stickPatterns-prop" translate="no">stickPatternRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#stickRig" translate="no">stickRig</a></b>(const QString &amp;<i>key</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#stickRigs-prop" translate="no">stickRigRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#stickTemplates-prop" translate="no">stickTemplateRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#takeFile" translate="no">takeFile</a></b>(const QString &amp;<i>kind</i>, const QString &amp;<i>path</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#templates" translate="no">templates</a></b>(const QString &amp;<i>device</i>)</td></tr>
 </table></div>
@@ -141,6 +167,12 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#progress-prop" translate="no">progressChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#scanned" translate="no">scanned</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#scanning-prop" translate="no">scanningChanged</a></b>()</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#chordSetsIn" translate="no">chordSetsIn</a></b>(const QString &amp;<i>folder</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#rigsIn" translate="no">rigsIn</a></b>(const QString &amp;<i>folder</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="usblibrary.html#writeStickFile" translate="no">writeStickFile</a></b>(const QString &amp;<i>folder</i>, const QString &amp;<i>name</i>, const QVariantMap &amp;<i>document</i>)</td></tr>
 </table></div>
 <!-- $$$UsbLibrary-description -->
 <div class="descr">
@@ -220,16 +252,12 @@
 <!-- @@@device -->
 </div>
 <div class="fnitem">
-<!-- $$$kinds-prop$$$kinds$$$scanned -->
-<h3 class="fn" translate="no" id="kinds-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">kinds</span> : <span class="type">QVariantList</span></h3>
-<p>This property holds the kinds, in a fixed order, each with what the stick holds of it: maps with <code translate="no">key</code>, <code translate="no">label</code> and <code translate="no">count</code>.</p>
+<!-- $$$kinds-prop$$$kindRows -->
+<h3 class="fn" translate="no" id="kinds-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">kinds</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the kinds, in a fixed order, each with what the stick holds of it: the roles <code translate="no">key</code>, <code translate="no">label</code> and <code translate="no">count</code>, counted again on every <a href="usblibrary.html#scanned" translate="no">scanned</a>().</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>kinds</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="usblibrary.html#scanned" translate="no">scanned</a></b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>kindRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@kinds -->
 </div>
@@ -276,6 +304,26 @@
 <!-- @@@scanning -->
 </div>
 <div class="fnitem">
+<!-- $$$shown-prop$$$shown -->
+<h3 class="fn" translate="no" id="shown-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">shown</span> : <span class="type"><a href="folderrows.html" translate="no">FolderRows</a></span>* const</h3>
+<p>what the stick holds of the kind it is set to (<a href="folderrows.html#kind-prop" translate="no">FolderRows::kind</a>, a kinds' key; &quot;&quot; none), a folder at a time (<a href="folderrows.html#browse-prop" translate="no">FolderRows::browse</a>, an entry's <code translate="no">browse</code> path): the roles of <a href="usblibrary.html#entries" translate="no">entries</a>(); <a href="folderrows.html#newHere-prop" translate="no">FolderRows::newHere</a> counts what IMPORT ALL brings in. Read again on every <a href="usblibrary.html#scanned" translate="no">scanned</a>().</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> FolderRows *</td><td class="memItemRight bottomAlign"><span class="name"><b>shown</b></span>() const</td></tr>
+</table></div>
+<!-- @@@shown -->
+</div>
+<div class="fnitem">
+<!-- $$$soundfonts-prop$$$soundfontRows -->
+<h3 class="fn" translate="no" id="soundfonts-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">soundfonts</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the stick's soundfonts, for a sound picker's USB source: the roles <code translate="no">name</code>, <code translate="no">path</code>, <code translate="no">folder</code>, <code translate="no">onDevice</code>, <code translate="no">family</code>, <code translate="no">genre</code> and <code translate="no">maker</code> (<a href="usblibrary.html#entries" translate="no">entries</a>()). Filled the first time it is read, then on every <a href="usblibrary.html#scanned" translate="no">scanned</a>().</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>soundfontRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@soundfonts -->
+</div>
+<div class="fnitem">
 <!-- $$$status-prop$$$status$$$busyChanged -->
 <h3 class="fn" translate="no" id="status-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">status</span> : <span class="type">QString</span></h3>
 <p>This property holds a translated description of the copy, such as &quot;IMPORTING kick.wav&quot;.</p>
@@ -288,6 +336,46 @@
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="usblibrary.html#busy-prop" translate="no">busyChanged</a></b></span>()</td></tr>
 </table></div>
 <!-- @@@status -->
+</div>
+<div class="fnitem">
+<!-- $$$stickChordSets-prop$$$stickChordSetRows -->
+<h3 class="fn" translate="no" id="stickChordSets-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">stickChordSets</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the chord sets on the stick read last (<a href="usblibrary.html#readChordSets" translate="no">readChordSets</a>(); the chord sets' picker's source for a stick): the maps of <a href="usblibrary.html#chordSetsIn" translate="no">chordSetsIn</a>().</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>stickChordSetRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@stickChordSets -->
+</div>
+<div class="fnitem">
+<!-- $$$stickPatterns-prop$$$stickPatternRows -->
+<h3 class="fn" translate="no" id="stickPatterns-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">stickPatterns</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the pattern presets <a href="usblibrary.html#readPatterns" translate="no">readPatterns</a>() found on a stick: the roles <code translate="no">name</code>, <code translate="no">genre</code>, <code translate="no">path</code>, <code translate="no">sound</code>, <code translate="no">soundKit</code> and <code translate="no">soundMods</code> (<a href="usblibrary.html#patternPresets" translate="no">patternPresets</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>stickPatternRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@stickPatterns -->
+</div>
+<div class="fnitem">
+<!-- $$$stickRigs-prop$$$stickRigRows -->
+<h3 class="fn" translate="no" id="stickRigs-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">stickRigs</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the rigs on the stick read last (<a href="usblibrary.html#readRigs" translate="no">readRigs</a>(); the rigs' picker's source for a stick): the maps of <a href="usblibrary.html#rigsIn" translate="no">rigsIn</a>().</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>stickRigRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@stickRigs -->
+</div>
+<div class="fnitem">
+<!-- $$$stickTemplates-prop$$$stickTemplateRows -->
+<h3 class="fn" translate="no" id="stickTemplates-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">stickTemplates</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the project templates <a href="usblibrary.html#readTemplates" translate="no">readTemplates</a>() found on a stick: the roles <code translate="no">name</code>, <code translate="no">path</code>, <code translate="no">modified</code> and <code translate="no">template</code> (<a href="usblibrary.html#templates" translate="no">templates</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>stickTemplateRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@stickTemplates -->
 </div>
 </div>
 <div class="func">
@@ -319,18 +407,22 @@
 </div><!-- @@@cancelBatch -->
 </div>
 <div class="fnitem">
+<!-- $$$chordSetsIn[overload1]$$$chordSetsInconstQString& -->
+<h3 class="fn" translate="no" id="chordSetsIn"><code class="details extra" translate="no">[static]</code> <span class="type">QVariantList</span> UsbLibrary::<span class="name">chordSetsIn</span>(const <span class="type">QString</span> &amp;<i>folder</i>)</h3>
+<p>Returns the chord sets in the chord-set files of <i translate="no">folder</i> (a stick's <code translate="no">ravving/chord-sets</code>, by name; a file holds one set, or a pack's <code translate="no">sets</code> as the store's do: <a href="chordsetlibrary.html#setsIn" translate="no">ChordSetLibrary::setsIn</a>()): maps with <code translate="no">key</code> (<code translate="no">&lt;file&gt;#&lt;set id&gt;</code>), <code translate="no">id</code>, <code translate="no">name</code>, <code translate="no">group</code> (a pack's name; a set alone is in none), <code translate="no">about</code>, <code translate="no">path</code> (its file), <code translate="no">alone</code> (the file holds it alone: deleting the file deletes only it) and <code translate="no">set</code> (<a href="chordset.html#toMap" translate="no">ChordSet::toMap</a>()).</p>
+<!-- @@@chordSetsIn -->
+</div>
+<div class="fnitem">
 <!-- $$$deviceEntries[overload1]$$$deviceEntriesconstQString& -->
-<h3 class="fn" translate="no" id="deviceEntries"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantList</span> UsbLibrary::<span class="name">deviceEntries</span>(const <span class="type">QString</span> &amp;<i>kind</i>) const</h3>
+<h3 class="fn" translate="no" id="deviceEntries"><span class="type">QVariantList</span> UsbLibrary::<span class="name">deviceEntries</span>(const <span class="type">QString</span> &amp;<i>kind</i>) const</h3>
 <p>Returns what the device holds of <i translate="no">kind</i>, to put on the stick: maps with <code translate="no">name</code>, <code translate="no">path</code> (a preset's id), <code translate="no">folder</code>, <code translate="no">browse</code>, <code translate="no">size</code>, <code translate="no">sizeText</code>, <code translate="no">onStick</code> and <code translate="no">label</code>.</p>
-<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
-</div><!-- @@@deviceEntries -->
+<!-- @@@deviceEntries -->
 </div>
 <div class="fnitem">
 <!-- $$$entries[overload1]$$$entriesconstQString& -->
-<h3 class="fn" translate="no" id="entries"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantList</span> UsbLibrary::<span class="name">entries</span>(const <span class="type">QString</span> &amp;<i>kind</i>) const</h3>
+<h3 class="fn" translate="no" id="entries"><span class="type">QVariantList</span> UsbLibrary::<span class="name">entries</span>(const <span class="type">QString</span> &amp;<i>kind</i>) const</h3>
 <p>Returns what the stick holds of <i translate="no">kind</i>: maps with <code translate="no">name</code>, <code translate="no">path</code>, <code translate="no">folder</code> (relative to the stick), <code translate="no">browse</code> (the folder to show it in; the kind's own stick folder is the top), <code translate="no">size</code>, <code translate="no">sizeText</code>, <code translate="no">onDevice</code> (the library has it) and, for a preset, <code translate="no">label</code> (such as &quot;BASS · PATTERN&quot;).</p>
-<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
-</div><!-- @@@entries -->
+<!-- @@@entries -->
 </div>
 <div class="fnitem">
 <!-- $$$exportEntry[overload1]$$$exportEntryconstQString&constQString& -->
@@ -344,6 +436,20 @@
 <h3 class="fn" translate="no" id="finished"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> UsbLibrary::<span class="name">finished</span>(const <span class="type">QString</span> &amp;<i>kind</i>, const <span class="type">QString</span> &amp;<i>name</i>, <span class="type">bool</span> <i>ok</i>, const <span class="type">QString</span> &amp;<i>message</i>)</h3>
 <p>Emitted when a copy of <i translate="no">kind</i> ended: the file <i translate="no">name</i>, whether it worked (<i translate="no">ok</i>), and a translated <i translate="no">message</i>. An <a href="usblibrary.html#importAll" translate="no">importAll</a>() emits it once for the whole batch.</p>
 <!-- @@@finished -->
+</div>
+<div class="fnitem">
+<!-- $$$holdsPattern[overload1]$$$holdsPatternconstQString&constQString&constQString& -->
+<h3 class="fn" translate="no" id="holdsPattern"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> UsbLibrary::<span class="name">holdsPattern</span>(const <span class="type">QString</span> &amp;<i>machineKey</i>, const <span class="type">QString</span> &amp;<i>device</i>, const <span class="type">QString</span> &amp;<i>name</i>)</h3>
+<p>Returns whether the stick of the partition <i translate="no">device</i> holds a pattern preset called <i translate="no">name</i> of the machine <i translate="no">machineKey</i> (<a href="usblibrary.html#patternPresets" translate="no">patternPresets</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@holdsPattern -->
+</div>
+<div class="fnitem">
+<!-- $$$holdsTemplates[overload1]$$$holdsTemplatesconstQString& -->
+<h3 class="fn" translate="no" id="holdsTemplates"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> UsbLibrary::<span class="name">holdsTemplates</span>(const <span class="type">QString</span> &amp;<i>device</i>)</h3>
+<p>Returns whether the stick of the partition <i translate="no">device</i> holds a project template (<a href="usblibrary.html#templates" translate="no">templates</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@holdsTemplates -->
 </div>
 <div class="fnitem">
 <!-- $$$importAll[overload1]$$$importAllconstQString&constQString& -->
@@ -366,6 +472,19 @@
 <!-- @@@importTarget -->
 </div>
 <div class="fnitem">
+<!-- $$$kindLabel[overload1]$$$kindLabelconstQString& -->
+<h3 class="fn" translate="no" id="kindLabel"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> UsbLibrary::<span class="name">kindLabel</span>(const <span class="type">QString</span> &amp;<i>key</i>) const</h3>
+<p>Returns the kind <i translate="no">key</i>'s name, translated; empty for an unknown key.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@kindLabel -->
+</div>
+<div class="fnitem">
+<!-- $$$kinds[overload1]$$$kinds -->
+<h3 class="fn" translate="no" id="kinds"><span class="type">QVariantList</span> UsbLibrary::<span class="name">kinds</span>() const</h3>
+<p>Returns the kinds as maps with the roles of the kinds property, counted now.</p>
+<!-- @@@kinds -->
+</div>
+<div class="fnitem">
 <!-- $$$loadPattern[overload1]$$$loadPatternconstQString&constQString&boolboolbool -->
 <h3 class="fn" translate="no" id="loadPattern"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> UsbLibrary::<span class="name">loadPattern</span>(const <span class="type">QString</span> &amp;<i>machineKey</i>, const <span class="type">QString</span> &amp;<i>path</i>, <span class="type">bool</span> <i>withSound</i> = false, <span class="type">bool</span> <i>withMods</i> = false, <span class="type">bool</span> <i>withBars</i> = true)</h3>
 <p>Loads the stick's pattern preset at <i translate="no">path</i> into the machine <i translate="no">machineKey</i> without importing it, with the source or kit it keeps when <i translate="no">withSound</i> is true, its sound-control values when <i translate="no">withMods</i> is true and its length when <i translate="no">withBars</i> is true (<a href="machine.html#loadPreset" translate="no">Machine::loadPreset</a>()). Returns <code translate="no">false</code> when it is not one of that machine's presets.</p>
@@ -374,10 +493,9 @@
 </div>
 <div class="fnitem">
 <!-- $$$patternPresets[overload1]$$$patternPresetsconstQString&constQString& -->
-<h3 class="fn" translate="no" id="patternPresets"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantList</span> UsbLibrary::<span class="name">patternPresets</span>(const <span class="type">QString</span> &amp;<i>machineKey</i>, const <span class="type">QString</span> &amp;<i>device</i>)</h3>
+<h3 class="fn" translate="no" id="patternPresets"><span class="type">QVariantList</span> UsbLibrary::<span class="name">patternPresets</span>(const <span class="type">QString</span> &amp;<i>machineKey</i>, const <span class="type">QString</span> &amp;<i>device</i>)</h3>
 <p>Returns the pattern presets of the machine <i translate="no">machineKey</i> on the stick of the partition <i translate="no">device</i> (mounted first; its <code translate="no">ravving/presets/&lt;group&gt;/patterns</code>): maps with <code translate="no">name</code>, <code translate="no">genre</code>, <code translate="no">sound</code>, <code translate="no">soundKit</code> and <code translate="no">path</code>.</p>
-<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
-</div><!-- @@@patternPresets -->
+<!-- @@@patternPresets -->
 </div>
 <div class="fnitem">
 <!-- $$$presetFile[overload1]$$$presetFileconstQString&constQString&constQString& -->
@@ -387,6 +505,41 @@
 </div><!-- @@@presetFile -->
 </div>
 <div class="fnitem">
+<!-- $$$readChordSets[overload1]$$$readChordSetsconstQString& -->
+<h3 class="fn" translate="no" id="readChordSets"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> UsbLibrary::<span class="name">readChordSets</span>(const <span class="type">QString</span> &amp;<i>device</i>)</h3>
+<p>Reads the chord sets on the stick of the partition <i translate="no">device</i> (its <code translate="no">ravving/chord-sets</code>) into <a href="usblibrary.html#stickChordSets-prop" translate="no">stickChordSets</a>.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@readChordSets -->
+</div>
+<div class="fnitem">
+<!-- $$$readPatterns[overload1]$$$readPatternsconstQString&constQString& -->
+<h3 class="fn" translate="no" id="readPatterns"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> UsbLibrary::<span class="name">readPatterns</span>(const <span class="type">QString</span> &amp;<i>machineKey</i>, const <span class="type">QString</span> &amp;<i>device</i>)</h3>
+<p>Reads the pattern presets of the machine <i translate="no">machineKey</i> on the stick of the partition <i translate="no">device</i> into <a href="usblibrary.html#stickPatterns-prop" translate="no">stickPatterns</a> (<a href="usblibrary.html#patternPresets" translate="no">patternPresets</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@readPatterns -->
+</div>
+<div class="fnitem">
+<!-- $$$readRigs[overload1]$$$readRigsconstQString& -->
+<h3 class="fn" translate="no" id="readRigs"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> UsbLibrary::<span class="name">readRigs</span>(const <span class="type">QString</span> &amp;<i>device</i>)</h3>
+<p>Reads the rigs on the stick of the partition <i translate="no">device</i> (its <code translate="no">ravving/rigs</code>) into <a href="usblibrary.html#stickRigs-prop" translate="no">stickRigs</a>.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@readRigs -->
+</div>
+<div class="fnitem">
+<!-- $$$readTemplates[overload1]$$$readTemplatesconstQString& -->
+<h3 class="fn" translate="no" id="readTemplates"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> UsbLibrary::<span class="name">readTemplates</span>(const <span class="type">QString</span> &amp;<i>device</i>)</h3>
+<p>Reads the project templates on the stick of the partition <i translate="no">device</i> into <a href="usblibrary.html#stickTemplates-prop" translate="no">stickTemplates</a> (<a href="usblibrary.html#templates" translate="no">templates</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@readTemplates -->
+</div>
+<div class="fnitem">
+<!-- $$$removeStickFile[overload1]$$$removeStickFileconstQString& -->
+<h3 class="fn" translate="no" id="removeStickFile"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> UsbLibrary::<span class="name">removeStickFile</span>(const <span class="type">QString</span> &amp;<i>path</i>)</h3>
+<p>Deletes the chord-set or rig file <i translate="no">path</i> from a stick: only a <code translate="no">.json</code> file in the <code translate="no">ravving/chord-sets</code> or <code translate="no">ravving/rigs</code> of a mounted stick is deleted; returns whether it was.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@removeStickFile -->
+</div>
+<div class="fnitem">
 <!-- $$$removeStickPreset[overload1]$$$removeStickPresetconstQString& -->
 <h3 class="fn" translate="no" id="removeStickPreset"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> UsbLibrary::<span class="name">removeStickPreset</span>(const <span class="type">QString</span> &amp;<i>path</i>)</h3>
 <p>Deletes the preset file <i translate="no">path</i> from a stick. Only a file in the <code translate="no">ravving/presets</code> of a mounted stick is deleted; returns whether it was.</p>
@@ -394,11 +547,31 @@
 </div><!-- @@@removeStickPreset -->
 </div>
 <div class="fnitem">
+<!-- $$$rigsIn[overload1]$$$rigsInconstQString& -->
+<h3 class="fn" translate="no" id="rigsIn"><code class="details extra" translate="no">[static]</code> <span class="type">QVariantList</span> UsbLibrary::<span class="name">rigsIn</span>(const <span class="type">QString</span> &amp;<i>folder</i>)</h3>
+<p>Returns the rigs in the rig files of <i translate="no">folder</i> (a stick's <code translate="no">ravving/rigs</code>, by name; each a user rig file, as <a href="pedallibrary.html#saveRig" translate="no">PedalLibrary::saveRig</a>() writes one): maps with <code translate="no">key</code> (the file), <code translate="no">id</code>, <code translate="no">name</code> (the file's name when the rig has none), <code translate="no">group</code>, <code translate="no">about</code>, <code translate="no">path</code>, <code translate="no">modes</code> and <code translate="no">rig</code> (the file). A file with no pedals list is left out.</p>
+<!-- @@@rigsIn -->
+</div>
+<div class="fnitem">
+<!-- $$$saveChordSet[overload1]$$$saveChordSetconstQString&constQVariantMap& -->
+<h3 class="fn" translate="no" id="saveChordSet"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> UsbLibrary::<span class="name">saveChordSet</span>(const <span class="type">QString</span> &amp;<i>device</i>, const <span class="type">QVariantMap</span> &amp;<i>set</i>)</h3>
+<p>Writes the chord set <i translate="no">set</i> (<a href="chordset.html#toMap" translate="no">ChordSet::toMap</a>(), as <a href="chordmachine.html#chordSetFile" translate="no">ChordMachine::chordSetFile</a>() gives the one in use) on the stick of the partition <i translate="no">device</i>, a file of its own in its <code translate="no">ravving/chord-sets</code> named after it, and reads the stick's sets again. Returns the path written, or an empty string on failure.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@saveChordSet -->
+</div>
+<div class="fnitem">
 <!-- $$$savePattern[overload1]$$$savePatternconstQString&constQString&constQString& -->
 <h3 class="fn" translate="no" id="savePattern"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> UsbLibrary::<span class="name">savePattern</span>(const <span class="type">QString</span> &amp;<i>machineKey</i>, const <span class="type">QString</span> &amp;<i>device</i>, const <span class="type">QString</span> &amp;<i>name</i>)</h3>
 <p>Saves the pattern on screen of the machine <i translate="no">machineKey</i> as a preset called <i translate="no">name</i> on the stick of the partition <i translate="no">device</i> (mounted first), in its <code translate="no">ravving/presets</code>, with the sound heard and its MODS (<a href="presetexchange.html#writeStickPattern" translate="no">PresetExchange::writeStickPattern</a>()). Returns the path written, or an empty string on failure.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@savePattern -->
+</div>
+<div class="fnitem">
+<!-- $$$saveRig[overload1]$$$saveRigconstQString&constQVariantMap& -->
+<h3 class="fn" translate="no" id="saveRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> UsbLibrary::<span class="name">saveRig</span>(const <span class="type">QString</span> &amp;<i>device</i>, const <span class="type">QVariantMap</span> &amp;<i>rig</i>)</h3>
+<p>Writes the rig file <i translate="no">rig</i> (<a href="pedallibrary.html#rigFile" translate="no">PedalLibrary::rigFile</a>()) on the stick of the partition <i translate="no">device</i>, a file of its own in its <code translate="no">ravving/rigs</code> named after it, and reads the stick's rigs again. Returns the path written, or an empty string on failure.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@saveRig -->
 </div>
 <div class="fnitem">
 <!-- $$$scan[overload1]$$$scanconstQString& -->
@@ -411,7 +584,7 @@
 <!-- $$$scanned -->
 <h3 class="fn" translate="no" id="scanned"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> UsbLibrary::<span class="name">scanned</span>()</h3>
 <p>Emitted when a scan ended: device, label and kinds changed.</p>
-<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="usblibrary.html#device-prop" translate="no">device</a>, <a href="usblibrary.html#kinds-prop" translate="no">kinds</a>, and <a href="usblibrary.html#label-prop" translate="no">label</a>. </p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="usblibrary.html#device-prop" translate="no">device</a> and <a href="usblibrary.html#label-prop" translate="no">label</a>. </p>
 </div><!-- @@@scanned -->
 </div>
 <div class="fnitem">
@@ -419,6 +592,20 @@
 <h3 class="fn" translate="no" id="setPresetExchange"><span class="type">void</span> UsbLibrary::<span class="name">setPresetExchange</span>(const <span class="type"><a href="presetexchange.html" translate="no">PresetExchange</a></span> *<i>presets</i>)</h3>
 <p>Sets where presets come from and go to, <i translate="no">presets</i>; without one the presets kind lists nothing.</p>
 <!-- @@@setPresetExchange -->
+</div>
+<div class="fnitem">
+<!-- $$$stickChordSet[overload1]$$$stickChordSetconstQString& -->
+<h3 class="fn" translate="no" id="stickChordSet"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> UsbLibrary::<span class="name">stickChordSet</span>(const <span class="type">QString</span> &amp;<i>key</i>) const</h3>
+<p>Returns the stick's chord set <i translate="no">key</i> (<a href="usblibrary.html#stickChordSets-prop" translate="no">stickChordSets</a>, read last) as <a href="chordset.html#fromMap" translate="no">ChordSet::fromMap</a>() reads it; an empty map for none.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@stickChordSet -->
+</div>
+<div class="fnitem">
+<!-- $$$stickRig[overload1]$$$stickRigconstQString& -->
+<h3 class="fn" translate="no" id="stickRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> UsbLibrary::<span class="name">stickRig</span>(const <span class="type">QString</span> &amp;<i>key</i>) const</h3>
+<p>Returns the stick's rig <i translate="no">key</i> (<a href="usblibrary.html#stickRigs-prop" translate="no">stickRigs</a>, read last) as its file has it; an empty map for none.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@stickRig -->
 </div>
 <div class="fnitem">
 <!-- $$$takeFile[overload1]$$$takeFileconstQString&constQString& -->
@@ -429,10 +616,16 @@
 </div>
 <div class="fnitem">
 <!-- $$$templates[overload1]$$$templatesconstQString& -->
-<h3 class="fn" translate="no" id="templates"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantList</span> UsbLibrary::<span class="name">templates</span>(const <span class="type">QString</span> &amp;<i>device</i>)</h3>
+<h3 class="fn" translate="no" id="templates"><span class="type">QVariantList</span> UsbLibrary::<span class="name">templates</span>(const <span class="type">QString</span> &amp;<i>device</i>)</h3>
 <p>Returns the project templates on the stick of the partition <i translate="no">device</i> (mounted first; its <code translate="no">ravving/presets/templates</code>), as <a href="presetexchange.html#stickTemplates" translate="no">PresetExchange::stickTemplates</a>() lists them.</p>
-<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
-</div><!-- @@@templates -->
+<!-- @@@templates -->
+</div>
+<div class="fnitem">
+<!-- $$$writeStickFile[overload1]$$$writeStickFileconstQString&constQString&constQVariantMap& -->
+<h3 class="fn" translate="no" id="writeStickFile"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> UsbLibrary::<span class="name">writeStickFile</span>(const <span class="type">QString</span> &amp;<i>folder</i>, const <span class="type">QString</span> &amp;<i>name</i>, const <span class="type">QVariantMap</span> &amp;<i>document</i>)</h3>
+<p>Writes <i translate="no">document</i> as a file named after <i translate="no">name</i> in <i translate="no">folder</i> (made when missing): the name's letters, digits, spaces, dots, dashes and underscores, the next free number after it when a file of that name is there (&quot;Noir 2.json&quot;). Nothing is written over. Returns the path written, or an empty string on failure.</p>
+<!-- @@@writeStickFile -->
+</div>
 </div>
 </article>
 </main>
@@ -443,4 +636,3 @@
 </footer>
 </body>
 </html>
-</div>

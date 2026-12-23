@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
 <!-- connectionregistry.cpp -->
-  <meta name="description" content="The controllers plugged in (studio&lt;@op&gt;.&lt;/@op&gt;controllers), each one Controller however many connections it has, read from the router's list of ports: the one reader of what the router says about controllers coming and going, and the one place a port's name is understood.">
+  <meta name="description" content="The MIDI devices plugged in (studio&lt;@op&gt;.&lt;/@op&gt;controllers), controllers and sound modules, each one Controller however many connections it has, read from the router's list of ports: the one reader of what the router says about devices coming and going, and the one place a port's name is understood.">
   <meta name="keywords" content="class">
-  <title>ConnectionRegistry Class | ravving C++ API 0.7.0</title>
+  <title>ConnectionRegistry Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -79,7 +79,7 @@
 <div class="sidebar-content" id="sidebar-content"></div></div>
 <h1 class="title" translate="no">ConnectionRegistry Class</h1>
 <!-- $$$ConnectionRegistry-brief -->
-<p>The controllers plugged in (<code translate="no">studio.controllers</code>), each one Controller however many connections it has, read from the router's list of ports: the one reader of what the router says about controllers coming and going, and the one place a port's name is understood. <a href="#details">More...</a></p>
+<p>The MIDI devices plugged in (<code translate="no">studio.controllers</code>), controllers and sound modules, each one Controller however many connections it has, read from the router's list of ports: the one reader of what the router says about devices coming and going, and the one place a port's name is understood. <a href="#details">More...</a></p>
 <!-- @@@ConnectionRegistry -->
 <div class="table"><table class="alignedsummary requisites" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;connectionregistry.h&gt;</code></td></tr>
@@ -90,21 +90,33 @@
 </ul>
 <h2 id="properties">Properties</h2>
 <ul>
-<li class="fn" translate="no"><b><a href="connectionregistry.html#ids-prop" translate="no">ids</a></b> : QStringList</li>
+<li class="fn" translate="no"><b><a href="connectionregistry.html#devices-prop" translate="no">devices</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="connectionregistry.html#ids-prop" translate="no">ids</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="connectionregistry.html#titles-prop" translate="no">titles</a></b> : QString</li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#ConnectionRegistry" translate="no">ConnectionRegistry</a></b>(const QString &amp;<i>profilesFile</i> = QString(), int *<i>router</i> = nullptr, QObject *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#add" translate="no">add</a></b>(const QString &amp;<i>name</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#askKind" translate="no">askKind</a></b>(const ControllerId &amp;<i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> Controller </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#controller" translate="no">controller</a></b>(const ControllerId &amp;<i>id</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QList&lt;ControllerId&gt; </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#controllers" translate="no">controllers</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#describe" translate="no">describe</a></b>(const QString &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#devices-prop" translate="no">deviceRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const Controller *</td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#find" translate="no">find</a></b>(const ControllerId &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#hasSerialOut" translate="no">hasSerialOut</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> ControllerId </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#idOf" translate="no">idOf</a></b>(const QString &amp;<i>name</i>) const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#ids-prop" translate="no">ids</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#ids-prop" translate="no">idRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#ids" translate="no">ids</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#outputRows" translate="no">outputRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const ControllerProfiles &amp;</td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#profiles" translate="no">profiles</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#reaches" translate="no">reaches</a></b>(const ControllerId &amp;<i>id</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#remove" translate="no">remove</a></b>(const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#sendTarget" translate="no">sendTarget</a></b>(const ControllerId &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#sendTargets" translate="no">sendTargets</a></b>(const ControllerId &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#setKinds" translate="no">setKinds</a></b>(const std::function&lt;bool (const ControllerId &amp;)&gt; &amp;<i>plays</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#titleOf" translate="no">titleOf</a></b>(const ControllerId &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#titles-prop" translate="no">titles</a></b>() const</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -112,15 +124,21 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#controllerAdded" translate="no">controllerAdded</a></b>(const ControllerId &amp;<i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#controllerRemoved" translate="no">controllerRemoved</a></b>(const ControllerId &amp;<i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#controllersChanged" translate="no">controllersChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#deviceAdded" translate="no">deviceAdded</a></b>(const ControllerId &amp;<i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#deviceRemoved" translate="no">deviceRemoved</a></b>(const ControllerId &amp;<i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#devicesChanged" translate="no">devicesChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#plugged" translate="no">plugged</a></b>(const QString &amp;<i>title</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#serialOutChanged" translate="no">serialOutChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#unplugged" translate="no">unplugged</a></b>(const QString &amp;<i>title</i>)</td></tr>
 </table></div>
 <h2 id="static-public-members">Static Public Members</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#isController" translate="no">isController</a></b>(const QString &amp;<i>name</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#isDevice" translate="no">isDevice</a></b>(const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#isSendSide" translate="no">isSendSide</a></b>(const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#keyOf" translate="no">keyOf</a></b>(const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#sendSideOf" translate="no">sendSideOf</a></b>(const QString &amp;<i>name</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> ControllerId </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#serialOut" translate="no">serialOut</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#serialOutTitle" translate="no">serialOutTitle</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> Transport </td><td class="memItemRight bottomAlign"><b><a href="connectionregistry.html#transportOf" translate="no">transportOf</a></b>(const QString &amp;<i>name</i>)</td></tr>
 </table></div>
 <h2 id="related-non-members">Related Non-Members</h2>
@@ -130,26 +148,48 @@
 <!-- $$$ConnectionRegistry-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
-<p>A port's name says what it is (<a href="connectionregistry.html#keyOf" translate="no">keyOf</a>(), <a href="connectionregistry.html#transportOf" translate="no">transportOf</a>(), <a href="connectionregistry.html#isSendSide" translate="no">isSendSide</a>()): PipeWire's bridge prefix and underscores go, so a message's name and the list's name are one key; a Bluetooth MIDI device is two ports, &quot;&lt;device&gt;:out&quot; (what it plays: the connection) and &quot;&lt;device&gt;:in&quot; (what is sent to it: the connection's send target); ALSA's loopback, the device's own serial MIDI and PipeWire's empty Bluetooth node are no controllers (<a href="connectionregistry.html#isController" translate="no">isController</a>()).</p>
-<p>The connections of a known controller (<a href="controllerprofiles.html" translate="no">ControllerProfiles</a>: a label) are one Controller whichever way they come (a cable's several ports, its radio beside its cable); any other connection is a controller of its own, named by its key. Each controller has a primary connection, the one what is sent to it goes through (<a href="connectionregistry.html#sendTarget" translate="no">sendTarget</a>()): a cable before Bluetooth, the first plugged in among equals; it moves when that one goes or a better one comes (<a href="connectionregistry.html#connectionsChanged" translate="no">connectionsChanged</a>()). A controller is added with its first connection (<a href="connectionregistry.html#controllerAdded" translate="no">controllerAdded</a>()) and removed with its last (<a href="connectionregistry.html#controllerRemoved" translate="no">controllerRemoved</a>()).</p>
-<p>With a router, every controller's channels are kept parked on ParkedTrack as it comes, so its raw notes reach <a href="midiinput.html" translate="no">MidiInput</a> only. GUI thread only.</p>
+<p>A port's name says what it is (<a href="connectionregistry.html#keyOf" translate="no">keyOf</a>(), <a href="connectionregistry.html#transportOf" translate="no">transportOf</a>(), <a href="connectionregistry.html#isSendSide" translate="no">isSendSide</a>()): PipeWire's bridge prefix and underscores go, so a message's name and the list's name are one key; a Bluetooth MIDI device is two ports, &quot;&lt;device&gt;:out&quot; (what it plays: the connection) and &quot;&lt;device&gt;:in&quot; (what is sent to it: the connection's send target); ALSA's loopback, the device's own serial MIDI and PipeWire's empty Bluetooth node are no devices (<a href="connectionregistry.html#isDevice" translate="no">isDevice</a>()).</p>
+<p>The connections of a known device (<a href="controllerprofiles.html" translate="no">ControllerProfiles</a>: a label) are one Controller whichever way they come (a cable's several ports, its radio beside its cable); any other connection is a device of its own, named by its key. Each device has a primary connection, the one what is sent to it goes through (<a href="connectionregistry.html#sendTarget" translate="no">sendTarget</a>()): a cable before Bluetooth, the first plugged in among equals; it moves when that one goes or a better one comes (<a href="connectionregistry.html#connectionsChanged" translate="no">connectionsChanged</a>()). A device is added with its first connection (<a href="connectionregistry.html#deviceAdded" translate="no">deviceAdded</a>()) and removed with its last (<a href="connectionregistry.html#deviceRemoved" translate="no">deviceRemoved</a>()).</p>
+<p>A device is a controller (it plays ravving) or a sound module (a synth ravving only sends to), as its settings say (ControllerSettings::plays: its profile's, else a controller, until the user picks; <a href="connectionregistry.html#setKinds" translate="no">setKinds</a>()). <a href="connectionregistry.html#devices-prop" translate="no">devices</a> lists them all, and so do <a href="connectionregistry.html#outputRows" translate="no">outputRows</a>(), <a href="connectionregistry.html#reaches" translate="no">reaches</a>() and <a href="connectionregistry.html#sendTargets" translate="no">sendTargets</a>(); <a href="connectionregistry.html#ids" translate="no">ids</a>, <a href="connectionregistry.html#titles-prop" translate="no">titles</a>, <a href="connectionregistry.html#controllers" translate="no">controllers</a>() and <a href="connectionregistry.html#controllerAdded" translate="no">controllerAdded</a>() / <a href="connectionregistry.html#controllerRemoved" translate="no">controllerRemoved</a>() cover the controllers only, so nothing that follows controllers (the drivers, the learned mixers, <a href="midiinput.html" translate="no">MidiInput</a>'s notes) knows a sound module. A device turned from one kind to the other while plugged in comes or goes as a controller. What a sound module sends is dropped by the <a href="connectionmultiplexer.html" translate="no">ConnectionMultiplexer</a>.</p>
+<p>The device's own serial MIDI (its 5-pin sockets, behind ttymidi) is no controller: nothing it receives plays ravving. Its out is somewhere to send to all the same (<a href="connectionregistry.html#serialOut" translate="no">serialOut</a>(), while <a href="connectionregistry.html#hasSerialOut" translate="no">hasSerialOut</a>()): <a href="connectionregistry.html#outputRows" translate="no">outputRows</a>() lists it before the devices, <a href="connectionregistry.html#reaches" translate="no">reaches</a>() and <a href="connectionregistry.html#sendTargets" translate="no">sendTargets</a>() answer for it as for a device, and <a href="connectionregistry.html#serialOutChanged" translate="no">serialOutChanged</a>() says when it comes or goes.</p>
+<p>With a router, every device's channels are kept parked on ParkedTrack as it comes, a sound module's too, so their raw notes reach no engine. GUI thread only.</p>
 </div>
 <!-- @@@ConnectionRegistry -->
 <div class="prop">
 <h2>Property Documentation</h2>
 <div class="fnitem">
-<!-- $$$ids-prop$$$ids$$$controllersChanged -->
-<h3 class="fn" translate="no" id="ids-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">ids</span> : <span class="type">QStringList</span></h3>
-<p>This property holds the controllers plugged in, by their ids, in the order they came.</p>
+<!-- $$$devices-prop$$$deviceRows -->
+<h3 class="fn" translate="no" id="devices-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">devices</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>every MIDI device plugged in, controllers and sound modules, in the order they came, with the roles <code translate="no">controller</code> (its id) and <code translate="no">title</code> (the name it is shown by).</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>ids</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>deviceRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@devices -->
+</div>
+<div class="fnitem">
+<!-- $$$ids-prop$$$idRows -->
+<h3 class="fn" translate="no" id="ids-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">ids</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the controllers plugged in (no sound module), in the order they came, with the roles <code translate="no">controller</code> (its id) and <code translate="no">title</code> (the name it is shown by).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>idRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@ids -->
+</div>
+<div class="fnitem">
+<!-- $$$titles-prop$$$titles$$$controllersChanged -->
+<h3 class="fn" translate="no" id="titles-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">titles</span> : <span class="type">QString</span></h3>
+<p>This property holds the controllers plugged in (no sound module), by the names they are shown by, joined with commas.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>titles</b></span>() const</td></tr>
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="connectionregistry.html#controllersChanged" translate="no">controllersChanged</a></b></span>()</td></tr>
 </table></div>
-<!-- @@@ids -->
+<!-- @@@titles -->
 </div>
 </div>
 <div class="func">
@@ -163,70 +203,106 @@
 <div class="fnitem">
 <!-- $$$add[overload1]$$$addconstQString& -->
 <h3 class="fn" translate="no" id="add"><span class="type">void</span> ConnectionRegistry::<span class="name">add</span>(const <span class="type">QString</span> &amp;<i>name</i>)</h3>
-<p>The port <i translate="no">name</i> is plugged in: a connection of its controller, the controller itself when it is its first. A port that is no controller (<a href="connectionregistry.html#isController" translate="no">isController</a>()) is nothing.</p>
+<p>The port <i translate="no">name</i> is plugged in: a connection of its device, the device itself when it is its first, a controller or a sound module as its settings say (<a href="connectionregistry.html#setKinds" translate="no">setKinds</a>()). A port of the device's own serial MIDI is kept as its out (<a href="connectionregistry.html#hasSerialOut" translate="no">hasSerialOut</a>()); any other port that is no device (<a href="connectionregistry.html#isDevice" translate="no">isDevice</a>()) is nothing.</p>
 <!-- @@@add -->
+</div>
+<div class="fnitem">
+<!-- $$$askKind[overload1]$$$askKindconstControllerId& -->
+<h3 class="fn" translate="no" id="askKind"><span class="type">void</span> ConnectionRegistry::<span class="name">askKind</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>)</h3>
+<p>The device <i translate="no">id</i>'s kind may have changed: asked again (<a href="connectionregistry.html#setKinds" translate="no">setKinds</a>()). Plugged in and changed, it comes or goes as a controller (<a href="connectionregistry.html#controllerAdded" translate="no">controllerAdded</a>(), <a href="connectionregistry.html#controllerRemoved" translate="no">controllerRemoved</a>()), and the lists follow.</p>
+<!-- @@@askKind -->
 </div>
 <div class="fnitem">
 <!-- $$$connectionsChanged[overload1]$$$connectionsChangedconstControllerId& -->
 <h3 class="fn" translate="no" id="connectionsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">connectionsChanged</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>)</h3>
-<p>The controller <i translate="no">id</i> gained or lost a connection, and stays plugged in; its primary connection may have moved (<a href="connectionregistry.html#sendTarget" translate="no">sendTarget</a>()).</p>
+<p>The device <i translate="no">id</i> gained or lost a connection, and stays plugged in; its primary connection may have moved (<a href="connectionregistry.html#sendTarget" translate="no">sendTarget</a>()).</p>
 <!-- @@@connectionsChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$controller[overload1]$$$controllerconstControllerId& -->
 <h3 class="fn" translate="no" id="controller"><span class="type"><a href="controller.html" translate="no">Controller</a></span> ConnectionRegistry::<span class="name">controller</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>) const</h3>
-<p>Returns a copy of the controller <i translate="no">id</i>: one with no connections when it is not plugged in.</p>
+<p>Returns a copy of the MIDI device <i translate="no">id</i>: one with no connections when it is not plugged in.</p>
 <!-- @@@controller -->
 </div>
 <div class="fnitem">
 <!-- $$$controllerAdded[overload1]$$$controllerAddedconstControllerId& -->
 <h3 class="fn" translate="no" id="controllerAdded"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">controllerAdded</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>)</h3>
-<p>The controller <i translate="no">id</i> is plugged in: its first connection came.</p>
+<p>The controller <i translate="no">id</i> is there: plugged in, or a sound module turned into a controller.</p>
 <!-- @@@controllerAdded -->
 </div>
 <div class="fnitem">
 <!-- $$$controllerRemoved[overload1]$$$controllerRemovedconstControllerId& -->
 <h3 class="fn" translate="no" id="controllerRemoved"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">controllerRemoved</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>)</h3>
-<p>The controller <i translate="no">id</i> is gone: its last connection went.</p>
+<p>The controller <i translate="no">id</i> is gone: unplugged, or turned into a sound module.</p>
 <!-- @@@controllerRemoved -->
 </div>
 <div class="fnitem">
 <!-- $$$controllers[overload1]$$$controllers -->
 <h3 class="fn" translate="no" id="controllers"><span class="type">QList</span>&lt;<span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span>&gt; ConnectionRegistry::<span class="name">controllers</span>() const</h3>
-<p>Returns the controllers plugged in, in the order they came.</p>
+<p>Returns the controllers plugged in (no sound module), in the order they came.</p>
 <!-- @@@controllers -->
 </div>
 <div class="fnitem">
 <!-- $$$controllersChanged -->
 <h3 class="fn" translate="no" id="controllersChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">controllersChanged</span>()</h3>
-<p>The list of controllers (ids) changed.</p>
-<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="connectionregistry.html#ids-prop" translate="no">ids</a>. </p>
+<p>The list of controllers (<a href="connectionregistry.html#ids" translate="no">ids</a>, <a href="connectionregistry.html#titles-prop" translate="no">titles</a>) changed.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="connectionregistry.html#titles-prop" translate="no">titles</a>. </p>
 </div><!-- @@@controllersChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$describe[overload1]$$$describeconstQString& -->
 <h3 class="fn" translate="no" id="describe"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> ConnectionRegistry::<span class="name">describe</span>(const <span class="type">QString</span> &amp;<i>id</i>) const</h3>
-<p>Returns the controller <i translate="no">id</i> for QML: <code translate="no">id</code>, <code translate="no">title</code> (<a href="controller.html#title" translate="no">Controller::title</a>()), <code translate="no">label</code>, <code translate="no">bluetooth</code> (reached over Bluetooth only) and <code translate="no">connections</code>, a list of maps with each connection's <code translate="no">name</code>, <code translate="no">transport</code> (<code translate="no">usb</code>, <code translate="no">bluetooth</code>, <code translate="no">serial</code> or <code translate="no">virtual</code>) and <code translate="no">primary</code>.</p>
+<p>Returns the MIDI device <i translate="no">id</i> for QML: <code translate="no">id</code>, <code translate="no">title</code> (<a href="controller.html#title" translate="no">Controller::title</a>()), <code translate="no">label</code>, <code translate="no">bluetooth</code> (reached over Bluetooth only) and <code translate="no">connections</code>, a list of maps with each connection's <code translate="no">name</code>, <code translate="no">transport</code> (<code translate="no">usb</code>, <code translate="no">bluetooth</code>, <code translate="no">serial</code> or <code translate="no">virtual</code>) and <code translate="no">primary</code>.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@describe -->
 </div>
 <div class="fnitem">
+<!-- $$$deviceAdded[overload1]$$$deviceAddedconstControllerId& -->
+<h3 class="fn" translate="no" id="deviceAdded"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">deviceAdded</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>)</h3>
+<p>The MIDI device <i translate="no">id</i>, a controller or a sound module, is plugged in: its first connection came.</p>
+<!-- @@@deviceAdded -->
+</div>
+<div class="fnitem">
+<!-- $$$deviceRemoved[overload1]$$$deviceRemovedconstControllerId& -->
+<h3 class="fn" translate="no" id="deviceRemoved"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">deviceRemoved</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>)</h3>
+<p>The MIDI device <i translate="no">id</i> is gone: its last connection went.</p>
+<!-- @@@deviceRemoved -->
+</div>
+<div class="fnitem">
+<!-- $$$devicesChanged[overload1]$$$devicesChanged -->
+<h3 class="fn" translate="no" id="devicesChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">devicesChanged</span>()</h3>
+<p>The list of devices (<a href="connectionregistry.html#devices-prop" translate="no">devices</a>, <a href="connectionregistry.html#outputRows" translate="no">outputRows</a>()) changed: one came or went, or a device's kind changed.</p>
+<!-- @@@devicesChanged -->
+</div>
+<div class="fnitem">
 <!-- $$$find[overload1]$$$findconstControllerId& -->
 <h3 class="fn" translate="no" id="find">const <span class="type"><a href="controller.html" translate="no">Controller</a></span> *ConnectionRegistry::<span class="name">find</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>) const</h3>
-<p>Returns the controller <i translate="no">id</i>, null when it is not plugged in. The pointer is good until the next <a href="connectionregistry.html#add" translate="no">add</a>() or <a href="connectionregistry.html#remove" translate="no">remove</a>().</p>
+<p>Returns the MIDI device <i translate="no">id</i>, a controller or a sound module, null when it is not plugged in. The pointer is good until the next <a href="connectionregistry.html#add" translate="no">add</a>() or <a href="connectionregistry.html#remove" translate="no">remove</a>().</p>
 <!-- @@@find -->
+</div>
+<div class="fnitem">
+<!-- $$$hasSerialOut[overload1]$$$hasSerialOut -->
+<h3 class="fn" translate="no" id="hasSerialOut"><span class="type">bool</span> ConnectionRegistry::<span class="name">hasSerialOut</span>() const</h3>
+<p>Returns whether the device's own serial MIDI is there: the router lists a port of it (<a href="connectionregistry.html#transportOf" translate="no">transportOf</a>(): Serial).</p>
+<!-- @@@hasSerialOut -->
 </div>
 <div class="fnitem">
 <!-- $$$idOf[overload1]$$$idOfconstQString& -->
 <h3 class="fn" translate="no" id="idOf"><span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> ConnectionRegistry::<span class="name">idOf</span>(const <span class="type">QString</span> &amp;<i>name</i>) const</h3>
-<p>Returns the id of the controller behind the connection <i translate="no">name</i> (as the router lists it or as a message names it, plugged in or not): its profile's label, else its key.</p>
+<p>Returns the id of the device behind the connection <i translate="no">name</i> (as the router lists it or as a message names it, plugged in or not): its profile's label, else its key.</p>
 <!-- @@@idOf -->
 </div>
 <div class="fnitem">
-<!-- $$$isController[overload1]$$$isControllerconstQString& -->
-<h3 class="fn" translate="no" id="isController"><code class="details extra" translate="no">[static]</code> <span class="type">bool</span> ConnectionRegistry::<span class="name">isController</span>(const <span class="type">QString</span> &amp;<i>name</i>)</h3>
-<p>Returns whether the port <i translate="no">name</i> is a controller: not ALSA's loopback (&quot;Midi Through&quot;), not the device's own serial MIDI (&quot;ttymidi&quot;), not PipeWire's Bluetooth MIDI node (&quot;BLE MIDI n&quot;, there with nothing paired), and not a Bluetooth device's send side (<a href="connectionregistry.html#isSendSide" translate="no">isSendSide</a>()).</p>
-<!-- @@@isController -->
+<!-- $$$ids[overload1]$$$ids -->
+<h3 class="fn" translate="no" id="ids"><span class="type">QStringList</span> ConnectionRegistry::<span class="name">ids</span>() const</h3>
+<p>Returns the ids of the controllers plugged in (no sound module), in the order they came (<a href="connectionregistry.html#ids-prop" translate="no">idRows</a>() as a list, for C++).</p>
+<!-- @@@ids -->
+</div>
+<div class="fnitem">
+<!-- $$$isDevice[overload1]$$$isDeviceconstQString& -->
+<h3 class="fn" translate="no" id="isDevice"><code class="details extra" translate="no">[static]</code> <span class="type">bool</span> ConnectionRegistry::<span class="name">isDevice</span>(const <span class="type">QString</span> &amp;<i>name</i>)</h3>
+<p>Returns whether the port <i translate="no">name</i> is a MIDI device's (a controller's or a sound module's): not ALSA's loopback (&quot;Midi Through&quot;), not the device's own serial MIDI (&quot;ttymidi&quot;), not PipeWire's Bluetooth MIDI node (&quot;BLE MIDI n&quot;, there with nothing paired), and not a Bluetooth device's send side (<a href="connectionregistry.html#isSendSide" translate="no">isSendSide</a>()).</p>
+<!-- @@@isDevice -->
 </div>
 <div class="fnitem">
 <!-- $$$isSendSide[overload1]$$$isSendSideconstQString& -->
@@ -241,9 +317,15 @@
 <!-- @@@keyOf -->
 </div>
 <div class="fnitem">
+<!-- $$$outputRows[overload1]$$$outputRows -->
+<h3 class="fn" translate="no" id="outputRows"><span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span> *ConnectionRegistry::<span class="name">outputRows</span>() const</h3>
+<p>Returns every device something can be sent to, a list model keyed by <code translate="no">controller</code> with the roles <code translate="no">controller</code> (its id) and <code translate="no">title</code>: the device's serial MIDI out first, while it is there, then the MIDI devices plugged in, controllers and sound modules (<a href="connectionregistry.html#devices-prop" translate="no">devices</a>). QML reads it as <a href="keysout.html" translate="no">KeysOut</a>'s <code translate="no">devices</code>.</p>
+<!-- @@@outputRows -->
+</div>
+<div class="fnitem">
 <!-- $$$plugged[overload1]$$$pluggedconstQString& -->
 <h3 class="fn" translate="no" id="plugged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">plugged</span>(const <span class="type">QString</span> &amp;<i>title</i>)</h3>
-<p>A controller is plugged in, shown as <i translate="no">title</i> (<a href="controller.html#title" translate="no">Controller::title</a>()); emitted with <a href="connectionregistry.html#controllerAdded" translate="no">controllerAdded</a>() for QML.</p>
+<p>A MIDI device is plugged in, shown as <i translate="no">title</i> (<a href="controller.html#title" translate="no">Controller::title</a>()); emitted with <a href="connectionregistry.html#deviceAdded" translate="no">deviceAdded</a>() for QML.</p>
 <!-- @@@plugged -->
 </div>
 <div class="fnitem">
@@ -253,9 +335,15 @@
 <!-- @@@profiles -->
 </div>
 <div class="fnitem">
+<!-- $$$reaches[overload1]$$$reachesconstControllerId& -->
+<h3 class="fn" translate="no" id="reaches"><span class="type">bool</span> ConnectionRegistry::<span class="name">reaches</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>) const</h3>
+<p>Returns whether something sent to <i translate="no">id</i> has somewhere to go: a device plugged in (a controller or a sound module), or <a href="connectionregistry.html#serialOut" translate="no">serialOut</a>() while the device's serial MIDI is there.</p>
+<!-- @@@reaches -->
+</div>
+<div class="fnitem">
 <!-- $$$remove[overload1]$$$removeconstQString& -->
 <h3 class="fn" translate="no" id="remove"><span class="type">void</span> ConnectionRegistry::<span class="name">remove</span>(const <span class="type">QString</span> &amp;<i>name</i>)</h3>
-<p>The port <i translate="no">name</i> was unplugged: its controller loses the connection, and goes with its last.</p>
+<p>The port <i translate="no">name</i> was unplugged: its device loses the connection, and goes with its last. The device's serial MIDI out goes with the last of its ports.</p>
 <!-- @@@remove -->
 </div>
 <div class="fnitem">
@@ -267,8 +355,44 @@
 <div class="fnitem">
 <!-- $$$sendTarget[overload1]$$$sendTargetconstControllerId& -->
 <h3 class="fn" translate="no" id="sendTarget"><span class="type">QString</span> ConnectionRegistry::<span class="name">sendTarget</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>) const</h3>
-<p>Returns the port what is sent to the controller <i translate="no">id</i> goes to (its primary connection's send target), empty while it is not plugged in.</p>
+<p>Returns the port what is sent to the device <i translate="no">id</i> goes to (its primary connection's send target), empty while it is not plugged in.</p>
 <!-- @@@sendTarget -->
+</div>
+<div class="fnitem">
+<!-- $$$sendTargets[overload1]$$$sendTargetsconstControllerId& -->
+<h3 class="fn" translate="no" id="sendTargets"><span class="type">QStringList</span> ConnectionRegistry::<span class="name">sendTargets</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>) const</h3>
+<p>Returns every port what is sent to <i translate="no">id</i> goes to: a device's <a href="connectionregistry.html#sendTarget" translate="no">sendTarget</a>(), or for <a href="connectionregistry.html#serialOut" translate="no">serialOut</a>() each of the device's serial MIDI ports (the router writes to the one that has an output and drops what is sent to the other); empty while <i translate="no">id</i> is not there.</p>
+<!-- @@@sendTargets -->
+</div>
+<div class="fnitem">
+<!-- $$$serialOut[overload1]$$$serialOut -->
+<h3 class="fn" translate="no" id="serialOut"><code class="details extra" translate="no">[static]</code> <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> ConnectionRegistry::<span class="name">serialOut</span>()</h3>
+<p>Returns the id of the device's own serial MIDI out, its 5-pin MIDI OUT socket: the same on every device and whatever the router calls the port, so a project that names it finds it.</p>
+<!-- @@@serialOut -->
+</div>
+<div class="fnitem">
+<!-- $$$serialOutChanged[overload1]$$$serialOutChanged -->
+<h3 class="fn" translate="no" id="serialOutChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">serialOutChanged</span>()</h3>
+<p>The device's own serial MIDI out came or went (<a href="connectionregistry.html#hasSerialOut" translate="no">hasSerialOut</a>()).</p>
+<!-- @@@serialOutChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$serialOutTitle[overload1]$$$serialOutTitle -->
+<h3 class="fn" translate="no" id="serialOutTitle"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> ConnectionRegistry::<span class="name">serialOutTitle</span>()</h3>
+<p>Returns the name <a href="connectionregistry.html#serialOut" translate="no">serialOut</a>() is shown by, the socket's own on every device: MIDI OUT (a printed name, in no language's catalog).</p>
+<!-- @@@serialOutTitle -->
+</div>
+<div class="fnitem">
+<!-- $$$setKinds[overload1]$$$setKindsconststd::function<bool(constControllerId&)>& -->
+<h3 class="fn" translate="no" id="setKinds"><span class="type">void</span> ConnectionRegistry::<span class="name">setKinds</span>(const <span class="type">std::function</span>&lt;<span class="type">bool</span> (const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;)&gt; &amp;<i>plays</i>)</h3>
+<p>Asks <i translate="no">plays</i> whether a device plays ravving (a controller) or not (a sound module), as each comes, and for each plugged in now (<a href="connectionregistry.html#askKind" translate="no">askKind</a>()); null, every device is a controller. Ravving's is the device's settings (ControllerSettings::plays).</p>
+<!-- @@@setKinds -->
+</div>
+<div class="fnitem">
+<!-- $$$titleOf[overload1]$$$titleOfconstControllerId& -->
+<h3 class="fn" translate="no" id="titleOf"><span class="type">QString</span> ConnectionRegistry::<span class="name">titleOf</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>) const</h3>
+<p>Returns the name <i translate="no">id</i> is shown by, there or not: <a href="connectionregistry.html#serialOutTitle" translate="no">serialOutTitle</a>() for <a href="connectionregistry.html#serialOut" translate="no">serialOut</a>(), a device's title otherwise.</p>
+<!-- @@@titleOf -->
 </div>
 <div class="fnitem">
 <!-- $$$transportOf[overload1]$$$transportOfconstQString& -->
@@ -279,7 +403,7 @@
 <div class="fnitem">
 <!-- $$$unplugged[overload1]$$$unpluggedconstQString& -->
 <h3 class="fn" translate="no" id="unplugged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ConnectionRegistry::<span class="name">unplugged</span>(const <span class="type">QString</span> &amp;<i>title</i>)</h3>
-<p>The controller shown as <i translate="no">title</i> is gone; emitted with <a href="connectionregistry.html#controllerRemoved" translate="no">controllerRemoved</a>() for QML.</p>
+<p>The MIDI device shown as <i translate="no">title</i> is gone; emitted with <a href="connectionregistry.html#deviceRemoved" translate="no">deviceRemoved</a>() for QML.</p>
 <!-- @@@unplugged -->
 </div>
 </div>
@@ -290,10 +414,10 @@
 <h3 class="fn" translate="no" id="Transport-enum">enum class <span class="name">Transport</span></h3>
 <p>How a connection reaches ravving, read from its name (<a href="connectionregistry.html#transportOf" translate="no">ConnectionRegistry::transportOf</a>()).</p>
 <div class="table"><table class="valuelist"><tr valign="top" class="odd"><th class="tblConst">Constant</th><th class="tblval">Value</th><th class="tbldscr">Description</th></tr>
-<tr><td class="topAlign"><code translate="no">ConnectionRegistry::Transport::Usb</code></td><td class="topAlign tblval"><code translate="no">0</code></td><td class="topAlign">a cable: a USB port's MIDI</td></tr>
-<tr><td class="topAlign"><code translate="no">ConnectionRegistry::Transport::Bluetooth</code></td><td class="topAlign tblval"><code translate="no">1</code></td><td class="topAlign">Bluetooth MIDI: PipeWire's two ports for one device</td></tr>
-<tr><td class="topAlign"><code translate="no">ConnectionRegistry::Transport::Serial</code></td><td class="topAlign tblval"><code translate="no">2</code></td><td class="topAlign">the device's own serial MIDI (ttymidi)</td></tr>
-<tr><td class="topAlign"><code translate="no">ConnectionRegistry::Transport::Virtual</code></td><td class="topAlign tblval"><code translate="no">3</code></td><td class="topAlign">a virtual port of the system's (ALSA's loopback)</td></tr>
+<tr><td class="topAlign"><code translate="no">Transport::Usb</code></td><td class="topAlign tblval"><code translate="no">0</code></td><td class="topAlign">a cable: a USB port's MIDI</td></tr>
+<tr><td class="topAlign"><code translate="no">Transport::Bluetooth</code></td><td class="topAlign tblval"><code translate="no">1</code></td><td class="topAlign">Bluetooth MIDI: PipeWire's two ports for one device</td></tr>
+<tr><td class="topAlign"><code translate="no">Transport::Serial</code></td><td class="topAlign tblval"><code translate="no">2</code></td><td class="topAlign">the device's own serial MIDI (ttymidi)</td></tr>
+<tr><td class="topAlign"><code translate="no">Transport::Virtual</code></td><td class="topAlign tblval"><code translate="no">3</code></td><td class="topAlign">a virtual port of the system's (ALSA's loopback)</td></tr>
 </table></div>
 <!-- @@@Transport -->
 </div>

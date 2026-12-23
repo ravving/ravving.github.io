@@ -4,11 +4,13 @@
 """Checks the skin files (data/skins/*.json, or the files given) against what each colour is drawn
 on, WCAG 2.x contrast:
 
-  dark        `dark` matches the case: the chassis' mean is dark by Rave.isDarkColour()
+  dark        `dark` matches the case: the chassis' mean is dark by SkinColours::isDarkColour()
   ink         >= 7:1 on chassisTop and chassisBottom, >= 4.5:1 on cap and capShade (and groupCap,
               groupCapShade) where the machine draws key caps: the step grids' (drums, both
               samplers) and the chords' keys; the bass and lead draw none
-  well ink    what the views on the well write in (Rave.onWell: the skin's ink when the well is
+  dim         the dim ink (a machine's file gives none: SkinColours::derivedDim(), below) >= 4.5:1
+              on chassisTop and chassisBottom, and on the well when the well is as dark as the case
+  well ink    what the views on the well write in (SkinColours::wellInk: the skin's ink when the well is
               as dark as the case, a near white or near black otherwise) >= 4.5:1 on the well,
               and their quiet labels (WellColours.label: #a0a0a8 on a dark well, the ink at 70 %
               on a light one) >= 4.5:1 too
@@ -29,14 +31,13 @@ on, WCAG 2.x contrast:
   tools/check-skins.py --similar [LIMIT]
 
 Prints each set's failures (or "ok") and exits 1 when any file given (or any shipped one) fails.
---similar lists the pairs of sets (the shipped files and ravving's own, Rave.ownSkins) closest
+--similar lists the pairs of sets (the shipped files and ravving's own, theme/tokens.json's skins) closest
 to each other: the mean, over the eight machines, of the Delta E between the same machine's
 case (chassisTop, chassisBottom), keys (cap, groupCap), well and lights (accent, glow) in the
 two sets: what a look at the two sets on the device compares. LIMIT pairs (default 20).
 """
 import json
 import math
-import re
 import sys
 from pathlib import Path
 
@@ -51,7 +52,7 @@ HEADER_CHIP = '#0f0f12'
 NAMEPLATE = '#1b1b20'
 KEYS = ['chassisTop', 'chassisBottom', 'ink', 'accent', 'glow', 'plateColor', 'cap', 'capShade',
         'capBorder', 'groupCap', 'groupCapShade', 'well', 'rail']
-# the other views' skins in a file's `pages` (Rave.pageSkin), their colours, and who draws caps
+# the other views' skins in a file's `pages` (Skins' pages), their colours, and who draws caps
 PAGES = ['song', 'player', 'mic', 'guitar', 'line', 'settings', 'mixer']
 PAGE_KEYS = ['chassisTop', 'chassisBottom', 'well', 'rail', 'ink', 'dim', 'accent', 'glow']
 PAGE_CAPS = {'song': ['cap', 'groupCap']}
@@ -72,7 +73,7 @@ def contrast(a, b):
 
 
 def is_dark(colour):
-    """Rave.isDarkColour(): Rec. 709 weights on the encoded channels, under the mid grey."""
+    """SkinColours::isDarkColour() (theme/skins.cpp): Rec. 709 weights on the encoded channels, under the mid grey."""
     r, g, b = channels(colour)
     return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.5
 
@@ -98,11 +99,31 @@ def blend(colour, alpha, ground):
 
 
 def on_well(s):
-    """Rave.onWell(): (dark, ink) of what the views on the well write in."""
+    """SkinColours::wellDark and wellInk (theme/skins.cpp): (dark, ink) of what the views on the well write in."""
     dark = is_dark(s['well'])
     if dark == bool(s.get('dark', True)):
         return dark, s['ink']
     return dark, '#f4f4f6' if dark else '#16161a'
+
+
+def derived_dim(s):
+    """SkinColours::derivedDim() (theme/skins.cpp): the ink mixed 35 % toward the chassis' middle
+    colour, less (1 % steps) where that would read under 4.5:1 on chassisTop, chassisBottom, or the
+    well when the well is as dark as the skin; integer maths rounding half up, as the C++ does."""
+    top, bottom, ink = (channels255(s[k]) for k in ('chassisTop', 'chassisBottom', 'ink'))
+    ground = [(t + b + 1) // 2 for t, b in zip(top, bottom)]
+    faces = [s['chassisTop'], s['chassisBottom']]
+    if is_dark(s['well']) == bool(s.get('dark', True)):
+        faces.append(s['well'])
+    for share in range(35, 0, -1):
+        candidate = '#' + ''.join(f'{(i * (100 - share) + g * share + 50) // 100:02x}' for i, g in zip(ink, ground))
+        if all(contrast(candidate, face) >= 4.5 for face in faces):
+            return candidate
+    return s['ink']
+
+
+def channels255(colour):
+    return [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
 
 
 def delta_e(a, b):
@@ -124,6 +145,11 @@ def check_machine(name, s):
     if bool(s['dark']) != case_dark:
         problems.append(f'{name}: "dark": {str(s["dark"]).lower()} on a {"dark" if case_dark else "light"} case')
     least('ink', ['chassisTop', 'chassisBottom'], 7.0, 'ink')
+    dim = s.get('dim') or derived_dim(s)
+    dim_faces = ['chassisTop', 'chassisBottom'] + (['well'] if is_dark(s['well']) == bool(s['dark']) else [])
+    ratio, face = min((contrast(dim, s[f]), f) for f in dim_faces)
+    if ratio < 4.5:
+        problems.append(f'{name}: dim {dim} {ratio:.1f}:1 on {face}, under 4.5:1')
     caps = CAPS.get(name, [])
     if caps:
         least('ink', caps + [c + 'Shade' for c in caps], 4.5, 'ink')
@@ -199,14 +225,9 @@ SIMILAR_KEYS = ['chassisTop', 'chassisBottom', 'cap', 'groupCap', 'well', 'accen
 
 
 def own_skins():
-    """ravving's own set (Rave.qml's ownSkins), by machine."""
-    text = (ROOT / 'qml' / 'components' / 'Rave.qml').read_text()
-    block = text[text.index('readonly property var ownSkins'):]
-    block = block[:block.index('})')]
-    skins = {}
-    for match in re.finditer(r'"(\w+)":\s*\{([^{}]*)\}', block):
-        skins[match.group(1)] = dict(re.findall(r'(\w+)\s*:\s*"(#[0-9a-fA-F]{6})"', match.group(2)))
-    return skins
+    """ravving's own set (theme/tokens.json's skins.skins), by machine: the machines' colours."""
+    skins = json.loads((ROOT / 'theme' / 'tokens.json').read_text())['skins']['skins']
+    return {name: {key: value for key, value in skins[name].items() if key in KEYS} for name in MACHINES}
 
 
 def similar(limit):

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- livestage.cpp -->
+  <meta name="description" content="An input user's stage between the input jacks and its lane (InputChannel): two of ravving's own JACK clients running one LiveCore, the head (ravving&lt;@op&gt;-&lt;/@op&gt;NAME: ravving&lt;@op&gt;-&lt;/@op&gt;live for LIVE IN, ravving&lt;@op&gt;-&lt;/@op&gt;recorder, ravving&lt;@op&gt;-&lt;/@op&gt;take) and the tail (ravving&lt;@op&gt;-&lt;/@op&gt;NAME&lt;@op&gt;-&lt;/@op&gt;out), with room for effects between them.">
+  <meta name="keywords" content="class">
+  <title>LiveStage Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>LiveStage</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#reimplemented-public-functions">Reimplemented Public Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LiveStage Class</h1>
+<!-- $$$LiveStage-brief -->
+<p>An input user's stage between the input jacks and its lane (<a href="inputchannel.html" translate="no">InputChannel</a>): two of ravving's own JACK clients running one <a href="livecore.html" translate="no">LiveCore</a>, the head (<code translate="no">ravving-NAME</code>: <code translate="no">ravving-live</code> for LIVE IN, <code translate="no">ravving-recorder</code>, <code translate="no">ravving-take</code>) and the tail (<code translate="no">ravving-NAME-out</code>), with room for effects between them. <a href="#details">More...</a></p>
+<!-- @@@LiveStage -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;livestage.h&gt;</code></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> Inherits:</td><td class="memItemRight bottomAlign"> <a href="audioinsert.html" translate="no">AudioInsert</a></td></tr>
+</table></div>
+<ul>
+<li><a href="livestage-members.html">List of all members, including inherited members</a></li>
+<li>LiveStage is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#LiveStage" translate="no">LiveStage</a></b>(const QString &amp;<i>name</i>, QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> LiveCore &amp;</td><td class="memItemRight bottomAlign"><b><a href="livestage.html#core" translate="no">core</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#dryPorts" translate="no">dryPorts</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#isMuted" translate="no">isMuted</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#isOpen" translate="no">isOpen</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#isValid" translate="no">isValid</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#returnPorts" translate="no">returnPorts</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#sendPorts" translate="no">sendPorts</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#setMuted" translate="no">setMuted</a></b>(bool <i>muted</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#setOpen" translate="no">setOpen</a></b>(bool <i>open</i>)</td></tr>
+</table></div>
+<h2 id="reimplemented-public-functions">Reimplemented Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QStringList </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#inputPorts" translate="no">inputPorts</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QStringList </td><td class="memItemRight bottomAlign"><b><a href="livestage.html#outputPorts" translate="no">outputPorts</a></b>() const override</td></tr>
+</table></div>
+<!-- $$$LiveStage-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<ul>
+<li>The head's inputs (<a href="livestage.html#inputPorts" translate="no">inputPorts</a>(): <code translate="no">ravving-NAME:in_l</code>, <code translate="no">in_r</code>) take the jacks; it runs <a href="livecore.html#processHead" translate="no">LiveCore::processHead</a>() and puts the result out on its sends (<a href="livestage.html#sendPorts" translate="no">sendPorts</a>()).</li>
+<li>The tail takes the effects' output on its returns (<a href="livestage.html#returnPorts" translate="no">returnPorts</a>(): <code translate="no">ravving-NAME-out:wet_l</code>, <code translate="no">wet_r</code>) and the head's own on its dry inputs (<a href="livestage.html#dryPorts" translate="no">dryPorts</a>()), runs <a href="livecore.html#processTail" translate="no">LiveCore::processTail</a>() (<a href="livecore.html#blend" translate="no">LiveCore::blend</a>() picks between them, a glide) and puts the sound out to the lane (<a href="livestage.html#outputPorts" translate="no">outputPorts</a>()).</li>
+</ul>
+<p>The tail follows its returns' links itself (JACK's link changes, not the GUI thread): while they are not both linked (no effects wired, their host gone) it plays the dry sound whatever its blend says, gliding to it, and back once they are.</p>
+<p><a href="jackwiring.html#setInputChain" translate="no">JackWiring::setInputChain</a>() wires it once: the jacks into the head, the tail into the lane, the sends into the tail's dry inputs (which also has the graph run the tail after the head) and, when there are effects, the sends through them into the returns. Its clients open with it and stay up, and switching the effects in or out moves no link (the tail's crossfade does it). While closed (<a href="livestage.html#setOpen" translate="no">setOpen</a>(), at first) the callbacks write silence and run nothing; <a href="livestage.html#setOpen" translate="no">setOpen</a>(true) starts the core and glides the sound in, <a href="livestage.html#setOpen" translate="no">setOpen</a>(false) glides it out (<a href="livecore.html#MuteMs-var" translate="no">LiveCore::MuteMs</a>) and only then stops the core, so neither clicks. <a href="livestage.html#setMuted" translate="no">setMuted</a>() glides the sound out and in while the core keeps running, so its meters still read what comes in.</p>
+<p><a href="livestage.html#core" translate="no">core</a>() is the core itself, for its settings and meters (thread safe by its atomics). Without JACK, <a href="livestage.html#isValid" translate="no">isValid</a>() returns <code translate="no">false</code> and the core runs nowhere.</p>
+</div>
+<!-- @@@LiveStage -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$LiveStage[overload1]$$$LiveStageconstQString&QObject* -->
+<h3 class="fn" translate="no" id="LiveStage"><code class="details extra" translate="no">[explicit]</code> LiveStage::<span class="name">LiveStage</span>(const <span class="type">QString</span> &amp;<i>name</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Opens and activates the two JACK clients of the user <i translate="no">name</i> (<code translate="no">ravving-NAME</code> and <code translate="no">ravving-NAME-out</code>) with the given <i translate="no">parent</i>, closed. Without JACK, <a href="livestage.html#isValid" translate="no">isValid</a>() returns <code translate="no">false</code>.</p>
+<!-- @@@LiveStage -->
+</div>
+<div class="fnitem">
+<!-- $$$core[overload1]$$$core -->
+<h3 class="fn" translate="no" id="core"><span class="type"><a href="livecore.html" translate="no">LiveCore</a></span> &amp;LiveStage::<span class="name">core</span>()</h3>
+<p>Returns the core: its settings (trim, low cut, gate, mono or stereo) and its meters.</p>
+<!-- @@@core -->
+</div>
+<div class="fnitem">
+<!-- $$$dryPorts[overload1]$$$dryPorts -->
+<h3 class="fn" translate="no" id="dryPorts"><span class="type">QStringList</span> LiveStage::<span class="name">dryPorts</span>() const</h3>
+<p>Returns the tail's inputs for the head's own output (left, right), heard while the core's blend is dry.</p>
+<!-- @@@dryPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$inputPorts[overload1]$$$inputPorts -->
+<h3 class="fn" translate="no" id="inputPorts"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QStringList</span> LiveStage::<span class="name">inputPorts</span>() const</h3>
+<p>Reimplements: <a href="audioinsert.html#inputPorts" translate="no">AudioInsert::inputPorts</a>() const.</p>
+<p>The head's inputs, for the jacks.</p>
+<!-- @@@inputPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$isMuted[overload1]$$$isMuted -->
+<h3 class="fn" translate="no" id="isMuted"><span class="type">bool</span> LiveStage::<span class="name">isMuted</span>() const</h3>
+<p>Returns what <a href="livestage.html#setMuted" translate="no">setMuted</a>() asked last.</p>
+<!-- @@@isMuted -->
+</div>
+<div class="fnitem">
+<!-- $$$isOpen[overload1]$$$isOpen -->
+<h3 class="fn" translate="no" id="isOpen"><span class="type">bool</span> LiveStage::<span class="name">isOpen</span>() const</h3>
+<p>Returns what <a href="livestage.html#setOpen" translate="no">setOpen</a>() asked last.</p>
+<!-- @@@isOpen -->
+</div>
+<div class="fnitem">
+<!-- $$$isValid[overload1]$$$isValid -->
+<h3 class="fn" translate="no" id="isValid"><span class="type">bool</span> LiveStage::<span class="name">isValid</span>() const</h3>
+<p>Returns whether the JACK clients are up; <code translate="no">false</code> on a desktop without JACK.</p>
+<!-- @@@isValid -->
+</div>
+<div class="fnitem">
+<!-- $$$outputPorts[overload1]$$$outputPorts -->
+<h3 class="fn" translate="no" id="outputPorts"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QStringList</span> LiveStage::<span class="name">outputPorts</span>() const</h3>
+<p>Reimplements: <a href="audioinsert.html#outputPorts" translate="no">AudioInsert::outputPorts</a>() const.</p>
+<p>The tail's outputs, for the lane.</p>
+<!-- @@@outputPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$returnPorts[overload1]$$$returnPorts -->
+<h3 class="fn" translate="no" id="returnPorts"><span class="type">QStringList</span> LiveStage::<span class="name">returnPorts</span>() const</h3>
+<p>Returns the tail's inputs for the effects' output (left, right), heard while the core's blend is wet.</p>
+<!-- @@@returnPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$sendPorts[overload1]$$$sendPorts -->
+<h3 class="fn" translate="no" id="sendPorts"><span class="type">QStringList</span> LiveStage::<span class="name">sendPorts</span>() const</h3>
+<p>Returns the head's outputs (left, right): into the effects, and into the tail's <a href="livestage.html#dryPorts" translate="no">dryPorts</a>().</p>
+<!-- @@@sendPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$setMuted[overload1]$$$setMutedbool -->
+<h3 class="fn" translate="no" id="setMuted"><span class="type">void</span> LiveStage::<span class="name">setMuted</span>(<span class="type">bool</span> <i>muted</i>)</h3>
+<p>Glides the sound out when <i translate="no">muted</i>, in when not; the core keeps running (and metering) while the stage is open. Kept while closed, for the next <a href="livestage.html#setOpen" translate="no">setOpen</a>(true).</p>
+<p><b>See also </b><a href="livestage.html#isMuted" translate="no">isMuted</a>().</p>
+<!-- @@@setMuted -->
+</div>
+<div class="fnitem">
+<!-- $$$setOpen[overload1]$$$setOpenbool -->
+<h3 class="fn" translate="no" id="setOpen"><span class="type">void</span> LiveStage::<span class="name">setOpen</span>(<span class="type">bool</span> <i>open</i>)</h3>
+<p>Opens the stage when <i translate="no">open</i>: the core runs and the sound glides in. Closed, the sound glides out and the core stops once it is silent.</p>
+<p><b>See also </b><a href="livestage.html#isOpen" translate="no">isOpen</a>().</p>
+<!-- @@@setOpen -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

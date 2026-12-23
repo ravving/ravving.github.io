@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- tapecapture.cpp -->
+  <meta name="description" content="TAPE's recorder: a take of the dry input, started and ended on the beats asked, in a buffer made before it starts, so the audio thread neither allocates nor waits.">
+  <meta name="keywords" content="class">
+  <title>TapeCapture Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>TapeCapture</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-types">Public Types</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">TapeCapture Class</h1>
+<!-- $$$TapeCapture-brief -->
+<p>TAPE's recorder: a take of the dry input, started and ended on the beats asked, in a buffer made before it starts, so the audio thread neither allocates nor waits. <a href="#details">More...</a></p>
+<!-- @@@TapeCapture -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;tapecapture.h&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="tapecapture-members.html">List of all members, including inherited members</a></li>
+<li>TapeCapture is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="public-types">Public Types</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> enum class </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#Stage-enum" translate="no">Stage</a></b> { Idle, Waiting, Recording, Tail }</td></tr>
+</table></div>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#TapeCapture" translate="no">TapeCapture</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#TapeCapture-1" translate="no">TapeCapture</a></b>(const TapeCapture &amp;)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#beginPeriod" translate="no">beginPeriod</a></b>(const float *<i>inLeft</i>, const float *<i>inRight</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#extend" translate="no">extend</a></b>(double <i>untilBeat</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeTake *</td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#finished" translate="no">finished</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#jump" translate="no">jump</a></b>(int <i>side</i>, double <i>beat</i>, double <i>previousBeat</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> quint32 </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#peaksWritten" translate="no">peaksWritten</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#prepare" translate="no">prepare</a></b>(double <i>sampleRate</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#queue" translate="no">queue</a></b>(TapeTake *<i>take</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> quint32 </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#recorded" translate="no">recorded</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#segment" translate="no">segment</a></b>(quint32 <i>from</i>, quint32 <i>to</i>, bool <i>playing</i>, int <i>side</i>, double <i>fromBeat</i>, double <i>perBeat</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeCapture::Stage </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#stage" translate="no">stage</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#start" translate="no">start</a></b>(TapeTake *<i>take</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#stop" translate="no">stop</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> quint32 </td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#tailFrames" translate="no">tailFrames</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeTake *</td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#unqueue" translate="no">unqueue</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeCapture &amp;</td><td class="memItemRight bottomAlign"><b><a href="tapecapture.html#operator-eq" translate="no">operator=</a></b>(const TapeCapture &amp;)</td></tr>
+</table></div>
+<!-- $$$TapeCapture-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p><a href="tapecore.html" translate="no">TapeCore</a> runs it on each stretch of a period it plays (<a href="tapecapture.html#segment" translate="no">segment</a>()), with the beat that stretch starts on, so a take starts on the frame its beat falls on; a marker that puts the beat back (the loop going round, a seek) ends a take that runs to a beat (<a href="tapecapture.html#jump" translate="no">jump</a>()). The input of the last second always goes round a ring: a take starts with it (its <code translate="no">preroll</code>), so a note played a little early, or the round trip AS PLAYED takes off, is in it. After its end a take runs on for TailSeconds, the room a region's fade out needs.</p>
+<p>A take may go on into another (<a href="tapecapture.html#queue" translate="no">queue</a>()): where it would end on its beat or at the beat put back, the one queued takes over on that same frame (unless the take does not go round: TapeTake::goesRound), waiting for its own beat, or at once after a jump. The take that went round comes back <code translate="no">chained</code>, with no tail: the next one's preroll holds it. So a take records pass after pass of the loop, with nothing lost at the seams and nothing made on the audio thread.</p>
+<p>The GUI thread hands a take over with <a href="tapecapture.html#start" translate="no">start</a>() (the capture owns it until <a href="tapecapture.html#finished" translate="no">finished</a>() gives it back) and asks it to end with <a href="tapecapture.html#stop" translate="no">stop</a>(); <a href="tapecapture.html#stage" translate="no">stage</a>() and <a href="tapecapture.html#recorded" translate="no">recorded</a>() say where it is.</p>
+</div>
+<!-- @@@TapeCapture -->
+<div class="types">
+<h2>Member Type Documentation</h2>
+<div class="fnitem">
+<!-- $$$Stage$$$Idle$$$Waiting$$$Recording$$$Tail -->
+<h3 class="fn" translate="no" id="Stage-enum">enum class TapeCapture::<span class="name">Stage</span></h3>
+<div class="table"><table class="valuelist"><tr valign="top" class="odd"><th class="tblConst">Constant</th><th class="tblval">Value</th><th class="tbldscr">Description</th></tr>
+<tr><td class="topAlign"><code translate="no">TapeCapture::Stage::Idle</code></td><td class="topAlign tblval"><code translate="no">0</code></td><td class="topAlign">no take.</td></tr>
+<tr><td class="topAlign"><code translate="no">TapeCapture::Stage::Waiting</code></td><td class="topAlign tblval"><code translate="no">1</code></td><td class="topAlign">a take waits for its beat.</td></tr>
+<tr><td class="topAlign"><code translate="no">TapeCapture::Stage::Recording</code></td><td class="topAlign tblval"><code translate="no">2</code></td><td class="topAlign">a take records.</td></tr>
+<tr><td class="topAlign"><code translate="no">TapeCapture::Stage::Tail</code></td><td class="topAlign tblval"><code translate="no">3</code></td><td class="topAlign">a take has ended and records its tail.</td></tr>
+</table></div>
+<!-- @@@Stage -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$TapeCapture[overload1]$$$TapeCapture -->
+<h3 class="fn" translate="no" id="TapeCapture"><code class="details extra" translate="no">[constexpr noexcept <a href="https://en.cppreference.com/w/cpp/language/function#Defaulted_functions" translate="no">default</a>]</code> TapeCapture::<span class="name">TapeCapture</span>()</h3>
+<p>Default-constructs an instance of <span translate="no">TapeCapture</span>.</p>
+<!-- @@@TapeCapture -->
+</div>
+<div class="fnitem">
+<!-- $$$TapeCapture$$$TapeCaptureconstTapeCapture& -->
+<h3 class="fn" translate="no" id="TapeCapture-1"><code class="details extra" translate="no">[<a href="https://en.cppreference.com/w/cpp/language/function#Deleted_functions" translate="no">delete</a>]</code> TapeCapture::<span class="name">TapeCapture</span>(const <span class="type"><a href="tapecapture.html" translate="no">TapeCapture</a></span> &amp;)</h3>
+<p>Copy-constructs an instance of <span translate="no">TapeCapture</span>. This function is deleted.</p>
+<!-- @@@TapeCapture -->
+</div>
+<div class="fnitem">
+<!-- $$$beginPeriod[overload1]$$$beginPeriodconstfloat*constfloat* -->
+<h3 class="fn" translate="no" id="beginPeriod"><span class="type">void</span> TapeCapture::<span class="name">beginPeriod</span>(const <span class="type">float</span> *<i>inLeft</i>, const <span class="type">float</span> *<i>inRight</i>)</h3>
+<p>The audio thread, at a period's top: the period's input (<i translate="no">inLeft</i>, <i translate="no">inRight</i>; null is silence), a take handed over, a stop asked for, a take finished handed back.</p>
+<!-- @@@beginPeriod -->
+</div>
+<div class="fnitem">
+<!-- $$$extend[overload1]$$$extenddouble -->
+<h3 class="fn" translate="no" id="extend"><span class="type">void</span> TapeCapture::<span class="name">extend</span>(<span class="type">double</span> <i>untilBeat</i>)</h3>
+<p>Moves the end of the take running to a beat later, to <i translate="no">untilBeat</i>, from the next period (TAPE's AUTO length growing under it). An earlier beat, or a take with no end, is left as it is.</p>
+<!-- @@@extend -->
+</div>
+<div class="fnitem">
+<!-- $$$finished[overload1]$$$finished -->
+<h3 class="fn" translate="no" id="finished"><span class="type"><a href="tapetake.html" translate="no">TapeTake</a></span> *TapeCapture::<span class="name">finished</span>()</h3>
+<p>Returns the take the audio thread has finished with, once (the caller owns it), or null.</p>
+<!-- @@@finished -->
+</div>
+<div class="fnitem">
+<!-- $$$jump[overload1]$$$jumpintdoubledouble -->
+<h3 class="fn" translate="no" id="jump"><span class="type">void</span> TapeCapture::<span class="name">jump</span>(<span class="type">int</span> <i>side</i>, <span class="type">double</span> <i>beat</i>, <span class="type">double</span> <i>previousBeat</i>)</h3>
+<p>The audio thread: a marker puts the beat to <i translate="no">beat</i> of <i translate="no">side</i>, from <i translate="no">previousBeat</i>. A take running to a beat ends there when the beat goes back (the loop round, a seek) or the side changes. A marker less than half a 16th behind the beat the core ran to is the sequencer's jitter, not a jump.</p>
+<!-- @@@jump -->
+</div>
+<div class="fnitem">
+<!-- $$$peaksWritten[overload1]$$$peaksWritten -->
+<h3 class="fn" translate="no" id="peaksWritten"><span class="type">quint32</span> TapeCapture::<span class="name">peaksWritten</span>() const</h3>
+<p>Returns how many pairs of the take's <code translate="no">peaks</code> are written, from its start: the largest sample of the left side over PeakFrames frames, then of the right. The GUI thread may read that many of the take's peaks, until <a href="tapecapture.html#finished" translate="no">finished</a>() hands it back; 0 before a take starts.</p>
+<!-- @@@peaksWritten -->
+</div>
+<div class="fnitem">
+<!-- $$$prepare[overload1]$$$preparedouble -->
+<h3 class="fn" translate="no" id="prepare"><span class="type">void</span> TapeCapture::<span class="name">prepare</span>(<span class="type">double</span> <i>sampleRate</i>)</h3>
+<p>Makes the ring for <i translate="no">sampleRate</i> (RingSeconds of input); before the audio thread runs.</p>
+<!-- @@@prepare -->
+</div>
+<div class="fnitem">
+<!-- $$$queue[overload1]$$$queueTapeTake* -->
+<h3 class="fn" translate="no" id="queue"><span class="type">bool</span> TapeCapture::<span class="name">queue</span>(<span class="type"><a href="tapetake.html" translate="no">TapeTake</a></span> *<i>take</i>)</h3>
+<p>Queues <i translate="no">take</i> to go on into when the take under way goes round: where it reaches its <code translate="no">untilBeat</code>, <i translate="no">take</i> waits for its own <code translate="no">atBeat</code>; where a marker puts the beat back, it starts at once. It takes the later of the two ends and the side of the one before. Returns <code translate="no">false</code>, keeping nothing, while another is queued or for a take with no room. A take that ends otherwise (<a href="tapecapture.html#stop" translate="no">stop</a>(), a side changed, out of room) leaves it queued: <a href="tapecapture.html#unqueue" translate="no">unqueue</a>() gives it back.</p>
+<!-- @@@queue -->
+</div>
+<div class="fnitem">
+<!-- $$$recorded[overload1]$$$recorded -->
+<h3 class="fn" translate="no" id="recorded"><span class="type">quint32</span> TapeCapture::<span class="name">recorded</span>() const</h3>
+<p>Returns the frames the take has recorded since its start, as of the last period.</p>
+<!-- @@@recorded -->
+</div>
+<div class="fnitem">
+<!-- $$$segment[overload1]$$$segmentquint32quint32boolintdoubledouble -->
+<h3 class="fn" translate="no" id="segment"><span class="type">void</span> TapeCapture::<span class="name">segment</span>(<span class="type">quint32</span> <i>from</i>, <span class="type">quint32</span> <i>to</i>, <span class="type">bool</span> <i>playing</i>, <span class="type">int</span> <i>side</i>, <span class="type">double</span> <i>fromBeat</i>, <span class="type">double</span> <i>perBeat</i>)</h3>
+<p>The audio thread: the period's frames <i translate="no">from</i> to <i translate="no">to</i>, played (<i translate="no">playing</i>) on <i translate="no">side</i> from <i translate="no">fromBeat</i> at <i translate="no">perBeat</i> frames a beat. A take starts and ends where its beats fall in it.</p>
+<!-- @@@segment -->
+</div>
+<div class="fnitem">
+<!-- $$$stage[overload1]$$$stage -->
+<h3 class="fn" translate="no" id="stage"><span class="type"><a href="tapecapture.html#Stage-enum" translate="no">TapeCapture::Stage</a></span> TapeCapture::<span class="name">stage</span>() const</h3>
+<p>Returns where the take is (Stage); Idle once it was handed back.</p>
+<!-- @@@stage -->
+</div>
+<div class="fnitem">
+<!-- $$$start[overload1]$$$startTapeTake* -->
+<h3 class="fn" translate="no" id="start"><span class="type">bool</span> TapeCapture::<span class="name">start</span>(<span class="type"><a href="tapetake.html" translate="no">TapeTake</a></span> *<i>take</i>)</h3>
+<p>Hands <i translate="no">take</i> over to the audio thread, which starts it on its beat (<code translate="no">atBeat</code>; at once when under 0). Returns <code translate="no">false</code>, keeping nothing, while another is on its way or not yet collected (<a href="tapecapture.html#finished" translate="no">finished</a>()), or for a take with no room.</p>
+<!-- @@@start -->
+</div>
+<div class="fnitem">
+<!-- $$$stop[overload1]$$$stop -->
+<h3 class="fn" translate="no" id="stop"><span class="type">void</span> TapeCapture::<span class="name">stop</span>()</h3>
+<p>Ends the take at the next period: one recording records its tail; one still waiting for its beat comes back unstarted.</p>
+<!-- @@@stop -->
+</div>
+<div class="fnitem">
+<!-- $$$tailFrames[overload1]$$$tailFrames -->
+<h3 class="fn" translate="no" id="tailFrames"><span class="type">quint32</span> TapeCapture::<span class="name">tailFrames</span>() const</h3>
+<p>Returns the frames a take runs on for after its end (TailSeconds at the rate prepared).</p>
+<!-- @@@tailFrames -->
+</div>
+<div class="fnitem">
+<!-- $$$unqueue[overload1]$$$unqueue -->
+<h3 class="fn" translate="no" id="unqueue"><span class="type"><a href="tapetake.html" translate="no">TapeTake</a></span> *TapeCapture::<span class="name">unqueue</span>()</h3>
+<p>Returns the take queued (<a href="tapecapture.html#queue" translate="no">queue</a>()) that no take went on into, the caller owning it, or null.</p>
+<!-- @@@unqueue -->
+</div>
+<div class="fnitem">
+<!-- $$$operator=[overload1]$$$operator=constTapeCapture& -->
+<h3 class="fn" translate="no" id="operator-eq"><code class="details extra" translate="no">[<a href="https://en.cppreference.com/w/cpp/language/function#Deleted_functions" translate="no">delete</a>]</code> <span class="type"><a href="tapecapture.html" translate="no">TapeCapture</a></span> &amp;TapeCapture::<span class="name">operator=</span>(const <span class="type"><a href="tapecapture.html" translate="no">TapeCapture</a></span> &amp;)</h3>
+<p>Copy-assigns <i translate="no">other</i> to this <span translate="no">TapeCapture</span> instance. This function is deleted.</p>
+<!-- @@@operator= -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

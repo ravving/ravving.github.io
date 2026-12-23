@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testing on the device · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -83,7 +83,7 @@
 <li><a href="writing-code-docs.html">Writing code documentation</a></li>
 <li><a href="building.html">Building</a></li>
 <li><a href="packaging.html">Packaging</a></li>
-<li class="on"><a href="testing.html" aria-current="page">Testing on the device</a><ul><li><a href="#the-tools">The tools</a></li><li><a href="#where-to-listen">Where to listen</a></li><li><a href="#the-feature-suite">The feature suite</a></li><li><a href="#sections-on-the-bar-line">SECTIONS on the bar line</a></li><li><a href="#the-exports-suite">The exports suite</a></li><li><a href="#translations">Translations</a></li><li><a href="#projects-that-still-resolve">Projects that still resolve</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#the-audio-graph">The audio graph</a></li><li><a href="#bluetooth">Bluetooth</a></li><li><a href="#live-recordings">Live recordings</a></li><li><a href="#building-a-project-by-script">Building a project by script</a></li></ul></li>
+<li class="on"><a href="testing.html" aria-current="page">Testing on the device</a><ul><li><a href="#the-tools">The tools</a></li><li><a href="#where-to-listen">Where to listen</a></li><li><a href="#the-feature-suite">The feature suite</a></li><li><a href="#sections-on-the-bar-line">SECTIONS on the bar line</a></li><li><a href="#the-exports-suite">The exports suite</a></li><li><a href="#translations">Translations</a></li><li><a href="#projects-that-still-resolve">Projects that still resolve</a></li><li><a href="#chord-sets-and-learn">Chord sets and LEARN</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#the-audio-graph">The audio graph</a></li><li><a href="#bluetooth">Bluetooth</a></li><li><a href="#live-recordings">Live recordings</a></li><li><a href="#building-a-project-by-script">Building a project by script</a></li></ul></li>
 <li><a href="debugging.html">Debugging</a></li>
 <li><a href="quality.html">Quality</a></li>
 </ul>
@@ -118,7 +118,7 @@ AppImage; the AppImage and its release check (<a href="packaging.html">packaging
 <tbody>
 <tr>
 <td><code>tools/device.sh deploy</code></td>
-<td>rsync the source, build on the device, install, restart, wait until the audio is wired</td>
+<td>rsync the source, build on the device, install, restart, wait until the audio is wired and the pages are built (the journal's <code>startup pages</code>: the pages off screen are built after the wiring, and a page's items exist only then)</td>
 </tr>
 <tr>
 <td><code>tools/device.sh cuia NAME…</code></td>
@@ -126,7 +126,7 @@ AppImage; the AppImage and its release check (<a href="packaging.html">packaging
 </tr>
 <tr>
 <td>(object names)</td>
-<td>a machine key, <code>studio</code>, <code>ravving</code>, <code>input</code>, <code>take</code>, or a dotted path into an object's properties: <code>pads.kit</code>, <code>bass.sound</code>; any other name is a QML item's <code>objectName</code> (<code>padsModule</code>, <code>samplerModule</code>, <code>padsWaveEditor</code>, <code>samplerWaveEditor</code>): <code>set padsModule modifiersExpanded true</code>, <code>call padsWaveEditor open 16</code>, <code>set ravving currentPage 4</code>, <code>set ravving samplerMachine 1</code>; <code>mouse</code> is the MouseWatcher (<code>get mouse hasMouse</code>). QML items are found in the item tree (a page's items are visual children, not always QObject children), popups in the object tree. A QML function is called through the script engine, so its arguments arrive as plain numbers, booleans or text (<code>call chordsModule moveView 1</code>, <code>call padsWaveEditor open 16</code>); a C++ method gets its arguments converted to the parameter types</td>
+<td>a machine key, any object QML reads by name (<code>studio</code>, <code>ravving</code>, <code>device</code>, <code>bluetooth</code>, <code>video</code>…: main.cpp's context properties), studio's <code>input</code>, <code>takeInput</code>, <code>take</code>, <code>exporter</code> and <code>music</code>, or a dotted path into an object's properties: <code>pads.kit</code>, <code>bass.sound</code>; a number in the path is a list model's row, the object its <code>row</code> role holds (<code>drums1.grid.2</code>, the third row of the step grid); any other name is a QML item's <code>objectName</code> (<code>padsModule</code>, <code>samplerModule</code>, <code>padsWaveEditor</code>, <code>samplerWaveEditor</code>): <code>set padsModule modifiersExpanded true</code>, <code>call padsWaveEditor open 16</code>, <code>set ravving currentPage 4</code>, <code>set ravving samplerMachine 1</code>; <code>mouse</code> is the MouseWatcher (<code>get mouse hasMouse</code>). A property that is a list model prints its rows: a map of each row's roles by name (objects left out), or the values alone for a one-role model, so <code>get drums1 sounds</code> reads like a list. The step grids read through their models: <code>get drums1.grid litCount</code> (<code>mutedCount</code>, <code>soloedCount</code>, <code>count</code>), <code>get drums1.grid.accents lit</code>, <code>get drums1.grid.2 level</code>, <code>get pads.grid.1 level</code>, <code>get pads.grid.lane index</code>. QML items are found in the item tree (a page's items are visual children, not always QObject children), popups in the object tree. A QML function is called through the script engine, so its arguments arrive as plain numbers, booleans or text (<code>call chordsModule moveView 1</code>, <code>call padsWaveEditor open 16</code>); a C++ method gets its arguments converted to the parameter types</td>
 </tr>
 <tr>
 <td><code>tools/device.sh set OBJECT PROPERTY VALUE</code></td>
@@ -138,7 +138,7 @@ AppImage; the AppImage and its release check (<a href="packaging.html">packaging
 </tr>
 <tr>
 <td><code>tools/device.sh call OBJECT METHOD ARGS…</code></td>
-<td>call a backend method: a machine by its kits.json key (<code>pads</code>, <code>sampler</code>, <code>drums1</code>, <code>bass</code>, <code>chords</code>, <code>lead</code>), <code>studio</code>, <code>input</code>, <code>take</code>, <code>exporter</code>, <code>music</code> (and <code>music.library</code>), <code>profile</code>, <code>drives</code> (USB sticks: <code>call drives eject /dev/sda1</code>), <code>usb</code> (the USB page: <code>call usb scan</code>, <code>call usb importEntry samples /media/root/EVS/x.wav</code>, <code>call usb exportEntry soundfonts /zynthian/…/x.sf2</code>; <code>usbPopup</code> opens it: <code>call controlCenter run usb</code>), <code>bluetooth</code> (<code>call bluetooth startDiscovery</code>, <code>get bluetooth devices</code>, <code>call bluetooth pair AA:BB:…</code>, <code>call bluetooth useAsOutput AA:BB:… true</code>, <code>call bluetooth sendFile AA:BB:… /path</code>), or a QML item by objectName (<code>window showPlayer true</code>, <code>window showRecorder true</code>, <code>exportPopup open</code>, <code>window showSettings true</code> (then <code>settingsPage showCategory 2</code> for LIVE FX), <code>bluetoothPopup open</code>, <code>projectPicker open</code> then <code>projectPicker actionTriggered 4</code> for IMPORT (the index counts the dividers: NEW 0, TEMPLATES 1, IMPORT 2, SAVE AS NEW 4, EXPORT 6), <code>playerPage</code>, <code>controlCenter</code>); any <code>Q_INVOKABLE</code> or slot, arguments converted (a list or a map as JSON: <code>call drums1 setShapes [[0,36]] ratchets 3</code>; <code>call pads loadSample 0 /path.wav</code>, <code>call pads setFlag 0 looping true</code>, <code>call pads loadPreset "Boom Bap"</code>, <code>call input record</code>, <code>call input record true</code> for a RECORDER take; <code>set input.effects preset OVERDRIVE</code>; <code>get input.tuner frequency</code>; <code>call ravving setLogRules "ravving.cuia.debug=true"</code> turns a log category on while running: each key, who took it and the focus chain), <code>video</code> (<code>set video countdown 0</code>, <code>call video start</code> / <code>stop</code> / <code>toggle</code>, <code>get video state</code> / <code>lastFile</code> / <code>lastInfo</code>, <code>set video quality high</code>) and <code>computer</code> (<code>call computer setup HOST USER PASSWORD 22</code>, <code>check</code>, <code>send /path</code>, <code>forget</code>), <code>files</code> (the FILES browser: <code>get files kinds</code>, <code>call files entries videos</code>, <code>call files presetFile "pattern::bass-presets.json::My Bassline 1"</code>; <code>filesPopup open</code>, <code>filesPopup showKind presets</code>, <code>filesPopup openFolder BASS</code>: the drawer's dialogs open by script only once the MENU drawer has been shown since the start, so press MENU twice first); the journal logs each call</td>
+<td>call a backend method: a machine by its kits.json key (<code>pads</code>, <code>sampler</code>, <code>drums1</code>, <code>bass</code>, <code>chords</code>, <code>lead</code>, <code>live</code>, <code>tape</code>), <code>studio</code>, <code>input</code> (the RECORDER's), <code>takeInput</code> (the samplers'), <code>take</code>, <code>exporter</code>, <code>music</code> (and <code>music.library</code>), <code>profile</code>, <code>drives</code> (USB sticks: <code>call drives eject /dev/sda1</code>), <code>usb</code> (the USB page: <code>call usb scan</code>, <code>call usb importEntry samples /media/root/EVS/x.wav</code>, <code>call usb exportEntry soundfonts /zynthian/…/x.sf2</code>; <code>usbPopup</code> opens it: <code>call controlCenter run usb</code>), <code>bluetooth</code> (<code>call bluetooth startDiscovery</code>, <code>get bluetooth devices</code>, <code>call bluetooth pair AA:BB:…</code>, <code>call bluetooth useAsOutput AA:BB:… true</code>, <code>call bluetooth sendFile AA:BB:… /path</code>), or a QML item by objectName (<code>window showPlayer true</code>, <code>window showRecorder true</code>, <code>exportPopup open</code>, <code>window showSettings true</code> (then <code>settingsPage showCategory 2</code> for LIVE FX), <code>bluetoothPopup open</code>, <code>projectPicker open</code> then <code>projectPicker actionTriggered 4</code> for IMPORT (the index counts the dividers: NEW 0, TEMPLATES 1, IMPORT 2, SAVE AS NEW 4, EXPORT 6), <code>playerPage</code>, <code>controlCenter</code>); any <code>Q_INVOKABLE</code> or slot, arguments converted (a list or a map as JSON: <code>call drums1 setShapes [[0,36]] ratchets 3</code>; <code>call pads loadSample 0 /path.wav</code>, <code>call pads setFlag 0 looping true</code>, <code>call pads loadPreset "Boom Bap"</code>, <code>call takeInput record</code> for a sampler take, <code>call input record true</code> for a RECORDER take; <code>call input.input.rigLoop.rig pickRig amp</code> (the RECORDER's channel); <code>get input.tuner frequency</code>; <code>call ravving setLogRules "ravving.cuia.debug=true"</code> turns a log category on while running: each key, who took it and the focus chain), <code>video</code> (<code>set video countdown 0</code>, <code>call video start</code> / <code>stop</code> / <code>toggle</code>, <code>get video state</code> / <code>lastFile</code> / <code>lastInfo</code>, <code>set video quality high</code>) and <code>computer</code> (<code>call computer setup HOST USER PASSWORD 22</code>, <code>check</code>, <code>send /path</code>, <code>forget</code>), <code>files</code> (the FILES browser: <code>get files kinds</code>, <code>set files.shown kind videos</code> then <code>get files shown</code> (its rows, a folder at a time: <code>set files.shown browse DRUMS</code>), <code>call files presetFile "pattern::bass-presets.json::My Bassline 1"</code>; <code>filesPopup open</code>, <code>filesPopup showKind presets</code>, <code>filesPopup openFolder BASS</code>: the drawer's dialogs open by script only once the MENU drawer has been shown since the start, so press MENU twice first); the journal logs each call</td>
 </tr>
 <tr>
 <td><code>tools/device.sh tap X Y</code></td>
@@ -157,12 +157,16 @@ AppImage; the AppImage and its release check (<a href="packaging.html">packaging
 <td>what the screen, polls and watchers cost the sound: frames/s, CPU per thread group, realtime-thread page faults, xruns (<a href="quality.html">quality.md</a>); <code>idle</code> presses nothing, so it is safe while someone plays</td>
 </tr>
 <tr>
+<td><code>tools/transport-impact.sh [ROUNDS] [SECONDS_PLAYING] [SECONDS_STOPPED]</code></td>
+<td>what starting and stopping the transport costs the sound: N rounds of PLAY and STOP, the xruns over them, and pw-profiler's per-cycle log in analysis/, read by <code>tools/profiler-busy.py DIR [CLIENT]</code> (a client's busy time per cycle: median, percentiles, the longest); it plays the open project out loud</td>
+</tr>
+<tr>
 <td><code>tools/device.sh gallery [DIR]</code></td>
 <td>one screenshot per page</td>
 </tr>
 <tr>
 <td><code>tools/tour.sh OUT_DIR [LANGUAGE]</code>, <code>tools/tour-compare.py REF NEW</code>, <code>tools/tour-diff.py REF NEW --out DIR</code></td>
-<td>the screenshot tour (every page, state and dialog, offscreen at 1280 × 800; <code>ONLY=1-drums-909</code> takes just the named shots and stops), its shot-by-shot comparison, and where each shot changed, old above new (<a href="quality.html">quality.md</a> §4)</td>
+<td>the screenshot tour (every page, state and dialog, offscreen at 1280 × 800; <code>ONLY=1-drums-909</code> takes just the named shots and stops, <code>FROM=5-tape-empty</code> starts at a shot's step, <code>TOUR_TIMEOUT</code> gives a slow build more than 600 s), its shot-by-shot comparison, and where each shot changed, old above new (<a href="quality.html">quality.md</a> §4)</td>
 </tr>
 <tr>
 <td><code>tools/device.sh log [SECONDS]</code></td>
@@ -213,6 +217,18 @@ AppImage; the AppImage and its release check (<a href="packaging.html">packaging
 <td>clang-tidy / clazy</td>
 </tr>
 <tr>
+<td><code>tools/soak.sh</code> (<code>REST</code>, <code>CYCLES</code>, <code>INTERVAL</code>, <code>SETTLE</code>, <code>PROBE</code>, <code>PARTS</code>, <code>ONLY</code>, <code>TRACE</code>; <code>restore DIR</code>)</td>
+<td>the soak: at rest, used in cycles, at rest again, and a verdict on leaks and work left running (<a href="quality.html">quality.md</a> §14)</td>
+</tr>
+<tr>
+<td><code>tools/soak-report.py SOAK.csv</code>, <code>tools/memory-map.py SMAPS [SMAPS]</code>, <code>tools/malloc-info.py XML [XML]</code>, <code>tools/largeblocks-report.py TRACE [--marks MARKS]</code></td>
+<td>the soak's verdict again, where a process's memory is, the allocator's memory in use and free, the large blocks kept (<a href="quality.html">quality.md</a> §14)</td>
+</tr>
+<tr>
+<td><code>tools/sanitize.sh [tests\|tour\|report]</code> (laptop)</td>
+<td>the tests and the tour under AddressSanitizer, LeakSanitizer and UBSan (<a href="quality.html">quality.md</a> §14)</td>
+</tr>
+<tr>
 <td><code>tools/pads-test.sh</code></td>
 <td>the PAD SAMPLER feature suite (below)</td>
 </tr>
@@ -258,7 +274,7 @@ AppImage; the AppImage and its release check (<a href="packaging.html">packaging
 </tr>
 <tr>
 <td><code>tools/drums-test.sh</code></td>
-<td>the DRUMS page suite (102 checks: 85 on the device, 17 timing and FEEL checks on the laptop from recordings of the lane): a new project starting clean on every page (patterns, pan, level, the rows' mute, solo and level, FEEL, tempo, swing, LIVE, STEP, AUTO), the grid (toggle, accent, undo / redo, clear, bars, view bar, cursor and STEP entry), the kit (another loaded, reset), the row mix heard (mute, solo, level, accent, the machine's mute and pause), LIVE (a pad heard, hits recorded while playing; through another machine's solo a pad heard and the pattern silent, its own M silencing both), presets (save, load, remove), every SOUND EFFECT on and off with its knobs read back and DRIVE / COMPRESSOR / EQ / PAN heard, the kit's MODS, FEEL's amounts read back, <code>tools/hits-timing.py</code> (shared with the chords suite): every 8th within 12 ms, accents louder, and <code>tools/feel-check.py</code> on the hats and the kick recorded plain, at full TIMING and VELOCITY, and at full PULSE: the hats leave the grid (no further than 11 clock ticks) and hit unevenly, another way on every bar, the kick holds the grid and is tighter than the hats, the off-beat 8ths play softer. Both find the hits with <code>tools/hits.py</code>. It works in a project of its own and puts the previous one back</td>
+<td>the DRUMS page suite (101 checks: 84 on the device, 17 timing and FEEL checks on the laptop from recordings of the lane): a new project starting clean on every page (patterns, pan, level, the rows' mute, solo and level, FEEL, tempo, swing, LIVE, STEP, AUTO), the grid (toggle, accent, undo / redo, clear, bars, view bar, cursor and STEP entry), the kit (another loaded, reset), the row mix heard (mute, solo, level, accent, the machine's mute and pause), LIVE (a pad heard, hits recorded while playing; through another machine's solo a pad heard and the pattern silent, its own M silencing both, metered on the master, <code>GlobalPlayback:dryOutLeft</code>, since a lane's dry out is taken before the track gain the mute and the solo close), presets (save, load, remove), every SOUND EFFECT in the chain on and off with its knobs read back (PAN is the strip's knob, out of the chain shown) and DRIVE / COMPRESSOR / EQ / PAN heard, the kit's MODS, FEEL's amounts read back, <code>tools/hits-timing.py</code> (shared with the chords suite): every 8th within 12 ms, accents louder, and <code>tools/feel-check.py</code> on the hats and the kick recorded plain, at full TIMING and VELOCITY, and at full PULSE: the hats leave the grid (no further than 11 clock ticks) and hit unevenly, another way on every bar, the kick holds the grid and is tighter than the hats, the off-beat 8ths play softer. Both find the hits with <code>tools/hits.py</code>. It works in a project of its own and puts the previous one back</td>
 </tr>
 <tr>
 <td><code>tools/chords-test.sh</code></td>
@@ -270,11 +286,51 @@ AppImage; the AppImage and its release check (<a href="packaging.html">packaging
 </tr>
 <tr>
 <td><code>tools/liverec-mic-test.sh</code></td>
-<td>the live recording's mic apart from the RECORDER's (<a href="live-recording.html">live-recording.md</a>, "A microphone in the sound"): an effect on the RECORDER's MIC, an audio LIVE REC with the mic in, the tap fed by the live chain alone (<code>jack_lsp -c</code>), the live chain fed by the jack the live path picked at run time (<code>video.input sources</code>; <code>MIC_PORT=capture_FR</code> / <code>left</code> / <code>right</code> names the jack the mic is in, found by name since the port names move between boots, and it must carry a signal), the RECORDER's paths unwired and its take refused meanwhile, the live chain passing a tone (tone.py → meter.py), a custom effect and the roles, the xruns of a steady recording, STOP once / twice, the RECORDER's take holding the line first (busy → holding), everything back afterwards</td>
+<td>the live recording's mic apart from the RECORDER's (<a href="live-recording.html">live-recording.md</a>, "A microphone in the sound"): an effect on the RECORDER's VOICE, an audio LIVE REC with the mic in, the tap fed by the live chain alone (<code>jack_lsp -c</code>), the live chain fed by the jack the live path picked at run time (<code>video.input sources</code>; <code>MIC_PORT=capture_FR</code> / <code>left</code> / <code>right</code> names the jack the mic is in, found by name since the port names move between boots, and it must carry a signal), the RECORDER's rack reading nothing (both racks stay wired: arming moves no link) and its take refused meanwhile, the live chain passing a tone (tone.py → meter.py), a custom effect and the roles, the xruns of a steady recording, STOP once / twice, the RECORDER's take holding the line first (busy → holding), everything back afterwards (the RECORDER's VOICE board whole: rig, pedals, scene), and no xrun nobody caused over the run (<code>XrunTrace</code>: nothing marked near it). It picks LIVE IN as the sixth for its run (LIVE IN's guitar on jack 4 keeps the RECORDER's VOICE on jack 5, the live recording's mic jack) and puts the sixth back</td>
+</tr>
+<tr>
+<td><code>tools/recorder-test.sh</code></td>
+<td>the RECORDER's input on its own channel (about 27 checks): a take while LIVE IN plays the same input, on LIVE IN's source (a VOICE or a GUITAR, as LIVE IN has it: REC turns LIVE IN off, the RECORDER moves onto its jack by itself and keeps its own source; LIVE IN keeps its own and stays off after STOP; armed again, LIVE takes the input back), armed on a GUITAR (the channel plays the AMP rig, its stage feeds track 9's lane, and that lane alone feeds the port recorder), a take as played with a tone put into its stage's inputs by <code>live-inject.py</code> (the file kept, its length and level; a sample take asked meanwhile waits, its lane kept off the recorder), MONITOR on and off at the master, the samplers' input reading its own lane (track 11), the tuner hearing an A at 110 Hz, no xrun nobody caused; puts back the source, the jack, the guitar's board whole (rig, pedals, scene; it stops when it can't read them), MONITOR, KEEP IN and LIVE IN, and removes its files. It picks LIVE IN as the sixth for its run (the handover needs it playing) and puts the sixth back</td>
 </tr>
 <tr>
 <td><code>tools/share-test.sh [FILE]</code></td>
 <td>the phone share (SEND… → PHONE · QR CODE) with the laptop as the phone: the newest video (or FILE) offered over the fifo, its link fetched with curl and compared with the device's file (size, md5), a Range request → 206 of the right length, HEAD, a wrong token and the root → 404, the deliveries counted, the help page at /help/ (200 text/html, its CSS, a missing file and <code>../</code> → 404, not an attachment, not counted), the library's pages (openBrowse → the index, a kind's page, a DOWNLOAD link as an attachment, a wrong kind and token → 404, closeBrowse → 404), stop → the link 404 while the help page stays; runs on the laptop (it must reach the device's address, as a phone would)</td>
+</tr>
+<tr>
+<td><code>tools/live-test.sh</code></td>
+<td>LIVE IN on the device: picked, its jack alone feeds its stage (<code>ravving-live</code>, its head, and <code>ravving-live-out</code>, its tail) and JACK 5 moves it; a sine played in place of the jack (<code>live-inject.py</code>) comes out at its level with no click, hole or garbage (<code>glitch-check.py</code>) through 100 mutes (the IN meter flat while muted), page changes, a pick away and back, a LIVE REC whose mic takes the other jack, a RECORDER take in GUITAR taking LIVE IN's jack over while the mic keeps the other (LIVE IN off until turned on again), one in VOICE on the free jack beside LIVE IN; the −1 dBFS ceiling at +24 dB; the noise added and what the gate leaves; the pedals (<code>live.input.rigLoop.rig.pedals</code> in the effects host's <code>live</code> rack, linear ones for the strict check: the tail plays them, a pedal on and off ×50, a cab on and off ×50 beside an EQ that keeps the tail wet, 12 rig changes, all with no click and 0 xruns; the host killed while wet leaves at most 40 ms without sound and is wet again once back; the largest rig's CPU and the idle host's, as info); its gain on its own jack, the mic bias for a VOICE alone; SET LEVEL (a sine peaking at −34 dBFS takes the gain from 10 to 22 dB, −80 dBFS is nothing heard, full scale drops the gain to its least, a cancel and a gain turned by hand stop it); the graph's xruns around each, and no xrun nobody caused over the run (<code>XrunTrace</code>: nothing marked near it). The guitar's board is kept (its rig, pedals as played, scene), emptied for the levels and put back whole. <code>SOAK=1800</code> adds a soak with the project playing</td>
+</tr>
+<tr>
+<td><code>tools/pedal-test.sh [ID…]</code></td>
+<td>LIVE IN's pedals and rigs (<a href="engines.html">engines.md</a>, "LIVE IN's pedals"), with LIVE IN picked on GUITAR and the project stopped: a recorded dry guitar (<code>samples/refs/guitar-strum-dry.wav</code>, at the level it was played) through each pedal alone, its loudness on against off (K-weighted, <code>pedal-measure.py</code>: within 1 dB, or the trim it wants), its peak, the host's CPU; the guitar's idle floor (<code>guitar-idle.wav</code>) through it alone and with the GATE before it; a sine through it switched on and off ten times (nothing over 4 kHz the steady sound lacks, within 60 dB of the sound: a glide's corners are far under it); then each rig offered for GUITAR against the dry guitar (a voice or line rig is listed as skipped; within 2 dB, peak, idle floor under −70 dBFS read over the idle guitar's last 4 s of 12, once the strum's echoes and reverb have died away, CPU); <code>scenes</code> (alone: <code>pedal-test.sh scenes</code>, one case: <code>scenes hall-mix</code>) boards whose scene B turns a knob far from A (a drive, an amp's gain, a delay's and a reverb's mix, a verse-to-lead board), a sine switched A and B ten times, judged as the switches are. XrunTrace's xruns count against a pedal unless they come within 1.5 s of the injector joining or leaving the graph (those are listed apart). Prints a table for the log; LIVE IN's board is put back whole (its rig, the pedals as played on it, its scene). About half a minute a pedal. <code>KEEP=1</code> leaves the last recording on the device (<code>/tmp/pedal.npy</code>; a pedal's last is its sine switched on and off), to find which switch clicks. <code>pedal-test.sh delay [ID…]</code> measures instead how late each pedal's sound comes out, alone (CABINET in each of its SPEAKERS, then the CLEAN rig whole): twenty noise bursts through it (<code>tools/pedal-delay.py</code>: the impulse response's onset at 10 % of its peak for a linear pedal, the bursts' median onset for one that is not, a check of how clean the response is, the board with no pedal taken off), a table of frames at 48 kHz for pedals.json's <code>delay</code>; nothing is judged. <code>SOURCE=voice sh tools/pedal-test.sh</code> measures VOICE instead, with LIVE IN picked on VOICE: the pedals the VOICE rigs use and the rigs offered for VOICE, through a sung and spoken dry voice (<code>samples/refs/voice-dry.wav</code>) and an open mic in a quiet room (<code>voice-idle.wav</code>)</td>
+</tr>
+<tr>
+<td><code>tools/live-inject.py</code></td>
+<td>a sine or a WAV into LIVE IN's stage in place of the jacks (<code>--replace</code>), its tail and lane recorded in the same callback into a numpy file; what comes back left its port a period before (the loop through the injector costs one cycle). <code>--clock PORT</code> also records a MIDI clock at its frames (<code>SAVE.clock.npy</code>)</td>
+</tr>
+<tr>
+<td><code>tools/slice-check.py REC.npy --steps PATTERN</code></td>
+<td>reads a recording of a sine through SLICE (<code>live-inject.py --record ravving-fx:live_out_l --clock SyncTimer:MasterTrack-Sequencer</code>) for slices on their steps: each onset against its step's pulse (counted from the Start, or, stopped, from the bar's place that fits best), less the injector's loop (<code>--loop</code>, 256 frames); PASS when every onset is within <code>--tolerance</code> frames and no step is missed; exits with the number of misses</td>
+</tr>
+<tr>
+<td><code>tools/marker-spike.py</code></td>
+<td>the sequencer's MIDI ports recorded at their frames by a client of its own (<code>SyncTimer:TrackN-Sequencer</code> and the master's clock): <code>--read</code> says, per track, how many notes land on an exact tick's frame (a pulse is 4 ticks) and how far the others are, each track's MIDI channel and when it changes (a section switch), the clock's Start and Stop; <code>--audio PORT…</code> records audio ports in the same callback (each block at its own frame), and <code>--read … --sound TRACK</code> says how long after a track's notes its sound starts (the engine's delay)</td>
+</tr>
+<tr>
+<td><code>tools/tape-check.py</code></td>
+<td>TAPE's regions on the beat: <code>make CLICKS.wav</code> writes a click on every beat of a bar after a margin of silence (and says the start to place it at, under 0 so no click falls on the region's first frame: with TAPE held, <code>call studio.sixth pick tape</code>, then <code>call tape setLength 1</code> and <code>call tape place CLICKS.wav 0 START</code>); <code>read SAVE.json</code> takes what <code>marker-spike.py --tracks 10 --audio ravving-tape-out:out_l</code> recorded and says how far each beat's click is from its marker (median, spread, farthest; the first beat after a jump, a START or a skip, apart, since a seek fades in, and one right on the jump's marker counted as under its fade) and which beats have no click</td>
+</tr>
+<tr>
+<td><code>tools/round-trip.py</code></td>
+<td>the input's round trip: clicks out of the outputs, found on each input jack in the same callback (a cable from an output into jack 4); the lag in frames, or "no cable" / "not a cable" (lags that move: noise, a guitar left plugged in). <code>--selftest</code> checks the finder on made-up captures (ctest <code>round-trip</code>)</td>
+</tr>
+<tr>
+<td><code>tools/rig-load.py</code></td>
+<td>LIVE IN's rigs in a second effects host (racks t1–t4, the running host's plugin path, the running ravving untouched): <code>--each</code> each rig's CPU alone, <code>--together RIG…</code> a rig a rack at once, <code>--delay</code> each rig's own delay (clicks through a rack, the first arrival less an empty rack's loop); xruns from the journal meanwhile</td>
+</tr>
+<tr>
+<td><code>tools/glitch-check.py REC.npy --hz 220</code></td>
+<td>reads such a recording for clicks (steps no sine at that level makes), holes (zeros entered at once), garbage and level jumps; exits with their number</td>
 </tr>
 <tr>
 <td><code>tools/computer-link-test.sh</code></td>
@@ -360,8 +416,8 @@ never a single number: a track playing a beat is about 0.02–0.2 RMS, and silen
 <p><code>sh tools/pads-test.sh</code> runs every PAD SAMPLER backend feature as a check on the device, and
 exits with the number of failures. Each line reads PASS, FAIL or SKIP, with the level measured.</p>
 <ul>
-<li><strong>Playing:</strong> load, one-shot, NOTE ON, LOOP + latch + stopAll, MUTE, and the samplers'
-  exclusivity.</li>
+<li><strong>Playing:</strong> load, one-shot, NOTE ON, LOOP + latch + stopAll, MUTE, and both samplers
+  sounding at once.</li>
 <li><strong>Editing:</strong> the pattern on both tracks, erase, halve and double, copy, and a card value.</li>
 <li><strong>Recording and files:</strong> a take with SMART stop when a signal is present, and the folders.</li>
 <li><strong>When:</strong> after any change to the machine, the wiring, the paths or libravving. Add a check
@@ -460,6 +516,33 @@ project pointing at nothing. It then opens on another sound, silently. Three che
 <code>Machine::checkSaved()</code>). Nothing is read twice, and nothing runs after. The issues centre shows
 one warning listing it, like "5AM: 2 of what it plays is missing". The next project that
 resolves clears it.</p>
+<h2 id="chord-sets-and-learn">Chord sets and LEARN</h2>
+<p>On the laptop, <code>ctest -R chordsets</code> runs <code>tests/tst_chordsets.cpp</code>:</p>
+<ul>
+<li><strong>The built-in sets:</strong> whole, in their places, six notes at most, and each set's seven chords
+  spelled in C major and A minor (the shapes that fit the key). The sets' list with its chords
+  in the key.</li>
+<li><strong>A learned chord:</strong> scale steps in the key, semitones out of it, moved into the degree's
+  register with its inversion kept, six notes at most, and a set read back from its map.</li>
+<li><strong>LEARN:</strong> from a keyboard (the degrees filled in turn, a seventh note refused, RESET), with a
+  chord key held (a note played again comes out), and notes tapped on screen.</li>
+<li><strong>The user's sets:</strong> saved, saved again under their own name, renamed and removed, and read
+  back from their file.</li>
+<li><strong>A project's set:</strong> by its place alone, by its id, or from its own copy when the library does
+  not have it.</li>
+</ul>
+<h3 id="the-screenshots">The screenshots</h3>
+<p>The screenshot tour has the screens:</p>
+<ul>
+<li><code>2-chords-learn</code> (LEARN's well after a keyboard's G9 went into V);</li>
+<li><code>2-chords-notes</code> (the NOTES view with a chord and single notes put in after the page was
+  built, each in its row);</li>
+<li><code>2-chords-mods-focus</code> and <code>2-chords-mods-closed</code> (MODS tapped: the first card ringed; tapped
+  again: the editor's ring back);</li>
+<li><code>2-chords-sets</code> (that set saved as Night drive, CHORD SETS open on it).</li>
+</ul>
+<p>Take just those with <code>ONLY=2-chords-learn,2-chords-notes,2-chords-sets tools/tour.sh
+OUT_DIR</code>.</p>
 <h2 id="recipes">Recipes</h2>
 <p id="a-sampler-pad-from-a-script"><strong>A sampler pad from a script.</strong> Load, play, loop, latch, stop:</p>
 <pre><code class="language-sh">sh tools/device.sh call pads loadSample 0 /zynthian/zynthian-my-data/ravving/samples/refs/movie-intro-16s.wav
@@ -474,11 +557,13 @@ library (<code>find /zynthian/zynthian-my-data/samples -iname "*kick*.wav" | hea
 SWITCH_STOP_RELEASED</code>. The step keys write the selected pad's row with LIVE off and play
 the pads with LIVE on (<code>SWITCH_MODE_RELEASED</code> toggles it; a step key held past half a second
 latches its pad).</p>
-<p id="a-take-into-a-pad"><strong>A take into a pad.</strong> With something on the input jack (<code>INPUT</code> sets MIC, GUITAR or LINE):</p>
+<p id="a-take-into-a-pad"><strong>A take into a pad.</strong> With something on the input jack (<code>INPUT</code> sets VOICE, GUITAR or LINE):</p>
 <ol>
-<li><code>call pads setSelectedPad 2</code>, then <code>call input record</code>.</li>
-<li>With SMART on (<code>studio.input.autoStop</code>, on by default), the take ends by itself half a second
-   after the sound stops. Otherwise, <code>call input stop</code>.</li>
+<li><code>call pads setSelectedPad 2</code>, then <code>call padsModule toggleTake</code> (the panel's ● REC: the
+   take goes into that pad through <code>studio.takeInput.recordInto</code>; <code>call takeInput record</code> alone
+   records with no pad to land on; <code>input</code> is the RECORDER's).</li>
+<li>With SMART on (<code>studio.takeInput.autoStop</code>, on by default), the take ends by itself half a
+   second after the sound stops. Otherwise, <code>call takeInput stop</code>.</li>
 <li>The processed take lands on the pad, trimmed to its last burst, and the journal shows
    <code>takeReady</code>.</li>
 </ol>
@@ -594,7 +679,7 @@ tools/device.sh call bluetooth sendFile AA:BB:CC:DD:EE:FF &quot;/zynthian/zynthi
 </tr>
 <tr>
 <td><code>tools/liverec-mic-test.sh</code></td>
-<td>the live recording's mic apart from the RECORDER's input (56 checks): ROBOT on the RECORDER's MIC, an audio LIVE REC with the mic in, <code>ravving-video:mic_l</code> fed by <code>ravving-in-liverec-*</code> and never <code>ravving-in-recorder-*</code>, the RECORDER's recorder and monitor unwired and its take refused while the line is held, a 440 Hz tone into the live chain metered where the tap is fed, TELEPHONE on the live mic with ROBOT untouched, SINGING's chain, 0 xruns, STOP once (the recording and the music end, LIVE REC stays) then STOP again (LIVE REC off, the line free), a lone STOP STOP from ready, two STOPs 3.5 s apart staying on, a RECORDER take holding the line first (busy, then holding as it ends), the RECORDER's chain and take back afterwards</td>
+<td>the live recording's mic apart from the RECORDER's input (55 checks): ROBOT on the RECORDER's VOICE, an audio LIVE REC with the mic in, <code>ravving-video:mic_l</code> fed by the <code>ravving-fx:liverec</code> rack and never the <code>recorder</code> one, the RECORDER's rack silent and its take refused while the line is held, a 440 Hz tone into the live chain metered where the tap is fed, TELEPHONE on the live mic with ROBOT untouched, SINGING's chain, 0 xruns, STOP once (the recording and the music end, LIVE REC stays) then STOP again (LIVE REC off, the line free), a lone STOP STOP from ready, two STOPs 3.5 s apart staying on, a RECORDER take holding the line first (busy, then holding as it ends), the RECORDER's chain, board and take back afterwards, no xrun nobody caused; LIVE IN picked as the sixth for the run, the sixth put back</td>
 </tr>
 <tr>
 <td><code>tools/computer-link-test.sh</code></td>
@@ -624,6 +709,46 @@ tools/device.sh call bluetooth sendFile AA:BB:CC:DD:EE:FF &quot;/zynthian/zynthi
 <code>set video.input role singing</code>, <code>set video.input.effects preset TELEPHONE</code>, <code>get video.input status</code> (off / busy /
 holding), <code>get input held</code> / <code>heldBy</code>; <code>call computer setup HOST USER PASSWORD 22</code>,
 <code>call computer check</code>, <code>call computer send /path/file</code>, <code>call computer forget</code>.</p>
+<p>LIVE IN's scripts: <code>call studio.sixth pick live</code>, <code>set live.input source guitar</code>, <code>set live.input jack 5</code>,
+<code>set live silenced true</code>, <code>get live.input status</code> (off / live / waiting), <code>get studio.line holder</code>;
+its pedals: <code>get live.input.rigLoop.rig rigs</code>, <code>call live.input.rigLoop.rig pickRig lead</code> (<code>call live.input.rigLoop.rig pickRig ""</code>: none),
+<code>get live.input.rigLoop.rig.pedals pedals</code>, <code>call live.input.rigLoop.rig.pedals setOn 1 false</code>, <code>call live.input.rigLoop.rig.pedals setKnob 1 0 0.8</code>,
+<code>call live.input.rigLoop.rig.pedals setPedals '[{"pedal":"green","knobs":[0.6]},{"pedal":"speaker"}]'</code> (a plugin by
+its uri: <code>{"uri":…,"controls":{…}}</code>), <code>get live.input.rigLoop.rig.pedals wet</code>.</p>
+<h3 id="the-voice-pedals-on-the-laptop">The VOICE pedals, on the laptop</h3>
+<p><code>ctest -R pedalboard</code> runs <code>tests/tst_pedalboard.cpp</code>: a board and the chain it asks of its
+rack. Two of its cases are the VOICE pedals'.</p>
+<h4 id="a-pedal-in-the-projects-key">A pedal in the project's key</h4>
+<ul>
+<li>the key's notes from a root and a scale, every note for no scale;</li>
+<li>a pedal's twelve scale ports follow the key, and its fixed controls stay;</li>
+<li>a key with no note counts as every note;</li>
+<li>a key change is no edit, and the board read back holds no scale port;</li>
+<li>a board put on again and a pedal placed are in the key.</li>
+</ul>
+<h4 id="a-pedal-that-needs-another">A pedal that needs another</h4>
+<ul>
+<li>a vocoder alone, or a carrier alone, is bypassed in the chain and still on, its row naming
+  what it lacks;</li>
+<li>behind its carrier both play, and either one switched off lets the other's sound pass;</li>
+<li>the vocoder off, the board has nothing on: its lights are out and it says OFF, not NEEDS;</li>
+<li>a pedal off between them changes nothing, and one on parts them;</li>
+<li>moved in front of its carrier, or the carrier taken off, it waits again;</li>
+<li>placed, it brings its carrier along as one step, which an undo takes back whole;</li>
+<li>placed where its carrier already stands before it, or on a full board, it comes alone;</li>
+<li>a carrier added goes right before the vocoder that lacks it.</li>
+</ul>
+<p><code>ctest -R pedals</code> holds <code>scalePorts</code> and <code>needs</code> to the plugins' ports
+(<a href="engines.html">engines.md</a>, "Checking them").</p>
+<h4 id="in-the-screenshot-tour">In the screenshot tour</h4>
+<p>The screen <code>5-live-voice-pedals</code> is LIVE IN's board with five pedals:</p>
+<ul>
+<li>GATE;</li>
+<li>HARD TUNE, the key under its name;</li>
+<li>a VOCODER standing before its VOX SYNTH: NEEDS VOX SYNTH, a yellow light;</li>
+<li>that VOX SYNTH and the TALKBOX it feeds, both on.</li>
+</ul>
+<p>Take just that one with <code>ONLY=5-live-voice-pedals tools/tour.sh OUT_DIR</code>.</p>
 <h2 id="building-a-project-by-script">Building a project by script</h2>
 <p>Everything a finger does on the device, a script can do through the remote-control fifo: load
 samples, write patterns, pick sounds, set the key and the tempo, and save the result as a
@@ -642,12 +767,34 @@ line, since the ssh inside reads the loop's stdin. Send the lines from one scrip
 send() { timeout 2 sh -c &quot;echo \&quot;$1\&quot; &gt; $FIFO&quot;; sleep 0.2; }
 call() { local line=&quot;call&quot;; for a in &quot;$@&quot;; do line=&quot;$line|$a&quot;; done; send &quot;$line&quot;; }
 setp() { send &quot;set|$1|$2|$3&quot;; }
-get()  { send &quot;get|$1|$2&quot;; journalctl --user -u ravving --since '-5s' --no-pager | grep 'fifo get' | tail -1 | sed 's/.*= //'; }
+get()  {
+    local at; at=$(journalctl --user -u ravving -n 0 --show-cursor --no-pager | sed -n 's/^-- cursor: //p')
+    send &quot;get|$1|$2&quot;; sleep 0.3
+    journalctl --user -u ravving --after-cursor=&quot;$at&quot; --no-pager | grep &quot;fifo get \&quot;$1\&quot; \&quot;$2\&quot;&quot; | tail -1 | sed 's/.*= //'
+}
 </code></pre>
+<p><code>get</code> reads only the answer written after it asked (the journal's cursor). A window of the last
+few seconds can hold an earlier answer to the same question, or lose the new one as an old one
+slides out.</p>
+<ul>
+<li><code>live-test.sh</code> and <code>liverec-mic-test.sh</code> read the same way and wait up to two seconds.</li>
+<li>When nothing comes, they return nothing, never an older answer.</li>
+<li>A setting they put back afterwards is asked until it answers, and nothing empty is written.</li>
+</ul>
 <p>A script runs on the device; copy it there, as the example does with itself. Every call is one
 line on the fifo and takes about a fifth of a second, so a full project is a few hundred lines
 and a couple of minutes. <code>tools/device.sh call|set|get</code> do the same, one at a time, from the
 laptop.</p>
+<h4 id="lists-and-maps-as-json">Lists and maps as JSON</h4>
+<p>A list or a map is also written as JSON, on a line of its own
+(<code>fifo json "OBJECT" "PROPERTY" = […]</code>).</p>
+<ul>
+<li>A suite keeps a setting with it and sets it back as it was (<code>live-test.sh</code> and
+  <code>pedal-test.sh</code> keep LIVE IN's board so: <code>call live.input.rigLoop.rig.pedals setPedals JSON</code>).</li>
+<li>A list model's JSON is its rows. The suites' <code>board_json</code> takes each row's <code>entry</code> from a
+  board's <code>pedals</code> (what <code>setPedals</code> takes back), and <code>fx_on</code> (drums, chords) whether an
+  effect's row of <code>effects.chain</code> is on.</li>
+</ul>
 <h3 id="the-recipe-in-order">The recipe, in order</h3>
 <table>
 <thead>
@@ -663,11 +810,11 @@ laptop.</p>
 </tr>
 <tr>
 <td>tempo, swing, key</td>
-<td><code>set studio bpm 74</code>, <code>set studio swing 0.58</code> (and <code>set studio swingEighths true</code> for jazz: the off-beat 8ths swing, not the 16ths; the header's SWING 8 / 16, tapped), <code>call header setKey ROOT SCALE</code> (root 0–11 from C, scale an index into Rave.scales: 0 natural minor, 1 major, 2 Dorian…). <strong>NEW resets the key to C minor</strong>: set it before writing anything in a key</td>
+<td><code>set studio bpm 74</code>, <code>set studio swing 0.58</code> (and <code>set studio swingEighths true</code> for jazz: the off-beat 8ths swing, not the 16ths; the header's SWING 8 / 16, tapped), <code>call header setKey ROOT SCALE</code> (root 0–11 from C, scale an index in the <code>Scales</code> table: 0 natural minor, 1 major, 2 Dorian…). <strong>NEW resets the key to C minor</strong>: set it before writing anything in a key</td>
 </tr>
 <tr>
 <td>drums</td>
-<td><code>call drumsN clear</code>, <code>call drumsN toggleStep ROW STEP</code>, <code>toggleAccent STEP</code>; rows by <code>get drumsN rows</code>; <code>call drumsN saveAsPreset</code> keeps the beat as "My Beat N"</td>
+<td><code>call drumsN clear</code>, <code>call drumsN toggleStep ROW STEP</code>, <code>toggleAccent STEP</code>; rows by <code>get drumsN rows</code>; <code>call drumsN saveAsPreset</code> keeps the beat as "My Beat N"; <code>get drumsN presets</code> lists the PATTERN ▾ picker's rows, the device's presets after <code>call drumsN.presets show device</code> (the picker shows the source last picked)</td>
 </tr>
 <tr>
 <td>chords</td>
@@ -699,7 +846,7 @@ laptop.</p>
 </tr>
 <tr>
 <td>sections and the song</td>
-<td>the section on screen is what the calls above edit; <code>call studio.sections rename s1 DROP</code>, <code>duplicate s1</code> (a copy, placed after the section ON SCREEN, which it becomes), <code>setBars ID 1–8</code>, <code>set MACHINE paused true</code> (it rests in this section), <code>move FROM TO</code> (the list), <code>removeFromSong 0</code> / <code>appendToSong ID</code> / <code>setRepeats INDEX N</code> (the song), <code>set studio.sections mode 1</code> (SONG), <code>pick ID</code> (the one on screen when saved)</td>
+<td>the section on screen is what the calls above edit; <code>call studio.sections rename s1 DROP</code>, <code>duplicate s1</code> (a copy, placed after the section ON SCREEN, which it becomes), <code>setBars ID 1–8</code>, <code>set MACHINE paused true</code> (it rests in this section), <code>move FROM TO</code> (the list), <code>removeFromSong 0</code> / <code>appendToSong ID</code> / <code>setRepeats INDEX N</code> (the song), <code>set studio.sections mode 1</code> (SONG), <code>pick ID</code> (the one on screen when saved); <code>get studio.sections sections</code> and <code>song</code> print their rows, <code>queue</code> the ids waiting, <code>currentSection</code> the one on screen's</td>
 </tr>
 </tbody>
 </table>

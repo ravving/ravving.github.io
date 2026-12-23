@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
 <!-- inputrecorder.cpp -->
-  <meta name="description" content="The device's audio input, recorded into the samplers or kept as played (LiveRecordings); published to QML as studio&lt;@op&gt;.&lt;/@op&gt;input.">
+  <meta name="description" content="The device's audio input, recorded into the samplers or kept as played (LiveRecordings); published to QML as studio&lt;@op&gt;.&lt;/@op&gt;input (the RECORDER's) and studio&lt;@op&gt;.&lt;/@op&gt;takeInput (the samplers' takes').">
   <meta name="keywords" content="class">
-  <title>InputRecorder Class | ravving C++ API 0.7.0</title>
+  <title>InputRecorder Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -68,6 +68,7 @@
 <div class="toc">
 <h3 id="toc">Contents</h3>
 <ul>
+<li class="level1"><a href="#public-types">Public Types</a></li>
 <li class="level1"><a href="#properties">Properties</a></li>
 <li class="level1"><a href="#public-functions">Public Functions</a></li>
 <li class="level1"><a href="#signals">Signals</a></li>
@@ -77,7 +78,7 @@
 <div class="sidebar-content" id="sidebar-content"></div></div>
 <h1 class="title" translate="no">InputRecorder Class</h1>
 <!-- $$$InputRecorder-brief -->
-<p>The device's audio input, recorded into the samplers or kept as played (<a href="liverecordings.html" translate="no">LiveRecordings</a>); published to QML as <code translate="no">studio.input</code>. <a href="#details">More...</a></p>
+<p>The device's audio input, recorded into the samplers or kept as played (<a href="liverecordings.html" translate="no">LiveRecordings</a>); published to QML as <code translate="no">studio.input</code> (the RECORDER's) and <code translate="no">studio.takeInput</code> (the samplers' takes'). <a href="#details">More...</a></p>
 <!-- @@@InputRecorder -->
 <div class="table"><table class="alignedsummary requisites" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;inputrecorder.h&gt;</code></td></tr>
@@ -86,6 +87,10 @@
 <li><a href="inputrecorder-members.html">List of all members, including inherited members</a></li>
 <li>InputRecorder is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
 </ul>
+<h2 id="public-types">Public Types</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> enum class </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#User-enum" translate="no">User</a></b> { Recorder, Take }</td></tr>
+</table></div>
 <h2 id="properties">Properties</h2>
 <div class="table"><table class="propsummary" translate="no">
 <tr><td class="topAlign"><ul>
@@ -95,110 +100,134 @@
 <li class="fn" translate="no"><b><a href="inputrecorder.html#autoStopHoldMs-prop" translate="no">autoStopHoldMs</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#autoStopThreshold-prop" translate="no">autoStopThreshold</a></b> : qreal</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#available-prop" translate="no">available</a></b> : const bool</li>
-<li class="fn" translate="no"><b><a href="inputrecorder.html#effects-prop" translate="no">effects</a></b> : QObject* const</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#effects-prop" translate="no">effects</a></b> : QObject*</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#folder-prop" translate="no">folder</a></b> : const QString</li>
-<li class="fn" translate="no"><b><a href="inputrecorder.html#gain-prop" translate="no">gain</a></b> : qreal</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#held-prop" translate="no">held</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#heldBy-prop" translate="no">heldBy</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="inputrecorder.html#jackLevels-prop" translate="no">jackLevels</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#heldByName-prop" translate="no">heldByName</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#input-prop" translate="no">input</a></b> : InputChannel* const</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#jackLevels-prop" translate="no">jackLevels</a></b> : QList&lt;qreal&gt;</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#keepIn-prop" translate="no">keepIn</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="inputrecorder.html#level-prop" translate="no">level</a></b> : qreal</li>
 </ul></td><td class="topAlign"><ul>
-<li class="fn" translate="no"><b><a href="inputrecorder.html#maxGain-prop" translate="no">maxGain</a></b> : const qreal</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#lender-prop" translate="no">lender</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#lenderName-prop" translate="no">lenderName</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#level-prop" translate="no">level</a></b> : qreal</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#maxMonitorLevel-prop" translate="no">maxMonitorLevel</a></b> : const qreal</li>
-<li class="fn" translate="no"><b><a href="inputrecorder.html#minGain-prop" translate="no">minGain</a></b> : const qreal</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#minMonitorLevel-prop" translate="no">minMonitorLevel</a></b> : const qreal</li>
-<li class="fn" translate="no"><b><a href="inputrecorder.html#mode-prop" translate="no">mode</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="inputrecorder.html#modes-prop" translate="no">modes</a></b> : const QStringList</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#monitor-prop" translate="no">monitor</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#monitorLevel-prop" translate="no">monitorLevel</a></b> : qreal</li>
-<li class="fn" translate="no"><b><a href="inputrecorder.html#ports-prop" translate="no">ports</a></b> : QStringList</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#mutedLenderName-prop" translate="no">mutedLenderName</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#recordings-prop" translate="no">recordings</a></b> : QObject* const</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#seconds-prop" translate="no">seconds</a></b> : qreal</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#status-prop" translate="no">status</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#target-prop" translate="no">target</a></b> : QObject*</li>
+<li class="fn" translate="no"><b><a href="inputrecorder.html#targetIndex-prop" translate="no">targetIndex</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="inputrecorder.html#tuner-prop" translate="no">tuner</a></b> : QObject* const</li>
 </ul>
 </td></tr>
 </table></div>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#InputRecorder" translate="no">InputRecorder</a></b>(const QVariantMap &amp;<i>config</i>, int *<i>soundEngine</i>, JackWiring *<i>wiring</i>, InputEffects *<i>effects</i>, Tuner *<i>tuner</i>, QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#InputRecorder" translate="no">InputRecorder</a></b>(InputRecorder::User <i>user</i>, Inputs *<i>inputs</i>, const QVariantMap &amp;<i>config</i>, int *<i>mixer</i>, JackWiring *<i>wiring</i>, FxHost *<i>host</i>, Tuner *<i>tuner</i>, QObject *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#activeJack-prop" translate="no">activeJack</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#armed-prop" translate="no">armed</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#autoStop-prop" translate="no">autoStop</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#autoStopHoldMs-prop" translate="no">autoStopHoldMs</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#autoStopThreshold-prop" translate="no">autoStopThreshold</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#available-prop" translate="no">available</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#card" translate="no">card</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> InputChannel *</td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#channel" translate="no">channel</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QObject *</td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#effects-prop" translate="no">effects</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#folder-prop" translate="no">folder</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#gain-prop" translate="no">gain</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#held-prop" translate="no">held</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#heldBy-prop" translate="no">heldBy</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#hold" translate="no">hold</a></b>(const QString &amp;<i>holder</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#jackLevels-prop" translate="no">jackLevels</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#heldByName-prop" translate="no">heldByName</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#inUse" translate="no">inUse</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;qreal&gt; </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#jackLevels-prop" translate="no">jackLevels</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#keepIn-prop" translate="no">keepIn</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#leads" translate="no">leads</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#lender-prop" translate="no">lender</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#lenderName-prop" translate="no">lenderName</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#level-prop" translate="no">level</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#maxGain-prop" translate="no">maxGain</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#maxMonitorLevel-prop" translate="no">maxMonitorLevel</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#minGain-prop" translate="no">minGain</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#minMonitorLevel-prop" translate="no">minMonitorLevel</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#mode-prop" translate="no">mode</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#modes-prop" translate="no">modes</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#monitor-prop" translate="no">monitor</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#monitorLevel-prop" translate="no">monitorLevel</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#ports-prop" translate="no">ports</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#record" translate="no">record</a></b>(bool <i>asPlayed</i> = false)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#mutedLenderName-prop" translate="no">mutedLenderName</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#record" translate="no">record</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#recordAsPlayed" translate="no">recordAsPlayed</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#recordInto" translate="no">recordInto</a></b>(QObject *<i>machine</i>, int <i>index</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#recording" translate="no">recording</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QObject *</td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#recordings-prop" translate="no">recordings</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#release" translate="no">release</a></b>(const QString &amp;<i>holder</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#seconds-prop" translate="no">seconds</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#armed-prop" translate="no">setArmed</a></b>(bool <i>armed</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#autoStop-prop" translate="no">setAutoStop</a></b>(bool <i>autoStop</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#autoStopHoldMs-prop" translate="no">setAutoStopHoldMs</a></b>(int <i>ms</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#autoStopThreshold-prop" translate="no">setAutoStopThreshold</a></b>(qreal <i>db</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#gain-prop" translate="no">setGain</a></b>(qreal <i>gain</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#setEffects" translate="no">setEffects</a></b>(TrackEffects *<i>effects</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#keepIn-prop" translate="no">setKeepIn</a></b>(const QString &amp;<i>place</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#mode-prop" translate="no">setMode</a></b>(const QString &amp;<i>mode</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#monitor-prop" translate="no">setMonitor</a></b>(bool <i>monitor</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#monitorLevel-prop" translate="no">setMonitorLevel</a></b>(qreal <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#setPeer" translate="no">setPeer</a></b>(InputRecorder *<i>peer</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#status-prop" translate="no">status</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#stop" translate="no">stop</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#takeOver" translate="no">takeOver</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QObject *</td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#target-prop" translate="no">target</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#targetIndex-prop" translate="no">targetIndex</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#track" translate="no">track</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QObject *</td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#tuner-prop" translate="no">tuner</a></b>() const</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#activeJack-prop" translate="no">activeJackChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#armed-prop" translate="no">armedChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#effects-prop" translate="no">effectsChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#heldByChanged" translate="no">heldByChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#inUseChanged" translate="no">inUseChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#lender-prop" translate="no">lenderChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#level-prop" translate="no">levelChanged</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#portsChanged" translate="no">portsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#recordingChanged" translate="no">recordingChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#recordingReady" translate="no">recordingReady</a></b>(const QString &amp;<i>file</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#seconds-prop" translate="no">secondsChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#autoStop-prop" translate="no">settingsChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#status-prop" translate="no">statusChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#takeFailed" translate="no">takeFailed</a></b>(const QString &amp;<i>reason</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#takeReady" translate="no">takeReady</a></b>(const QString &amp;<i>file</i>, qreal <i>start</i>, qreal <i>length</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputrecorder.html#target-prop" translate="no">targetChanged</a></b>()</td></tr>
 </table></div>
 <!-- $$$InputRecorder-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
 <ul>
-<li>Mode: <code translate="no">mic</code>, <code translate="no">guitar</code> or <code translate="no">line</code>. Each mode sets the input card's gain (the ADC's PGA, -12 to +40 dB, kept per mode) and its mic bias (on for <code translate="no">mic</code>). <code translate="no">mic</code> and <code translate="no">guitar</code> are mono, taken from whichever input jack carries the signal (<a href="inputrecorder.html#activeJack-prop" translate="no">activeJack</a>: jack 4 is the left channel, jack 5 the right) and sent to both sides; the jack is switched while nothing records, when one is 10 dB louder than the other and above -45 dBFS. <code translate="no">line</code> is stereo. The mode is a device setting, stored in QSettings, not in the project.</li>
-<li>Level: while armed, the input feeds libravving's port recorder (AudioLevels' SystemRecorder), whose meter gives level.</li>
-<li>Monitor: the input heard through the master. It goes through a sketchpad track of its own (kits.json's <code translate="no">input</code> <code translate="no">track</code>, one no machine uses), whose level is <a href="inputrecorder.html#monitorLevel-prop" translate="no">monitorLevel</a>. It starts off.</li>
-<li>Effects: the input effects (effects, an <a href="inputeffects.html" translate="no">InputEffects</a>) sit between the input and both the monitor and the take, so what is heard is what is recorded.</li>
-<li>Takes: <a href="inputrecorder.html#record" translate="no">record</a>() starts the port recorder on the input, after its effects (a 16-bit WAV in the cache); <a href="inputrecorder.html#stop" translate="no">stop</a>() or <a href="inputrecorder.html#autoStop-prop" translate="no">autoStop</a> ends it. A sampler take is then processed on a worker thread (<a href="audiofile.html#processTake" translate="no">AudioFile::processTake</a>()), written to the samples folder and announced with <a href="inputrecorder.html#takeReady" translate="no">takeReady</a>(), with its last burst of sound as the trim. An as-played take (record(true)) is kept unprocessed (<a href="liverecordings.html" translate="no">LiveRecordings</a>) and announced with <a href="inputrecorder.html#recordingReady" translate="no">recordingReady</a>().</li>
+<li>Its input: an <a href="inputchannel.html" translate="no">InputChannel</a> of its own (input), as LIVE IN has: what is plugged (VOICE, GUITAR, LINE), each source with its gain on the card, its jack, the MODS (trim, low cut, gate), its rig and pedals (in its own rack of the <a href="fxhost.html" translate="no">FxHost</a>: <code translate="no">recorder</code>, <code translate="no">take</code>) and SET LEVEL, kept under its settings group. The channel plays into its track's lane while it is wanted: while armed or a take runs. A mono source moves onto the jack with the signal (<a href="inputs.html#signalJack-prop" translate="no">Inputs::signalJack</a>()) while nothing records and that jack is free.</li>
+<li>Its FXs: the track's effects (effects, a <a href="trackeffects.html" translate="no">TrackEffects</a> on the lane: EQ, COMPRESSOR, SIDECHAIN, REVERB, DELAY, as a machine has), kept under its settings group.</li>
+<li>Level: while armed, its lane's sound feeds libravving's port recorder (AudioLevels' SystemRecorder), whose meter gives level.</li>
+<li>Monitor: the lane heard through the master, at <a href="inputrecorder.html#monitorLevel-prop" translate="no">monitorLevel</a> (its track's fader). It starts off. Each user has its own track (kits.json's <code translate="no">input</code> <code translate="no">track</code>, the RECORDER's, and <code translate="no">takeTrack</code>, the samplers'), one no machine uses.</li>
+<li>Takes: <a href="inputrecorder.html#record" translate="no">record</a>() starts the port recorder on the lane, after the MODS, the rig and the FXs and before the monitor's level and mute, so what is heard is what is recorded (the REVERB and DELAY sends excepted: they leave after the fader, into the studio's shared effects); <a href="inputrecorder.html#stop" translate="no">stop</a>() or <a href="inputrecorder.html#autoStop-prop" translate="no">autoStop</a> ends it. A sampler take is then processed on a worker thread (<a href="audiofile.html#processTake" translate="no">AudioFile::processTake</a>()), written to the samples folder and announced with <a href="inputrecorder.html#takeReady" translate="no">takeReady</a>(), with its last burst of sound as the trim. An as-played take (record(true)) is kept unprocessed (<a href="liverecordings.html" translate="no">LiveRecordings</a>) and announced with <a href="inputrecorder.html#recordingReady" translate="no">recordingReady</a>().</li>
 </ul>
 <p>AudioLevels runs one recording at a time for all its recorders, so a take is refused while another of its recordings runs (an export's).</p>
-<p>The input line (the card's jacks and its gain) has one owner at a time. Another user (the live recording's <a href="liverecmic.html" translate="no">LiveRecMic</a>) takes it with <a href="inputrecorder.html#hold" translate="no">hold</a>() and gives it back with <a href="inputrecorder.html#release" translate="no">release</a>(): while it is held (held, <a href="inputrecorder.html#heldBy-prop" translate="no">heldBy</a>) this recorder wires nothing of its own (no monitor, no take, no effects, no tuner), leaves the card's gain to the holder, refuses a take, and nothing it is set to (mode, gain, effects) reaches the holder's path. A hold is refused while a take is in progress. GUI thread only.</p>
+<p>The input jacks are Inputs' (<code translate="no">studio.inputs</code>): their line (line, an <a href="inputline.html" translate="no">InputLine</a>), ports, levels, the jack with the signal and the lenders. The jacks have one holder each; the channel takes the ones its source uses while it is wanted (as <code translate="no">recorder</code> or <code translate="no">take</code>) and waits while another user holds one (held, <a href="inputrecorder.html#heldBy-prop" translate="no">heldBy</a>: the live recording's <a href="liverecmic.html" translate="no">LiveRecMic</a>, LIVE IN, the other InputRecorder): no take then, and it says who has the line. A take from a lender (LIVE IN: lender, <a href="inputrecorder.html#takeOver" translate="no">takeOver</a>()) waits for it to let go. GUI thread only.</p>
+<p>There are two, each a User with its own settings (its channel's, the FXs, the monitor level, SMART stop, <a href="inputrecorder.html#keepIn-prop" translate="no">keepIn</a>): the RECORDER's (<code translate="no">studio.input</code>, group <code translate="no">ravving/input</code>) and the samplers' takes' (<code translate="no">studio.takeInput</code>, group <code translate="no">ravving/take</code>, first read from <code translate="no">ravving/input</code> once, with no rig). Their old mode and gains a mode become the channel's source and its sources' gains, once. They share the port recorder (its ports and meter), which follows the one that leads (<a href="inputrecorder.html#leads" translate="no">leads</a>(): the one in use, else the one taking, else the RECORDER's), told by its peer (<a href="inputrecorder.html#setPeer" translate="no">setPeer</a>()).</p>
 </div>
 <!-- @@@InputRecorder -->
+<div class="types">
+<h2>Member Type Documentation</h2>
+<div class="fnitem">
+<!-- $$$User$$$Recorder$$$Take -->
+<h3 class="fn" translate="no" id="User-enum">enum class InputRecorder::<span class="name">User</span></h3>
+<p>Who records with an <a href="inputrecorder.html" translate="no">InputRecorder</a>; each keeps its own settings.</p>
+<div class="table"><table class="valuelist"><tr valign="top" class="odd"><th class="tblConst">Constant</th><th class="tblval">Value</th><th class="tbldscr">Description</th></tr>
+<tr><td class="topAlign"><code translate="no">InputRecorder::User::Recorder</code></td><td class="topAlign tblval"><code translate="no">0</code></td><td class="topAlign">the RECORDER page (<code translate="no">studio.input</code>), settings group <code translate="no">ravving/input</code>.</td></tr>
+<tr><td class="topAlign"><code translate="no">InputRecorder::User::Take</code></td><td class="topAlign tblval"><code translate="no">1</code></td><td class="topAlign">the samplers' takes and their INPUT dialog (<code translate="no">studio.takeInput</code>), settings group <code translate="no">ravving/take</code>.</td></tr>
+</table></div>
+<!-- @@@User -->
+</div>
+</div>
 <div class="prop">
 <h2>Property Documentation</h2>
 <div class="fnitem">
 <!-- $$$activeJack-prop$$$activeJack$$$activeJackChanged -->
 <h3 class="fn" translate="no" id="activeJack-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">activeJack</span> : <span class="type">int</span></h3>
-<p>This property holds the jack a mono mode records: 0 the left channel (jack 4), 1 the right (jack 5).</p>
+<p>This property holds the jack a mono source records: 0 the left channel (jack 4), 1 the right (jack 5); its channel's jack. It follows the signal (<a href="inputs.html#signalJack-prop" translate="no">Inputs::signalJack</a>()) onto a free jack while nothing records.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>activeJack</b></span>() const</td></tr>
@@ -280,12 +309,16 @@
 <!-- @@@available -->
 </div>
 <div class="fnitem">
-<!-- $$$effects-prop$$$effects -->
-<h3 class="fn" translate="no" id="effects-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">effects</span> : <span class="type">QObject</span>* const</h3>
-<p>This property holds the input effects, an <a href="inputeffects.html" translate="no">InputEffects</a> owned by the caller.</p>
+<!-- $$$effects-prop$$$effects$$$effectsChanged -->
+<h3 class="fn" translate="no" id="effects-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">effects</span> : <span class="type">QObject</span>*</h3>
+<p>its FXs, the <a href="trackeffects.html" translate="no">TrackEffects</a> on its track's lane (<a href="inputrecorder.html#setEffects" translate="no">setEffects</a>()); null until set.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> QObject *</td><td class="memItemRight bottomAlign"><span class="name"><b>effects</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>effectsChanged</b></span>()</td></tr>
 </table></div>
 <!-- @@@effects -->
 </div>
@@ -300,24 +333,9 @@
 <!-- @@@folder -->
 </div>
 <div class="fnitem">
-<!-- $$$gain-prop$$$gain$$$setGainqreal$$$settingsChanged -->
-<h3 class="fn" translate="no" id="gain-prop"><span class="name">gain</span> : <span class="type">qreal</span></h3>
-<p>This property holds the gain of the current mode in dB, <a href="inputrecorder.html#minGain-prop" translate="no">minGain</a> to <a href="inputrecorder.html#maxGain-prop" translate="no">maxGain</a> in half-dB steps; kept per mode.</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>gain</b></span>() const</td></tr>
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setGain</b></span>(qreal <i>gain</i>)</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputrecorder.html#autoStop-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
-</table></div>
-<!-- @@@gain -->
-</div>
-<div class="fnitem">
 <!-- $$$held-prop$$$held$$$heldByChanged -->
 <h3 class="fn" translate="no" id="held-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">held</span> : <span class="type">bool</span></h3>
-<p>This property holds whether another user holds the input line (<a href="inputrecorder.html#hold" translate="no">hold</a>()): the recorder's monitor, takes, effects and tuner are off meanwhile and a take is refused.</p>
+<p>This property holds whether another user holds a jack its source needs (line): its channel waits, the monitor and the tuner hear nothing meanwhile, and a take is refused.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>held</b></span>() const</td></tr>
@@ -331,7 +349,7 @@
 <div class="fnitem">
 <!-- $$$heldBy-prop$$$heldBy$$$heldByChanged -->
 <h3 class="fn" translate="no" id="heldBy-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">heldBy</span> : <span class="type">QString</span></h3>
-<p>who holds the input line (<code translate="no">liverec</code> for the live recording); empty when it is free.</p>
+<p>who else holds the input line (<code translate="no">liverec</code>, <code translate="no">live</code>: <a href="inputline.html" translate="no">InputLine</a>'s users); empty when it is free or this recorder's own take holds it.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>heldBy</b></span>() const</td></tr>
@@ -343,12 +361,36 @@
 <!-- @@@heldBy -->
 </div>
 <div class="fnitem">
+<!-- $$$heldByName-prop$$$heldByName$$$heldByChanged -->
+<h3 class="fn" translate="no" id="heldByName-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">heldByName</span> : <span class="type">QString</span></h3>
+<p><a href="inputrecorder.html#heldBy-prop" translate="no">heldBy</a> as the screens say it (&quot;LIVE REC&quot;, &quot;LIVE IN&quot;; <a href="inputline.html#nameOf" translate="no">InputLine::nameOf</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>heldByName</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputrecorder.html#heldByChanged" translate="no">heldByChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@heldByName -->
+</div>
+<div class="fnitem">
+<!-- $$$input-prop$$$channel -->
+<h3 class="fn" translate="no" id="input-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">input</span> : <span class="type"><a href="inputchannel.html" translate="no">InputChannel</a></span>* const</h3>
+<p>its own input, an <a href="inputchannel.html" translate="no">InputChannel</a> owned by it: the source, its gain, the MODS, the rig and its pedals.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> InputChannel *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputrecorder.html#channel" translate="no">channel</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@input -->
+</div>
+<div class="fnitem">
 <!-- $$$jackLevels-prop$$$jackLevels$$$levelChanged -->
-<h3 class="fn" translate="no" id="jackLevels-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">jackLevels</span> : <span class="type">QVariantList</span></h3>
+<h3 class="fn" translate="no" id="jackLevels-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">jackLevels</span> : <span class="type">QList</span>&lt;<span class="type">qreal</span>&gt;</h3>
 <p>each jack's own peak level in dB, left (jack 4) then right (jack 5), recorded or not.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>jackLevels</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> QList&lt;qreal&gt; </td><td class="memItemRight bottomAlign"><span class="name"><b>jackLevels</b></span>() const</td></tr>
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -372,9 +414,37 @@
 <!-- @@@keepIn -->
 </div>
 <div class="fnitem">
+<!-- $$$lender-prop$$$lender$$$lenderChanged -->
+<h3 class="fn" translate="no" id="lender-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">lender</span> : <span class="type">QString</span></h3>
+<p>This property holds the user holding a jack its source needs that would lend it (<a href="inputs.html#setLender" translate="no">Inputs::setLender</a>(), <a href="inputrecorder.html#takeOver" translate="no">takeOver</a>()); empty when none.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>lender</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>lenderChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@lender -->
+</div>
+<div class="fnitem">
+<!-- $$$lenderName-prop$$$lenderName$$$lenderChanged -->
+<h3 class="fn" translate="no" id="lenderName-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">lenderName</span> : <span class="type">QString</span></h3>
+<p><a href="inputrecorder.html#lender-prop" translate="no">lender</a>()'s name on screen (&quot;LIVE IN&quot;); empty when none.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>lenderName</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputrecorder.html#lender-prop" translate="no">lenderChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@lenderName -->
+</div>
+<div class="fnitem">
 <!-- $$$level-prop$$$level$$$levelChanged -->
 <h3 class="fn" translate="no" id="level-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">level</span> : <span class="type">qreal</span></h3>
-<p>This property holds the input's peak level in dB as recorded (after the effects); -200 for silence. Updated on every AudioLevels reading while armed.</p>
+<p>This property holds the input's peak level in dB as recorded (after the MODS, the rig and the FXs); -200 for silence. Updated on every AudioLevels reading while armed.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>level</b></span>() const</td></tr>
@@ -384,16 +454,6 @@
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>levelChanged</b></span>()</td></tr>
 </table></div>
 <!-- @@@level -->
-</div>
-<div class="fnitem">
-<!-- $$$maxGain-prop$$$maxGain -->
-<h3 class="fn" translate="no" id="maxGain-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">maxGain</span> : const <span class="type">qreal</span></h3>
-<p>This property holds the highest gain: +40 dB.</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>maxGain</b></span>() const</td></tr>
-</table></div>
-<!-- @@@maxGain -->
 </div>
 <div class="fnitem">
 <!-- $$$maxMonitorLevel-prop$$$maxMonitorLevel -->
@@ -406,16 +466,6 @@
 <!-- @@@maxMonitorLevel -->
 </div>
 <div class="fnitem">
-<!-- $$$minGain-prop$$$minGain -->
-<h3 class="fn" translate="no" id="minGain-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">minGain</span> : const <span class="type">qreal</span></h3>
-<p>This property holds the lowest gain: -12 dB.</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>minGain</b></span>() const</td></tr>
-</table></div>
-<!-- @@@minGain -->
-</div>
-<div class="fnitem">
 <!-- $$$minMonitorLevel-prop$$$minMonitorLevel -->
 <h3 class="fn" translate="no" id="minMonitorLevel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">minMonitorLevel</span> : const <span class="type">qreal</span></h3>
 <p>This property holds the lowest monitor level: -40 dB.</p>
@@ -424,31 +474,6 @@
 <tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>minMonitorLevel</b></span>() const</td></tr>
 </table></div>
 <!-- @@@minMonitorLevel -->
-</div>
-<div class="fnitem">
-<!-- $$$mode-prop$$$mode$$$setModeconstQString&$$$settingsChanged -->
-<h3 class="fn" translate="no" id="mode-prop"><span class="name">mode</span> : <span class="type">QString</span></h3>
-<p>This property holds the input's mode: <code translate="no">mic</code>, <code translate="no">guitar</code> or <code translate="no">line</code>; stored in QSettings.</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>mode</b></span>() const</td></tr>
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setMode</b></span>(const QString &amp;<i>mode</i>)</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputrecorder.html#autoStop-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
-</table></div>
-<!-- @@@mode -->
-</div>
-<div class="fnitem">
-<!-- $$$modes-prop$$$modes -->
-<h3 class="fn" translate="no" id="modes-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">modes</span> : const <span class="type">QStringList</span></h3>
-<p>This property holds the modes: <code translate="no">mic</code>, <code translate="no">guitar</code> and <code translate="no">line</code>.</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>modes</b></span>() const</td></tr>
-</table></div>
-<!-- @@@modes -->
 </div>
 <div class="fnitem">
 <!-- $$$monitor-prop$$$monitor$$$setMonitorbool$$$settingsChanged -->
@@ -481,18 +506,18 @@
 <!-- @@@monitorLevel -->
 </div>
 <div class="fnitem">
-<!-- $$$ports-prop$$$ports$$$portsChanged -->
-<h3 class="fn" translate="no" id="ports-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">ports</span> : <span class="type">QStringList</span></h3>
-<p>This property holds the input's JACK capture ports, the left (jack 4) then the right (jack 5), as last found (looked up again when armed: their names move between boots).</p>
+<!-- $$$mutedLenderName-prop$$$mutedLenderName$$$lenderChanged -->
+<h3 class="fn" translate="no" id="mutedLenderName-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">mutedLenderName</span> : <span class="type">QString</span></h3>
+<p>This property holds the name on screen (&quot;LIVE IN&quot;) of a MUTED lender whose instrument its source is (a GUITAR while LIVE IN is picked with its guitar MUTED): a take records it on that jack, and nothing plays it until LIVE. Empty when none; a mono source only.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>ports</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>mutedLenderName</b></span>() const</td></tr>
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputrecorder.html#portsChanged" translate="no">portsChanged</a></b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputrecorder.html#lender-prop" translate="no">lenderChanged</a></b></span>()</td></tr>
 </table></div>
-<!-- @@@ports -->
+<!-- @@@mutedLenderName -->
 </div>
 <div class="fnitem">
 <!-- $$$recordings-prop$$$recordings -->
@@ -533,6 +558,34 @@
 <!-- @@@status -->
 </div>
 <div class="fnitem">
+<!-- $$$target-prop$$$target$$$targetChanged -->
+<h3 class="fn" translate="no" id="target-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">target</span> : <span class="type">QObject</span>*</h3>
+<p>This property holds the machine the sample take on its way goes into (<a href="inputrecorder.html#recordInto" translate="no">recordInto</a>()); null when none.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QObject *</td><td class="memItemRight bottomAlign"><span class="name"><b>target</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>targetChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@target -->
+</div>
+<div class="fnitem">
+<!-- $$$targetIndex-prop$$$targetIndex$$$targetChanged -->
+<h3 class="fn" translate="no" id="targetIndex-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">targetIndex</span> : <span class="type">int</span></h3>
+<p>This property holds the slot or pad of <a href="inputrecorder.html#target-prop" translate="no">target</a>() the take goes into; -1 when none.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>targetIndex</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="inputrecorder.html#target-prop" translate="no">targetChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@targetIndex -->
+</div>
+<div class="fnitem">
 <!-- $$$tuner-prop$$$tuner -->
 <h3 class="fn" translate="no" id="tuner-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">tuner</span> : <span class="type">QObject</span>* const</h3>
 <p>This property holds the tuner on the input jack in use, before the effects; a Tuner owned by the caller.</p>
@@ -546,43 +599,75 @@
 <div class="func">
 <h2>Member Function Documentation</h2>
 <div class="fnitem">
-<!-- $$$InputRecorder[overload1]$$$InputRecorderconstQVariantMap&int*JackWiring*InputEffects*Tuner*QObject* -->
-<h3 class="fn" translate="no" id="InputRecorder">InputRecorder::<span class="name">InputRecorder</span>(const <span class="type">QVariantMap</span> &amp;<i>config</i>, <span class="type">int</span> *<i>soundEngine</i>, <span class="type"><a href="jackwiring.html" translate="no">JackWiring</a></span> *<i>wiring</i>, <span class="type"><a href="inputeffects.html" translate="no">InputEffects</a></span> *<i>effects</i>, <span class="type"><a href="tuner.html" translate="no">Tuner</a></span> *<i>tuner</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
-<p>Constructs the input from <i translate="no">config</i>, kits.json's <code translate="no">input</code> object: <code translate="no">card</code> (the ALSA card), <code translate="no">portsCard</code> (the PipeWire port alias its capture ports are found by, <a href="hardwareports.html" translate="no">HardwarePorts</a>), <code translate="no">left</code> and <code translate="no">right</code> (the JACK names to fall back on) and <code translate="no">track</code> (the monitor's sketchpad track). <i translate="no">soundEngine</i> records and meters it and sets the monitor's level (null on a desktop), <i translate="no">wiring</i> wires the monitor (null on a desktop), <i translate="no">effects</i> and <i translate="no">tuner</i> are owned by the caller. With an empty config or no engine the input is not available. <i translate="no">parent</i> is the QObject parent.</p>
+<!-- $$$InputRecorder[overload1]$$$InputRecorderInputRecorder::UserInputs*constQVariantMap&int*JackWiring*FxHost*Tuner*QObject* -->
+<h3 class="fn" translate="no" id="InputRecorder">InputRecorder::<span class="name">InputRecorder</span>(<span class="type"><a href="inputrecorder.html#User-enum" translate="no">InputRecorder::User</a></span> <i>user</i>, <span class="type"><a href="inputs.html" translate="no">Inputs</a></span> *<i>inputs</i>, const <span class="type">QVariantMap</span> &amp;<i>config</i>, <span class="type">int</span> *<i>mixer</i>, <span class="type"><a href="jackwiring.html" translate="no">JackWiring</a></span> *<i>wiring</i>, <span class="type"><a href="fxhost.html" translate="no">FxHost</a></span> *<i>host</i>, <span class="type"><a href="tuner.html" translate="no">Tuner</a></span> *<i>tuner</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs <i translate="no">user</i>'s input recorder on <i translate="no">inputs</i> (the jacks, owned by the caller) from <i translate="no">config</i>, kits.json's <code translate="no">input</code> object: its <code translate="no">track</code> (the RECORDER's) or <code translate="no">takeTrack</code> (the samplers', 11 by default). It records with the inputs' recorder (<a href="inputs.html#recorder" translate="no">Inputs::recorder</a>()); <i translate="no">mixer</i>, the sound engine's, mutes its track and sets the monitor's level (null on a desktop, or for a test), <i translate="no">wiring</i> wires its lane (null on a desktop), its pedals play in <i translate="no">host</i>'s rack named as its user, from the host's library (the effects' host; null, none) and <i translate="no">tuner</i> is owned by the caller. Without available inputs the input is not available. <i translate="no">parent</i> is the QObject parent.</p>
 <!-- @@@InputRecorder -->
 </div>
 <div class="fnitem">
-<!-- $$$card[overload1]$$$card -->
-<h3 class="fn" translate="no" id="card"><span class="type">QString</span> InputRecorder::<span class="name">card</span>() const</h3>
-<p>Returns the ALSA card the input is on (kits.json's <code translate="no">input</code> <code translate="no">card</code>); empty without an input.</p>
-<!-- @@@card -->
+<!-- $$$channel -->
+<h3 class="fn" translate="no" id="channel"><span class="type"><a href="inputchannel.html" translate="no">InputChannel</a></span> *InputRecorder::<span class="name">channel</span>() const</h3>
+<p>Returns its own input (input).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="inputrecorder.html#input-prop" translate="no">input</a>. </p>
+</div><!-- @@@channel -->
 </div>
 <div class="fnitem">
 <!-- $$$heldByChanged -->
 <h3 class="fn" translate="no" id="heldByChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> InputRecorder::<span class="name">heldByChanged</span>()</h3>
 <p>Emitted when the input line is taken by another user or given back (held, <a href="inputrecorder.html#heldBy-prop" translate="no">heldBy</a>).</p>
-<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="inputrecorder.html#held-prop" translate="no">held</a> and <a href="inputrecorder.html#heldBy-prop" translate="no">heldBy</a>. </p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="inputrecorder.html#held-prop" translate="no">held</a>, <a href="inputrecorder.html#heldBy-prop" translate="no">heldBy</a>, and <a href="inputrecorder.html#heldByName-prop" translate="no">heldByName</a>. </p>
 </div><!-- @@@heldByChanged -->
 </div>
 <div class="fnitem">
-<!-- $$$hold[overload1]$$$holdconstQString& -->
-<h3 class="fn" translate="no" id="hold"><span class="type">bool</span> InputRecorder::<span class="name">hold</span>(const <span class="type">QString</span> &amp;<i>holder</i>)</h3>
-<p>Gives the input line to <i translate="no">holder</i> (a name, <code translate="no">liverec</code>): from here on this recorder wires nothing of its own and refuses takes, and the holder sets the card's gain. Returns <code translate="no">false</code> when refused: another holder has it, or a take is in progress (status not <code translate="no">idle</code>). Holding it again as the same holder returns <code translate="no">true</code>.</p>
-<!-- @@@hold -->
+<!-- $$$inUse[overload1]$$$inUse -->
+<h3 class="fn" translate="no" id="inUse"><span class="type">bool</span> InputRecorder::<span class="name">inUse</span>() const</h3>
+<p>Returns whether the input is this user's now: armed (its page or dialog shows it) or a take of its own runs, and no other user holds its jacks.</p>
+<!-- @@@inUse -->
 </div>
 <div class="fnitem">
-<!-- $$$portsChanged -->
-<h3 class="fn" translate="no" id="portsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> InputRecorder::<span class="name">portsChanged</span>()</h3>
-<p>Emitted when the capture ports were found under other names (ports).</p>
-<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="inputrecorder.html#ports-prop" translate="no">ports</a>. </p>
-</div><!-- @@@portsChanged -->
+<!-- $$$inUseChanged[overload1]$$$inUseChanged -->
+<h3 class="fn" translate="no" id="inUseChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> InputRecorder::<span class="name">inUseChanged</span>()</h3>
+<p>Emitted when <a href="inputrecorder.html#inUse" translate="no">inUse</a>() changes: armed, a take started or ended, the jacks held by another or freed. The peer (<a href="inputrecorder.html#setPeer" translate="no">setPeer</a>()) follows it.</p>
+<!-- @@@inUseChanged -->
 </div>
 <div class="fnitem">
-<!-- $$$record[overload1]$$$recordbool -->
-<h3 class="fn" translate="no" id="record"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> InputRecorder::<span class="name">record</span>(<span class="type">bool</span> <i>asPlayed</i> = false)</h3>
-<p>Starts a take. A sampler take (<i translate="no">asPlayed</i> false, the default) is processed for a slot and may end by itself (<a href="inputrecorder.html#autoStop-prop" translate="no">autoStop</a>), then <a href="inputrecorder.html#takeReady" translate="no">takeReady</a>() is emitted; an as-played take (<i translate="no">asPlayed</i> true) is kept as recorded, runs until <a href="inputrecorder.html#stop" translate="no">stop</a>() and is stored where <a href="inputrecorder.html#keepIn-prop" translate="no">keepIn</a> says, then <a href="inputrecorder.html#recordingReady" translate="no">recordingReady</a>() is emitted. Returns <code translate="no">false</code> when refused: not available, the line is held by the live recording (<a href="inputrecorder.html#takeFailed" translate="no">takeFailed</a>() says so), another AudioLevels recording runs, or a take is in progress.</p>
+<!-- $$$leads[overload1]$$$leads -->
+<h3 class="fn" translate="no" id="leads"><span class="type">bool</span> InputRecorder::<span class="name">leads</span>() const</h3>
+<p>Returns whether this user's lane is the one on the port recorder (its ports and meter): with no peer always; else the one in use, then the one taking, and otherwise the RECORDER's. One leads at a time, so the recorder never sums the two lanes.</p>
+<!-- @@@leads -->
+</div>
+<div class="fnitem">
+<!-- $$$record[overload1]$$$record -->
+<h3 class="fn" translate="no" id="record"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> InputRecorder::<span class="name">record</span>()</h3>
+<p>Starts a sampler's take: processed for a slot, it may end by itself (<a href="inputrecorder.html#autoStop-prop" translate="no">autoStop</a>), then <a href="inputrecorder.html#takeReady" translate="no">takeReady</a>() is emitted. Returns <code translate="no">false</code> when refused: not available, the line is held by another user (<a href="inputrecorder.html#takeFailed" translate="no">takeFailed</a>() says who), another AudioLevels recording runs, or a take is in progress. A lender's jacks (<a href="inputrecorder.html#lender-prop" translate="no">lender</a>()) are taken over first: the take starts once they are free.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@record -->
+</div>
+<div class="fnitem">
+<!-- $$$recordAsPlayed[overload1]$$$recordAsPlayed -->
+<h3 class="fn" translate="no" id="recordAsPlayed"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> InputRecorder::<span class="name">recordAsPlayed</span>()</h3>
+<p>Starts the RECORDER's take: kept as recorded, it runs until <a href="inputrecorder.html#stop" translate="no">stop</a>() and is stored where <a href="inputrecorder.html#keepIn-prop" translate="no">keepIn</a> says, then <a href="inputrecorder.html#recordingReady" translate="no">recordingReady</a>() is emitted. Returns <code translate="no">false</code> when refused, as <a href="inputrecorder.html#record" translate="no">record</a>() is.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@recordAsPlayed -->
+</div>
+<div class="fnitem">
+<!-- $$$recordInto[overload1]$$$recordIntoQObject*int -->
+<h3 class="fn" translate="no" id="recordInto"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> InputRecorder::<span class="name">recordInto</span>(<span class="type">QObject</span> *<i>machine</i>, <span class="type">int</span> <i>index</i>)</h3>
+<p>Starts a sampler's take, as <a href="inputrecorder.html#record" translate="no">record</a>() does, that goes into slot or pad <i translate="no">index</i> of <i translate="no">machine</i> (its <code translate="no">loadSample(index, file, start, length)</code>) once processed, whether the page that started it is still shown or not; <a href="inputrecorder.html#target-prop" translate="no">target</a>() and <a href="inputrecorder.html#targetIndex-prop" translate="no">targetIndex</a>() say where until then. Returns <code translate="no">false</code> when refused, or while another take is on its way.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@recordInto -->
+</div>
+<div class="fnitem">
+<!-- $$$recording[overload1]$$$recording -->
+<h3 class="fn" translate="no" id="recording"><span class="type">bool</span> InputRecorder::<span class="name">recording</span>() const</h3>
+<p>Returns whether a take of its own runs: from <a href="inputrecorder.html#record" translate="no">record</a>() until the recorder has closed its file.</p>
+<!-- @@@recording -->
+</div>
+<div class="fnitem">
+<!-- $$$recordingChanged[overload1]$$$recordingChanged -->
+<h3 class="fn" translate="no" id="recordingChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> InputRecorder::<span class="name">recordingChanged</span>()</h3>
+<p>Emitted when <a href="inputrecorder.html#recording" translate="no">recording</a>() changes: a take started, or its file closed. The peer (<a href="inputrecorder.html#setPeer" translate="no">setPeer</a>()) follows it: which one <a href="inputrecorder.html#leads" translate="no">leads</a>() turns on it too.</p>
+<!-- @@@recordingChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$recordingReady[overload1]$$$recordingReadyconstQString& -->
@@ -591,10 +676,17 @@
 <!-- @@@recordingReady -->
 </div>
 <div class="fnitem">
-<!-- $$$release[overload1]$$$releaseconstQString& -->
-<h3 class="fn" translate="no" id="release"><span class="type">void</span> InputRecorder::<span class="name">release</span>(const <span class="type">QString</span> &amp;<i>holder</i>)</h3>
-<p>Gives the input line back from <i translate="no">holder</i>; another holder's name does nothing. The card gets this recorder's gain and bias again and its paths are wired as its settings want.</p>
-<!-- @@@release -->
+<!-- $$$setEffects[overload1]$$$setEffectsTrackEffects* -->
+<h3 class="fn" translate="no" id="setEffects"><span class="type">void</span> InputRecorder::<span class="name">setEffects</span>(<span class="type"><a href="trackeffects.html" translate="no">TrackEffects</a></span> *<i>effects</i>)</h3>
+<p>Gives it its FXs, <i translate="no">effects</i> (on its track's lane, owned by the caller): their state is read from its settings group, and kept there as it changes.</p>
+<p><b>See also </b><a href="inputrecorder.html#effects-prop" translate="no">effects</a>().</p>
+<!-- @@@setEffects -->
+</div>
+<div class="fnitem">
+<!-- $$$setPeer[overload1]$$$setPeerInputRecorder* -->
+<h3 class="fn" translate="no" id="setPeer"><span class="type">void</span> InputRecorder::<span class="name">setPeer</span>(<span class="type"><a href="inputrecorder.html" translate="no">InputRecorder</a></span> *<i>peer</i>)</h3>
+<p>Shares the port recorder with <i translate="no">peer</i> (the other user's <a href="inputrecorder.html" translate="no">InputRecorder</a>): whichever <a href="inputrecorder.html#leads" translate="no">leads</a>() puts its own lane on it, and each follows the other's use (<a href="inputrecorder.html#inUseChanged" translate="no">inUseChanged</a>()). Call it on both.</p>
+<!-- @@@setPeer -->
 </div>
 <div class="fnitem">
 <!-- $$$stop[overload1]$$$stop -->
@@ -610,10 +702,23 @@
 <!-- @@@takeFailed -->
 </div>
 <div class="fnitem">
+<!-- $$$takeOver[overload1]$$$takeOver -->
+<h3 class="fn" translate="no" id="takeOver"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> InputRecorder::<span class="name">takeOver</span>()</h3>
+<p>Takes the jacks from the lender (<a href="inputrecorder.html#lender-prop" translate="no">lender</a>()): it lets them go, and its channel takes them once they are free (wanted: armed, or a take waiting). Its own settings stay as they are, as the lender's stay its own. Returns <code translate="no">false</code> with no lender, or while a take runs.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@takeOver -->
+</div>
+<div class="fnitem">
 <!-- $$$takeReady[overload1]$$$takeReadyconstQString&qrealqreal -->
 <h3 class="fn" translate="no" id="takeReady"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> InputRecorder::<span class="name">takeReady</span>(const <span class="type">QString</span> &amp;<i>file</i>, <span class="type">qreal</span> <i>start</i>, <span class="type">qreal</span> <i>length</i>)</h3>
 <p>Emitted when a sampler take is ready at <i translate="no">file</i>, with its last burst of sound as a slot's trim: <i translate="no">start</i>, and <i translate="no">length</i> as a fraction of what follows the start (<a href="samplermachine.html#setSlotTrim" translate="no">SamplerMachine::setSlotTrim</a>()).</p>
 <!-- @@@takeReady -->
+</div>
+<div class="fnitem">
+<!-- $$$track[overload1]$$$track -->
+<h3 class="fn" translate="no" id="track"><span class="type">int</span> InputRecorder::<span class="name">track</span>() const</h3>
+<p>Returns its track: its lane, the monitor's level and mute.</p>
+<!-- @@@track -->
 </div>
 </div>
 </article>

@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing code documentation · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -80,7 +80,7 @@
 <li><a href="ui-rules.html">UI rules</a></li>
 <li><a href="extending.html">Extending</a></li>
 <li><a href="writing-the-guide.html">Writing the guide</a></li>
-<li class="on"><a href="writing-code-docs.html" aria-current="page">Writing code documentation</a><ul><li><a href="#the-rules">The rules</a></li><li><a href="#where-the-documentation-goes">Where the documentation goes</a></li><li><a href="#the-checks">The checks</a></li><li><a href="#building-the-reference">Building the reference</a></li></ul></li>
+<li class="on"><a href="writing-code-docs.html" aria-current="page">Writing code documentation</a><ul><li><a href="#the-rules">The rules</a></li><li><a href="#where-the-documentation-goes">Where the documentation goes</a></li><li><a href="#the-checks">The checks</a></li><li><a href="#building-the-reference">Building the reference</a></li><li><a href="#the-api-map">The API map</a></li></ul></li>
 <li><a href="building.html">Building</a></li>
 <li><a href="packaging.html">Packaging</a></li>
 <li><a href="testing.html">Testing on the device</a></li>
@@ -256,7 +256,9 @@ its members.</p>
   global/html-ravving.qdocconf the page chrome: the webpage's top bar, the sidebar, the footer
   global/style/ravving.css    the theme: site.css's tokens, fonts and type scale, a light and a dark mode
   global/ravving-api.js       the theme switch, the sidebar (nav.js) and the search (search.js)
+  global/ravving-map.js       the API map's views (map-data.js)
   src/index.qdoc              the landing page and the class groups
+  src/api-map.qdoc            the API map's page
   src/header-only.qdoc        the header-only classes and functions
 </code></pre>
 <p>The generator:</p>
@@ -265,8 +267,61 @@ its members.</p>
 <li>wraps each documented member in a box, since QDoc writes them as loose siblings;</li>
 <li>writes <code>nav.js</code> (the sidebar: the classes by area) and <code>search.js</code> (every class, property,
   function, signal and enum) from QDoc's index file;</li>
-<li>copies the script beside the pages.</li>
+<li>writes <code>map-data.js</code>, the API map's classes and links (below);</li>
+<li>copies the scripts beside the pages.</li>
 </ul>
+<h2 id="the-api-map">The API map</h2>
+<p><code>api-map.html</code> draws every class of ravving and libravving and the links between them:</p>
+<ul>
+<li><strong>inherits</strong>: a base class;</li>
+<li><strong>owns</strong>: a member held by value, in a <code>std::unique_ptr</code> or in a container of values;</li>
+<li><strong>holds</strong>: a pointer, a reference or a <code>QPointer</code> the class keeps;</li>
+<li><strong>uses</strong>: a class named in a public signature, or a property's type;</li>
+<li><strong>signal</strong>: a <code>connect()</code> from one class's signal to the class whose slot or lambda gets it;</li>
+<li><strong>callback</strong>: a libravving hook a class sets.</li>
+</ul>
+<p>Its views are the areas, one class with its links, the inheritance trees, the flows from one
+class to another, and what QML reaches. A class's name moves the map to it; the ↗ beside it
+opens its reference page.</p>
+<h3 id="how-its-read">How it's read</h3>
+<p><code>tools/build-api-map.py</code> reads all of this from what the compilers read, never the text:</p>
+<ul>
+<li><strong>clang</strong> (libclang's Python binding) parses every source file with the flags its build
+  uses, from <code>build/compile_commands.json</code> and <code>build-desktop/libravving/compile_commands.json</code>.
+  It gives the classes, their bases and members' types, the <code>connect()</code> calls as the compiler
+  resolves them, the libravving callbacks a class sets and the context properties.</li>
+<li><strong>moc</strong> (<code>--output-json</code>) gives the properties, signals, invokables and the QML types.</li>
+<li><strong>QDoc's index</strong> gives each documented class its area (<code>\ingroup</code>), its brief and its page.
+  An undocumented class takes the area of the documented one in the same files.</li>
+</ul>
+<h3 id="keeping-it-current">Keeping it current</h3>
+<p><code>build-api-docs.py</code> calls it, so ctest <code>api-docs-current</code> keeps the map current. Each file's
+result is cached in <code>build/api-map-cache</code> until the file, a project header it includes, its
+flags or the reading code change: the first run takes minutes, later ones seconds.</p>
+<p>What the reader can't read is a warning, so the check fails on it:</p>
+<ul>
+<li>a source file no compile database lists, or one a database lists that is gone (a branch
+  switched since): reconfigure the build;</li>
+<li>a file clang reports an error in;</li>
+<li>a link <code>doc/api-map-checks.json</code> says the map must show, and it doesn't;</li>
+<li>a libravving class that names a ravving one.</li>
+</ul>
+<p>The check is skipped (77) on a machine without libclang, moc or the two compile databases.
+Both CMake projects write theirs (<code>CMAKE_EXPORT_COMPILE_COMMANDS</code>); <code>tools/desktop.sh</code>
+configures libravving's.</p>
+<h3 id="its-review">Its review</h3>
+<p><code>python3 tools/build-api-docs.py --map-report FILE</code> writes a review in Markdown, with each
+class in its documented group (<code>tools/build-api-map.py --report FILE</code> alone places them by
+folder):</p>
+<ul>
+<li>the largest classes and the dependency cycles;</li>
+<li>any libravving class that names a ravving one;</li>
+<li>the code repeated across files, as written and with the names ignored;</li>
+<li>the invokables and properties nothing uses. No C++ code refers to them (clang's
+  references), and their name is in no QML, JavaScript, script, test or C++ string: the ways
+  QML, the fifo and <code>invokeMethod</code> reach a member by name.</li>
+</ul>
+<p>Read each item before acting on it.</p>
 <p>The pages reach the webpage's fonts and wordmarks through <code>../assets/</code>, so <code>site/api/</code>
 works on the public page and on the copy the device serves alike.</p>
   </article>

@@ -5,9 +5,9 @@
 <!-- keyspelling.cpp -->
   <meta name="description" content="How the notes and chords of a key are written: with flats in a flat key (C minor's E♭, A♭maj7, B♭), with sharps otherwise.">
   <meta name="keywords" content="class">
-  <title>KeySpelling Class | ravving C++ API 0.7.0</title>
+  <title>KeySpelling Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -88,13 +88,14 @@
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="keyspelling.html#chordName" translate="no">chordName</a></b>(const QList&lt;int&gt; &amp;<i>notes</i>, bool <i>flats</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="keyspelling.html#noteName" translate="no">noteName</a></b>(int <i>note</i>, bool <i>flats</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="keyspelling.html#noteNameWithOctave" translate="no">noteNameWithOctave</a></b>(int <i>midi</i>, bool <i>flats</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="keyspelling.html#usesFlats" translate="no">usesFlats</a></b>(int <i>root</i>, const QList&lt;int&gt; &amp;<i>scale</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="keyspelling.html#voicingName" translate="no">voicingName</a></b>(const QList&lt;int&gt; &amp;<i>notes</i>, bool <i>flats</i>, int <i>preferredRoot</i> = -1)</td></tr>
 </table></div>
 <!-- $$$KeySpelling-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
-<p>The chords machine names its chords with it, and <a href="machine.html#usesFlats" translate="no">Machine::usesFlats</a>() answers from it. Rave.qml's <a href="keyspelling.html#usesFlats" translate="no">usesFlats</a>() is its QML twin, for the note names the rolls and the header show.</p>
+<p>The chords machine names its chords with it, and <a href="machine.html#usesFlats" translate="no">Machine::usesFlats</a>() and Music (the note names the rolls and the header show) answer from it.</p>
 </div>
 <!-- @@@KeySpelling -->
 <div class="func">
@@ -108,8 +109,14 @@
 <div class="fnitem">
 <!-- $$$noteName[overload1]$$$noteNameintbool -->
 <h3 class="fn" translate="no" id="noteName"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> KeySpelling::<span class="name">noteName</span>(<span class="type">int</span> <i>note</i>, <span class="type">bool</span> <i>flats</i>)</h3>
-<p>Returns the name of <i translate="no">note</i> (a MIDI note or a pitch class), without its octave: &quot;E♭&quot; with <i translate="no">flats</i>, &quot;D#&quot; without.</p>
+<p>Returns the name of <i translate="no">note</i> (a MIDI note or a pitch class), without its octave: &quot;E♭&quot; with <i translate="no">flats</i>, &quot;D♯&quot; without.</p>
 <!-- @@@noteName -->
+</div>
+<div class="fnitem">
+<!-- $$$noteNameWithOctave[overload1]$$$noteNameWithOctaveintbool -->
+<h3 class="fn" translate="no" id="noteNameWithOctave"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> KeySpelling::<span class="name">noteNameWithOctave</span>(<span class="type">int</span> <i>midi</i>, <span class="type">bool</span> <i>flats</i>)</h3>
+<p>Returns the name of the MIDI note <i translate="no">midi</i> with its octave, &quot;E♭3&quot; with <i translate="no">flats</i>, &quot;D♯3&quot; without; 60 is &quot;C4&quot;, 0 &quot;C-1&quot;. Every note named with its octave (the piano keys and roll, the tuner, a learned key) is named here.</p>
+<!-- @@@noteNameWithOctave -->
 </div>
 <div class="fnitem">
 <!-- $$$usesFlats[overload1]$$$usesFlatsintconstQList<int>& -->
@@ -120,7 +127,7 @@
 <div class="fnitem">
 <!-- $$$voicingName[overload1]$$$voicingNameconstQList<int>&boolint -->
 <h3 class="fn" translate="no" id="voicingName"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> KeySpelling::<span class="name">voicingName</span>(const <span class="type">QList</span>&lt;<span class="type">int</span>&gt; &amp;<i>notes</i>, <span class="type">bool</span> <i>flats</i>, <span class="type">int</span> <i>preferredRoot</i> = -1)</h3>
-<p>Returns the name of any set of MIDI <i translate="no">notes</i>, as a player would read a guitar shape or a spread voicing (&quot;Emaj9&quot;, &quot;Cmaj7/G&quot;, &quot;Asus4&quot;, &quot;Emaj9/D#&quot;), with <i translate="no">flats</i> or sharps. Every note is tried as the root, the one with a third and a fifth above it wins (the bass, then <i translate="no">preferredRoot</i>, a pitch class 0&ndash;11, break a tie), so a shape whose root is left out still names its chord when <i translate="no">preferredRoot</i> says which (&quot;Emaj9/D#&quot; for D# G# B F# under an E). The bass is added after a slash when it is not the root. Fewer than three notes: their names joined.</p>
+<p>Returns the name of any set of MIDI <i translate="no">notes</i>, as a player would read a guitar shape or a spread voicing (&quot;Emaj9&quot;, &quot;Cmaj7/G&quot;, &quot;Asus4&quot;, &quot;Emaj9/D#&quot;), with <i translate="no">flats</i> or sharps. Every note is tried as the root, the one with a third and a fifth above it wins (the bass, then <i translate="no">preferredRoot</i>, a pitch class 0&ndash;11, break a tie), so a shape whose root is left out still names its chord when <i translate="no">preferredRoot</i> says which (&quot;Emaj9/D#&quot; for D# G# B F# under an E); the preferred root names it too whenever it is in the chord with its third (&quot;Dm11&quot; for D F C E G). A root and its fifth alone read as a power chord (&quot;C5&quot;). The bass is added after a slash when it is not the root. Fewer than three notes: their names joined.</p>
 <!-- @@@voicingName -->
 </div>
 </div>

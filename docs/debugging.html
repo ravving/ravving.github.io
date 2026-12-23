@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Debugging · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -186,6 +186,11 @@ list as <code>${=var}</code>).</p>
 <td>laptop</td>
 <td>what the rest costs the sound: frames/s, CPU per thread group, realtime page faults, xruns, idle and playing</td>
 </tr>
+<tr>
+<td><code>tools/transport-impact.sh</code></td>
+<td>laptop</td>
+<td>what PLAY and STOP cost the sound: xruns over N rounds, pw-profiler's per-cycle timings</td>
+</tr>
 </tbody>
 </table>
 <p>The quality and performance checks (what to run when) are in <a href="quality.html">quality.md</a>, the
@@ -210,8 +215,9 @@ leaves with 0 even when ravving dies under it, so <code>on-failure</code> would 
 unexpectedly" (error). <code>systemctl --user restart ravving</code> reports nothing.</p>
 <h2 id="recipes">Recipes</h2>
 <p id="deploy-and-wait"><strong>Deploy and wait.</strong> <code>sh tools/device.sh deploy</code> syncs the tree (not <code>build/</code>), builds,
-installs, restarts the service and returns once the journal says <em>audio and MIDI wired</em>,
-plus a moment for the window. Keys sent while ravving boots are lost.</p>
+installs and restarts the service. It returns once the journal says <em>audio and MIDI wired</em> and
+then, for up to 20 s more, <em>startup pages</em> (every page built off screen), plus a moment for the
+window. Keys sent while ravving boots are lost.</p>
 <p id="go-somewhere-and-look"><strong>Go somewhere and look.</strong></p>
 <pre><code class="language-sh">sh tools/device.sh cuia SWITCH_NUMBER_3_RELEASED        # page 3 (BASS)
 sh tools/device.sh cuia SWITCH_ARROW_UP_RELEASED SWITCH_ARROW_UP_RELEASED
@@ -223,17 +229,19 @@ let go), <code>SWITCH_MODE_RELEASED</code> (LIVE), <code>SWITCH_SELECT_RELEASED<
 <code>KNOB0_UP</code> … <code>KNOB3_DOWN</code> (knobs 1–3 and the big one). <strong>A step key with LIVE off edits the
 pattern on release</strong>: switch LIVE on (MODE) before using step keys as a test signal, and
 off again after.</p>
-<p id="call-a-backend-method"><strong>Call a backend method.</strong> For example <code>sh tools/device.sh call pads loadSample 0
+<h3 id="call-a-backend-method">Call a backend method</h3>
+<p>For example <code>sh tools/device.sh call pads loadSample 0
 /zynthian/…/x.wav</code>, <code>call pads audition 0</code>, <code>call pads setFlag 0 looping true</code> or
-<code>call input record</code>.</p>
+<code>call takeInput record</code> (a sampler take; <code>input</code> is the RECORDER's).</p>
 <ul>
 <li>It's the fifo's <code>call|OBJECT|METHOD|ARGS…</code> line (<code>src/cuiafifo.h</code>). The fields are split on
   <code>|</code>, so paths keep their slashes.</li>
-<li>It invokes any <code>Q_INVOKABLE</code> or slot on a machine (by its kits.json key), <code>studio</code>, <code>input</code>
-  or <code>take</code>, converting the arguments.</li>
+<li>It invokes any <code>Q_INVOKABLE</code> or slot on a machine (by its kits.json key), <code>studio</code>, <code>input</code>,
+  <code>takeInput</code> or <code>take</code>, converting the arguments.</li>
 <li>The journal logs each call, with its arguments and whether it was found.</li>
 </ul>
-<p id="play-notes-as-a-keyboard"><strong>Play notes as a keyboard.</strong> <code>python3 tools/midifile.py /tmp/c2.mid 36</code>, then
+<h3 id="play-notes-as-a-keyboard">Play notes as a keyboard</h3>
+<p><code>python3 tools/midifile.py /tmp/c2.mid 36</code>, then
 <code>sh tools/device.sh play /tmp/c2.mid</code>. A chord: <code>midifile.py /tmp/c.mid 40 52 67</code>.</p>
 <p>The notes go in through Midi Through (14:0), which ravving reads like any controller. The bass
 plays them when it's LIVE, or with nothing LIVE while its page is on screen.</p>
@@ -353,6 +361,28 @@ RAVVING_NO_ZYNTHBOX=1 RAVVING_DATA_DIR=$PWD/data QT_QPA_PLATFORM=offscreen ./bui
 captures every page and a few scripted states (src/main.cpp: add a step there, and find
 items by <code>objectName</code> with <code>findItem()</code>). It also shows QML warnings: a clean run prints
 nothing.</p>
+<h3 id="why-the-sound-dropped-out">Why the sound dropped out</h3>
+<p>Every xrun is logged with what ravving was doing just before it (<code>XrunTrace</code>):</p>
+<pre><code class="language-sh">tools/device.sh log 120 | grep &quot;ravving: xrun:&quot;
+# ravving: xrun: 1 in 0 ms: &quot;client joined ravving-inject&quot; 31 ms before
+# ravving: xrun: 1 in 0 ms: nothing marked in the 150 ms before
+</code></pre>
+<ul>
+<li><strong>A mark is named:</strong> that operation stalled the graph. ravving's process holds many of the
+  graph's nodes, so whatever stops it for a few milliseconds costs every node the cycle. A
+  client joining or leaving and a link made or removed are marked whoever did them (another
+  program, a test's own tools), by the clients' names.</li>
+<li><strong>Nothing marked:</strong> nothing changed in the graph and ravving announced nothing: an xrun
+  nobody caused, which <code>tools/live-test.sh</code> and <code>tools/liverec-mic-test.sh</code> fail on. Look at
+  the load
+  (<code>tools/device.sh graph xruns</code> says which nodes were late), or add a mark where the suspect
+  code starts: <code>XrunTrace::mark("what", detail)</code>.</li>
+<li><strong>Faults:</strong> <code>tools/device.sh call ravving setLogRules "ravving.xruns.debug=true"</code> adds the
+  page faults ravving's audio threads took in that second. Any at all is a stall of its own.</li>
+</ul>
+<p>Code that starts a process, changes the graph's links or sets the sound card marks itself
+first, so a new cause shows up by name. The graph's own changes are marked as JACK tells them
+(BeatRepeat's client).</p>
 <h3 id="check-the-audio-input">Check the audio input</h3>
 <p>Read both channels while someone plays or touches the plug's tip
 (a finger on a working input hums around −30 dBFS; an open one sits near −75):</p>
@@ -363,6 +393,35 @@ amixer -c 3 sset &quot;ADC Left Capture Source&quot; &quot;VINL1[SE]&quot;     #
 gets the number suffix (<code>capture_FL-92</code>) <strong>changes between boots</strong>. Check with <code>pw-dump</code>, where
 the port alias names the card, or ravving's journal line <code>input ports</code>. ravving finds them
 itself (<code>InputPorts</code>).</p>
+<p>Record the input with PipeWire's own recorder rather than a JACK client: a JACK recorder
+joining the graph can cost an xrun.</p>
+<pre><code class="language-sh">pw-record --target alsa_input.platform-soc_107c000000_sound.stereo-fallback /tmp/in.wav
+</code></pre>
+<h3 id="why-the-input-sounds-chopped">Why the input sounds chopped</h3>
+<p>The issues center says "The input jacks are dropping sound" (<code>InputWatch</code>), or whatever is
+played into the jacks sounds chopped and a little high in LIVE IN, the RECORDER and the
+samplers' REC. Watch how far the capture reads each time:</p>
+<pre><code class="language-sh">for i in $(seq 40); do grep appl_ptr /proc/asound/card3/pcm0c/sub0/status; done | uniq
+</code></pre>
+<p>Steps of 256 (the period) are healthy. Steps of 384 mean PipeWire is resampling the input and
+its rate matching is stuck at 1.5: every third cycle reads nothing, about 214 frames of zeros
+every 768. It stays so until PipeWire starts again, and the journal says nothing while it lasts.</p>
+<p>The device's WirePlumber rule <code>98-soundcard-one-clock.conf</code> (zynthian-sys, under the sound
+card's <code>etc/wireplumber</code>) gives the card's capture and playback one clock name, so PipeWire
+doesn't resample the input at all. Without it, a reboot (or restarting <code>pipewire</code>,
+<code>wireplumber</code> and <code>pipewire-pulse</code>, then ravving) brings the input back.</p>
+<h3 id="why-the-input-hums">Why the input hums</h3>
+<p>The issues center says "A steady hum on the input" (<code>InputWatch</code>): a jack someone holds has
+carried the same sound, −55 dBFS or louder and within 3 dB, for ten seconds.</p>
+<ul>
+<li>It is usually a ground loop (a mixer or an amp on another power strip than the device),
+  amplified by the source's GAIN. At the VOICE source's +25.5 dB a mixer's buzz reached
+  −47.5 dBFS.</li>
+<li>Record the raw jacks to see it (the capture node above, <code>--channels 2 --format f32 --raw -</code>)
+  and look for a steady tone, often a few hundred Hz.</li>
+<li>With the instrument plugged straight into the jack the floor is −73 dBFS (jack 5 at
+  +25.5 dB) or lower.</li>
+</ul>
 <h3 id="why-a-bluetooth-device-doesnt-connect-or-play">Why a Bluetooth device doesn't connect or play</h3>
 <p>The report is read-only: nothing is connected or restarted, so it's safe while someone
 listens.</p>

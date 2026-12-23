@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The engines · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -74,7 +74,7 @@
 <li><a href="undo-history.html">The undo history</a></li>
 <li><a href="bluetooth.html">Bluetooth</a></li>
 <li><a href="live-recording.html">Live recordings</a></li>
-<li class="on"><a href="engines.html" aria-current="page">The engines</a><ul><li><a href="#finding-the-engines-and-their-sounds-enginecatalog-paths">Finding the engines and their sounds (EngineCatalog, Paths)</a></li><li><a href="#the-mods-one-profile-per-engine-dataenginesjson">The MODS: one profile per engine (data/engines.json)</a></li><li><a href="#nekobi-bass-track-3">Nekobi: BASS (track 3)</a></li><li><a href="#tal-noisemaker-chords-track-4">TAL-NoiseMaker: CHORDS (track 4)</a></li><li><a href="#calf-monosynth-lead-track-5">Calf Monosynth: LEAD (track 5)</a></li><li><a href="#fluidsynth-drums-13-tracks-02">FluidSynth: DRUMS 1–3 (tracks 0–2)</a></li><li><a href="#samplersynth-slot-sampler-track-6">SamplerSynth: SLOT SAMPLER (track 6)</a></li><li><a href="#the-audio-input-hifiberry-dacadc-pro-pcm1863">The audio input (HiFiBerry DAC+ADC Pro, PCM1863)</a></li><li><a href="#the-input-effects-datainput-fxjson">The input effects (data/input-fx.json)</a></li><li><a href="#effects">Effects</a></li></ul></li>
+<li class="on"><a href="engines.html" aria-current="page">The engines</a><ul><li><a href="#finding-the-engines-and-their-sounds-enginecatalog-paths">Finding the engines and their sounds (EngineCatalog, Paths)</a></li><li><a href="#the-mods-one-profile-per-engine-dataenginesjson">The MODS: one profile per engine (data/engines.json)</a></li><li><a href="#nekobi-bass-track-3">Nekobi: BASS (track 3)</a></li><li><a href="#tal-noisemaker-chords-track-4">TAL-NoiseMaker: CHORDS (track 4)</a></li><li><a href="#calf-monosynth-lead-track-5">Calf Monosynth: LEAD (track 5)</a></li><li><a href="#fluidsynth-drums-13-tracks-02">FluidSynth: DRUMS 1–3 (tracks 0–2)</a></li><li><a href="#samplersynth-slot-sampler-track-6">SamplerSynth: SLOT SAMPLER (track 6)</a></li><li><a href="#the-audio-input-hifiberry-dacadc-pro-pcm1863">The audio input (HiFiBerry DAC+ADC Pro, PCM1863)</a></li><li><a href="#the-input-effects-datainput-fxjson">The input effects (data/input-fx.json)</a></li><li><a href="#live-ins-pedals-datapedalsjson-datarigsjson">LIVE IN&#x27;s pedals (data/pedals.json, data/rigs.json)</a></li><li><a href="#effects">Effects</a></li></ul></li>
 <li><a href="routing.html">The audio graph</a></li>
 <li><a href="translations.html">Translations</a></li>
 <li><a href="ui-rules.html">UI rules</a></li>
@@ -721,7 +721,7 @@ Facts from libravving's source (<code>SamplerSynthVoice.cpp</code>, <code>ClipAu
 <tbody>
 <tr>
 <td>the five jacks, left to right: 1 headphones, 2–3 line outputs (speaker icon), 4–5 inputs (mic icon); jack 4 is the left channel (ADC input VINL1), jack 5 the right</td>
-<td>MIC and GUITAR record the jack with the signal (<code>activeJack</code>: picked between takes when one jack is 10 dB over the other and above −45 dBFS; mixing both added the empty input's noise, audibly), so either jack works; LINE is stereo; INPUT lights each jack's level (AudioLevels' capture meter, rewired to the real inputs); monitor on headphones in jack 1</td>
+<td>VOICE and GUITAR record the jack with the signal (<code>activeJack</code>: picked between takes when one jack is 10 dB over the other and above −45 dBFS; mixing both added the empty input's noise, audibly), so either jack works; LINE is stereo; INPUT lights each jack's level (AudioLevels' capture meter, rewired to the real inputs); monitor on headphones in jack 1</td>
 </tr>
 <tr>
 <td>the HiFiBerry's JACK capture ports are named like a Dummy card's, and which gets the serial suffix changes between boots</td>
@@ -737,7 +737,7 @@ Facts from libravving's source (<code>SamplerSynthVoice.cpp</code>, <code>ClipAu
 </tr>
 <tr>
 <td>PGA −12…+40 dB in 0.5 dB steps (<code>PGA Gain Left/Right</code>), mic bias on/off; Zynthbox selects <code>VINL2 + VINL1</code></td>
-<td>MIC +30 dB with bias, GUITAR +10 dB (a strummed electric peaked −5 dBFS at +18), LINE 0 dB; the selection left as Zynthbox sets it</td>
+<td>VOICE +30 dB with bias, GUITAR +10 dB (a strummed electric peaked −5 dBFS at +18), LINE 0 dB; the selection left as Zynthbox sets it</td>
 </tr>
 <tr>
 <td>the open input's noise is −69 dBFS at +30 dB</td>
@@ -787,7 +787,11 @@ and a gate.</p>
 </tr>
 <tr>
 <td>Calf Gate</td>
-<td>stereo; <code>threshold</code> linear (0.01 = −40 dBFS), <code>range</code> the most it closes (0.03 = −30 dB), <code>ratio</code>, <code>attack</code>/<code>release</code> ms</td>
+<td>stereo; <code>threshold</code> linear (0.01 = −40 dBFS; nothing under −60 dBFS), <code>range</code> the most it closes (0.03 = −30 dB), <code>ratio</code>, <code>attack</code>/<code>release</code> ms, <code>level_in</code> the gain before it (4 = +12 dB). The GATE pedal runs it at +12 dB in and −12 dB of trim, so its threshold acts 12 dB lower than it says (about −63 dBFS at the knob's default), under a guitar note's decay: a threshold inside the decay pumps on the beating partials (the sound cut 24 dB in a trough and back on the next swell). Its 1 ms attack keeps a note picked after silence whole. RELEASE and DEPTH are knobs: at 0, as the guitar rigs leave them, the release is 1000 ms (it rides over what beating is left) and <code>range</code> closes 24 dB; RELEASE runs down to 150 ms and DEPTH to 50 dB, and the voice rigs that need quiet pauses (ROBOT VOX, TALK BOX) set about 200 ms and 40 dB, their THRESHOLD over an open mic's hum</td>
+</tr>
+<tr>
+<td>Calf Reverb</td>
+<td>stereo; <code>dry</code> and <code>amount</code> (wet) 0–2, <code>decay_time</code> s (0.4–15), <code>room_size</code> a choice (0 small, 1 medium, 2 large…), <code>diffusion</code> 0–1, <code>predelay</code> ms, <code>bass_cut</code>/<code>treble_cut</code> Hz, its own switch <code>on</code>. ROOM runs it at <code>dry</code> 0.8 and a 1.2 dB trim, matched to a room on electric-piano chords</td>
 </tr>
 <tr>
 <td>Dragonfly Plate</td>
@@ -795,7 +799,7 @@ and a gate.</p>
 </tr>
 <tr>
 <td>MaPitchshift (DISTRHO)</td>
-<td><strong>mono in</strong>, two outs; <code>ratio</code> 0.25–4 (0.5 = an octave down), <code>window</code> ms, <code>blur</code>; no dry mix</td>
+<td><strong>mono in</strong>, two outs; <code>ratio</code> 0.25–4 (0.5 = an octave down), <code>window</code> ms, <code>blur</code>, <code>xfade</code> 0–1 (a crossfade; its description says no more); no dry mix. At <code>xfade</code> 1 (its default) a steady note dips 3–5 dB several times a second; OCTAVE runs 0.25, where it does not and adds no clicks above 9 kHz</td>
 </tr>
 <tr>
 <td>SwankyAmp</td>
@@ -806,8 +810,799 @@ and a gate.</p>
 <p>A mono plugin in the chain takes both sides summed and feeds both sides of what follows
 (<code>JackWiring::setInputChain</code>). Each plugin of a chain is a jalv process of its own, about
 1–2 % CPU each.</p>
+<h2 id="live-ins-pedals-datapedalsjson-datarigsjson">LIVE IN's pedals (data/pedals.json, data/rigs.json)</h2>
+<p>LIVE IN's pedals run in the effects host's <code>live</code> rack (<code>ravving-fx</code>), between its stage's head
+and tail (<code>PedalBoard</code>, <a href="backend.html">backend.md</a>). A pedal is an entry of <code>data/pedals.json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>name</code>, <code>about</code></td>
+<td>its id in rigs, the name it shows, what it is in the style of (the names are ravving's own)</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>kinds</code>, in a board's usual order: gate, wah, comp, de-ess, volume, pitch, vocoder (the vocoders and talkboxes, and the synth note they shape), drive (what goes into the amp), amp, cab, then modulation, delay, reverb; a pedal added to a board goes to its kind's place in that order (<code>PedalLibrary::placeFor()</code>)</td>
+</tr>
+<tr>
+<td><code>uri</code>, <code>channels</code></td>
+<td>its LV2 plugin, and <code>mono</code> or <code>stereo</code> as the plugin's audio inputs are (the host sums both sides into a mono one)</td>
+</tr>
+<tr>
+<td><code>controls</code></td>
+<td>its fixed controls, in the plugin's units; the plugin's own switch (<code>BYPASS</code>, <code>bypass</code>, <code>on</code>) is always fixed on</td>
+</tr>
+<tr>
+<td><code>knobs</code></td>
+<td>up to three, each <code>value</code> (0..1, its default) and <code>ports</code>: <code>{symbol, from, to}</code> (<code>curve: log</code> for frequencies and times), or <code>choices</code> (<code>{name, value}</code>, the knob steps through them and each port takes the choice's value; a choice louder or quieter than the others has a <code>trim</code> in dB, added to the pedal's: the cabinet's speakers)</td>
+</tr>
+<tr>
+<td><code>tempo</code></td>
+<td>the port that takes the studio's tempo (a delay on the beat)</td>
+</tr>
+<tr>
+<td><code>scalePorts</code></td>
+<td>the twelve ports that take the project's key, one a pitch class, from C to B: 1 for a note in the key, 0 for the others (a pitch corrector's notes). They are in neither <code>controls</code> nor <code>knobs</code>, and no rig saves them</td>
+</tr>
+<tr>
+<td><code>needs</code></td>
+<td>the id of the pedal that must be on right before it for it to be played (a vocoder's carrier)</td>
+</tr>
+<tr>
+<td><code>freeze</code></td>
+<td><code>{"symbol": PORT}</code>: the toggle port that freezes its sound while HOLD is on (SMEAR's <code>freeze</code>). The board writes 1 on it while the pedal is on and FREEZE is, 0 otherwise; it is in neither <code>controls</code> nor <code>knobs</code>, and no rig, scene or history keeps it (<code>PedalBoard::freezing</code>)</td>
+</tr>
+<tr>
+<td><code>trim</code></td>
+<td>dB, so the pedal on is as loud as off with its knobs at their defaults (measured: <code>tools/pedal-test.sh</code>)</td>
+</tr>
+<tr>
+<td><code>colour</code></td>
+<td><code>#rrggbb</code>, its face</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>how its box is drawn: <code>compact</code> (the knobs on a dark panel, a wide treadle for a switch) or, left out, the classic box with a round footswitch</td>
+</tr>
+</tbody>
+</table>
+<p>A pedal on and off is the host's glide (fed unheard for 40 ms, then glided in), never the
+plugin's own switch; the trim is the host's too (<code>FxPlugin::trimDb</code>, glided).</p>
+<p>Each slot's LV2 worker runs on a thread of its own:</p>
+<ul>
+<li>A convolver (<code>gx_amp</code>'s or <code>gx_cabinet</code>'s zita-convolver) plans its FFTs in its worker. FFTW's
+  planner is not thread-safe, so the host makes it lock itself at start; without the lock, two
+  planning at once can spin for good.</li>
+<li>A worker that does not stop when its slot is freed is left behind after 5 s, logged as
+  <code>ravving-fx: … its worker did not stop</code>, rather than holding up every rack.</li>
+<li>A plugin's request for work wakes its worker only once the slot's runs of the period are
+  done. So the worker never works while the plugin runs. guitarix's cabinet remakes its
+  convolver in its worker with no lock against its own <code>run()</code>; woken during a period, it
+  freed the convolver under a run.</li>
+</ul>
+<h3 id="a-pedal-in-the-projects-key">A pedal in the project's key</h3>
+<p>HARD TUNE tunes to the notes of the project's key: its <code>scalePorts</code> are its plugin's twelve
+note switches.</p>
+<ul>
+<li><strong>The key</strong> is Studio's <code>root</code> and <code>scale</code>, which Main.qml's <code>SessionKey</code> keeps the header's.
+  <code>Studio::keyNotes()</code> gives its pitch classes as bits, bit 0 C to bit 11 B. With no scale it
+  is every note.</li>
+<li id="it-rests-first"><strong>It rests first.</strong> A change reaches the effects' host (<code>FxHost::setKeyNotes()</code>) once the key
+  has stayed the same for 250 ms. The keys passed on the way to another are never played.</li>
+<li id="every-rig-follows"><strong>Every rig follows.</strong> Each <code>RigLoop</code> hands the host's key to its board
+  (<code>PedalBoard::setKeyNotes()</code>): an input's, a TAPE lane's, an instrument's.</li>
+<li id="written-with-every-plugin"><strong>Written with every plugin.</strong> The board writes the ports then, and with each plugin it
+  makes from an entry: a pedal placed, a rig put on, a scene picked.</li>
+<li id="no-note-is-every-note"><strong>No note is every note.</strong> A key with no pitch class would leave nothing to tune to.</li>
+<li id="never-saved"><strong>Never saved.</strong> The ports are not in the board's <code>pedals</code>: a rig, a scene and a project
+  hold no key, and a key change is no edit.</li>
+<li id="shown"><strong>Shown.</strong> A row's <code>keyed</code> says its pedal has scale ports. <code>LiveBoard</code> writes the key
+  (<code>Session.keyName</code>) under such a pedal's name.</li>
+</ul>
+<h3 id="a-pedal-that-needs-another">A pedal that needs another</h3>
+<p>VOCODER and TALKBOX shape another pedal's sound. Each takes the voice on its left input and,
+on its right, the note VOX SYNTH makes from it: their <code>needs</code>. The board plays the two only as
+a pair (<code>PedalBoard</code>).</p>
+<ul>
+<li id="right-behind-it-both-on"><strong>Right behind it, both on.</strong> The pedal that needs is played right behind the one it needs.
+  Pedals switched off between them count for nothing. One on between them parts them, since
+  it could mix the two sides.</li>
+<li id="the-needed-one-too"><strong>The needed one too.</strong> It is played only right before a pedal on that needs it. By itself
+  it puts out the voice on one side and the note on the other.</li>
+</ul>
+<h4 id="when-the-other-is-missing">When the other is missing</h4>
+<ul>
+<li id="lacking-the-other-the-sound-passes"><strong>Lacking the other, the sound passes.</strong> The pedal is bypassed in the rack's chain, by the
+  host's glide. On the board it stays on, as the user left it.</li>
+<li id="it-keeps-no-board-wet"><strong>It keeps no board wet.</strong> <code>PedalBoard::anyOn()</code> counts only what the chain plays, and
+  <code>lights</code> has 0 for it.</li>
+<li id="the-host-holds-the-pair-too"><strong>The host holds the pair too.</strong> <code>PedalLibrary::plugin()</code> marks the needed pedal's plugin a
+  carrier and the pedal that needs it as fed (<code>FxPlugin::pairing</code>, loaded with <code>@carrier</code> and
+  <code>@fedby</code>). A carrier gives back what came into it unless a fed slot after it, before the next
+  carrier, is heard.</li>
+<li id="the-carriers-share-taken-out"><strong>The carrier's share taken out.</strong> Where the fed slot is off, gliding, failed or missing, the
+  host takes the carrier's share back out sample by sample (<code>tools/fx-pair-check.py</code>, ctest
+  <code>fx-pair</code>). So
+  VOX SYNTH's note on its right side never reaches the output alone, whatever the board says.</li>
+</ul>
+<h4 id="when-a-pedal-fails">When a pedal fails</h4>
+<ul>
+<li id="a-pedal-that-fails-is-said"><strong>A pedal that fails is said.</strong> A plugin whose sound is not a number (NaN, infinity) is
+  switched off by the host, its dry passing. <code>FxHost</code> asks the host every second (<code>failed</code>,
+  only while it runs) and logs each new one, <code>ravving: fx: RACK slot N URI failed</code>, and
+  reports issue <code>fx-failed</code>, "An effect stopped".</li>
+<li id="on-it-says-what-it-lacks"><strong>On, it says what it lacks.</strong> Its row's <code>waitsFor</code> names the pedal it needs, or, for the
+  needed one, those that need it (VOCODER / TALKBOX). Its box says NEEDS …, with a yellow
+  light. Switched off, it says OFF as any pedal.</li>
+</ul>
+<h4 id="placing-one-of-a-pair">Placing one of a pair</h4>
+<ul>
+<li id="placed-it-brings-the-other-along"><strong>Placed, it brings the other along.</strong> <code>PedalBoard::placePedal()</code> puts the needed pedal just
+  before the one placed, unless the one placed would be played there already. That is by the
+  rule above: pedals off between them count for nothing. It is one step of the history.</li>
+<li id="only-where-there-is-a-place"><strong>Only where there is a place.</strong> The needed pedal comes along while the board then has
+  fewer than <code>PedalBoard::Places</code> pedals, the eight it shows. On a board that full, the
+  pedal placed comes alone.</li>
+<li id="the-needed-one-finds-its-pedal"><strong>The needed one finds its pedal.</strong> VOX SYNTH added to a board goes right before the first
+  pedal that needs it and lacks it, not to its kind's place.</li>
+</ul>
+<h3 id="a-pedal-that-freezes-its-sound">A pedal that freezes its sound</h3>
+<p>SMEAR (ZamGrains) names its <code>freeze</code> port in its <code>freeze</code> entry. With <code>freeze</code> on, ZamGrains stops
+writing its buffer and its grains go on playing what it holds.</p>
+<ul>
+<li id="hold-sets-it"><strong>HOLD sets it.</strong> On the panel it is HOLD, in code FREEZE: LIVE IN's step key 14, held or
+  tapped. <code>PedalBoard::freezing</code> puts 1 on the freeze port of each pedal that names one and is heard (on,
+  lacking nothing it needs), 0 on the others, through the rack's <code>set</code>.</li>
+<li id="never-saved-2"><strong>Never saved.</strong> The port is not in the board's <code>pedals</code>: a rig, a scene, a project and the
+  history hold none of it.</li>
+<li><strong>It lets go</strong> once no such pedal is on in the board as kept, and when a rig is put on the
+  board. A key held that switches the pedal off for a moment (a scene, the pedal's own key) only
+  sets the port to 0 meanwhile: let go, it is 1 again.</li>
+<li id="shown-2"><strong>Shown.</strong> A row's <code>frozen</code> says the pedal freezes now; its box says HELD in place of ON.</li>
+</ul>
+<h3 id="a-whole-rig-switched">A whole rig switched</h3>
+<p>Editing a board changes its rack slot by slot (<code>load</code>, <code>unload</code>, <code>set</code>, <code>reset</code>, <code>bypass</code>). A
+rig picked switches the whole chain instead (<code>FxRack::switchChain()</code>), and so does a TAPE lane's
+rig changing with its section.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>next RACK</code></td>
+<td>begins the next chain afresh</td>
+</tr>
+<tr>
+<td><code>next RACK SLOT URI [bypassed] [@trim=DB] [SYMBOL=VALUE…]</code></td>
+<td>a slot of it (<code>ok kept</code> / <code>ok made</code>)</td>
+</tr>
+<tr>
+<td><code>switch RACK [CLIP]</code></td>
+<td>it takes over at CLIP's first marker (0 or 1), or at once: <code>ok switch N</code></td>
+</tr>
+<tr>
+<td><code>state RACK</code></td>
+<td><code>ok switched N rung M</code>: the last switch taken, the last whose tails rang out</td>
+</tr>
+</tbody>
+</table>
+<h4 id="made-ahead-unheard">Made ahead, unheard</h4>
+<ul>
+<li id="a-slot-kept"><strong>A slot kept.</strong> The same plugin in the same place as now, with every slot before it kept
+  too, keeps its instance. Its values move at the switch: a control's 200 ms glide, a trim's
+  and an on/off's 20 ms.</li>
+<li id="one-rule-for-the-values"><strong>One rule for the values.</strong> A kept slot plays as one made with the same words. A control not
+  named goes back to its default, as <code>reset</code> does: PING PONG's echo mode never stays on TAPE.</li>
+<li id="a-slot-made"><strong>A slot made.</strong> Every other slot is made beside the chain playing: instantiated, its worker
+  done, warmed on silence.</li>
+<li id="the-pre-roll"><strong>The pre-roll.</strong> From the last beat before the bar (a marker on step 12 or later), the slots
+  made run unheard on what the kept slots play. By the switch a swell has seen the pick.</li>
+<li><strong>Armed later,</strong> or with no clip, they run from when it is armed.</li>
+<li><strong>A slot let go</strong> (the next chain begun again) is taken again by a <code>next</code> that wants its
+  plugin. The next <code>next RACK</code>, a switch, a load or an unload frees it.</li>
+</ul>
+<h4 id="on-tapes-markers">On TAPE's markers</h4>
+<ul>
+<li id="the-port"><strong>The port.</strong> The host's MIDI input <code>markers</code> takes TAPE's track's sequencer. These are the
+  markers the deck plays its regions by: a note-on a 16th, its channel the clip, its number the
+  step.</li>
+<li id="the-moment"><strong>The moment.</strong> <code>switch RACK CLIP</code> waits for the first marker of CLIP, the clip the section
+  was cued into, and switches on its frame.</li>
+<li id="made-too-late"><strong>Made too late.</strong> Armed once CLIP already plays, it waits for CLIP's next marker on a whole
+  beat.</li>
+<li id="at-once"><strong>At once.</strong> With no CLIP, or with no marker for a second, it switches after 500 ms of
+  pre-roll (<code>AtOncePreRollMs</code>). A switch that makes nothing (every slot kept) switches at once.</li>
+<li id="a-clip-that-never-comes"><strong>A clip that never comes.</strong> On the second bar of another clip begun since it was armed, it
+  switches on that bar. A section landing a bar late still switches on its own clip.</li>
+</ul>
+<h4 id="one-crossfade-then-the-tails">One crossfade, then the tails</h4>
+<ul>
+<li id="30-ms"><strong>30 ms.</strong> From the first slot not kept, the new chain takes the sound from the switch's
+  frame on. It is heard along a quarter sine over 30 ms (<code>SwitchMs</code>).</li>
+<li id="only-slots-added"><strong>Only slots added.</strong> With no old slots, the two sides are the same sound: both fade along
+  straight lines, which add up to it (a sine and a cosine lifted it 2.6 dB).</li>
+<li><strong>Kept values</strong> move from the period after the marker's, never before it.</li>
+<li><strong>The old part's input</strong> follows the cosine down to −24 dB, then falls 66 dB more over 60
+  ms, evenly in dB. A high-gain amp in it fades instead of clicking. Its output is not faded.</li>
+<li id="the-spill"><strong>The spill.</strong> The old part runs on silence until its output has stayed under −80 dBFS for
+  200 ms, then glides out over 20 ms. At 3 s it fades over its last 500 ms, whatever it holds.</li>
+<li id="quiet-slots-stop"><strong>Quiet slots stop.</strong> A slot of the spill whose input and output stayed under −80 dBFS for
+  200 ms stops being run. The drive, the amp and the cabinet go within about a quarter
+  second; a delay and a reverb run on. Then the host frees it.</li>
+</ul>
+<h4 id="bounds">Bounds</h4>
+<ul>
+<li id="two-spills-a-rack"><strong>Two spills a rack.</strong> A switch stops feeding the spill before and glides it out over 20 ms.
+  That one is gone before the crossfade ends, so the next switch always finds one free.</li>
+<li id="one-crossfade-at-a-time"><strong>One crossfade at a time.</strong> A switch never starts during the crossfade before it: it waits,
+  30 ms at most.</li>
+<li id="a-busy-host-lets-go"><strong>A busy host lets go.</strong> When the host's processing took more than 60 % of the last period,
+  every spill glides out and the pre-roll pauses (its time still counts).</li>
+<li id="two-chains-at-most-briefly"><strong>Two chains at most, briefly.</strong> A lane runs both chains for about a beat before the switch
+  and until the spill's tail falls quiet after it.</li>
+</ul>
+<h4 id="edits-around-a-switch">Edits around a switch</h4>
+<ul>
+<li><strong>While a switch waits,</strong> <code>set</code>, <code>reset</code>, <code>trim</code> and <code>bypass</code> address the next chain, and the
+  switch stays armed. A kept slot's values wait for the switch; a slot made takes them at once.</li>
+<li><strong><code>load</code>, <code>unload</code> and <code>clear</code></strong> make a switch still waiting happen first.</li>
+<li><strong>A <code>next</code> begun while a switch waits</strong> keeps from the chain that switch replaces: its
+  <code>switch</code> lets the waiting one go. The rig playing cued again keeps every slot.</li>
+<li><strong>Taken meanwhile,</strong> the waiting switch leaves some kept slots out of place: <code>switch</code> makes
+  those then.</li>
+</ul>
+<h4 id="what-the-app-follows">What the app follows</h4>
+<ul>
+<li id="the-host-says-when"><strong>The host says when.</strong> <code>FxRack</code> asks <code>state RACK</code> every 20 ms while a switch is on its way,
+  and says <code>switched()</code> once it was taken and <code>rungOut()</code> once the old chain rang out.</li>
+<li id="the-level-waits-for-it"><strong>The level waits for it.</strong> A board's <code>heardLevel</code> stays the old rig's until <code>switched()</code>: the
+  old rig's level stays with the old rig's sound. A board that was dry holds 0 dB.</li>
+<li id="wet-until-the-tails-are-gone"><strong>Wet until the tails are gone.</strong> The board stays wet until <code>rungOut()</code>, even with no pedal on
+  in the new rig. A stop while a switch waits cuts nothing.</li>
+<li id="made-ahead-only-where-heard"><strong>Made ahead only where heard.</strong> TAPE has a section's rigs made ahead only for lanes with a
+  pedal on and a seat (<code>RigBudget</code>), while TAPE is held and not muted.</li>
+</ul>
+<h4 id="rendered-offline">Rendered offline</h4>
+<p><code>ravving-fx --offline RATE PERIOD OUT RACK…</code> runs with no JACK. The racks run when told
+(<code>run FRAMES</code>) on a tone (<code>tone HZ DB</code>) and a sound added to it (<code>source FILE</code>: raw float32
+mono at RATE, silent after its end), with markers given (<code>marker CLIP STEP FRAMES</code>). The first
+rack's output is written to OUT.</p>
+<h4 id="switches-checked-offline">Switches checked offline</h4>
+<p><code>tools/rig-switch-check.py</code> (ctest <code>fx-switch</code>) renders switches with it, on plucked notes
+ringing across the bar. Each case is rendered switched, then each chain alone.</p>
+<ul>
+<li><strong>On time:</strong> the switch lands on its marker.</li>
+<li><strong>No gap, no click:</strong> never 6 dB under the quieter chain alone, no click louder than theirs.</li>
+<li><strong>Tails:</strong> the old chain's tail rings on as it would alone.</li>
+<li><strong>Edited, back:</strong> trims edited in the last beat still land on the marker; the rig playing
+  cued again changes nothing.</li>
+<li><strong>Spare:</strong> what a next chain let go set aside is freed by the <code>next</code> after (<code>status</code> shows it
+  as <code>[spare N]</code>).</li>
+<li><strong>Loops:</strong> sections picked back and forth on TAPE's two clips, then the last one going round.
+  Every pass after the last switch sounds as its chain alone. <code>state</code> says each switch was
+  taken and rang out, none left waiting. With the same chain in every section nothing moves.</li>
+<li><code>--rigs A B</code> switches two rigs of data/rigs.json (on the device, guitarix's). <code>--pedals A B</code>
+  switches two pedals, and checks a kept one plays as the new one alone (ctest
+  <code>fx-switch-pedals</code>: PING PONG into TAPE, one Vintage Delay kept). <code>--keep DIR</code> keeps the renders.</li>
+</ul>
+<h3 id="slice-and-reverse-ravvings-own-plugins-lv2">SLICE and REVERSE, ravving's own plugins (lv2/)</h3>
+<p>SLICE, SLICE DUAL, PULSE, SLICE FX and SLICE SWING are five pedals on one plugin of ravving's
+own, <code>https://ravving.github.io/lv2/slice</code>. REVERSE is another,
+<code>https://ravving.github.io/lv2/reverse</code>. Both are in the bundle <code>ravving.lv2</code> (<code>lv2/</code>):</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>slicer.h</code></td>
+<td>SLICE's sound, made of the next three</td>
+</tr>
+<tr>
+<td><code>slicepatterns.h</code></td>
+<td>the patterns, and <code>SliceTable</code>: a pattern's steps made ready once, when it is picked</td>
+</tr>
+<tr>
+<td><code>slicegate.h</code></td>
+<td><code>SliceGate</code>, one side's gate</td>
+</tr>
+<tr>
+<td><code>sliceeffects.h</code></td>
+<td><code>SliceEffects</code>, SLICE FX's effects</td>
+</tr>
+<tr>
+<td><code>reverseecho.h</code>, <code>beatgrid.h</code></td>
+<td>REVERSE's sound, and its pieces on the beat</td>
+</tr>
+<tr>
+<td><code>beatcounter.h</code></td>
+<td><code>BeatCounter</code>, the beat counted at the tempo, which both plugins count on</td>
+</tr>
+<tr>
+<td><code>beatinput.h</code></td>
+<td>the beat both read from the host</td>
+</tr>
+<tr>
+<td><code>glide.h</code></td>
+<td>the knobs' glide</td>
+</tr>
+<tr>
+<td><code>slice.cpp</code>, <code>reverse.cpp</code>, <code>bundle.cpp</code>, <code>ravving.lv2/*.ttl</code></td>
+<td>the LV2 wrappers, the entry point, the descriptions</td>
+</tr>
+</tbody>
+</table>
+<p><code>ravving-fx</code> loads the bundle from beside its own program (<code>../lib/lv2/ravving.lv2/</code>, or
+<code>../lv2/ravving.lv2/</code> in the build tree) when the world does not know it, so it needs no
+<code>LV2_PATH</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in_l</code>, <code>in_r</code>, <code>out_l</code>, <code>out_r</code></td>
+<td>stereo audio</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>atom input that takes <code>time:Position</code>: the bar, the beat in it and the tempo</td>
+</tr>
+<tr>
+<td><code>pattern</code></td>
+<td>0–34, the pattern (<code>SlicePatterns</code> in slicer.h; its scale points in slice.ttl); each pedal's PATTERN knob lists its kind's</td>
+</tr>
+<tr>
+<td><code>duty</code></td>
+<td>0–1: a slice sounds 10 % to all of its step; on a TREMOLO pattern, the wave's shape; it glides over 50 ms</td>
+</tr>
+<tr>
+<td><code>mix</code></td>
+<td>0–1: the sliced sound over the dry; it glides over 50 ms</td>
+</tr>
+</tbody>
+</table>
+<p>A beat, a tempo or a pattern that is not a finite number is ignored.</p>
+<h4 id="slices-patterns">SLICE's patterns</h4>
+<p>A pattern is a bar of four beats in steps, <code>stepsPerBeat</code> 1 to 8 (3 and 6 for triplets and
+shuffles). Each step is one of:</p>
+<ul>
+<li><code>X</code> an accented slice;</li>
+<li><code>x</code> a slice, at 0.75 of an accent's level;</li>
+<li><code>&lt;</code> a slice that swells to an accent's level (the square of its progress);</li>
+<li><code>-</code> the slice before, held through this step;</li>
+<li><code>.</code> silence.</li>
+</ul>
+<p>Each pattern has a kind, and each pedal plays some of them:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Pedal</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SINGLE</td>
+<td>SLICE</td>
+<td>one gate on both sides</td>
+</tr>
+<tr>
+<td>DUAL</td>
+<td>SLICE DUAL</td>
+<td>a gate on each side, the right side with steps of its own (<code>right</code>)</td>
+</tr>
+<tr>
+<td>TREMOLO</td>
+<td>PULSE</td>
+<td>each slice a wave over its whole step, <code>min(1, shape · sin(π · progress))</code>; DUTY sets the shape from 1 (a sine's half) to 16 (square but for its edges)</td>
+</tr>
+<tr>
+<td>SINGLE, DUAL on 3 or 6 steps a beat</td>
+<td>SLICE SWING</td>
+<td>triplets and shuffles: TRIPLET, SHUFFLE, SKIP, HALF SHUFFLE, SWING 16, ROLL, and SWING BOUNCE on two sides</td>
+</tr>
+<tr>
+<td>FX</td>
+<td>SLICE FX</td>
+<td>slices with an effect (<code>fx</code>): <code>Filter</code>, a resonant low-pass (Q 3) that sweeps from 3 kHz (5 kHz on an accent) down to 250 Hz over each slice; <code>Crush</code>, the accents held every 4 frames and cut to 8 steps of their own size (an envelope follower), plain slices clean; <code>Swell</code>, the <code>&lt;</code> slices; <code>Ring</code>, a ring modulator whose carrier is the beat's frequency doubled to 200 Hz or more (an accent an octave up). An effect comes in and out over 2 ms</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Adding a pattern:</strong></p>
+<ol>
+<li>It goes at the end of <code>SlicePatterns</code> (slicepatterns.h).</li>
+<li>It goes into slice.ttl's scale points, with the same name and index (<code>tst_slicer</code> checks
+   that they match).</li>
+<li>It goes into its pedal's PATTERN choices in data/pedals.json, by index.</li>
+</ol>
+<p>Never put one between the others, nor add one as a new choice on a pedal that has rigs. A rig
+keeps a choice knob's position, not the pattern's name, so an added choice would move every
+saved rig's pattern. A new set of patterns gets a pedal of its own, as SLICE SWING did.</p>
+<h4 id="slices-gate">SLICE's gate</h4>
+<ul>
+<li><strong>A slice opens</strong> on its step's first frame and closes after DUTY of it (of its last held
+  step). The gate rises in 1 ms and falls in 3 ms (<code>SliceGate</code>).</li>
+<li id="the-edge-is-bent"><strong>The edge is bent.</strong> The openness moves in a straight line; the gain is the slice's level
+  times <code>0.5 − 0.5·cos(π·openness)</code>, which puts far less above a few kHz. A 220 Hz sine through STRAIGHT: its loudest 10 ms above 4 kHz is 77 dB under
+  the sound, against 57.5 dB with straight edges (<code>tst_slicer</code>).</li>
+<li><strong>The level is held</strong> while the gate closes.</li>
+<li><strong>A TREMOLO wave</strong> keeps the gate open and moves its level at the rise's pace both ways, so
+  it reaches silence between waves at any tempo.</li>
+</ul>
+<h4 id="reverse">REVERSE</h4>
+<p>REVERSE's ports:</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in_l</code>, <code>in_r</code>, <code>out_l</code>, <code>out_r</code></td>
+<td>stereo audio</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>atom input that takes <code>time:Position</code>, as SLICE's</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>1–16, a piece in sixteenths (scale points 1/16 to 1/1); the pedal's TIME offers 1/4, 1/4., 1/2 and 1/1</td>
+</tr>
+<tr>
+<td><code>feedback</code></td>
+<td>0–0.95: how much of each piece comes back again; REPEATS turns 0–0.7</td>
+</tr>
+<tr>
+<td><code>mix</code></td>
+<td>0–1: the dry sound full up to 0.5, then down to none at 1; the reversed sound up to full at 0.5, full from there</td>
+</tr>
+<tr>
+<td><code>repeats</code></td>
+<td>0 REVERSED (every repeat reversed; the pedal's), 1 ALTERNATE (each repeat turns round: reversed, forwards, reversed…)</td>
+</tr>
+</tbody>
+</table>
+<p>Two parts, each with its own test:</p>
+<ul>
+<li><code>BeatGrid</code> (beatgrid.h, <code>tst_beatgrid</code>) counts the beat at the tempo and cuts it into pieces
+  of <code>length</code>. A piece begins on the first frame and on each boundary. A beat the host sets
+  back by under 0.05 of a beat (its clock's correction) keeps the piece playing, and a new
+  <code>length</code> waits for its own next boundary.</li>
+<li><code>ReverseEcho</code> (reverseecho.h, <code>tst_reverseecho</code>) is the sound and knows no tempo:
+  <code>startPiece(frames)</code> begins a piece, <code>process()</code> plays.</li>
+</ul>
+<h4 id="a-piece-played-back-reversed">A piece played back reversed</h4>
+<ul>
+<li id="what-is-heard-goes-into-a-memory"><strong>What is heard goes into a memory.</strong> When a piece begins, a grain starts reading the memory
+  backwards from the frame just heard. So the piece before comes back reversed while this one
+  plays: a note swells in and ends on its attack.</li>
+<li><strong>A join</strong> is an equal-power crossfade (sin in, cos out) over 20 ms, or a quarter of the
+  piece if that is shorter.</li>
+<li>The new grain starts up to 12 ms further back, where its first 5 ms
+  are most like what the leaving grain plays meanwhile (normalised correlation). A held note's
+  two grains then meet in phase instead of cancelling.</li>
+<li>A piece due within two fades of the last is not begun. A grain that reaches the memory's end
+  begins the next one itself.</li>
+</ul>
+<h4 id="its-repeats">Its repeats</h4>
+<ul>
+<li><strong>REVERSED</strong> feeds the memory its own sound one piece back, which the grains read backwards,
+  so every repeat lands reversed in the same place of the next piece. <strong>ALTERNATE</strong> feeds the
+  grains back. The loop has a one-pole low-pass at 6 kHz and a gain under 1, and writes no
+  denormal and nothing that is not a number.</li>
+<li><strong>MIX and REPEATS</strong> glide over 50 ms, so a scene that turns them does not click.</li>
+</ul>
+<h4 id="its-level-and-its-memory">Its level and its memory</h4>
+<p>Mixed with the dry sound, a held steady note and its reversed copy add to a level fixed for the
+piece. The note's phase where it is mirrored fixes it: anywhere from silence to twice as loud. A
+played note's pitch drifts, so the pieces come out unevenly loud rather than silent.</p>
+<p>The memory is set aside when the plugin is made, for the longest piece (a bar at 30 BPM, 8 s)
+read back twice over: about 3 MB a side at 48 kHz. Slower than that, a piece is cut at 8 s.</p>
+<h4 id="the-beat-from-the-host">The beat from the host</h4>
+<p>The beat comes from the host. <code>ravving-fx</code> has a MIDI input, <code>clock</code>, linked from SyncTimer's
+clock (<code>SyncTimer:MasterTrack-Sequencer</code>, 24 pulses a beat, playing or not).</p>
+<ul>
+<li>It counts the pulses into a beat and a tempo (<code>BeatClock</code>, fxhost/beatclock.h), and a Start
+  puts the next pulse on the bar's first beat.</li>
+<li>A plugin whose atom input supports <code>time:Position</code> is told the position at a new whole beat,
+  a tempo change of more than 0.05 BPM, a Start, or its first run after it was off. A pedal
+  switched off is not run, and its own count stands still.</li>
+<li>Between those, the plugin counts on at the tempo. Without a clock it runs at 120 BPM from its
+  first frame.</li>
+<li>A slice opens about 25 frames after its step's pulse (11 to 52 at 48 kHz), the gate's rise;
+  <code>tools/slice-check.py</code> checks it.</li>
+</ul>
+<h3 id="who-plays-a-rig">Who plays a rig</h3>
+<p>A rig is one thing wherever it plays: a <code>BoardRig</code> in a <code>RigLoop</code> (<a href="backend.html">backend.md</a>).
+The <code>BoardRig</code> is the board, the rig picked and the rigs offered. The <code>RigLoop</code> plays it in a
+rack of the effects' host and brings it back through a <code>RigBlend</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Owner</th>
+<th>Rack</th>
+<th>Where the loop sits</th>
+<th>Kept with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LIVE IN, the RECORDER, the samplers' take</td>
+<td><code>live</code>, <code>recorder</code>, <code>take</code></td>
+<td>between its stage's head and tail</td>
+<td>the source's settings</td>
+</tr>
+<tr>
+<td>each of TAPE's lanes</td>
+<td><code>tape1</code>…<code>tape4</code></td>
+<td>between the deck's head and tail</td>
+<td>the section</td>
+</tr>
+<tr>
+<td>each instrument (<code>Machine.rigLoop</code>)</td>
+<td>its key: <code>drums1</code>…<code>pads</code></td>
+<td>beside its lane, before its FXs (<a href="routing.html">routing.md</a>)</td>
+<td>the project</td>
+</tr>
+</tbody>
+</table>
+<h4 id="three-seats">Three seats</h4>
+<ul>
+<li id="three-at-once"><strong>Three at once.</strong> The host plays three heavy rigs without the sound paying for it
+  (<code>RigBudget::MaxRigs</code>). TAPE's lanes and the instruments share three seats.</li>
+<li id="first-come-first-seated-and-a-seat-is-kept"><strong>First come, first seated, and a seat is kept.</strong> A rig takes a seat when it is put on (a
+  pedal on its board, switched on or not). It keeps it until it is taken off: the board
+  emptied (CLEAR, or a new empty board), its owner removed, or another project opened.</li>
+<li>Nothing else moves a seat: not the owner muted or put away by the sixth, not the pedals
+  switched off, not the lane in focus, not the order of the pages.</li>
+<li id="past-the-seats-dry-at-once"><strong>Past the seats, dry at once.</strong> A rig put on when the seats are taken rests: its owner
+  plays dry and its RIG button says DRY (a lane's head too). It takes the first seat freed,
+  by itself, the one that has waited longest first.</li>
+</ul>
+<h4 id="seats-for-lanes-inputs-and-projects">Seats for lanes, inputs and projects</h4>
+<ul>
+<li id="a-lanes-rig-is-a-sections"><strong>A lane's rig is a section's.</strong> A lane with a rig in any section of the project keeps its
+  seat in the sections where it has none (<code>TapeMachine::reserveRigs</code>). So it finds it when
+  its section plays.</li>
+<li id="an-inputs-rig-is-not-seated"><strong>An input's rig is not seated.</strong> LIVE IN's, the RECORDER's and a take's play whenever their
+  input does. While one plays there is a seat fewer to give (never fewer than one), and the
+  rigs already seated stay: the host then plays more than three, the ones seated and the
+  inputs'.</li>
+<li><strong>A project opened</strong> seats afresh, in a fixed order: TAPE's lanes, first to fourth, then
+  the instruments in the order of kits.json.</li>
+</ul>
+<h4 id="what-runs">What runs</h4>
+<ul>
+<li id="nothing-runs-unused"><strong>Nothing runs unused.</strong> A rack with no pedal on reads nothing and runs nothing: the host
+  does not fetch its inputs, and writes silence to its outputs.</li>
+<li>An instrument with no rig (no pedal on its board) has no link to the host or to a return.
+  The instruments' returns (the JACK client <code>ravving-rigs</code>) are opened by the first rig put on
+  an instrument. They are closed a second after the last one is taken off (NO RIG, CLEAR):
+  with none, there is no client.</li>
+<li><strong>An instrument's rig is the project's</strong>, the same in every section, as its FXs and its
+  sound are; a muted instrument keeps its rig running, so its tails are there when it comes
+  back. A machine the sixth does not hold runs none.</li>
+</ul>
+<h4 id="bypass">BYPASS</h4>
+<ul>
+<li id="bypassed-a-rig-keeps-everything"><strong>Bypassed, a rig keeps everything.</strong> BYPASS (<code>PedalBoard::bypassed</code>) takes the whole rig
+  out of its owner's sound to compare. The board goes dry as with every pedal off (the same
+  glide, the rack reading nothing once it is over, the tails cut). It comes back the same way
+  as a pedal switched on.</li>
+<li>Its pedals, scene, level, history and seat stay: a seat follows the pedals
+  on the board, not what is heard. It is not saved; a project opened takes it off the
+  instruments' and the lanes' rigs (<code>Machine::restore</code>).</li>
+</ul>
+<h3 id="rigs">Rigs</h3>
+<p>A rig of <code>data/rigs.json</code> is its pedals in order, each <code>{pedal, on, knobs}</code>, and a few fields:</p>
+<ul>
+<li><code>knobs</code>: the knobs' values by name (<code>{"DRIVE": 0.3, "TONE": 0.5}</code>) or a list in the pedal's
+  order; the pedal's defaults where missing.</li>
+<li><code>scenes</code>, optional: the four scenes (A–D), each <code>{on, knobs}</code> as above. A scene or a value
+  left out is as the entry's own (<code>PedalLibrary::scenesOf()</code>): a pedal with no <code>scenes</code> is the
+  same in all four.</li>
+<li>A pedal's look, each optional: <code>name</code> (at most 24 characters), <code>colour</code> (<code>#rrggbb</code>) and
+  <code>sticker</code> (a file's name in <code>data/artworks/stickers</code>, without <code>.png</code>). The board draws them
+  over the pedal's own (<code>PedalLibrary::lookOf()</code>); they change no sound. A sticker the user
+  put on that kind of pedal (or peeled off) wins over the rig's (<code>PedalLibrary::ownStickers</code>).</li>
+<li><code>modes</code>: the sources it is offered for.</li>
+<li><code>group</code>: its style, <code>clean</code>, <code>drive</code>, <code>echo</code> or <code>space</code> (the RIGS list's sections).</li>
+<li><code>about</code>: the line under its name in the list.</li>
+<li><code>level</code>, optional: dB on what the pedals put out (−12 to +12, 0 when left out;
+  <code>PedalBoard::level()</code>), the same in every scene. The dry sound keeps its own level.</li>
+</ul>
+<h4 id="scene-a-and-the-scenes-saved">Scene A, and the scenes saved</h4>
+<p>The entry's own <code>on</code> and <code>knobs</code> are scene A's, the one a rig opens on. A saved rig writes
+<code>scenes</code> only for a pedal that differs between them.</p>
+<h3 id="rigs-in-the-list">Rigs in the list</h3>
+<p>◀ ▶ walk the rigs in the file's order, so a group's rigs sit together. A pedal may appear twice
+(DOTTED's two delays).</p>
+<p>A rig follows these rules:</p>
+<ul>
+<li>Every guitar or voice rig starts with the GATE: a pickup hums and a mic hisses, and a drive, a
+  fuzz or a flanger at full feedback after it would bring that up.</li>
+<li>An amp always has a cab after it. No amp carries one of its own: <code>gx_amp</code>'s <code>c_model</code> 18 and
+  SwankyAmp's <code>cabonoff</code> 0 turn theirs off.</li>
+<li>A pedal that needs another stands right behind it: VOX SYNTH, then VOCODER or TALKBOX
+  (<code>tools/check-pedals.py</code> checks it both ways).</li>
+<li>A rig sets its own knobs, so the pedals' trims alone do not make it as loud as dry: measure a
+  new rig too (<code>tools/pedal-test.sh RIG</code>) and set its <code>level</code> against the "from dry" it reads.</li>
+</ul>
+<h3 id="the-sources-a-rig-is-offered-for">The sources a rig is offered for</h3>
+<p>An instrument (DRUMS, CHORDS, BASS, LEAD, the samplers) is offered every rig: its sound is no
+one source's (<code>BoardRig</code> with no source), and a rig saved from one is offered everywhere.</p>
+<p>A guitar rig is offered on VOICE or LINE too (<code>modes</code>) when it suits them:</p>
+<ul>
+<li>On LINE, that leaves out a pitch tracker (the octaves' <code>sub</code>) and the fuzzes and high-gain
+  amps, which fall apart on chords.</li>
+<li>On VOICE, it leaves out the plain amp tones.</li>
+<li>The host sums a stereo LINE into a mono pedal, so from a guitar's amp on the sound is mono.</li>
+</ul>
+<h3 id="the-users-rigs">The user's rigs</h3>
+<ul>
+<li>The user's own rigs are JSON files in the library's <code>rigs</code> folder (<code>Paths::rigs()</code>), one rig
+  each or a <code>rigs</code> list. One with a shipped rig's id is played instead of it.</li>
+<li>SAVE CURRENT AS NEW writes the board as <code>my-&lt;name&gt;.json</code> there (<code>PedalLibrary::saveRig()</code>:
+  the knobs by name, the looks, the level).</li>
+<li>SAVE writes over the user's rig picked, when it is alone in its file. On a shipped rig it
+  writes a copy of the user's under <code>freeRigName()</code> ("CLEAN 2") and picks it.</li>
+<li>The shipped rigs are templates: never written, never removed.</li>
+</ul>
+<h3 id="the-plugins">The plugins</h3>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Facts the pedals rely on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>guitarix (<code>gx_*</code>, <code>gxts9</code>, <code>gxbooster</code>…)</td>
+<td>most are <strong>mono</strong>; <code>BYPASS</code> 1 is on. Their bundles are under <code>/zynthian/zynthian-plugins/lv2</code>, on <code>LV2_PATH</code> only in a login shell: <code>ssh milo 'bash -lc "lv2info URI"'</code></td>
+</tr>
+<tr>
+<td>GxTubeScreamer (<code>gxts9</code>)</td>
+<td><code>fslider0_</code> level −20…4 dB, <code>fslider1_</code> tone 100–1000 Hz, <code>fslider2_</code> drive 0–1</td>
+</tr>
+<tr>
+<td>GxBooster</td>
+<td><code>fslider0_</code> the highs' and <code>fslider1_</code> the lows' gain, 0.5–20 (×)</td>
+</tr>
+<tr>
+<td>GxAmplifier-X (<code>gx_amp</code>)</td>
+<td><code>t_model</code> the tonestack (2 a twin's, 5 a modern British lead), <code>model</code> the tubes, <code>c_model</code> the cab (18 none), <code>Drive</code> 0.01–1 and <code>Distortion</code> 1–100, <code>PreGain</code> and <code>MasterGain</code> dB. A guitar at its level barely breaks it up (0.6 % at −34 dBFS, 3 % at −22 at LEAD AMP's GAIN 0.5); LEAD AMP runs <code>PreGain</code> 12 and <code>MasterGain</code> −16, where it saturates (10 % at −34, 32 % at −22 in LEAD)</td>
+</tr>
+<tr>
+<td>Gxjcm800pre</td>
+<td><code>P6v</code> the preamp's gain, <code>WET_DRY</code> is its presence (0–100), <code>GAIN</code> the master in dB</td>
+</tr>
+<tr>
+<td>GxCabinet</td>
+<td><code>c_model</code> the speakers (0 4×12, 1 2×12, 2 1×12, 3 4×10, 4 2×10, 12 1×15, 17 1×8); a convolver, loud for its first blocks (the host's pre-roll hides it)</td>
+</tr>
+<tr>
+<td>GxUltraCab</td>
+<td>stereo, no impulse: <code>SIZE</code>, <code>MIDS</code>, <code>TOP</code>, <code>PUNCH</code>, <code>RESONANCE</code> 0–1. Not a clean cabinet: a 220 Hz sine at −34 or −22 dBFS comes out 11 % distorted, 3 dB louder at −34 and 9 dB at −22 (it expands); the guitar rigs end in CABINET (<code>gx_cabinet</code>, linear)</td>
+</tr>
+<tr>
+<td>Gxdigital_delay_st</td>
+<td>stereo; the time from <code>BPM</code> and <code>NOTES</code> (<code>HOSTBPM</code> does not move it); each <code>NOTES</code> value from 1 up plays the length its description gives the value before it: 11 a sixteenth, 8 an eighth, 7 a dotted eighth, 6 a quarter triplet, 5 a quarter, 4 a dotted quarter, 2 a half. <code>LEVEL</code> 1–100 sits inside the feedback (each repeat falls by it too), <code>GAIN</code> 0–120 is the echoes' level outside it: DIGITAL runs <code>LEVEL</code> 100 with MIX on <code>GAIN</code></td>
+</tr>
+<tr>
+<td>GxWahwah (<code>gx_colwah</code>)</td>
+<td><code>MODE</code> 2 rocks by itself at <code>FREQ</code> sweeps a minute (24–360; 60 is one a second); <code>MODE</code> 1 follows the level instead, downwards (lower the louder) and with <code>FREQ</code> doing nothing; <code>MODEL</code> 0–6 the wah</td>
+</tr>
+<tr>
+<td>Calf Equalizer 8 Band</td>
+<td>stereo; <code>hp_freq</code>/<code>lp_freq</code> the high- and low-pass corners, <code>hp_mode</code>/<code>lp_mode</code> 1 their 24 dB/octave slopes, <code>p1</code>…<code>p4</code> peaks (<code>_freq</code>, <code>_q</code>, <code>_level</code> ×); BAND (300 Hz to 3.4 kHz at its defaults, <code>p3</code> +5 dB at 1.8 kHz) passes 311–3645 Hz within 10 dB on noise</td>
+</tr>
+<tr>
+<td>Calf Envelope Filter</td>
+<td>stereo, plus two sidechain inputs it runs without (<code>sidechain_enable</code> 0; ravving-fx feeds a pedal's first two inputs only); <code>mode</code> 7 a 12 dB/octave band-pass; <code>gain</code> 0.016–64 how hard the level drives the band from <code>lower</code> to <code>upper</code> Hz (<code>upper</code> above <code>lower</code>: up as you pick harder), <code>response</code> its curve (above 0 lifts the bottom more than the top), <code>res</code> 0.7–32, <code>attack</code>/<code>release</code> ms, <code>level_out</code> (×). <code>level_in</code> does not reach the follower. On a guitar at its level it takes <code>gain</code> 64 to sweep the band from about 500 Hz on a note's tail to 1.8 kHz on the pick (250–2500 Hz, <code>attack</code> 5, <code>release</code> 150)</td>
+</tr>
+<tr>
+<td>GxSlowGear (<code>gx_slowgear</code>)</td>
+<td>mono; a note above <code>TRESHOLD</code> (×0.01, against the 8-sample peak) fades in over <code>UPTIME</code> ms and out over <code>DOWNTIME</code>; at the default 1 (−40 dBFS) a guitar's sustain never swells, so SWELL sets 0.5 down to 0.02</td>
+</tr>
+<tr>
+<td>Calf Vintage Delay</td>
+<td>stereo; <code>timing</code> 0 is in beats from <code>bpm</code>, <code>time_l</code>/<code>time_r</code> in sixteenths; <code>mix_mode</code> 2 the ping-pong (echoes alternate left and right; 1 repeats both sides together); <code>medium</code> 0 the clean repeats</td>
+</tr>
+<tr>
+<td>SHIRO Modulay</td>
+<td>mono; <code>time</code> 20–1000 ms, <code>repeats</code> 0–110 (past 100 it runs away), <code>mix</code> 0–100, <code>morph</code> its modulation's shape</td>
+</tr>
+<tr>
+<td>SHIRO Shiroverb</td>
+<td>one input, two outputs; <code>ratio</code> 0.5–2 the pitch in the tail (2 an octave up), <code>shimmer</code> 0–100 how much of it, <code>mix</code> 0–100, <code>decay</code> 1–100. Its pitch shifter sits in the tail's feedback: from about <code>shimmer</code> 15 up, a fading note's tail breaks into short gaps; SHIMMER's knob starts at 10 (the octave about 22 dB under the sound)</td>
+</tr>
+<tr>
+<td>Gxoc_2 (<code>gx_oc_2</code>)</td>
+<td>mono; <code>OCTAVE1</code> one octave down, <code>OCTAVE2</code> two octaves down (0.5 unless set), <code>DIRECT</code> the dry, each a level 0–1; no switch of its own</td>
+</tr>
+<tr>
+<td>GxMetalHead (<code>gxmetal_head</code>)</td>
+<td>mono; <code>DRIVE</code> and <code>TONE</code> 0–1, <code>PREGAIN</code> and <code>GAIN1</code> (out) −20…20 dB, <code>HIGHGAIN</code> 0–1</td>
+</tr>
+<tr>
+<td>TAP Pitch Shifter</td>
+<td><code>Semitone</code> −12…12, <code>Drylevel</code>/<code>Wetlevel</code> dB (dry off at −90)</td>
+</tr>
+<tr>
+<td>mda VocInput</td>
+<td>stereo, reading its left input only: the left output is that input untouched, the right the carrier, a note at the pitch it tracks with breath noise. <code>tracking</code> 0 a constant pitch, 0.5 the input's pitch, 1 the input's pitch in semitone steps; <code>pitch</code> transposes it (0.5 is none). Under <code>s_thresh</code> it hears a sound as unvoiced and the carrier turns to noise; its test was made for a voice near full scale, so VOX SYNTH sets 0.15, and <code>max_freq</code> 0.5 (440 Hz, the highest pitch it tracks; 0.35 is about 290 Hz)</td>
+</tr>
+<tr>
+<td>mda Vocoder</td>
+<td>stereo; <code>mod_in</code> 0 takes the modulator on the left and the carrier on the right, as VocInput puts them out; <code>quality</code> 1 is its 16 bands; <code>hi_thru</code> passes the voice's top straight through (the consonants); <code>hi_band</code> the top band's level (VOCODER sets 0.25: its voice input is lifted in the highs, so a mic's hiss comes out louder against the voice than it went in); one signal on both outputs</td>
+</tr>
+<tr>
+<td>mda TalkBox</td>
+<td>stereo; <code>carrier</code> 0 takes the carrier on the right, as VocInput puts it out; <code>wet</code> and <code>dry</code> are levels, <code>quality</code> how fine its model of the voice is; one signal on both outputs</td>
+</tr>
+<tr>
+<td>x42 fat1</td>
+<td>mono; <code>m00</code>…<code>m11</code> are the notes it tunes to, C to B as pitch classes (not a scale's degrees), each 1 unless set; <code>mode</code> 2 (Manual) lets them alone decide; <code>corr</code> how much of the error is corrected, <code>filter</code> how slowly (0.5 slow to 0.02 fast), <code>offset</code> ±2 semitones, <code>tuning</code> the A in Hz</td>
+</tr>
+<tr>
+<td>swh Bode shifter</td>
+<td>one input, two outputs: the first shifted down by <code>shift</code> Hz, the second up, so SHIFT plays down on the left and up on the right</td>
+</tr>
+</tbody>
+</table>
+<h3 id="checking-them">Checking them</h3>
+<p><code>ctest -R pedals</code> (<code>tools/check-pedals.py</code>) checks both files against the plugins' ports in
+<code>tests/data/lv2-ports.json</code>. For a pedal:</p>
+<ul>
+<li>its kind, and mono or stereo against the plugin's audio inputs;</li>
+<li>every control and knob port an input, in range (each choice too);</li>
+<li>no port both fixed and turned, or turned by two knobs;</li>
+<li>the plugin's own switch fixed, the tempo port turned by nothing else;</li>
+<li>its <code>scalePorts</code> twelve ports of its own, each once, none fixed or turned;</li>
+<li>its <code>freeze</code> port an input toggle (0 to 1, 0 by default) of its own, not fixed, turned, the
+  tempo or a scale port;</li>
+<li>the pedal it <code>needs</code> another pedal, one that needs none itself (a board takes a pedal others
+  need as theirs alone);</li>
+<li>its trim within ±24 dB.</li>
+</ul>
+<h4 id="the-rigs-checked">The rigs checked</h4>
+<p>For a rig: its pedals known, their knob values (each scene's too), the GATE first, a cab after an
+amp, its group one of the four (a shipped rig has a group and an about). Its pairs are checked
+in each scene, as the board plays them:</p>
+<ul>
+<li>a pedal on that needs another has it on right before it (pedals off between them let be);</li>
+<li>the one needed, on, has one on that needs it right after it.</li>
+</ul>
+<p><code>--rigs FILE…</code> checks the user's the same way: a rig alone in its file, as SAVE CURRENT AS NEW
+writes it, or a <code>rigs</code> list.</p>
+<p>ctest's <code>pedals</code> checks the rigs offered for download (ravving_repo's <code>rigs/</code>, the checkout
+beside this one: <code>RAVVING_REPO_DIR</code>) with them. tst_pedallibrary reads each as the user's own
+and saves it over, the file coming back the same.</p>
+<p><code>tools/check-engines.py --refresh</code> reads the ports of the engines and the pedals again, through
+a login shell for its <code>LV2_PATH</code>.</p>
 <h2 id="effects">Effects</h2>
-<p>Calf Saturator (DRIVE), Calf Crusher (CRUSH), Calf Phaser (PHASER), Dragonfly Room (REVERB),
+<p>Calf Saturator (DRIVE), Calf Crusher (CRUSH), Calf Phaser (PHASER), Dragonfly Hall (REVERB),
 TAP Echo (DELAY) have no mods; their ports come from <code>lv2info</code> and were calibrated by
 measurement (<code>tools/lv2probe.sh</code>, see <a href="debugging.html">debugging.md</a>). The beat repeat (STUTTER, LOOP) is
 ravving's own JACK client.</p>

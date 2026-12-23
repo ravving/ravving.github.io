@@ -5,9 +5,9 @@
 <!-- audiofile.cpp -->
   <meta name="description" content="Audio-file operations on libsndfile (WAV, FLAC, Ogg, AIFF...) for the samplers and the exporter.">
   <meta name="keywords" content="namespace">
-  <title>AudioFile Namespace | ravving C++ API 0.7.0</title>
+  <title>AudioFile Namespace | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -87,6 +87,7 @@
 <h2 id="classes">Classes</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="audiofile-cut.html" translate="no">Cut</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="audiofile-excerpt.html" translate="no">Excerpt</a></b></td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="audiofile-info.html" translate="no">Info</a></b></td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="audiofile-take.html" translate="no">Take</a></b></td></tr>
 </table></div>
@@ -98,6 +99,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> AudioFile::Take </td><td class="memItemRight bottomAlign"><b><a href="audiofile.html#processTake" translate="no">processTake</a></b>(const QString &amp;<i>source</i>, const QString &amp;<i>target</i>, float <i>highPassHz</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QList&lt;double&gt; </td><td class="memItemRight bottomAlign"><b><a href="audiofile.html#transients" translate="no">transients</a></b>(const QString &amp;<i>path</i>, qreal <i>start</i>, qreal <i>end</i>, float <i>threshold</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> AudioFile::Cut </td><td class="memItemRight bottomAlign"><b><a href="audiofile.html#writeCut" translate="no">writeCut</a></b>(const QString &amp;<i>source</i>, const QString &amp;<i>target</i>, qint64 <i>head</i>, qint64 <i>body</i>, qint64 <i>tail</i>, const QString &amp;<i>format</i> = QStringLiteral(&quot;wav&quot;))</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="audiofile.html#writeExcerpt" translate="no">writeExcerpt</a></b>(const QString &amp;<i>source</i>, const QString &amp;<i>target</i>, const AudioFile::Excerpt &amp;<i>excerpt</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="audiofile.html#writeReversed" translate="no">writeReversed</a></b>(const QString &amp;<i>source</i>, const QString &amp;<i>target</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="audiofile.html#writeWindow" translate="no">writeWindow</a></b>(const QString &amp;<i>source</i>, const QString &amp;<i>target</i>, qreal <i>start</i>, qreal <i>end</i>, bool <i>normalise</i>)</td></tr>
 </table></div>
@@ -112,6 +114,9 @@
 <h3> class <a href="audiofile-cut.html">Cut</a></h3><!-- $$$Cut-brief -->
 <p>The result of <a href="audiofile.html#writeCut" translate="no">writeCut</a>(): an export cut from a raw recording. <a href="audiofile-cut.html#details">More...</a></p>
 <!-- @@@Cut -->
+<h3> class <a href="audiofile-excerpt.html">Excerpt</a></h3><!-- $$$Excerpt-brief -->
+<p>A stretch of a recording to write as a file of its own (<a href="audiofile.html#writeExcerpt" translate="no">writeExcerpt</a>()). <a href="audiofile-excerpt.html#details">More...</a></p>
+<!-- @@@Excerpt -->
 <h3> class <a href="audiofile-info.html">Info</a></h3><!-- $$$Info-brief -->
 <p>A file's length in frames, sample rate and channel count, as <a href="audiofile.html#info" translate="no">info</a>() reads them. <a href="audiofile-info.html#details">More...</a></p>
 <!-- @@@Info -->
@@ -164,6 +169,12 @@
 <h3 class="fn" translate="no" id="writeCut"><span class="type"><a href="audiofile-cut.html" translate="no">AudioFile::Cut</a></span> AudioFile::<span class="name">writeCut</span>(const <span class="type">QString</span> &amp;<i>source</i>, const <span class="type">QString</span> &amp;<i>target</i>, <span class="type">qint64</span> <i>head</i>, <span class="type">qint64</span> <i>body</i>, <span class="type">qint64</span> <i>tail</i>, const <span class="type">QString</span> &amp;<i>format</i> = QStringLiteral(&quot;wav&quot;))</h3>
 <p>Cuts a track out of the raw master recording <i translate="no">source</i> and writes it to <i translate="no">target</i> in <i translate="no">format</i> at the recording's rate: skips <i translate="no">head</i> frames (recorded before the first beat), keeps <i translate="no">body</i> plus <i translate="no">tail</i> frames (padded with silence when the recording is shorter), fades the tail out with a raised cosine over its whole length, and pulls the whole cut down to -0.1 dBFS only when it peaks above full scale. Runs in the exporter's worker thread.</p>
 <!-- @@@writeCut -->
+</div>
+<div class="fnitem">
+<!-- $$$writeExcerpt[overload1]$$$writeExcerptconstQString&constQString&constAudioFile::Excerpt& -->
+<h3 class="fn" translate="no" id="writeExcerpt"><span class="type">bool</span> AudioFile::<span class="name">writeExcerpt</span>(const <span class="type">QString</span> &amp;<i>source</i>, const <span class="type">QString</span> &amp;<i>target</i>, const <span class="type"><a href="audiofile-excerpt.html" translate="no">AudioFile::Excerpt</a></span> &amp;<i>excerpt</i>)</h3>
+<p>Writes <i translate="no">excerpt</i> of the recording <i translate="no">source</i> to <i translate="no">target</i> as a 32-bit float WAV at the recording's rate: its frames, at its gain, with fades in and out over the frames it gives, bent by its <code translate="no">curve</code> (<a href="fadecurve.html#level" translate="no">FadeCurve::level</a>()). Reads only those frames. Returns false when the recording cannot be read, holds none of them, or the file cannot be written.</p>
+<!-- @@@writeExcerpt -->
 </div>
 <div class="fnitem">
 <!-- $$$writeReversed[overload1]$$$writeReversedconstQString&constQString& -->

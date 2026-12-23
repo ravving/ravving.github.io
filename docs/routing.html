@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The audio graph · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -115,6 +115,10 @@ TrackPassthrough lane dryOut ──&gt; AudioLevels:Channel{t+1} ──&gt; Glob
 TrackPassthrough lane wetOutFx1 ──&gt; ravving-reverb ──&gt; GlobalPlayback:input   (send 1)
 TrackPassthrough lane wetOutFx2 ──&gt; ravving-delay  ──&gt; GlobalPlayback:input   (send 2)
 SamplerSynth:channel_{t+1}-sample{n} ──&gt; the track's lane (the samplers' slots)
+an instrument with a rig, beside the links above (which stay as they are):
+    whatever feeds the lane ──&gt; ravving-fx:&lt;key&gt;_in_{l,r} ──&gt; ravving-fx:&lt;key&gt;_out ──&gt; ravving-rigs:&lt;key&gt;_wet
+    whatever feeds the lane ──&gt; ravving-rigs:&lt;key&gt;_dry
+    ravving-rigs:&lt;key&gt;_out ──&gt; the track's lane (what the rig adds: nothing while dry)
 SamplerSynth:global-sketch1 ──&gt; GlobalPlayback:input (the metronome's ticks)
 GlobalPlayback:dryOut ──&gt; ravving-repeat ──&gt; ravving-crush ──&gt; ravving-phaser (the master
     inserts: LIVE FX) ──&gt; system:playback_1/2   (or ravving-out, a loopback, when the sound
@@ -125,7 +129,59 @@ jacks 4/5 (the HiFiBerry's capture, HardwarePorts) ──&gt; [input inserts] �
 </code></pre>
 <p>The link PipeWire makes on its own from every new engine to the speakers is removed, as
 zynthbox-qml's autoconnect does, so all sound goes through its track (level, mute, FX).</p>
-<p>Clock: every JACK client (libravving's nodes, jalv) runs at the graph's rate and period,
+<h3 id="an-instruments-rig">An instrument's rig</h3>
+<p>An instrument's rig (<code>Machine.rigLoop</code>, a <code>RigLoop</code>) is a loop beside its path, not a stage in
+it (<code>JackWiring::setLaneLoop()</code>). The instrument's own links into its lane never move.</p>
+<ul>
+<li><strong>In:</strong> the ports that feed the lane also feed the rig's rack of the effects' host, and the
+  dry inputs of its return (<code>RigReturns</code>, the client <code>ravving-rigs</code>).</li>
+<li><strong>Back:</strong> the return puts out the rig's sound less the dry sound, crossfaded in and out. JACK
+  adds that to the instrument's own sound at the lane's input. The sum is the rig's sound only
+  if both reach the lane in the same cycle.</li>
+<li><strong>Switching:</strong> a pedal, a scene or a rig switched is a crossfade inside the return, never a
+  link. With no pedal on, the return puts out silence and the rack reads nothing.</li>
+<li><strong>The host gone:</strong> the instrument plays on as it is.</li>
+<li><strong>Before the FXs:</strong> the rig is before the lane, so the instrument's EQ, compressor and
+  sends work on the rig's sound.</li>
+</ul>
+<h4 id="the-returns-links">The return's links</h4>
+<ul>
+<li><strong>What a return checks:</strong> it plays only while its wet inputs are linked and each dry input
+  is linked to exactly the ports that feed the rack's input on that side.<ul>
+<li>A source the rack hears and the dry input does not would be heard twice (its plain sound
+  and its rigged one), the other way round not at all.</li>
+<li>Either way the return puts out nothing until the two agree.</li>
+</ul>
+</li>
+<li><strong>The order of the links</strong> (<code>JackWiring::wantedLinks()</code>):<ul>
+<li>A port that feeds the lane is linked to the rack and to the dry input just before it is
+  linked to the lane. So a source new to a rigged lane (a sampler's slot loaded) is not in
+  the lane without its rig while the other links are made.</li>
+<li>The return's way into the lane comes after, and the rack into the return last: that link
+  is the one that lets the return play.</li>
+</ul>
+</li>
+</ul>
+<h4 id="when-the-rig-is-linked">When the rig is linked</h4>
+<ul>
+<li><strong>When it is linked:</strong> while the instrument's board has a pedal on it, switched on or not.
+  The links are made with the first pedal. They are taken away 300 ms after the board is
+  emptied (NO RIG, CLEAR: <code>RigLoop::LetGoMs</code>, the return dry by then), or at once when a
+  project with no rig on that instrument is opened.</li>
+<li><strong><code>ravving-rigs</code> is there only while a rig is.</strong><ul>
+<li>The first pedal put on any instrument opens the client, makes its ports (six a return, a
+  return an instrument) and starts it.</li>
+<li>A second after the last instrument's links are gone (<code>RigReturns::StopMs</code>) it is closed:
+  no client, no port.</li>
+<li>With no rig on any instrument the graph is as it is without the feature.</li>
+</ul>
+</li>
+<li><strong>The client not opening</strong> (or not starting) leaves every instrument as it is, with no link
+  wanted of it, and says so in the issues centre (<code>rig-returns</code>). It is tried again when a pedal
+  is put on an instrument that had none, or a rig is picked.</li>
+</ul>
+<h3 id="the-clock">The clock</h3>
+<p>Every JACK client (libravving's nodes, jalv) runs at the graph's rate and period,
 48000 / 256 on a Zynthbox. FluidSynth's audio goes through its PipeWire driver, a stream whose
 node can run on its own clock. So ravving tells it the graph's rate and period (<code>AudioGraph</code>,
 read once through a throwaway JACK client), and it isn't resampled.</p>
@@ -135,6 +191,7 @@ node's description, or <code>system:</code> for the default device. Two cards sh
 turns at the plain name and a <code>-&lt;serial&gt;</code> one, from one start of PipeWire to the next.</p>
 <p>On a Zynthbox, the kernel's snd-dummy and the HiFiBerry are both "Built-in Audio Stereo". A name
 alone can point the input at the silent Dummy.</p>
+<h3 id="how-ravving-finds-them">How ravving finds them</h3>
 <ul>
 <li><strong>The device:</strong> <code>data/wireplumber/50-ravving-hardware.conf</code> hides the Dummy from PipeWire. The
   HiFiBerry is then the only "Built-in Audio Stereo", and the <code>system:</code> device on every start
@@ -149,6 +206,10 @@ alone can point the input at the silent Dummy.</p>
     opens.</li>
 <li><strong>Seeing it:</strong> compare <code>pw-jack jack_lsp -U</code> (the UUIDs) with <code>pw-dump</code> (the serials and
   aliases). The journal says <code>ravving: input ports …</code> and <code>ravving: speakers …</code>.</li>
+<li><strong>One clock:</strong> the HiFiBerry's capture and playback nodes carry one <code>clock.name</code>
+  (<code>98-soundcard-one-clock.conf</code>, from zynthian-sys). The capture then follows the playback
+  without PipeWire's resampler, which can lock at the wrong ratio and chop the input
+  (<a href="debugging.html">debugging.md</a>, "Why the input sounds chopped"; <code>InputWatch</code> reports it).</li>
 </ul>
 <h2 id="tools-all-on-the-image">Tools (all on the image)</h2>
 <table>
@@ -301,11 +362,21 @@ alone can point the input at the silent Dummy.</p>
   Midi-Bridge, so copies closer than 4 ms are dropped (<a href="architecture.html">architecture.md</a>).</li>
 <li>Bluetooth MIDI: <code>bluez_midi.server</code> is PipeWire's BLE MIDI node, idle unless a BLE MIDI
   device connects.</li>
-<li>Latency:</li>
+</ul>
+<h3 id="latency">Latency</h3>
+<ul>
 <li><strong>MIDI round trip:</strong> <code>pw-jack jack_midi_latency_test</code> between a hardware MIDI out and in,
-    joined by a cable. <code>a2j</code>'s Midi Through measures the software path alone.</li>
-<li><strong>Audio round trip:</strong> <code>pw-jack jack_iodelay</code>, with a cable from an output jack into input
-    jack 4 or 5.</li>
+  joined by a cable. <code>a2j</code>'s Midi Through measures the software path alone.</li>
+<li><strong>Audio round trip:</strong> <code>pw-jack jack_iodelay</code>, or <code>tools/round-trip.py</code>, with a cable from
+  an output jack into input jack 4 or 5.<ul>
+<li>Through jack 2 into jack 4, at 48 kHz and 256 frames a period: 618 frames, 12.88 ms (two
+  periods and 106 frames for the converters). Both tools agree, every click at the same
+  frame.</li>
+<li>TAPE takes it off a take that lands AS PLAYED.</li>
+<li>Mute LIVE IN first: with the cable in, it plays jack 4 into the master, which comes back
+  on jack 4 and howls.</li>
+</ul>
+</li>
 </ul>
 <h3 id="several-engines-on-one-machine">Several engines on one machine</h3>
 <ul>

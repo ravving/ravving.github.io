@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
 <!-- inputcard.cpp -->
-  <meta name="description" content="The input card's mixer set from a knob: the last setting asked for goes to the card (InputCard::apply()) once the knob has rested for 60 ms, so a fast turn starts one amixer, not one per detent.">
+  <meta name="description" content="A user's gain on its jacks, set from a knob: the last gain asked for goes to the card (InputCard::applyGain()) once the knob has rested for 60 ms, so a fast turn starts one amixer, not one per detent.">
   <meta name="keywords" content="class">
-  <title>InputMixer Class | ravving C++ API 0.7.0</title>
+  <title>InputMixer Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -75,7 +75,7 @@
 <div class="sidebar-content" id="sidebar-content"></div></div>
 <h1 class="title" translate="no">InputMixer Class</h1>
 <!-- $$$InputMixer-brief -->
-<p>The input card's mixer set from a knob: the last setting asked for goes to the card (<a href="inputcard.html#apply" translate="no">InputCard::apply</a>()) once the knob has rested for 60 ms, so a fast turn starts one amixer, not one per detent. <a href="#details">More...</a></p>
+<p>A user's gain on its jacks, set from a knob: the last gain asked for goes to the card (<a href="inputcard.html#applyGain" translate="no">InputCard::applyGain</a>()) once the knob has rested for 60 ms, so a fast turn starts one amixer, not one per detent. <a href="#details">More...</a></p>
 <!-- @@@InputMixer -->
 <div class="table"><table class="alignedsummary requisites" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;inputcard.h&gt;</code></td></tr>
@@ -87,13 +87,14 @@
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="inputmixer.html#InputMixer" translate="no">InputMixer</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputmixer.html#cancel" translate="no">cancel</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputmixer.html#flush" translate="no">flush</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputmixer.html#set" translate="no">set</a></b>(const QString &amp;<i>card</i>, qreal <i>gainDb</i>, const QString &amp;<i>mode</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="inputmixer.html#set" translate="no">set</a></b>(const QString &amp;<i>card</i>, qreal <i>gainDb</i>, int <i>jacks</i>)</td></tr>
 </table></div>
 <!-- $$$InputMixer-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
-<p>Each holder of the input line (<a href="inputrecorder.html" translate="no">InputRecorder</a>, <a href="liverecmic.html" translate="no">LiveRecMic</a>) owns one.</p>
+<p>Each user of the input line owns one (<a href="inputrecorder.html" translate="no">InputRecorder</a>; <a href="inputpath.html" translate="no">InputPath</a>, for LIVE REC's mic and LIVE IN).</p>
 </div>
 <!-- @@@InputMixer -->
 <div class="func">
@@ -105,15 +106,21 @@
 <!-- @@@InputMixer -->
 </div>
 <div class="fnitem">
+<!-- $$$cancel[overload1]$$$cancel -->
+<h3 class="fn" translate="no" id="cancel"><span class="type">void</span> InputMixer::<span class="name">cancel</span>()</h3>
+<p>Drops the setting not applied yet: the user has given its jacks back.</p>
+<!-- @@@cancel -->
+</div>
+<div class="fnitem">
 <!-- $$$flush[overload1]$$$flush -->
 <h3 class="fn" translate="no" id="flush"><span class="type">void</span> InputMixer::<span class="name">flush</span>()</h3>
 <p>Applies the setting asked for now, without waiting.</p>
 <!-- @@@flush -->
 </div>
 <div class="fnitem">
-<!-- $$$set[overload1]$$$setconstQString&qrealconstQString& -->
-<h3 class="fn" translate="no" id="set"><span class="type">void</span> InputMixer::<span class="name">set</span>(const <span class="type">QString</span> &amp;<i>card</i>, <span class="type">qreal</span> <i>gainDb</i>, const <span class="type">QString</span> &amp;<i>mode</i>)</h3>
-<p>Asks for <i translate="no">card</i>'s gain to be <i translate="no">gainDb</i> and its bias as <i translate="no">mode</i> wants, applied once the settings rest for 60 ms (the last asked wins).</p>
+<!-- $$$set[overload1]$$$setconstQString&qrealint -->
+<h3 class="fn" translate="no" id="set"><span class="type">void</span> InputMixer::<span class="name">set</span>(const <span class="type">QString</span> &amp;<i>card</i>, <span class="type">qreal</span> <i>gainDb</i>, <span class="type">int</span> <i>jacks</i>)</h3>
+<p>Asks for <i translate="no">card</i>'s gain on <i translate="no">jacks</i> (<a href="inputline.html#Jack-enum" translate="no">InputLine::Jack</a> bits) to be <i translate="no">gainDb</i>, applied once the settings rest for 60 ms (the last asked wins).</p>
 <!-- @@@set -->
 </div>
 </div>

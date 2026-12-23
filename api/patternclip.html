@@ -5,9 +5,9 @@
 <!-- patternclip.cpp -->
   <meta name="description" content="One clip of a sketchpad track as a machine writes it: its pattern kept here, and published to libravving's sequencer as a whole.">
   <meta name="keywords" content="class">
-  <title>PatternClip Class | ravving C++ API 0.7.0</title>
+  <title>PatternClip Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -101,7 +101,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> const int &amp;</td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#pattern" translate="no">pattern</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#playFrom" translate="no">playFrom</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#playLength" translate="no">playLength</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#playLike" translate="no">playLike</a></b>(const PatternClip &amp;<i>other</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#playLike" translate="no">playLike</a></b>(const PatternClip &amp;<i>other</i>, int <i>place</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#position" translate="no">position</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#publish" translate="no">publish</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#readBack" translate="no">readBack</a></b>()</td></tr>
@@ -112,7 +112,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#setDuration" translate="no">setDuration</a></b>(int <i>position</i>, int <i>index</i>, int <i>duration</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#setEnabled" translate="no">setEnabled</a></b>(bool <i>enabled</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#setExpression" translate="no">setExpression</a></b>(const int &amp;<i>expression</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#setPlayLength" translate="no">setPlayLength</a></b>(int <i>steps</i>, int <i>fromBar</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#setPlayLength" translate="no">setPlayLength</a></b>(int <i>steps</i>, int <i>fromBar</i>, int <i>place</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#setShape" translate="no">setShape</a></b>(int <i>position</i>, int <i>index</i>, int <i>probability</i>, int <i>ratchets</i>, int <i>decay</i>, int <i>conditionA</i>, int <i>conditionB</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#setShaper" translate="no">setShaper</a></b>(int <i>shaper</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="patternclip.html#setSwing" translate="no">setSwing</a></b>(int <i>swing</i>)</td></tr>
@@ -128,7 +128,7 @@
 <!-- $$$PatternClip-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
-<p>A machine edits the notes of its clip through this object, which keeps them as plain values (libravving::Pattern) and answers what is where without asking the library. The edits of one turn of the event loop go out together, in one libravving::Sequencer::setPattern() call, which rewrites only the steps that changed; <a href="patternclip.html#publish" translate="no">publish</a>() sends them at once (the studio does before a clip switch and before playing, so the sequencer has them by the bar).</p>
+<p>A machine edits the notes of its clip through this object, which keeps them as plain values (libravving::Pattern) and answers what is where without asking the library. The edits of one turn of the event loop go out together, in one libravving::Sequencer::setPattern() call, which compiles the whole clip again; <a href="patternclip.html#publish" translate="no">publish</a>() sends them at once (the studio does before a clip switch and before playing, so the sequencer has them by the bar).</p>
 <p>Positions count steps from the pattern's start, 16 a bar. GUI thread only.</p>
 </div>
 <!-- @@@PatternClip -->
@@ -143,7 +143,7 @@
 <div class="fnitem">
 <!-- $$$addNote[overload1]$$$addNoteintint -->
 <h3 class="fn" translate="no" id="addNote"><span class="type">int</span> PatternClip::<span class="name">addNote</span>(<span class="type">int</span> <i>position</i>, <span class="type">int</span> <i>note</i>)</h3>
-<p>Adds MIDI <i translate="no">note</i> to step <i translate="no">position</i>, at velocity 64 and no delay, and returns its index there; -1 for a note or a position out of range.</p>
+<p>Adds MIDI <i translate="no">note</i> to step <i translate="no">position</i>, at velocity 64 and no delay, and returns its index there; -1 for a note or a position out of range (a position at or past libravving::Pattern::MaxSteps, which the sequencer never plays).</p>
 <!-- @@@addNote -->
 </div>
 <div class="fnitem">
@@ -221,9 +221,9 @@
 <!-- @@@playLength -->
 </div>
 <div class="fnitem">
-<!-- $$$playLike[overload1]$$$playLikeconstPatternClip& -->
-<h3 class="fn" translate="no" id="playLike"><span class="type">void</span> PatternClip::<span class="name">playLike</span>(const <span class="type"><a href="patternclip.html" translate="no">PatternClip</a></span> &amp;<i>other</i>)</h3>
-<p>Has the clip play as long, from the same bar and with the same swing as <i translate="no">other</i>.</p>
+<!-- $$$playLike[overload1]$$$playLikeconstPatternClip&int -->
+<h3 class="fn" translate="no" id="playLike"><span class="type">void</span> PatternClip::<span class="name">playLike</span>(const <span class="type"><a href="patternclip.html" translate="no">PatternClip</a></span> &amp;<i>other</i>, <span class="type">int</span> <i>place</i>)</h3>
+<p>Has the clip play as long, from the same bar and with the same swing as <i translate="no">other</i>; playing, it goes on from <i translate="no">place</i> as its length changes (libravving::PlayPlace).</p>
 <!-- @@@playLike -->
 </div>
 <div class="fnitem">
@@ -294,9 +294,9 @@
 <!-- @@@setExpression -->
 </div>
 <div class="fnitem">
-<!-- $$$setPlayLength[overload1]$$$setPlayLengthintint -->
-<h3 class="fn" translate="no" id="setPlayLength"><span class="type">void</span> PatternClip::<span class="name">setPlayLength</span>(<span class="type">int</span> <i>steps</i>, <span class="type">int</span> <i>fromBar</i>)</h3>
-<p>Has the clip play <i translate="no">steps</i> steps (16 a bar) from bar <i translate="no">fromBar</i> (a looped bar).</p>
+<!-- $$$setPlayLength[overload1]$$$setPlayLengthintintint -->
+<h3 class="fn" translate="no" id="setPlayLength"><span class="type">void</span> PatternClip::<span class="name">setPlayLength</span>(<span class="type">int</span> <i>steps</i>, <span class="type">int</span> <i>fromBar</i>, <span class="type">int</span> <i>place</i>)</h3>
+<p>Has the clip play <i translate="no">steps</i> steps (16 a bar) from bar <i translate="no">fromBar</i> (a looped bar); playing, it goes on from <i translate="no">place</i> (libravving::PlayPlace).</p>
 <p><b>See also </b><a href="patternclip.html#playLength" translate="no">playLength</a>().</p>
 <!-- @@@setPlayLength -->
 </div>

@@ -5,9 +5,9 @@
 <!-- padsamplermachine.cpp -->
   <meta name="description" content="A Machine playing 16 sample pads on libravving's SamplerSynth, in four banks (A to D) of 16 pads and steps each.">
   <meta name="keywords" content="auto-generated">
-  <title>List of All Members for PadSamplerMachine | ravving C++ API 0.7.0</title>
+  <title>List of All Members for PadSamplerMachine | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -72,6 +72,7 @@
 <li class="fn" translate="no">struct <span class="name"><b><a href="machine-keyboardcontext.html" translate="no">KeyboardContext</a></b></span></li>
 <li class="fn" translate="no">enum class <span class="name"><b><a href="machine.html#Hold-enum" translate="no">Hold</a></b></span></li>
 <li class="fn" translate="no">enum <span class="name"><b><a href="machine.html#KickMode-enum" translate="no">KickMode</a></b></span></li>
+<li class="fn" translate="no">enum class <span class="name"><b><a href="machine.html#Rigs-enum" translate="no">Rigs</a></b></span></li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#PadSamplerMachine" translate="no">PadSamplerMachine</a></b></span>(const QVariantMap &amp;, const QVariantMap &amp;, PresetLibrary *, GlobalEffects *, QObject *)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#GhostCeiling-var" translate="no">GhostCeiling</a></b></span> : const int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#GhostVelocity-var" translate="no">GhostVelocity</a></b></span> : const int</li>
@@ -80,7 +81,6 @@
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#PadCount-var" translate="no">PadCount</a></b></span> : const int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#SilentVelocity-var" translate="no">SilentVelocity</a></b></span> : const int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#StepsPerBar-var" translate="no">StepsPerBar</a></b></span> : const int</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#accents-prop" translate="no">accents</a></b></span>() const : QVariantList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#activeEngineName-prop" translate="no">activeEngineName</a></b></span>() const : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#activeExpressions" translate="no">activeExpressions</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#activeSound-prop" translate="no">activeSound</a></b></span>() const : SoundControls *</li>
@@ -125,7 +125,7 @@
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#clearPad" translate="no">clearPad</a></b></span>(int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#clip" translate="no">clip</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#clipForNote" translate="no">clipForNote</a></b></span>(int) const : PatternClip *</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#copyHits" translate="no">copyHits</a></b></span>(const QVariantList &amp;, const QVariantList &amp;) : QVariantList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#copyHits" translate="no">copyHits</a></b></span>(const QVariantList &amp;, const QVariantList &amp;) : QList&lt;QList&lt;int&gt;&gt;</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#copyPad" translate="no">copyPad</a></b></span>(int, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#cueSectionContent" translate="no">cueSectionContent</a></b></span>(const QVariantMap &amp;, int, bool)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#cursor-prop" translate="no">cursor</a></b></span>() const : int</li>
@@ -147,29 +147,35 @@
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#engineTitle-prop" translate="no">engineTitle</a></b></span>() const : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#engineTitle-prop" translate="no">engineTitleChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#erasePad" translate="no">erasePad</a></b></span>(int)</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#expectRestart" translate="no">expectRestart</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#expressionsOf" translate="no">expressionsOf</a></b></span>(int) const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#feel-prop" translate="no">feel</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelCard" translate="no">feelCard</a></b></span>(const QString &amp;, const QStringList &amp;) const : QVariantMap</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelCards-prop" translate="no">feelCardRows</a></b></span>() const : RowsModel *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelCards" translate="no">feelCards</a></b></span>() const : QVariantList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelChanged" translate="no">feelChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelChoices" translate="no">feelChoices</a></b></span>(const QString &amp;) const : QStringList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelCount-prop" translate="no">feelCount</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#feelKeys" translate="no">feelKeys</a></b></span>() const : QStringList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelKeys" translate="no">feelKeys</a></b></span>() const : QStringList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelMax" translate="no">feelMax</a></b></span>(const QString &amp;) const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelStore-prop" translate="no">feelStore</a></b></span>() const : QObject *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#feelValue" translate="no">feelValue</a></b></span>(const QString &amp;) const : int</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#fitsBars" translate="no">fitsBars</a></b></span>(int, int) : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#follow-prop" translate="no">follow</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#follow-prop" translate="no">followChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#followPicks" translate="no">followPicks</a></b></span>(const QList&lt;int&gt; &amp;, int, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#fxPad-prop" translate="no">fxPad</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#fxPadChanged" translate="no">fxPadChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#grid-prop" translate="no">grid</a></b></span>() const : int *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#gridRows" translate="no">gridRows</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#halveSequence" translate="no">halveSequence</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#hasAutomation-prop" translate="no">hasAutomation</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#hasNotes-prop" translate="no">hasNotes</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#hasNotes-prop" translate="no">hasNotesChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#hasPreset" translate="no">hasPreset</a></b></span>(const QString &amp;) const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#hasSectionSound" translate="no">hasSectionSound</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#hasSoundChoice" translate="no">hasSoundChoice</a></b></span>() const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#hasSoundPresets-prop" translate="no">hasSoundPresets</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#heardLive" translate="no">heardLive</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#heldChanged" translate="no">heldChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#heldFx-prop" translate="no">heldFx</a></b></span>() const : QString</li>
@@ -185,8 +191,7 @@
 <li class="fn" translate="no"><span class="name"><b><a href="historyparticipant.html#historyMerges" translate="no">historyMerges</a></b></span>(const QVariantMap &amp;) const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#historyState" translate="no">historyState</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="historyparticipant.html#historyState" translate="no">historyState</a></b></span>() const : QVariantMap</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#hitCounts-prop" translate="no">hitCounts</a></b></span>() const : QVariantList</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#hitsOf" translate="no">hitsOf</a></b></span>(const QVariantList &amp;) const : QVariantList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#hitsOf" translate="no">hitsOf</a></b></span>(const QVariantList &amp;) const : QList&lt;QList&lt;int&gt;&gt;</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#holdsLiveNotes" translate="no">holdsLiveNotes</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#importUserSound" translate="no">importUserSound</a></b></span>(const QVariantMap &amp;) : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#key-prop" translate="no">key</a></b></span>() const : QString</li>
@@ -195,7 +200,14 @@
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#keyForNote" translate="no">keyForNote</a></b></span>(int, int, const Machine::KeyboardContext &amp;) const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#keyPressed" translate="no">keyPressed</a></b></span>(int, bool, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#keyReleased" translate="no">keyReleased</a></b></span>(int)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#keysTarget" translate="no">keysTarget</a></b></span>() const : KeysTarget</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#keysTargetChanged" translate="no">keysTargetChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#keysTargetLost" translate="no">keysTargetLost</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#kind-prop" translate="no">kind</a></b></span>() const : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#kit-prop" translate="no">kit</a></b></span>() const : QObject *</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#kitNameOf" translate="no">kitNameOf</a></b></span>(const QString &amp;) const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#label-prop" translate="no">label</a></b></span>() const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#label-prop" translate="no">labelChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#landSectionMods" translate="no">landSectionMods</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#level-prop" translate="no">level</a></b></span>() const : qreal</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#levelAt" translate="no">levelAt</a></b></span>(qreal) const : qreal</li>
@@ -214,7 +226,7 @@
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#loopRestarted" translate="no">loopRestarted</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#maxOctave-prop" translate="no">maxOctave</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#minOctave-prop" translate="no">minOctave</a></b></span>() const : int</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#moveHits" translate="no">moveHits</a></b></span>(const QVariantList &amp;, const QVariantList &amp;) : QVariantList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#moveHits" translate="no">moveHits</a></b></span>(const QVariantList &amp;, const QVariantList &amp;) : QList&lt;QList&lt;int&gt;&gt;</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#muted-prop" translate="no">muted</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#muted-prop" translate="no">mutedChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#noteGain" translate="no">noteGain</a></b></span>(int) const : float</li>
@@ -226,48 +238,59 @@
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#pad-prop" translate="no">pad</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#padFeel" translate="no">padFeel</a></b></span>(int, int) : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#padForNote" translate="no">padForNote</a></b></span>(int) const : int</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#padFx-prop" translate="no">padFx</a></b></span>() const : QStringList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#padFx" translate="no">padFx</a></b></span>() const : QStringList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#padFx-prop" translate="no">padFxRows</a></b></span>() const : RowsModel *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#padKey" translate="no">padKey</a></b></span>(int) const : int</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#pads-prop" translate="no">pads</a></b></span>() const : QVariantList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#pads-prop" translate="no">padRows</a></b></span>() const : RowsModel *</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#pads" translate="no">pads</a></b></span>() const : QVariantList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#padsChanged" translate="no">padsChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#pan-prop" translate="no">pan</a></b></span>() const : qreal</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#pan-prop" translate="no">panChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#patternSilenced" translate="no">patternSilenced</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#paused-prop" translate="no">paused</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#paused-prop" translate="no">pausedChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#plateSound-prop" translate="no">plateSound</a></b></span>() const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#plateSound-prop" translate="no">plateSoundChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#playLive" translate="no">playLive</a></b></span>(int, bool, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#playOnNames" translate="no">playOnNames</a></b></span>() : QStringList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#playPosition-prop" translate="no">playPosition</a></b></span>() const : qreal</li>
+</ul></td><td class="topAlign"><ul>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#playPosition-prop" translate="no">playPosition</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#playPosition-prop" translate="no">playPositionChanged</a></b></span>()</li>
-</ul></td><td class="topAlign"><ul>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#playPositions-prop" translate="no">playPositions</a></b></span>() const : QVariantList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#playPositionsChanged" translate="no">playPositionsChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#playhead-prop" translate="no">playhead</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#playhead-prop" translate="no">playheadChanged</a></b></span>()</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#playing-prop" translate="no">playing</a></b></span>() const : QVariantList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#playingChanged" translate="no">playingChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#playingSound" translate="no">playingSound</a></b></span>() const : QVariantMap</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#playsNotes-prop" translate="no">playsNotes</a></b></span>() const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#playsSections-prop" translate="no">playsSections</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#polyphonic-prop" translate="no">polyphonic</a></b></span>() const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#prepareSectionContent" translate="no">prepareSectionContent</a></b></span>(const QVariantMap &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#presetEdited-prop" translate="no">presetChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#presets-prop" translate="no">presetChoices</a></b></span>() const : int *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#presetEdited-prop" translate="no">presetEdited</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#presetEntry" translate="no">presetEntry</a></b></span>(const QString &amp;) const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#presetLibrary" translate="no">presetLibrary</a></b></span>() const : PresetLibrary *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#presetName-prop" translate="no">presetName</a></b></span>() const : QString</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#presets-prop" translate="no">presets</a></b></span>() const : QVariantList</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#presets-prop" translate="no">presetsChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#presets" translate="no">presets</a></b></span>() const : QVariantList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#presetsChanged" translate="no">presetsChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#press" translate="no">press</a></b></span>(Machine::Hold, int, int, bool, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#pressPad" translate="no">pressPad</a></b></span>(int, int, bool, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#preview" translate="no">preview</a></b></span>(int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#projectSound" translate="no">projectSound</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#projectSoundName" translate="no">projectSoundName</a></b></span>() const : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#projectSource" translate="no">projectSource</a></b></span>() const : int</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#publishRows" translate="no">publishRows</a></b></span>(const QStringList &amp;, const QList&lt;qreal&gt; &amp;, const QList&lt;bool&gt; &amp;, const QList&lt;bool&gt; &amp;)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#publishSteps" translate="no">publishSteps</a></b></span>(const QList&lt;QList&lt;bool&gt;&gt; &amp;, const QList&lt;bool&gt; &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#pulsed" translate="no">pulsed</a></b></span>(int, int, int) : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#putGridHits" translate="no">putGridHits</a></b></span>(const QList&lt;Machine::GridHit&gt; &amp;, const QList&lt;Machine::GridHit&gt; &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#quantise-prop" translate="no">quantise</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#quantise-prop" translate="no">quantiseChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#recordExpression" translate="no">recordExpression</a></b></span>(int, int, int)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#recordLeadIn" translate="no">recordLeadIn</a></b></span>(int, bool, int, double)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#recordLive" translate="no">recordLive</a></b></span>(int, bool, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#redo" translate="no">redo</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#refreshSounds" translate="no">refreshSounds</a></b></span>() const</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#release" translate="no">release</a></b></span>(Machine::Hold, int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#releaseAll" translate="no">releaseAll</a></b></span>(Machine::Hold)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#releaseLive" translate="no">releaseLive</a></b></span>(int)</li>
@@ -279,16 +302,18 @@
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#reshapeForPlay" translate="no">reshapeForPlay</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#restore" translate="no">restore</a></b></span>(const QVariantMap &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#restrikeLive" translate="no">restrikeLive</a></b></span>(int)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#retranslate" translate="no">retranslate</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#rigChanged" translate="no">rigChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#rigLoop" translate="no">rigLoop</a></b></span>() const : RigLoop *</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#rollStep" translate="no">rollStep</a></b></span>(int) : QVariantMap</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#rollStepRoles" translate="no">rollStepRoles</a></b></span>() : QStringList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#root-prop" translate="no">root</a></b></span>() const : int</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#rowLevels-prop" translate="no">rowLevels</a></b></span>() const : QVariantList</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#rowMuted-prop" translate="no">rowMuted</a></b></span>() const : QVariantList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#rowNote" translate="no">rowNote</a></b></span>(int) const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#rowNote" translate="no">rowNote</a></b></span>(int) const : int</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#rowSoloed-prop" translate="no">rowSoloed</a></b></span>() const : QVariantList</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#rows-prop" translate="no">rows</a></b></span>() const : QStringList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#rows" translate="no">rows</a></b></span>() const : QStringList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#saveAsPreset" translate="no">saveAsPreset</a></b></span>(const QString &amp;) : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#saveSound" translate="no">saveSound</a></b></span>(const QString &amp;) : QString</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#scale-prop" translate="no">scale</a></b></span>() const : QVariantList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#scale-prop" translate="no">scale</a></b></span>() const : QList&lt;int&gt;</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#secondTrack-prop" translate="no">secondTrack</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#sectionBars" translate="no">sectionBars</a></b></span>(const QVariantMap &amp;) const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#sectionBars" translate="no">sectionBars</a></b></span>(const QVariantMap &amp;) const : int</li>
@@ -331,7 +356,7 @@
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#setRowLevel" translate="no">setRowLevel</a></b></span>(int, qreal)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#setRowMuted" translate="no">setRowMuted</a></b></span>(int, bool)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#setRowSoloed" translate="no">setRowSoloed</a></b></span>(int, bool)</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#scale-prop" translate="no">setScale</a></b></span>(const QVariantList &amp;)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#scale-prop" translate="no">setScale</a></b></span>(const QList&lt;int&gt; &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#setSectionMods" translate="no">setSectionMods</a></b></span>(const QVariantMap &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#setSectionSound" translate="no">setSectionSound</a></b></span>(const QVariantMap &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#selectedPad-prop" translate="no">setSelectedPad</a></b></span>(int)</li>
@@ -351,6 +376,7 @@
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#shapes-prop" translate="no">shapes</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#shapes-prop" translate="no">shapesChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#shapesForPlay" translate="no">shapesForPlay</a></b></span>() const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#shapesRevision-prop" translate="no">shapesRevision</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#shiftInKey" translate="no">shiftInKey</a></b></span>(int, int, int, const QList&lt;int&gt; &amp;, bool) : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#silence" translate="no">silence</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#sixteenLevels-prop" translate="no">sixteenLevels</a></b></span>() const : bool</li>
@@ -360,6 +386,7 @@
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#skipped" translate="no">skipped</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#sound-prop" translate="no">sound</a></b></span>() const : SoundControls *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundChoice" translate="no">soundChoice</a></b></span>() const : QVariantMap</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundChoices" translate="no">soundChoices</a></b></span>() const : QList&lt;QVariantMap&gt;</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundControlsApply-prop" translate="no">soundControlsApply</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundControlsOf" translate="no">soundControlsOf</a></b></span>(int) const : SoundControls *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundKeys" translate="no">soundKeys</a></b></span>() const : QStringList</li>
@@ -367,28 +394,31 @@
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundPreset-prop" translate="no">soundPresetChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundPresetControls" translate="no">soundPresetControls</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundPresetControlsOf" translate="no">soundPresetControlsOf</a></b></span>(const QString &amp;) const : QVariantMap</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundPresets-prop" translate="no">soundPresets</a></b></span>() const : QVariantList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundPresets" translate="no">soundPresets</a></b></span>() const : QVariantList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundSource-prop" translate="no">soundSource</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundSource-prop" translate="no">soundSourceChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundSourceName-prop" translate="no">soundSourceName</a></b></span>() const : QString</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundSources-prop" translate="no">soundSources</a></b></span>() const : QVariantList</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundSources-prop" translate="no">soundSourcesChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundSourceOf" translate="no">soundSourceOf</a></b></span>(const QString &amp;) const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundSources-prop" translate="no">soundSourceRows</a></b></span>() const : RowsModel *</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundSourcesChanged" translate="no">soundSourcesChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundState" translate="no">soundState</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#soundTitle-prop" translate="no">soundTitle</a></b></span>() const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#sounding-prop" translate="no">sounding</a></b></span>() const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#sounds-prop" translate="no">sounds</a></b></span>() const : RowsModel *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#sourceEngine" translate="no">sourceEngine</a></b></span>(const QString &amp;) const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#sourceEngineKind" translate="no">sourceEngineKind</a></b></span>(const QString &amp;) const : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#sourceOfKind" translate="no">sourceOfKind</a></b></span>(const QString &amp;) const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#state" translate="no">state</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#state" translate="no">state</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#stepCount-prop" translate="no">stepCount</a></b></span>() const : int</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#steps-prop" translate="no">steps</a></b></span>() const : QVariantList</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#stepsChanged" translate="no">stepsChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#stopAll" translate="no">stopAll</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#stopLive" translate="no">stopLive</a></b></span>(int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#suggestedPresetName" translate="no">suggestedPresetName</a></b></span>() const : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#tab-prop" translate="no">tab</a></b></span>() const : int</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#tabCard-prop" translate="no">tabCard</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#tabChanged" translate="no">tabChanged</a></b></span>()</li>
-<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#tabs-prop" translate="no">tabs</a></b></span>() const : QVariantList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#tabs-prop" translate="no">tabRows</a></b></span>() const : RowsModel *</li>
+<li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#tabs" translate="no">tabs</a></b></span>() const : QVariantList</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#toggleAccent" translate="no">toggleAccent</a></b></span>(int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#toggleLatch" translate="no">toggleLatch</a></b></span>(int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#toggleStep" translate="no">toggleStep</a></b></span>(int, int)</li>
@@ -400,8 +430,8 @@
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#unmuteAll" translate="no">unmuteAll</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#useProjectSound" translate="no">useProjectSound</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#userSoundEntries" translate="no">userSoundEntries</a></b></span>() const : QVariantList</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#userSounds-prop" translate="no">userSounds</a></b></span>() const : QStringList</li>
-<li class="fn" translate="no"><span class="name"><b><a href="machine.html#userSounds-prop" translate="no">userSoundsChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#userSounds" translate="no">userSounds</a></b></span>() const : QStringList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="machine.html#userSoundsChanged" translate="no">userSoundsChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#usesFlats" translate="no">usesFlats</a></b></span>(int, const QList&lt;int&gt; &amp;) : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="padsamplermachine.html#values-prop" translate="no">values</a></b></span>() const : QVariantMap</li>
 <li class="fn" translate="no"><span class="name"><b><a href="machine.html#viewBar-prop" translate="no">viewBar</a></b></span>() const : int</li>

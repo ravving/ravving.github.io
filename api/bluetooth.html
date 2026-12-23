@@ -5,9 +5,9 @@
 <!-- bluetooth.cpp -->
   <meta name="description" content="The Bluetooth adapter and devices, published to QML as bluetooth: power, scan, pair, connect, send and receive files, and play through an audio device.">
   <meta name="keywords" content="class">
-  <title>Bluetooth Class | ravving C++ API 0.7.0</title>
+  <title>Bluetooth Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -90,11 +90,13 @@
 <div class="table"><table class="propsummary" translate="no">
 <tr><td class="topAlign"><ul>
 <li class="fn" translate="no"><b><a href="bluetooth.html#adapterName-prop" translate="no">adapterName</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="bluetooth.html#batteries-prop" translate="no">batteries</a></b> : QVariantMap</li>
 <li class="fn" translate="no"><b><a href="bluetooth.html#busy-prop" translate="no">busy</a></b> : QVariantMap</li>
-<li class="fn" translate="no"><b><a href="bluetooth.html#devices-prop" translate="no">devices</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="bluetooth.html#connectedNames-prop" translate="no">connectedNames</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="bluetooth.html#devices-prop" translate="no">devices</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="bluetooth.html#discoverable-prop" translate="no">discoverable</a></b> : bool</li>
-<li class="fn" translate="no"><b><a href="bluetooth.html#discovering-prop" translate="no">discovering</a></b> : bool</li>
 </ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="bluetooth.html#discovering-prop" translate="no">discovering</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bluetooth.html#outputDevice-prop" translate="no">outputDevice</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="bluetooth.html#pairing-prop" translate="no">pairing</a></b> : QVariantMap</li>
 <li class="fn" translate="no"><b><a href="bluetooth.html#reason-prop" translate="no">reason</a></b> : QString</li>
@@ -109,11 +111,13 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#adapterName-prop" translate="no">adapterName</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#answerPairing" translate="no">answerPairing</a></b>(bool <i>accept</i>, const QString &amp;<i>text</i> = QString())</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#audioConnected" translate="no">audioConnected</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#batteries-prop" translate="no">batteries</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#busy-prop" translate="no">busy</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#cancelTransfer" translate="no">cancelTransfer</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#connectDevice" translate="no">connectDevice</a></b>(const QString &amp;<i>address</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#connectedNames-prop" translate="no">connectedNames</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#device" translate="no">device</a></b>(const QString &amp;<i>address</i>) const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#devices-prop" translate="no">devices</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#devices-prop" translate="no">deviceRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#disconnectDevice" translate="no">disconnectDevice</a></b>(const QString &amp;<i>address</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#discoverable-prop" translate="no">discoverable</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#discovering-prop" translate="no">discovering</a></b>() const</td></tr>
@@ -135,7 +139,7 @@
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#busy-prop" translate="no">busyChanged</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#devices-prop" translate="no">devicesChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#batteries-prop" translate="no">devicesChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#fileReceived" translate="no">fileReceived</a></b>(const QString &amp;<i>path</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#notify" translate="no">notify</a></b>(const QString &amp;<i>text</i>, const QString &amp;<i>color</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bluetooth.html#outputDevice-prop" translate="no">outputChanged</a></b>()</td></tr>
@@ -170,6 +174,20 @@
 <!-- @@@adapterName -->
 </div>
 <div class="fnitem">
+<!-- $$$batteries-prop$$$batteries$$$devicesChanged -->
+<h3 class="fn" translate="no" id="batteries-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">batteries</span> : <span class="type">QVariantMap</span></h3>
+<p>This property holds the charge in percent of each connected device that reports one, by its name.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><span class="name"><b>batteries</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>devicesChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@batteries -->
+</div>
+<div class="fnitem">
 <!-- $$$busy-prop$$$busy$$$busyChanged -->
 <h3 class="fn" translate="no" id="busy-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">busy</span> : <span class="type">QVariantMap</span></h3>
 <p>This property holds the operation under way per device, as a map of address to <code translate="no">pairing</code>, <code translate="no">connecting</code>, <code translate="no">waking</code> (paged again: it did not answer), <code translate="no">switching</code> (another audio device is disconnected for it), <code translate="no">disconnecting</code> or <code translate="no">routing</code>, until it succeeds or fails. Clearing an entry (<a href="bluetooth.html#disconnectDevice" translate="no">disconnectDevice</a>(), <a href="bluetooth.html#forget" translate="no">forget</a>()) also cancels the pending retries.</p>
@@ -184,16 +202,26 @@
 <!-- @@@busy -->
 </div>
 <div class="fnitem">
-<!-- $$$devices-prop$$$devices$$$devicesChanged -->
-<h3 class="fn" translate="no" id="devices-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">devices</span> : <span class="type">QVariantList</span></h3>
-<p>This property holds the devices known or in range, connected ones first, then paired ones, then by signal strength. Each is a map with the keys <code translate="no">address</code>, <code translate="no">name</code>, <code translate="no">kind</code> (<code translate="no">phone</code>, <code translate="no">computer</code>, <code translate="no">audio</code>, <code translate="no">input</code>, <code translate="no">midi</code> or <code translate="no">other</code>), <code translate="no">paired</code>, <code translate="no">connected</code>, <code translate="no">trusted</code>, <code translate="no">rssi</code>, <code translate="no">battery</code> (its charge in percent as the device reports it, -1 when it reports none), <code translate="no">audio</code> (it can play), <code translate="no">midi</code> (a Bluetooth MIDI controller) and <code translate="no">receives</code> (it can take a file).</p>
+<!-- $$$connectedNames-prop$$$connectedNames$$$devicesChanged -->
+<h3 class="fn" translate="no" id="connectedNames-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">connectedNames</span> : <span class="type">QString</span></h3>
+<p>This property holds the names of the devices connected now, joined with commas; empty with none.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>devices</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>connectedNames</b></span>() const</td></tr>
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>devicesChanged</b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="bluetooth.html#batteries-prop" translate="no">devicesChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@connectedNames -->
+</div>
+<div class="fnitem">
+<!-- $$$devices-prop$$$deviceRows -->
+<h3 class="fn" translate="no" id="devices-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">devices</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the devices known or in range, connected ones first, then paired ones, then by signal strength, with the roles <code translate="no">address</code>, <code translate="no">name</code>, <code translate="no">kind</code> (<code translate="no">phone</code>, <code translate="no">computer</code>, <code translate="no">audio</code>, <code translate="no">input</code>, <code translate="no">midi</code> or <code translate="no">other</code>), <code translate="no">paired</code>, <code translate="no">connected</code>, <code translate="no">trusted</code>, <code translate="no">rssi</code>, <code translate="no">battery</code> (its charge in percent as the device reports it, -1 when it reports none), <code translate="no">audio</code> (it can play), <code translate="no">midi</code> (a Bluetooth MIDI controller) and <code translate="no">receives</code> (it can take a file).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>deviceRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@devices -->
 </div>

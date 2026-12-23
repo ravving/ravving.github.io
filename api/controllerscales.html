@@ -5,9 +5,9 @@
 <!-- controllerscale.cpp -->
   <meta name="description" content="The controllers that play in a key (studio&lt;@op&gt;.&lt;/@op&gt;scales): the project's key goes to each (setKey()), and to each one that starts later. GUI thread only.">
   <meta name="keywords" content="class">
-  <title>ControllerScales Class | ravving C++ API 0.7.0</title>
+  <title>ControllerScales Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -90,15 +90,15 @@
 </ul>
 <h2 id="properties">Properties</h2>
 <ul>
-<li class="fn" translate="no"><b><a href="controllerscales.html#controllers-prop" translate="no">controllers</a></b> : QStringList</li>
 <li class="fn" translate="no"><b><a href="controllerscales.html#pads-prop" translate="no">pads</a></b> : int</li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#ControllerScales" translate="no">ControllerScales</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#controllers-prop" translate="no">controllers</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#controllers" translate="no">controllers</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#inKey" translate="no">inKey</a></b>(int <i>note</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#lightpadPad" translate="no">lightpadPad</a></b>(int <i>note</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#noteFor" translate="no">noteFor</a></b>(int <i>note</i>, InKey::Mode <i>mode</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#pads-prop" translate="no">pads</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#setKey" translate="no">setKey</a></b>(int <i>root</i>, const QList&lt;int&gt; &amp;<i>steps</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#setPads" translate="no">setPads</a></b>(int <i>pads</i>)</td></tr>
@@ -110,7 +110,7 @@
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#controllers-prop" translate="no">controllersChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#controllersChanged" translate="no">controllersChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerscales.html#pads-prop" translate="no">padsChanged</a></b>()</td></tr>
 </table></div>
 <!-- $$$ControllerScales-description -->
@@ -120,20 +120,6 @@
 <!-- @@@ControllerScales -->
 <div class="prop">
 <h2>Property Documentation</h2>
-<div class="fnitem">
-<!-- $$$controllers-prop$$$controllers$$$controllersChanged -->
-<h3 class="fn" translate="no" id="controllers-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">controllers</span> : <span class="type">QStringList</span></h3>
-<p>This property holds the names of the controllers that play in a key, connected now.</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>controllers</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>controllersChanged</b></span>()</td></tr>
-</table></div>
-<!-- @@@controllers -->
-</div>
 <div class="fnitem">
 <!-- $$$pads-prop$$$pads$$$padsChanged -->
 <h3 class="fn" translate="no" id="pads-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">pads</span> : <span class="type">int</span></h3>
@@ -165,6 +151,18 @@
 <!-- @@@attach -->
 </div>
 <div class="fnitem">
+<!-- $$$controllers[overload1]$$$controllers -->
+<h3 class="fn" translate="no" id="controllers"><span class="type">QStringList</span> ControllerScales::<span class="name">controllers</span>() const</h3>
+<p>Returns the names of the controllers that play in a key, connected now.</p>
+<!-- @@@controllers -->
+</div>
+<div class="fnitem">
+<!-- $$$controllersChanged[overload1]$$$controllersChanged -->
+<h3 class="fn" translate="no" id="controllersChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ControllerScales::<span class="name">controllersChanged</span>()</h3>
+<p>Emitted when a controller that follows the key and scale came or went (<a href="controllerscales.html#controllers" translate="no">controllers</a>()).</p>
+<!-- @@@controllersChanged -->
+</div>
+<div class="fnitem">
 <!-- $$$detach[overload1]$$$detachQObject* -->
 <h3 class="fn" translate="no" id="detach"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> ControllerScales::<span class="name">detach</span>(<span class="type">QObject</span> *<i>driver</i>)</h3>
 <p>Reimplements: <a href="controllerhub.html#detach" translate="no">ControllerHub::detach</a>(QObject *driver).</p>
@@ -182,6 +180,12 @@
 <h3 class="fn" translate="no" id="lightpadPad"><span class="type">int</span> ControllerScales::<span class="name">lightpadPad</span>(<span class="type">int</span> <i>note</i>) const</h3>
 <p>Returns the pad of a Lightpad's layout on the page (<a href="controllerscales.html#pads-prop" translate="no">pads</a>()) that <i translate="no">note</i> is, counted from 36: the first nine, or all sixteen for the 4×4 layout; -1 for a note outside it or no layout.</p>
 <!-- @@@lightpadPad -->
+</div>
+<div class="fnitem">
+<!-- $$$noteFor[overload1]$$$noteForintInKey::Mode -->
+<h3 class="fn" translate="no" id="noteFor"><span class="type">int</span> ControllerScales::<span class="name">noteFor</span>(<span class="type">int</span> <i>note</i>, <span class="type"><a href="inkey.html#Mode-enum" translate="no">InKey::Mode</a></span> <i>mode</i>) const</h3>
+<p>Returns the note KEYS TO sends for a key played as <i translate="no">note</i>, by its IN KEY <i translate="no">mode</i> (<a href="inkey.html#Mode-enum" translate="no">InKey::Mode</a>) in the project's key: <i translate="no">note</i> itself with IN KEY off or in key, the key's nearest note with SNAP (the lower when two are as near, <a href="scales.html#snap" translate="no">Scales::snap</a>()), -1 (nothing) with FILTER.</p>
+<!-- @@@noteFor -->
 </div>
 <div class="fnitem">
 <!-- $$$setKey[overload1]$$$setKeyintconstQList<int>& -->

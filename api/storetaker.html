@@ -5,9 +5,9 @@
 <!-- store.cpp -->
   <meta name="description" content="What the Store hands a downloaded preset file or project bundle to, and asks to remove one: PresetExchange and the Exporter behind one face (main.cpp), a stand-in in tst_store.">
   <meta name="keywords" content="class">
-  <title>StoreTaker Class | ravving C++ API 0.7.0</title>
+  <title>StoreTaker Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -90,9 +90,13 @@
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#adoptProject" translate="no">adoptProject</a></b>(const QString &amp;<i>file</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#importProject" translate="no">importProject</a></b>(const QString &amp;<i>file</i>) = 0</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#patternLibrary" translate="no">patternLibrary</a></b>(const QString &amp;<i>machineKey</i>) = 0</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#removeChordSet" translate="no">removeChordSet</a></b>(const QString &amp;<i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#removePreset" translate="no">removePreset</a></b>(const QString &amp;<i>id</i>) = 0</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#removeProject" translate="no">removeProject</a></b>(const QString &amp;<i>path</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#removeRig" translate="no">removeRig</a></b>(const QString &amp;<i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#takeChordSet" translate="no">takeChordSet</a></b>(const QVariantMap &amp;<i>set</i>, bool *<i>had</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#takePreset" translate="no">takePreset</a></b>(const QString &amp;<i>path</i>, QString *<i>error</i>) = 0</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="storetaker.html#takeRig" translate="no">takeRig</a></b>(const QVariantMap &amp;<i>rig</i>, bool *<i>had</i>)</td></tr>
 </table></div>
 <!-- $$$StoreTaker-description -->
 <div class="descr">
@@ -126,6 +130,12 @@
 <!-- @@@patternLibrary -->
 </div>
 <div class="fnitem">
+<!-- $$$removeChordSet[overload1]$$$removeChordSetconstQString& -->
+<h3 class="fn" translate="no" id="removeChordSet"><code class="details extra" translate="no">[virtual]</code> <span class="type">bool</span> StoreTaker::<span class="name">removeChordSet</span>(const <span class="type">QString</span> &amp;<i>id</i>)</h3>
+<p>Removes the user's chord set <i translate="no">id</i>; returns whether it was there. The default removes none.</p>
+<!-- @@@removeChordSet -->
+</div>
+<div class="fnitem">
 <!-- $$$removePreset[overload1]$$$removePresetconstQString& -->
 <h3 class="fn" translate="no" id="removePreset"><code class="details extra" translate="no">[pure virtual]</code> <span class="type">bool</span> StoreTaker::<span class="name">removePreset</span>(const <span class="type">QString</span> &amp;<i>id</i>)</h3>
 <p>Removes the preset <a href="presetexchange.html" translate="no">PresetExchange</a> knows as <i translate="no">id</i> (<code translate="no">pattern::&lt;library file&gt;::&lt;name&gt;</code>…); returns whether it was there.</p>
@@ -138,10 +148,28 @@
 <!-- @@@removeProject -->
 </div>
 <div class="fnitem">
+<!-- $$$removeRig[overload1]$$$removeRigconstQString& -->
+<h3 class="fn" translate="no" id="removeRig"><code class="details extra" translate="no">[virtual]</code> <span class="type">bool</span> StoreTaker::<span class="name">removeRig</span>(const <span class="type">QString</span> &amp;<i>id</i>)</h3>
+<p>Removes the user's rig <i translate="no">id</i>; returns whether it was there. The default removes none.</p>
+<!-- @@@removeRig -->
+</div>
+<div class="fnitem">
+<!-- $$$takeChordSet[overload1]$$$takeChordSetconstQVariantMap&bool* -->
+<h3 class="fn" translate="no" id="takeChordSet"><code class="details extra" translate="no">[virtual]</code> <span class="type">QString</span> StoreTaker::<span class="name">takeChordSet</span>(const <span class="type">QVariantMap</span> &amp;<i>set</i>, <span class="type">bool</span> *<i>had</i>)</h3>
+<p>Takes the chord set <i translate="no">set</i> (<a href="chordset.html#toMap" translate="no">ChordSet::toMap</a>()) in among the user's (<a href="chordsetlibrary.html#take" translate="no">ChordSetLibrary::take</a>()): returns its id there, with <i translate="no">had</i> (when not null) true when the device had it already; an empty string when none takes it, as the default does.</p>
+<!-- @@@takeChordSet -->
+</div>
+<div class="fnitem">
 <!-- $$$takePreset[overload1]$$$takePresetconstQString&QString* -->
 <h3 class="fn" translate="no" id="takePreset"><code class="details extra" translate="no">[pure virtual]</code> <span class="type">QString</span> StoreTaker::<span class="name">takePreset</span>(const <span class="type">QString</span> &amp;<i>path</i>, <span class="type">QString</span> *<i>error</i>)</h3>
 <p>Takes the preset file at <i translate="no">path</i> into the library (<a href="presetexchange.html#take" translate="no">PresetExchange::take</a>()): the name it got, or an empty string with <i translate="no">error</i> (when not null) saying why.</p>
 <!-- @@@takePreset -->
+</div>
+<div class="fnitem">
+<!-- $$$takeRig[overload1]$$$takeRigconstQVariantMap&bool* -->
+<h3 class="fn" translate="no" id="takeRig"><code class="details extra" translate="no">[virtual]</code> <span class="type">QString</span> StoreTaker::<span class="name">takeRig</span>(const <span class="type">QVariantMap</span> &amp;<i>rig</i>, <span class="type">bool</span> *<i>had</i>)</h3>
+<p>Takes the rig file <i translate="no">rig</i> in among the user's rigs (<a href="pedallibrary.html#takeRig" translate="no">PedalLibrary::takeRig</a>()): returns its id there, with <i translate="no">had</i> (when not null) true when the device had it already; an empty string when none takes it, as the default does.</p>
+<!-- @@@takeRig -->
 </div>
 </div>
 </article>

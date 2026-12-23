@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quality · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -85,7 +85,7 @@
 <li><a href="packaging.html">Packaging</a></li>
 <li><a href="testing.html">Testing on the device</a></li>
 <li><a href="debugging.html">Debugging</a></li>
-<li class="on"><a href="quality.html" aria-current="page">Quality</a><ul><li><a href="#1-static-analysis-clang-tidy-and-clazy">1. Static analysis: clang-tidy and clazy</a></li><li><a href="#2-startup-time">2. Startup time</a></li><li><a href="#3-qml-profiling">3. QML profiling</a></li><li><a href="#4-visual-checks-the-screenshot-tour">4. Visual checks: the screenshot tour</a></li><li><a href="#5-making-ravving-the-devices-ui">5. Making ravving the device&#x27;s UI</a></li><li><a href="#6-the-store-appimage-the-release-check">6. The Store AppImage: the release check</a></li><li><a href="#7-soundfonts-and-engines-when-one-is-added">7. Soundfonts and engines: when one is added</a></li><li><a href="#8-the-audio-graph-routing-clocks-and-xruns">8. The audio graph: routing, clocks and xruns</a></li><li><a href="#9-what-the-rest-costs-the-sound">9. What the rest costs the sound</a></li><li><a href="#10-list-models">10. List models</a></li><li><a href="#11-phase-passes">11. Phase passes</a></li><li><a href="#12-the-webpage-accessibility-and-the-three-languages">12. The webpage: accessibility and the three languages</a></li><li><a href="#13-before-a-release">13. Before a release</a></li></ul></li>
+<li class="on"><a href="quality.html" aria-current="page">Quality</a><ul><li><a href="#1-static-analysis-clang-tidy-and-clazy">1. Static analysis: clang-tidy and clazy</a></li><li><a href="#2-startup-time">2. Startup time</a></li><li><a href="#3-qml-profiling">3. QML profiling</a></li><li><a href="#4-visual-checks-the-screenshot-tour">4. Visual checks: the screenshot tour</a></li><li><a href="#5-making-ravving-the-devices-ui">5. Making ravving the device&#x27;s UI</a></li><li><a href="#6-the-store-appimage-the-release-check">6. The Store AppImage: the release check</a></li><li><a href="#7-soundfonts-and-engines-when-one-is-added">7. Soundfonts and engines: when one is added</a></li><li><a href="#8-the-audio-graph-routing-clocks-and-xruns">8. The audio graph: routing, clocks and xruns</a></li><li><a href="#9-what-the-rest-costs-the-sound">9. What the rest costs the sound</a></li><li><a href="#10-list-models">10. List models</a></li><li><a href="#11-phase-passes">11. Phase passes</a></li><li><a href="#12-the-webpage-accessibility-and-the-three-languages">12. The webpage: accessibility and the three languages</a></li><li><a href="#13-before-a-release">13. Before a release</a></li><li><a href="#14-soak-and-leaks">14. Soak and leaks</a></li></ul></li>
 </ul>
 <p class="mono">The code</p><ul>
 <li><a href="../api/index.html">API reference</a></li>
@@ -170,6 +170,11 @@ the device ones run against <code>root@milo.local</code> (<code>DEVICE=</code> f
 <td>every gate passes, in order</td>
 </tr>
 <tr>
+<td>after a change to what stays loaded (a cache, a pool, a list that grows, a process the app talks to), and before a release</td>
+<td><code>tools/soak.sh</code> on the device (§14)</td>
+<td><code>== soak: PASS</code>; on a FAIL, where the memory went (§14, "When it fails")</td>
+</tr>
+<tr>
 <td>after the webpage's look or text changes (<code>site/</code>), and before a release</td>
 <td><code>node tools/check-site-a11y.mjs</code> (§12)</td>
 <td>0 failures: contrast in both themes, a focus ring on every stop, names, no sideways scroll, no endless motion, the same structure in en, es and ja</td>
@@ -225,7 +230,7 @@ disabled ComboBox closes its own list at once.</p>
 (<code>qml/</code>) and counts, per file:</p>
 <ul>
 <li><strong>layering</strong>: a layer reaching up. The style may not use the kit or the app, and the kit may
-  not use the app's types, <code>Session</code>, <code>Rave</code> or the context objects. An app component that is
+  not use the app's types, <code>Session</code>, <code>Words</code> or the context objects. An app component that is
   only a look on a Qt Quick Control belongs in the style. The app may not redo a kit control
   (<code>tools/qml-health.json</code>'s <code>kit-owned</code> patterns).</li>
 <li><strong>dead</strong>: ids never used in their file, files nothing instantiates, and properties, functions
@@ -358,21 +363,29 @@ ravving: startup backends …          the rest of the backends (outputs, Blueto
 ravving: startup qml 3681 ms         Main.qml created
 ravving: startup first-frame …       the first frame on screen
 ravving: startup wired …             audio and MIDI connected
+ravving: startup show …              the splash's show starts (wired, or 3 s after the first frame)
+ravving: startup pages …             every page built off screen (Main.qml's warm-up)
 </code></pre>
+<p><code>show</code> is the splash's (<code>StartupSplash</code>); <code>pages</code> is marked from the QML
+(<code>Ravving::markStartup</code>), once the warm-up has built the last page.</p>
 <pre><code class="language-sh">tools/boot-timing.sh restart 5      # service restarts: CSV + medians, ms from the service starting
 tools/boot-timing.sh reboot 3       # reboots (ravving the default UI): also kernel boot → first frame
 tools/boot-timing.sh last           # the last start, without restarting anything
 </code></pre>
+<p>Its CSV has a column per mark, <code>show</code> and <code>pages</code> last; it waits up to 30 s after <code>wired</code> for
+<code>pages</code>.</p>
 <p>Compare medians, never single runs: the first frame moves by up to 3 s between runs because
 kwin starts beside ravving (<code>start.sh</code>) and the window is not shown before kwin manages it.</p>
 <p>The start depends on the page the session restores, since only the page on screen is built
-first. DRUMS is the heaviest (all three drum machines' step grids), and BASS a typical one.</p>
+first. On DRUMS that is the panel of the drum machine on screen (the other two machines' panels
+wait for the warm-up); BASS is a typical page.</p>
 <ul>
 <li>Compare runs on the same restored page: <code>"page"</code> in the session.json, 0 drums … 4 sampler.</li>
 <li>Before blaming a change for a slower start, compare against an old build (a <code>git worktree</code>,
   deployed) on the same day, project and page. The device's state moves the times too.</li>
 </ul>
-<p id="restart-sparingly"><strong>Restart sparingly.</strong> Every restart stops and starts the HiFiBerry's PCM, and after a few
+<h4 id="restart-sparingly">Restart sparingly</h4>
+<p>Every restart stops and starts the HiFiBerry's PCM, and after a few
 dozen in a session the Pi's RP1 audio DMA driver can oops (the device reboots itself). Prefer
 3–5 runs per measurement, and take <code>boot-timing.sh last</code> after a start that happens anyway.</p>
 <h3 id="deploy-with-checksums">Deploy with checksums</h3>
@@ -381,22 +394,45 @@ another tree then arrives older than that build's objects, and ninja skips it.
 <code>tools/device.sh deploy</code> syncs with <code>rsync -rlp --checksum</code>. After switching trees by hand, run
 <code>find src qml -exec touch {} +</code> on the device before building.</p>
 <h3 id="what-keeps-the-start-short">What keeps the start short</h3>
+<h4 id="the-page-on-screen-first">The page on screen first</h4>
+<p><strong>Only the page on screen is built before the first frame</strong> (Main.qml's <code>PageLoader</code>). The
+page is restored (in main.cpp) before the QML loads, so the first page built is the right one.</p>
+<p>The rest are built by the warm-up (Main.qml's <code>pageWarmer</code>), once the splash's show starts
+(<code>StartupSplash::play</code>):</p>
+<ul>
+<li>the studio wired, or 3 s after the first frame where nothing is wired;</li>
+<li>after the first frame when there is no splash.</li>
+</ul>
+<p>The show's Animators run on the render thread, so a page built meanwhile holds none of its
+frames. Neither the show nor the wiring waits for a page.</p>
+<ul>
+<li>Each 40 ms tick builds one page, or one part of a page built in parts
+  (<code>RavePage.warmNext()</code>). DRUMS builds the panel of the drum machine on screen with the page,
+  the other machines' panels one a tick. The screen keeps drawing in between.</li>
+<li>A page or a panel shown before the warm-up reaches it is built then. Once built, it stays.</li>
+<li>The last tick marks <code>pages</code>. <code>tools/device.sh</code> (deploy, wait), <code>tools/soak.sh</code> and
+  <code>tools/appimage-test.sh</code> wait for it after <code>wired</code>, since a page's objects (the ones a
+  suite drives by <code>objectName</code>) exist only then.</li>
+</ul>
+<h4 id="the-rest-of-the-start">The rest of the start</h4>
 <ol>
-<li><strong>Only the page on screen is built before the first frame</strong> (Main.qml's <code>PageLoader</code>). Once
-   the first frame is up, the other four pages and the mixer are built, one per 40 ms tick. The
-   page is restored (in main.cpp) before the QML loads, so the first page built is the right one.</li>
-<li><strong>KnobBadge builds its drawing on first show</strong> (<code>shown</code>, not <code>visible</code>): most badges stay
-   hidden.</li>
-<li><strong>The LV2 ports are cached on disk</strong> (JalvPlugin::readPorts, <code>~/.cache/ravving/lv2-ports.json</code>)
+<li><strong>The cards' ports are read once, on a thread</strong> (<code>HardwarePorts::prefetch()</code>, from the
+   Studio's constructor): one <code>pw-dump</code> and the JACK ports, while the studio is built.</li>
+</ol>
+<p>The first <code>captureOf()</code> (the input jacks) and the first <code>playbackOf()</code> (the speakers) take
+   their answer from that reading, instead of each running <code>pw-dump</code> and reading its JSON on the
+   GUI thread. Later calls read the graph again.
+2. <strong>KnobBadge builds its drawing on first show</strong> (<code>shown</code>, not <code>visible</code>): most badges stay
+   hidden.
+3. <strong>The LV2 ports are cached on disk</strong> (JalvPlugin::readPorts, <code>~/.cache/ravving/lv2-ports.json</code>)
    instead of <code>lv2info</code> running for each plugin built at start. Each entry carries its bundle's
    and binary's modification times; an installed or upgraded plugin does not match and is
-   asked again. Delete the file to force a full re-read.</li>
-<li><strong>Imported soundfonts cost next to nothing</strong>: only each font's preset list ("pdta") is read,
+   asked again. Delete the file to force a full re-read.
+4. <strong>Imported soundfonts cost next to nothing</strong>: only each font's preset list ("pdta") is read,
    found by walking the RIFF chunk headers (<code>SoundFontFile::presetData</code>, which steps over an
    unpadded odd-sized chunk too). The journal says what it cost: <code>ravving: kits N ms, imported
    soundfonts: F fonts, S sources, M ms</code> (also after a USB import, <code>refreshImported</code>); that
-   line is the check after adding a font whose writer is new.</li>
-</ol>
+   line is the check after adding a font whose writer is new.</p>
 <h2 id="3-qml-profiling">3. QML profiling</h2>
 <pre><code class="language-sh">tools/qml-profile.sh NAME           # ./NAME.qtd and ./NAME-summary.txt
 tools/qml-profile-summary.py NAME.qtd --type Creating --top 40
@@ -426,6 +462,30 @@ tools/tour-diff.py REF_DIR NEW_DIR --out CROPS_DIR    # where each shot changed,
 <li>every dialog, opened, shot and closed in turn, on each page and on the mixer, SONG, MUSIC
   PLAYER and RECORDER pages, the drawer's and the dialogs inside dialogs too.</li>
 </ul>
+<h3 id="the-checks-in-the-log">The checks in the log</h3>
+<p>A few steps act as a finger would and check the result in the log, as <code>ravving: tour check: …</code>
+lines (a line with "instead" is a failure). Search <code>log.txt</code> for <code>tour check</code> after a run.</p>
+<h4 id="tapes-page">TAPE's page</h4>
+<p>TAPE's page is walked whole by <code>TapeTour</code> (<code>src/tapetour.cpp</code>, the steps 5-tape-keys …
+5-tape-left):</p>
+<ul>
+<li>the keys and the step keys' lights, the ruler, the toolbar, the lane heads, + LANE and −, the
+  band;</li>
+<li>a lane's dialog: its source, MONITOR and its knobs, a line's KEYS TO, a line's lane renamed
+  EX-800, REMOVE LANE armed then confirmed (5-tape-lane-guitar, 5-tape-lane-line,
+  5-tape-lane-named, 5-tape-lane-named-head, 5-tape-lane-remove and 5-tape-lane-removed);</li>
+<li>the fixed pots, the swipe, the drags, the popups, leaving the page, the machine changed under a
+  drag and TAPE put away.</li>
+</ul>
+<p>A click on a region picks it, a region held at the bars' edge turns the page, the knobs reach
+the lane in focus or the band, and TO SAMPLER… loads slot 8. What it cannot reach offscreen (no
+sequencer: ↶ ↷ and BACK's undo, ⟲, a take, the playhead; two fingers) is checked on the device.</p>
+<p><code>FROM=5-tape-empty tools/tour.sh OUT</code> runs TAPE's steps alone, in about a minute and a half.</p>
+<h4 id="live-ins-keys-to">LIVE IN's KEYS TO</h4>
+<p>LIVE IN's KEYS TO (the step 5-live-keys-to): INPUT · LIVE IN shows a line's device and channel,
+and the keys go there. IN KEY's SNAP takes a tap and the hint names the key. Unplugged, the
+caption says so.</p>
+<h3 id="the-shots-and-the-runs-files">The shots and the run's files</h3>
 <p>A dialog's shot is named <code>d-&lt;view&gt;-&lt;type&gt;-&lt;id&gt;</code> after its QML type and id, so a new dialog is in
 the tour with nothing to add. Beside the shots, the run writes:</p>
 <ul>
@@ -622,14 +682,49 @@ tools/device.sh animations          # what keeps the window drawing, item by ite
 <h2 id="10-list-models">10. List models</h2>
 <p>Views fed a plain list (a QVariantList from the backend, a JS array) rebuild every delegate
 whenever the list is set again. On the Pi, a row with a Zynthbox Button costs about 1.4 ms to
-make (five SVG frames).</p>
+make (five SVG frames). QML also reads such a list as a copy, made again on every read of an
+element.</p>
+<p><strong>The rule: every list the C++ hands to QML is a list model</strong>, a QAbstractListModel. QML
+reads its rows through the roles and the change signals (<code>model:</code>, <code>required</code> properties, a
+NOTIFY'd <code>count</code> or <code>revision</code>). It never reads them through a <code>row(i)</code>-style call in a
+binding, which follows nothing.</p>
+<h3 id="the-backends-lists">The backend's lists</h3>
+<p><strong>The backend's lists</strong> are <code>ListModel</code>s (<code>src/backend/models/</code>: <code>count</code>, <code>get(row)</code>):</p>
 <ul>
-<li><strong>The long or often-updated lists</strong> go through <code>KeyedListModel</code> (src/, tests in tests/:
-  <code>cmake -DRAVVING_TESTS=ON build &amp;&amp; ctest --test-dir build</code>). It applies a new list as the
-  fewest row changes, matched by a key. The longest also set <code>reuseItems</code>.</li>
-<li><strong>Its roles only grow</strong>, since a reset would rebuild everything, and a test keeps it so.</li>
-<li><strong>Small fixed lists</strong>, like the banks and the kinds, stay plain.</li>
+<li><code>RowsModel</code>, rows of fields whose roles are given once, told apart by a key field. The
+  backend gives the whole list again (<code>setRows()</code>, or <code>setList()</code> for a QVariantList). A row
+  that stays tells its delegate only if a field changed. One that comes or goes is inserted or
+  removed, one that changed place is moved (<code>rowOf(key)</code> finds one);</li>
+<li><code>StepRows</code>, the step grids (a <code>StepRow</code> per sound, its cells a list model of their own).</li>
 </ul>
+<h3 id="lists-from-qml-filters-and-plain-values">Lists from QML, filters and plain values</h3>
+<ul>
+<li>
+<p><strong>A list written in QML</strong>, or a long one handed over as a whole, goes through
+  <code>KeyedListModel</code> (controls/). It applies a new list as the fewest row changes, matched by a
+  key.</p>
+<p>Its roles only grow, since a reset would rebuild everything, and a test keeps it so. Its
+<code>items</code> is the one list property left: the list a binding hands it (a binding needs a
+property, a property its READ); QML reads the rows, never <code>items</code>.
+- <strong>A list QML hands to C++</strong> that QML never reads back is an argument, or a <code>Q_INVOKABLE</code>
+  setter (<code>ChoiceFilter::setFavourites()</code>), not a property.
+- <strong>To narrow one</strong>, a QSortFilterProxyModel over it (<code>ChoiceFilter</code>: the pickers' FIND, groups,
+  favourites and facets; the groups and the facets' values it finds are list models too).
+- <strong>Typed lists of plain values</strong> (QList<int>, QList<qreal>, QList<bool>) only for small fixed
+  sets: a scale, the jack levels, a row's lit steps for the step keys' LEDs.
+- The longest views also set <code>reuseItems</code>.</p>
+</li>
+</ul>
+<h3 id="the-list-models-check">The list-models check</h3>
+<p><em>Checked:</em> ctest <code>list-models</code> (<code>tools/check-list-models.py</code>) refuses a QVariantList,
+QStringList, QJsonArray, QList<QVariantMap> or QList<QObject *> property or invokable in the
+headers of src/, controls/, theme/, input/ and setup/.</p>
+<p><code>tools/list-models-baseline.json</code> lists
+the ones still to port: they are reported, not failed. A new one fails, and so does a listed one
+that is gone, so the list only shrinks. When you touch a listed one, port it. The checker's
+<code>EXCEPTIONS</code> hold the ones that stay, each with its reason (<code>KeyedListModel::items</code>).</p>
+<p>Tests for the models: <code>cmake -DRAVVING_TESTS=ON build &amp;&amp; ctest --test-dir build</code>
+(tst_rowsmodel, tst_choicefilter, tst_keyedlistmodel).</p>
 <p><code>AFTER=script tools/qml-profile.sh</code> profiles an interaction instead of a start.</p>
 <h2 id="11-phase-passes">11. Phase passes</h2>
 <p>Every phase of a feature ends with this pass. Run the suites with ravving under gdb on the device:
@@ -815,8 +910,176 @@ collects them. A release ships when every row passes.</p>
 <td>the landing's Store and download links</td>
 <td>each one opens for a visitor who isn't signed in</td>
 </tr>
+<tr>
+<td>13</td>
+<td>The soak</td>
+<td><code>tools/soak.sh</code> on the device (§14)</td>
+<td><code>== soak: PASS</code>, its safety checks passed and the session restored</td>
+</tr>
 </tbody>
 </table>
+<h2 id="14-soak-and-leaks">14. Soak and leaks</h2>
+<h3 id="the-soak">The soak</h3>
+<p><code>tools/soak.sh</code> runs from the laptop and takes about 70 minutes on the device. It leaves ravving
+at rest, uses it in cycles as a person does, and leaves it at rest again. <code>tools/soak-sample.py</code>
+samples it every 10 s:</p>
+<ul>
+<li>rss, pss, anonymous and file memory;</li>
+<li>threads, open files and CPU;</li>
+<li>the effects host and the engines;</li>
+<li>the system's available memory and the graph's xruns.</li>
+</ul>
+<p><code>tools/soak-report.py</code> judges the samples.</p>
+<h3 id="a-cycle">A cycle</h3>
+<p>Each cycle, in order (the script's header lists every step):</p>
+<ul>
+<li>the five pages;</li>
+<li>the sixth instrument as PAD SAMPLER, LIVE IN and TAPE, with a TAPE take;</li>
+<li>three rigs on LIVE IN;</li>
+<li>the dialogs used most;</li>
+<li>the MIXER, SETTINGS, a MODS page, the music player and the RECORDER, in and out;</li>
+<li>a pattern played and stopped;</li>
+<li>the project saved, a demo opened, the saved one opened again and deleted.</li>
+</ul>
+<h3 id="the-session">The session</h3>
+<p>The soak keeps the session as it found it:</p>
+<ul>
+<li>it stops ravving and backs up the state, the config, <code>.current</code> and the projects' timeline
+  to <code>/root/ravving-backup-&lt;date&gt;-soak</code>;</li>
+<li>it works in a new project;</li>
+<li>at the end it restores the backup and checks the project open is the one that was.</li>
+</ul>
+<p>The device's part runs detached, so a laptop that sleeps or a link that drops doesn't cut it.
+<code>tools/soak.sh restore DIR</code> puts a backup back by hand after a run that was killed. Reboot the
+device before each soak: one soak to a boot.</p>
+<h3 id="its-settings">Its settings</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REST</code></td>
+<td>20</td>
+<td>minutes of each rest</td>
+</tr>
+<tr>
+<td><code>CYCLES</code></td>
+<td>10</td>
+<td>cycles of use</td>
+</tr>
+<tr>
+<td><code>INTERVAL</code></td>
+<td>10</td>
+<td>seconds between samples</td>
+</tr>
+<tr>
+<td><code>SETTLE</code></td>
+<td>45</td>
+<td>seconds at rest after each cycle</td>
+</tr>
+</tbody>
+</table>
+<p><code>REST=2 CYCLES=2</code> tries the script itself. Under 10 minutes of rest or 5 cycles the report gives
+no verdict.</p>
+<h3 id="the-thresholds">The thresholds</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Passes when</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>memory at rest</td>
+<td>the fitted line of rss under +20 MB an hour, before and after the cycles</td>
+<td>about 5 GB is free: a day and a night at that rate is a tenth of it</td>
+</tr>
+<tr>
+<td>the cycles' floor</td>
+<td>the fitted line of each cycle's lowest settled rss under +2 MB a cycle</td>
+<td>about 50 MB an hour of constant use: a night of playing stays under 0.5 GB</td>
+</tr>
+<tr>
+<td>kept after the cycles</td>
+<td>the second rest over the first under 2 MB a cycle plus 15 MB</td>
+<td>the allocator breathes by about that between two rests</td>
+</tr>
+<tr>
+<td>threads and open files</td>
+<td>back within 4 threads and 8 files of the first cycle's, trends under 0.2 and 0.5 a cycle</td>
+<td>idle pool threads leave after 30 s, a few may still be there; a trend is a leak</td>
+</tr>
+<tr>
+<td>xruns at rest</td>
+<td>0</td>
+<td>nothing runs at rest that could cost the sound</td>
+</tr>
+<tr>
+<td>CPU at rest</td>
+<td>the second rest under 1.15 × the first plus 2 points of a core</td>
+<td>work left running after the cycles</td>
+</tr>
+<tr>
+<td>the effects host</td>
+<td>ravving-fx's rss in the second rest under 20 MB over the first</td>
+<td>it is a process of its own</td>
+</tr>
+<tr>
+<td>the engines</td>
+<td>as many before as after</td>
+<td>a process left behind</td>
+</tr>
+</tbody>
+</table>
+<h3 id="when-it-fails">When it fails</h3>
+<ol>
+<li id="where-the-memory-is"><strong>Where the memory is.</strong> <code>tools/memory-map.py smaps-rest1.txt smaps-rest2.txt</code> sorts the
+   mappings by kind and shows what grew. The kinds are the heap, the threads' malloc arenas,
+   large blocks, the JavaScript heap and stacks.</li>
+<li id="in-use-or-free"><strong>In use or free.</strong> <code>PROBE=1 tools/soak.sh</code> calls glibc's <code>malloc_info</code>, <code>malloc_trim(0)</code>
+   and <code>malloc_info</code> again through gdb at each rest's end. <code>tools/malloc-info.py
+   malloc-rest1.xml malloc-rest2.xml</code> puts the memory in use beside the memory the allocator
+   keeps free.</li>
+<li id="which-part-of-a-cycle"><strong>Which part of a cycle.</strong> <code>PARTS=4 tools/soak.sh</code> runs each part of a cycle four times
+   between two probes, in place of the rests and the cycles: pages, sixth, tape, live,
+   dialogs, views, pattern and projects. <code>ONLY="live dialogs"</code> measures some alone.<ul>
+<li><code>parts.txt</code>: what each part kept in use.</li>
+<li><code>threads-*.txt</code>: which thread allocates from which arena, by its 64 MB heap's address as
+  <code>smaps-*.txt</code> maps it.</li>
+</ul>
+</li>
+<li id="which-blocks"><strong>Which blocks.</strong> <code>TRACE=1 tools/soak.sh</code> preloads <code>tools/soak/largeblocks-trace.c</code>
+   through start.sh's <code>RAVVING_PRELOAD</code>. It records every block of 512 KiB or more, its
+   thread, its stack and when it was freed. <code>tools/largeblocks-report.py</code> names the sites that
+   kept blocks from the first rest to the second.</li>
+</ol>
+<h3 id="reading-what-grew">Reading what grew</h3>
+<ul>
+<li>Growth in use is the program's: a leak, a cache, a buffer kept.</li>
+<li>Growth in free memory is the allocator's: look for the allocations that grew it, often large
+  passing blocks on worker threads.</li>
+<li>PROBE, PARTS and TRACE change the run, so their verdict is not a release's.</li>
+<li>heaptrack doesn't run ravving on the device.</li>
+</ul>
+<h3 id="the-sanitizer-build">The sanitizer build</h3>
+<p><code>tools/sanitize.sh</code> (laptop) builds ravving and its tests in <code>build-asan/</code> with
+<code>-DRAVVING_SANITIZE=address</code>: AddressSanitizer, LeakSanitizer and UBSan on ravving's own
+targets (<code>ravving_sanitize()</code>). It runs the unit tests and the offscreen tour under them.</p>
+<p><code>tools/sanitize-report.py</code> groups the findings by ravving's innermost frame.
+<code>tools/sanitize.sh tests</code>, <code>tour</code> and <code>report</code> run one step.</p>
+<ul>
+<li>tools/sanitize/lsan.supp suppresses only what isn't ravving's, each entry with why.</li>
+<li>A SIGTERM's exit runs LeakSanitizer before the program leaves.</li>
+<li>LeakSanitizer finds memory nothing points to. Memory kept and still pointed to (a cache, a
+  list that grows) is the soak's to find.</li>
+</ul>
   </article>
 </main>
 <footer>

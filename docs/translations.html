@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Translations · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -138,7 +138,7 @@ webpage (site/) is translated from catalogs of its own. The docs stay in English
 <li><strong>C++ models</strong> whose rows carry display text (the video tiers, FILES, the USB page, the audio
   outputs) catch <code>LanguageChange</code>, as the Qt guide does for plain QObjects, and emit NOTIFY.</li>
 <li id="numbers-and-dates"><strong>Numbers and dates.</strong> C++ formats them through KI18n (<code>subs(value, 0, 'f', 1)</code>); QML uses
-  <code>Rave.num(value, decimals)</code>, the locale of the language picked. Dates use <code>QLocale</code> of the
+  <code>Words.num(value, decimals)</code>, the locale of the language picked. Dates use <code>QLocale</code> of the
   first language KI18n uses.</li>
 </ul>
 <h2 id="keys-stay-keys">Keys stay keys</h2>
@@ -147,16 +147,16 @@ looked up stays English:</p>
 <ul>
 <li>the machine roles, preset and kit names, scale names and group names;</li>
 <li>the effect and knob names in data/engines.json;</li>
-<li>
-<p>the menu ids, the fifo names and the CUIA names.</p>
-</li>
-<li>
-<p><strong>QML:</strong> <code>Rave.kli18nc(context, key)</code> marks a key for extraction and returns it unchanged
+<li>the menu ids, the fifo names and the CUIA names.</li>
+</ul>
+<h3 id="where-the-text-is-translated">Where the text is translated</h3>
+<ul>
+<li><strong>QML:</strong> <code>Words.kli18nc(context, key)</code> marks a key for extraction and returns it unchanged
   (the QML side of KI18n's <code>kli18nc</code>, as Qt's <code>QT_TR_NOOP</code>). The helpers translate at draw
-  time: <code>Rave.group</code>, <code>Rave.drumRow</code>, <code>Rave.param</code>, <code>Rave.paramGroup</code>, <code>Rave.effect</code>,
-  <code>Rave.choice</code>, <code>Rave.tuning</code>, <code>Rave.stringInstrument</code>, <code>Rave.inputMode</code>. Menus dispatch by
-  <code>id</code>, never by the text shown.</p>
-</li>
+  time: <code>Words.group</code>, <code>Words.drumRow</code>, <code>Words.param</code>, <code>Words.paramGroup</code>, <code>Words.effect</code>,
+  <code>Words.choice</code>, <code>Words.tuning</code>, <code>Words.stringInstrument</code>; the input's sources are <code>InputSources.labels</code>
+  (C++, <code>kli18nc</code> in its table). Menus dispatch by
+  <code>id</code>, never by the text shown.</li>
 <li><strong>C++:</strong> tables of display text are <code>KLazyLocalizedString</code> (<code>kli18nc</code>), turned into text with
   <code>.toString()</code> when read, so a language change shows at once. A message with values is a
   <code>KLocalizedString</code> template (<code>ki18nc(…).subs(…)</code>) passed on and finished where it is shown.</li>

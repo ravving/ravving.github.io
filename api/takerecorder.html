@@ -5,9 +5,9 @@
 <!-- takerecorder.cpp -->
   <meta name="description" content="Records what is played live on a machine into its pattern; published to QML as studio&lt;@op&gt;.&lt;/@op&gt;take.">
   <meta name="keywords" content="class">
-  <title>TakeRecorder Class | ravving C++ API 0.7.0</title>
+  <title>TakeRecorder Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -114,17 +114,21 @@
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="takerecorder.html#changed" translate="no">changed</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="takerecorder.html#full" translate="no">full</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="takerecorder.html#machineFollowed" translate="no">machineFollowed</a></b>(QObject *<i>previous</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="takerecorder.html#sectionFollowed" translate="no">sectionFollowed</a></b>()</td></tr>
 </table></div>
 <!-- $$$TakeRecorder-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
 <p>One take at a time, of two kinds: <a href="takerecorder.html#toggle" translate="no">toggle</a>() overdubs (the pattern's notes stay, the take adds to them), <a href="takerecorder.html#toggleFresh" translate="no">toggleFresh</a>() records a fresh take (the pattern is cleared first). Starting one:</p>
 <ul>
-<li>with the transport stopped, the transport starts; its first bar is the count-in (the metronome ticks it), the pattern starts again from its first bar where it ends (<a href="studio.html#restartAtNextBar" translate="no">Studio::restartAtNextBar</a>()), and the take records from the count-in's last 16th, so a hit played just before the downbeat lands on it; a fresh take clears the pattern first;</li>
+<li>with the transport stopped, the count-in plays first (<a href="studio.html#playAfterCountIn" translate="no">Studio::playAfterCountIn</a>(), <a href="metronome.html#countInBars-prop" translate="no">Metronome::countInBars</a> of it: only the click), then the transport starts from bar 1, every machine with it; the take records from the count's last 16th (<a href="countin.html#lastSixteenth" translate="no">CountIn::lastSixteenth</a>()), so a hit played just before the downbeat lands on the first step (<a href="machine.html#recordLeadIn" translate="no">Machine::recordLeadIn</a>()); paused, the same, the transport going on from where it was; with no count-in the take records as the transport starts; a fresh take clears the pattern first;</li>
 <li>with the transport playing, an overdub records at once; a fresh take waits for the machine's loop to come round, then clears the pattern and records from its first step.</li>
 </ul>
-<p>While recording, every live hit (<a href="takerecorder.html#hit" translate="no">hit</a>()) is written at the nearest step, loop after loop. With the machine's AUTO on (<a href="machine.html#automationOn-prop" translate="no">Machine::automationOn</a>) the take does not loop: as the playhead enters the pattern's last bar, a bar is added after it, up to <a href="machine.html#MaxBars-var" translate="no">Machine::MaxBars</a> (then it loops, and <a href="takerecorder.html#full" translate="no">full</a>() says so); when the take ends, the empty bars it added at the end are dropped. <a href="takerecorder.html#toggle" translate="no">toggle</a>() again or <a href="takerecorder.html#stop" translate="no">stop</a>() ends it; the take is one undo step (<a href="machine.html#beginEditGroup" translate="no">Machine::beginEditGroup</a>()).</p>
-<p>The metronome ticks through a take: switched on for it if it was off, and back off when the take ends, unless it was switched manually meanwhile. The take records notes, not audio. GUI thread only.</p>
+<p>While recording, every live hit (<a href="takerecorder.html#hit" translate="no">hit</a>()) is written at the nearest step, loop after loop. With the machine's AUTO on (<a href="machine.html#automationOn-prop" translate="no">Machine::automationOn</a>) the take does not loop: as the playhead enters the pattern's last bar, a bar is added after it, up to <a href="machine.html#MaxBars-var" translate="no">Machine::MaxBars</a> (then it loops, and <a href="takerecorder.html#full" translate="no">full</a>() says so); when the take ends, the empty bars it added at the end are dropped. <a href="takerecorder.html#toggle" translate="no">toggle</a>() again or <a href="takerecorder.html#stop" translate="no">stop</a>() ends it, and so does the transport stopping.</p>
+<p>The take follows the player. When <a href="studio.html#playedMachine-prop" translate="no">Studio::playedMachine</a> changes to another machine that plays notes, the take goes on there: the machine it leaves keeps what was recorded, and the new one records as an overdub (never cleared, even in a fresh take), from now, or still after the count-in; a fresh take waiting for its loop records at once instead. A played machine with no notes (LIVE IN, TAPE), or none, leaves the take where it is. When another section becomes current (<a href="sections.html#current-prop" translate="no">Sections::currentChanged</a>()), the take goes on in it, an overdub too: a fresh take clears only the section it started in. <a href="takerecorder.html#machineFollowed" translate="no">machineFollowed</a>() and <a href="takerecorder.html#sectionFollowed" translate="no">sectionFollowed</a>() say where it went.</p>
+<p>Each machine in each section is a part of the take, one undo step of its machine (<a href="machine.html#beginEditGroup" translate="no">Machine::beginEditGroup</a>()); a part closes as the take leaves it, the bars it grew dropped and its hits written, before the section is stored (<a href="sections.html#currentAboutToChange" translate="no">Sections::currentAboutToChange</a>()).</p>
+<p>The take tells the metronome where it is, counting in or recording (its <a href="metronomehold.html" translate="no">MetronomeHold</a>): whether it clicks then is the Metronome's. The take records notes, not audio. GUI thread only.</p>
 </div>
 <!-- @@@TakeRecorder -->
 <div class="types">
@@ -135,7 +139,7 @@
 <p>Where the take is.</p>
 <div class="table"><table class="valuelist"><tr valign="top" class="odd"><th class="tblConst">Constant</th><th class="tblval">Value</th><th class="tbldscr">Description</th></tr>
 <tr><td class="topAlign"><code translate="no">TakeRecorder::Idle</code></td><td class="topAlign tblval"><code translate="no">0</code></td><td class="topAlign">No take.</td></tr>
-<tr><td class="topAlign"><code translate="no">TakeRecorder::CountIn</code></td><td class="topAlign tblval"><code translate="no">1</code></td><td class="topAlign">The count-in bar plays.</td></tr>
+<tr><td class="topAlign"><code translate="no">TakeRecorder::CountIn</code></td><td class="topAlign tblval"><code translate="no">1</code></td><td class="topAlign">The count-in plays.</td></tr>
 <tr><td class="topAlign"><code translate="no">TakeRecorder::WaitingForLoop</code></td><td class="topAlign tblval"><code translate="no">2</code></td><td class="topAlign">Waiting for the machine's loop to come round.</td></tr>
 <tr><td class="topAlign"><code translate="no">TakeRecorder::Recording</code></td><td class="topAlign tblval"><code translate="no">3</code></td><td class="topAlign">Recording.</td></tr>
 </table></div>
@@ -147,7 +151,7 @@
 <div class="fnitem">
 <!-- $$$countInBeat-prop$$$countInBeat$$$changed -->
 <h3 class="fn" translate="no" id="countInBeat-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">countInBeat</span> : <span class="type">int</span></h3>
-<p>This property holds the count-in beat playing, 1 to 4; 0 outside the count-in.</p>
+<p>This property holds the beat of the count-in's bar playing, 1 to 4 in each of its bars; 0 outside the count-in.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>countInBeat</b></span>() const</td></tr>
@@ -223,11 +227,23 @@
 </div><!-- @@@hit -->
 </div>
 <div class="fnitem">
+<!-- $$$machineFollowed[overload1]$$$machineFollowedQObject* -->
+<h3 class="fn" translate="no" id="machineFollowed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TakeRecorder::<span class="name">machineFollowed</span>(<span class="type">QObject</span> *<i>previous</i>)</h3>
+<p>Emitted when the take went on from <i translate="no">previous</i> to the machine played: <a href="takerecorder.html#machine-prop" translate="no">machine</a> is the one it records into now.</p>
+<!-- @@@machineFollowed -->
+</div>
+<div class="fnitem">
 <!-- $$$release[overload1]$$$releaseQObject*int -->
 <h3 class="fn" translate="no" id="release"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TakeRecorder::<span class="name">release</span>(<span class="type">QObject</span> *<i>machine</i>, <span class="type">int</span> <i>row</i>)</h3>
 <p>Ends the live hit on <i translate="no">machine</i>'s <i translate="no">row</i> in the take, when that machine is recording one: the note or chord is held for as long as the key was.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@release -->
+</div>
+<div class="fnitem">
+<!-- $$$sectionFollowed[overload1]$$$sectionFollowed -->
+<h3 class="fn" translate="no" id="sectionFollowed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TakeRecorder::<span class="name">sectionFollowed</span>()</h3>
+<p>Emitted once the section the take went on into is heard (the cue landed, or the transport started): it records into the current section (<a href="sections.html#current-prop" translate="no">Sections::current</a>()).</p>
+<!-- @@@sectionFollowed -->
 </div>
 <div class="fnitem">
 <!-- $$$stop[overload1]$$$stop -->

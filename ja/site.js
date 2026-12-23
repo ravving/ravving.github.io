@@ -36,7 +36,9 @@
     "recorder": { caption: "MENU → レコーダー" },
     "mods": { caption: "MODS を押したまま：ALL MODS" },
     "playing": { caption: "PLAY：ロック オン、再生位置が進行" },
-    "song": { caption: "ソングページ" }
+    "song": { caption: "ソングページ" },
+    "live-in": { caption: "もう一度ページ 5：LIVE IN" },
+    "tape": { caption: "もう一度ページ 5：TAPE" }
   };
 
   /* Frames over a screenshot, in percent of its width and height: [x, y, w, h, label].

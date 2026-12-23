@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live recordings · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -161,47 +161,102 @@ and the plate). If the remux fails, the Matroska is kept under the final name.</
 <h2 id="a-microphone-in-the-sound">A microphone in the sound</h2>
 <p>MIC (the LIVE REC dialog, SETTINGS · LIVE REC) mixes the device input into the recording's
 sound through the live recording's own input path, <code>video.input</code> (a <code>LiveRecMic</code>). The path has
-its own INPUT (MIC, GUITAR or LINE), its own GAIN, its role (VOICE-OVER or SINGING) and its own
+its own INPUT (VOICE, GUITAR or LINE), its own GAIN, its role (VOICE-OVER or SINGING) and its own
 EFFECTS.</p>
-<p>The RECORDER page's input (<code>studio.input</code>, an <code>InputRecorder</code>) is a separate path with its own
-settings. Nothing set on the RECORDER page reaches a live recording, and nothing set for a live
-recording reaches the RECORDER.</p>
-<h3 id="one-owner-of-the-line">One owner of the line</h3>
-<p>The input line (the card's jacks and its gain) has one owner at a time.</p>
+<p>The RECORDER page's input (<code>studio.input</code>, an <code>InputRecorder</code> playing its own channel,
+<code>studio.input.input</code>) is a separate path with its own settings, and so is the samplers'
+(<code>studio.takeInput</code>: their ● REC and INPUT). Nothing set on the RECORDER page reaches a live
+recording or the samplers, and nothing set for either reaches the RECORDER.</p>
+<h3 id="one-owner-of-each-jack">One owner of each jack</h3>
+<p>Each input jack (<code>studio.line</code>, an <code>InputLine</code>, the line of <code>studio.inputs</code>) has one owner at a
+time: a sample take, the RECORDER, the live recording or LIVE IN. Whoever takes a jack first keeps it; the others wait.
+The two jacks are apart: a guitar on jack 4 plays LIVE IN while a mic on jack 5 is the live
+recording's.</p>
 <ul>
-<li><strong>While LIVE REC is on with MIC,</strong> the live recording holds the line
-  (<code>InputRecorder::hold("liverec")</code>): <code>studio.input.held</code> is true and <code>heldBy</code> says <code>liverec</code>.</li>
-<li><strong>The RECORDER wires nothing of its own meanwhile:</strong> no take, no monitor, no effects, no
-  tuner. It leaves the card's gain to the holder, and refuses a take with a reason.</li>
+<li><strong>While LIVE REC is on with MIC,</strong> the live recording holds its jacks
+  (<code>InputLine::take("liverec", jacks)</code>).<ul>
+<li>A LINE takes both.</li>
+<li>A mono mode takes the jack with the signal (<code>Inputs::signalJack</code>), or the other one while
+  another user has that one.</li>
+<li>It keeps off LIVE IN's jack while LIVE IN (LIVE or MUTED) plays another instrument there
+  and the other jack is free (<code>Inputs::lentJacks</code>).</li>
+<li>While the recording runs its jack stays put (<code>LiveRecMic::setRecording</code>); after it, it
+  follows the signal again.</li>
+</ul>
+</li>
+</ul>
+<h4 id="the-recorder-waits-for-its-jack">The RECORDER waits for its jack</h4>
+<p>The RECORDER's source is on a jack of its own choosing (JACK 4 / 5):</p>
+<ul>
+<li>While armed, a mono source moves onto the jack with the signal when that one is free and
+  carries sound (<code>Inputs::hasSignal</code>).</li>
+<li>Unarmed, it keeps the jack it was on.</li>
+<li>LIVE IN's own instrument stays on LIVE IN's jack, LIVE or MUTED, as long as LIVE IN is
+  picked (<code>Inputs::lentJack</code>).</li>
+</ul>
+<p>While another user holds it (<code>studio.input.held</code>, <code>heldBy</code>) its channel waits: no take, no
+monitor, no tuner. It leaves that jack's gain to the holder, and refuses a take, saying who
+holds it.</p>
+<h4 id="taking-over-live-in">Taking over LIVE IN</h4>
+<p>A holder that lends (LIVE IN) is taken over instead:</p>
+<ul>
+<li>REC mutes it and the take starts once its jack is free.</li>
+<li>LIVE IN stays MUTED after the take (the samplers' screen says LIVE IN MUTED,
+  <code>mutedLenderName</code>).</li>
+<li>A take refused, stopped while it waits or not let in on time gives the jacks back
+  (<code>Inputs::giveBack</code>: LIVE IN plays again).</li>
+<li>What refuses a take (the other recorder's take, another recording) is asked before LIVE IN
+  is muted.</li>
+<li>A LINE over LIVE IN and another holder is not a takeover: it says who else holds the input.</li>
+<li>Armed and not taking, it gives LIVE IN its jack back when LIVE IN goes LIVE and could play it
+  (no live recording holds another jack LIVE IN needs); a take keeps it.</li>
+</ul>
+<h3 id="who-waits-and-why">Who waits, and why</h3>
+<ul>
 <li id="every-user-says-why-it-waits"><strong>Every user says why it waits.</strong> The RECORDER's plate reads IN THE LIVE RECORDING · ■ TWICE
   LEAVES LIVE REC; its ● REC, tabs, MONITOR and GAIN wait. The samplers' ● REC reads IN LIVE REC.</li>
-<li id="a-recorder-take-already-running-keeps-the-line"><strong>A RECORDER take already running keeps the line.</strong> The live recording then records without
-  the mic (<code>video.input.status</code> is <code>busy</code>, a notice says so) and takes the line the moment the
-  take ends (MIC IN).</li>
+<li id="a-recorder-take-already-running-keeps-its-jacks"><strong>A RECORDER take already running keeps its jacks.</strong> A mono mic takes the other jack. With
+  none left, the live recording records without the mic (<code>video.input.status</code> is <code>busy</code>,
+  <code>heldByName</code> says whose, a notice says so) and takes its jack the moment one is free (MIC IN).
+  The same goes for any other holder.</li>
+</ul>
+<h3 id="letting-the-line-go">Letting the line go</h3>
+<ul>
 <li><strong>Released</strong> when LIVE REC goes off (STOP twice, the card, a new project), when MIC is switched
-  off, and when the recorder is destroyed (the application leaving). The card gets the
-  RECORDER's gain and bias back, and its paths are wired as its settings want.</li>
+  off, and when the recorder is destroyed (the application leaving). The next user to play
+  the jack puts its own gain and bias on it.</li>
 <li id="never-kept-across-a-start"><strong>Never kept across a start.</strong> The hold lives in memory only, so a crash or a restart starts
   free.</li>
 </ul>
 <h3 id="the-path">The path</h3>
 <ul>
 <li id="its-own-effects"><strong>Its own effects.</strong> <code>video.input.effects</code> is a second <code>InputEffects</code> on the same
-  <code>data/input-fx.json</code>: a preset's <code>uses</code> says who it's offered to (<code>liverec</code> for VOICE-OVER
-  and SINGING; the rest to both). Its jalv clients are <code>ravving-in-liverec-&lt;preset&gt;-&lt;n&gt;</code>, the
-  RECORDER's <code>ravving-in-recorder-&lt;preset&gt;-&lt;n&gt;</code>; only the preset in use runs, and only while
-  the line is held.</li>
-<li id="its-own-wiring"><strong>Its own wiring.</strong> The jack in use goes through the live chain into the tap's two mic ports
-  (<code>ravving-video:mic_l</code> / <code>mic_r</code>): <code>JackWiring::setInputChain("liverec", …)</code>, a chain of its
-  own beside the RECORDER's <code>"recorder"</code>. The jack is the RECORDER's <code>activeJack</code>, which follows
-  the signal between takes and serves both. A mono input feeds both ports.</li>
-<li id="the-card-is-one"><strong>The card is one.</strong> The holder sets its PGA gain and mic bias (<code>InputCard::apply</code>); the live
-  recording keeps a gain per mode of its own.</li>
-<li id="no-monitor"><strong>No monitor.</strong> The live mic never reaches the speakers (a mic by the speakers howls); the tap
-  hears it, the room hears the person.</li>
-<li><strong>The audio thread</strong> adds the mic ports to the master's sound, as the recording hears it. The
-  master itself is untouched.</li>
+  <code>data/input-fx.json</code>. A preset's <code>uses</code> says who it's offered to: <code>liverec</code> for VOICE-OVER
+  and SINGING, the rest to both.</li>
+<li id="in-a-rack"><strong>In a rack.</strong> Its preset is the chain of the <code>liverec</code> rack of the effects' host
+  (<code>ravving-fx</code>, an <code>FxRack</code>): loaded once and kept loaded. A knob or another preset sends only
+  what differs.</li>
+<li id="the-recorders-channel"><strong>The RECORDER's channel.</strong> The RECORDER and the samplers' takes play like LIVE IN. They have
+  their own <code>InputChannel</code> (its stage, a rig in the <code>recorder</code> or <code>take</code> rack, wired once), into
+  their own track, whose FXs come after the rig. The take records that track before its fader; the
+  track is muted inside the engine while it is not heard.</li>
+<li id="wired-once"><strong>Wired once.</strong> Both jacks go into the rack (<code>ravving-fx:liverec_in_l</code> / <code>_in_r</code>) and the
+  rack into the tap's two mic ports (<code>ravving-video:mic_l</code> / <code>mic_r</code>). The links are made at
+  the start (<code>JackWiring::setInputChain("liverec", …)</code>) and left.</li>
+<li id="switched-inside"><strong>Switched inside.</strong> Holding its jack, the rack reads it (<code>FxRack::setInput</code>). Not holding,
+  it is silent and runs nothing. The mic coming in starts no process and moves no link, so
+  the graph never drops a cycle for it.</li>
 </ul>
+<h3 id="the-card-and-the-tap">The card and the tap</h3>
+<p>The jack is the path's own (<code>video.input.activeJack</code>).
+  A mono input feeds both ports.
+- <strong>The card has a gain per jack and one mic bias.</strong> A holder sets its own jack's PGA gain
+  (<code>InputCard::applyGain</code>); the live recording keeps a gain per mode of its own. The bias is on
+  while any user wants it (<code>InputLine::setBias</code>: a user on VOICE, LIVE IN's too), and reaches both jacks.
+- <strong>No monitor.</strong> The live mic never reaches the speakers (a mic by the speakers howls); the tap
+  hears it, the room hears the person.
+- <strong>The audio thread</strong> adds the mic ports to the master's sound, as the recording hears it. The
+  master itself is untouched.</p>
 <h3 id="voice-over-and-singing">VOICE-OVER and SINGING</h3>
 <p>The role (<code>video.input.role</code>, the VOICE chips) says how the voice sits in the recording, and
 brings its own chain:</p>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
 <!-- miditransport.cpp -->
-  <meta name="description" content="The MidiTransport over libravving's router: what goes to a controller goes to the send target of its primary connection (ConnectionRegistry::sendTarget(): a Bluetooth device's &quot;:in&quot; port, a cable's own port), and nowhere while the controller is not plugged in.">
+  <meta name="description" content="The MidiTransport over libravving's router: what goes to a controller goes to the send target of its primary connection (ConnectionRegistry::sendTarget(): a Bluetooth device's &quot;:in&quot; port, a cable's own port), and nowhere while the controller is not plugged in. Short messages also go to the device's own serial MIDI out, by its id (ConnectionRegistry::serialOut(), ConnectionRegistry::sendTargets()).">
   <meta name="keywords" content="class">
-  <title>RouterTransport Class | ravving C++ API 0.7.0</title>
+  <title>RouterTransport Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -76,7 +76,7 @@
 <div class="sidebar-content" id="sidebar-content"></div></div>
 <h1 class="title" translate="no">RouterTransport Class</h1>
 <!-- $$$RouterTransport-brief -->
-<p>The <a href="miditransport.html" translate="no">MidiTransport</a> over libravving's router: what goes to a controller goes to the send target of its primary connection (<a href="connectionregistry.html#sendTarget" translate="no">ConnectionRegistry::sendTarget</a>(): a Bluetooth device's &quot;:in&quot; port, a cable's own port), and nowhere while the controller is not plugged in. <a href="#details">More...</a></p>
+<p>The <a href="miditransport.html" translate="no">MidiTransport</a> over libravving's router: what goes to a controller goes to the send target of its primary connection (<a href="connectionregistry.html#sendTarget" translate="no">ConnectionRegistry::sendTarget</a>(): a Bluetooth device's &quot;:in&quot; port, a cable's own port), and nowhere while the controller is not plugged in. Short messages also go to the device's own serial MIDI out, by its id (<a href="connectionregistry.html#serialOut" translate="no">ConnectionRegistry::serialOut</a>(), <a href="connectionregistry.html#sendTargets" translate="no">ConnectionRegistry::sendTargets</a>()). <a href="#details">More...</a></p>
 <!-- @@@RouterTransport -->
 <div class="table"><table class="alignedsummary requisites" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;miditransport.h&gt;</code></td></tr>
@@ -112,7 +112,7 @@
 <!-- $$$sendMidi[overload1]$$$sendMidiconstControllerId&constQByteArray& -->
 <h3 class="fn" translate="no" id="sendMidi"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> RouterTransport::<span class="name">sendMidi</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>, const <span class="type">QByteArray</span> &amp;<i>messages</i>)</h3>
 <p>Reimplements: <a href="miditransport.html#sendMidi" translate="no">MidiTransport::sendMidi</a>(const ControllerId &amp;id, const QByteArray &amp;messages).</p>
-<p>Sends <i translate="no">messages</i> to the controller <i translate="no">id</i>'s primary connection.</p>
+<p>Sends <i translate="no">messages</i> to where <i translate="no">id</i> is reached (<a href="connectionregistry.html#sendTargets" translate="no">ConnectionRegistry::sendTargets</a>()): the controller's primary connection, or the device's serial MIDI out.</p>
 <!-- @@@sendMidi -->
 </div>
 <div class="fnitem">

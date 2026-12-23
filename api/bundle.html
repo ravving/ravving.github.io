@@ -5,9 +5,9 @@
 <!-- bundle.cpp -->
   <meta name="description" content="The ravving bundle the setup program was started from, and what the device does with it; published to Setup&lt;@op&gt;.&lt;/@op&gt;qml as setup.">
   <meta name="keywords" content="class">
-  <title>Bundle Class | ravving C++ API 0.7.0</title>
+  <title>Bundle Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -89,7 +89,7 @@
 <h2 id="properties">Properties</h2>
 <div class="table"><table class="propsummary" translate="no">
 <tr><td class="topAlign"><ul>
-<li class="fn" translate="no"><b><a href="bundle.html#artworks-prop" translate="no">artworks</a></b> : const QStringList</li>
+<li class="fn" translate="no"><b><a href="bundle.html#artwork-prop" translate="no">artwork</a></b> : const QString</li>
 <li class="fn" translate="no"><b><a href="bundle.html#bundleDir-prop" translate="no">bundleDir</a></b> : const QString</li>
 <li class="fn" translate="no"><b><a href="bundle.html#bundleVersion-prop" translate="no">bundleVersion</a></b> : const QString</li>
 <li class="fn" translate="no"><b><a href="bundle.html#busy-prop" translate="no">busy</a></b> : bool</li>
@@ -99,17 +99,16 @@
 <li class="fn" translate="no"><b><a href="bundle.html#defaultUi-prop" translate="no">defaultUi</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="bundle.html#handingOff-prop" translate="no">handingOff</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bundle.html#installedVersion-prop" translate="no">installedVersion</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="bundle.html#installing-prop" translate="no">installing</a></b> : bool</li>
 </ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="bundle.html#installing-prop" translate="no">installing</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bundle.html#logFile-prop" translate="no">logFile</a></b> : const QString</li>
 <li class="fn" translate="no"><b><a href="bundle.html#message-prop" translate="no">message</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="bundle.html#messageTone-prop" translate="no">messageTone</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="bundle.html#missing-prop" translate="no">missing</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="bundle.html#missing-prop" translate="no">missing</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="bundle.html#onDevice-prop" translate="no">onDevice</a></b> : const bool</li>
-<li class="fn" translate="no"><b><a href="bundle.html#packages-prop" translate="no">packages</a></b> : QStringList</li>
+<li class="fn" translate="no"><b><a href="bundle.html#packageCount-prop" translate="no">packageCount</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="bundle.html#requirementsChecked-prop" translate="no">requirementsChecked</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bundle.html#runningUi-prop" translate="no">runningUi</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="bundle.html#unavailable-prop" translate="no">unavailable</a></b> : QStringList</li>
 <li class="fn" translate="no"><b><a href="bundle.html#valid-prop" translate="no">valid</a></b> : const bool</li>
 </ul>
 </td></tr>
@@ -117,7 +116,8 @@
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#Bundle" translate="no">Bundle</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#artworks-prop" translate="no">artworks</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#artwork-prop" translate="no">artwork</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#artworks" translate="no">artworks</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#bundleDir-prop" translate="no">bundleDir</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#bundleVersion-prop" translate="no">bundleVersion</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#busy-prop" translate="no">busy</a></b>() const</td></tr>
@@ -134,16 +134,16 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#makeDefault" translate="no">makeDefault</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#message-prop" translate="no">message</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#messageTone-prop" translate="no">messageTone</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#missing-prop" translate="no">missing</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int *</td><td class="memItemRight bottomAlign"><b><a href="bundle.html#missing-prop" translate="no">missingRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#onDevice-prop" translate="no">onDevice</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#packages-prop" translate="no">packages</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#packageCount-prop" translate="no">packageCount</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#purge" translate="no">purge</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#refresh" translate="no">refresh</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#requirementsChecked-prop" translate="no">requirementsChecked</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#restoreZynthbox" translate="no">restoreZynthbox</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#runningUi-prop" translate="no">runningUi</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#tryIt" translate="no">tryIt</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#unavailable-prop" translate="no">unavailable</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#unavailable" translate="no">unavailable</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#valid-prop" translate="no">valid</a></b>() const</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
@@ -173,14 +173,14 @@
 <div class="prop">
 <h2>Property Documentation</h2>
 <div class="fnitem">
-<!-- $$$artworks-prop$$$artworks -->
-<h3 class="fn" translate="no" id="artworks-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">artworks</span> : const <span class="type">QStringList</span></h3>
-<p>This property holds the export covers' glitch artworks the bundle carries (<code translate="no">usr/share/ravving/artworks/glitches</code>), as file URLs: the setup page's sidebar shows one. Empty without them (a bundle from before them, a stand-in). The ones the sidebar leaves out (the user's pick) stay on the export covers.</p>
+<!-- $$$artwork-prop$$$artwork -->
+<h3 class="fn" translate="no" id="artwork-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">artwork</span> : const <span class="type">QString</span></h3>
+<p>one of <a href="bundle.html#artworks" translate="no">artworks</a>(), picked at random at each start, as a file URL: the setup page's sidebar shows it. Empty without them.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>artworks</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>artwork</b></span>() const</td></tr>
 </table></div>
-<!-- @@@artworks -->
+<!-- @@@artwork -->
 </div>
 <div class="fnitem">
 <!-- $$$bundleDir-prop$$$bundleDir -->
@@ -353,16 +353,12 @@
 <!-- @@@messageTone -->
 </div>
 <div class="fnitem">
-<!-- $$$missing-prop$$$missing$$$requirementsChanged -->
-<h3 class="fn" translate="no" id="missing-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">missing</span> : <span class="type">QVariantList</span></h3>
-<p>what the device lacks for the bundle (<code translate="no">default-app.sh deps</code>, <code translate="no">data/requirements.json</code>), as a list of maps with the keys <code translate="no">feature</code>, <code translate="no">what</code>, <code translate="no">effect</code>, <code translate="no">package</code>, <code translate="no">fix</code>, <code translate="no">level</code>, <code translate="no">lacking</code>, <code translate="no">inBundle</code> (the files the bundle carries) and <code translate="no">fromBundle</code> (all of it does).</p>
+<!-- $$$missing-prop$$$missingRows -->
+<h3 class="fn" translate="no" id="missing-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">missing</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>what the device lacks for the bundle (<code translate="no">default-app.sh deps</code>, <code translate="no">data/requirements.json</code>), with the roles <code translate="no">feature</code>, <code translate="no">what</code>, <code translate="no">effect</code>, <code translate="no">package</code>, <code translate="no">fix</code>, <code translate="no">level</code>, <code translate="no">lacking</code>, <code translate="no">inBundle</code> (the files the bundle carries), <code translate="no">fromBundle</code> (all of it does) and <code translate="no">unavailable</code> (a package of it is missing from the device's software sources, as the last <a href="bundle.html#installRequirements" translate="no">installRequirements</a>() found).</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>missing</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="bundle.html#canInstall-prop" translate="no">requirementsChanged</a></b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> int *</td><td class="memItemRight bottomAlign"><span class="name"><b>missingRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@missing -->
 </div>
@@ -377,18 +373,18 @@
 <!-- @@@onDevice -->
 </div>
 <div class="fnitem">
-<!-- $$$packages-prop$$$packages$$$requirementsChanged -->
-<h3 class="fn" translate="no" id="packages-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">packages</span> : <span class="type">QStringList</span></h3>
-<p>This property holds the Debian packages that bring what is missing.</p>
+<!-- $$$packageCount-prop$$$packageCount$$$requirementsChanged -->
+<h3 class="fn" translate="no" id="packageCount-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">packageCount</span> : <span class="type">int</span></h3>
+<p>how many Debian packages bring what is missing.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>packages</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>packageCount</b></span>() const</td></tr>
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="bundle.html#canInstall-prop" translate="no">requirementsChanged</a></b></span>()</td></tr>
 </table></div>
-<!-- @@@packages -->
+<!-- @@@packageCount -->
 </div>
 <div class="fnitem">
 <!-- $$$requirementsChecked-prop$$$requirementsChecked$$$requirementsChanged -->
@@ -419,20 +415,6 @@
 <!-- @@@runningUi -->
 </div>
 <div class="fnitem">
-<!-- $$$unavailable-prop$$$unavailable$$$requirementsChanged -->
-<h3 class="fn" translate="no" id="unavailable-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">unavailable</span> : <span class="type">QStringList</span></h3>
-<p>This property holds the packages the last <a href="bundle.html#installRequirements" translate="no">installRequirements</a>() found missing from the device's software sources (<code translate="no">apt-cache policy</code>: no candidate).</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>unavailable</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="bundle.html#canInstall-prop" translate="no">requirementsChanged</a></b></span>()</td></tr>
-</table></div>
-<!-- @@@unavailable -->
-</div>
-<div class="fnitem">
 <!-- $$$valid-prop$$$valid -->
 <h3 class="fn" translate="no" id="valid-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">valid</span> : const <span class="type">bool</span></h3>
 <p>This property holds whether a ravving bundle is there: a readable <code translate="no">default-app.sh</code>, an executable <code translate="no">usr/bin/ravving</code> and the systemd unit.</p>
@@ -450,6 +432,12 @@
 <h3 class="fn" translate="no" id="Bundle"><code class="details extra" translate="no">[explicit]</code> Bundle::<span class="name">Bundle</span>(<span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
 <p>Finds the bundle, checks it is valid and that this is a Zynthbox, and reads the status when both hold; otherwise message says why nothing can be done. <i translate="no">parent</i> is the QObject parent.</p>
 <!-- @@@Bundle -->
+</div>
+<div class="fnitem">
+<!-- $$$artworks[overload1]$$$artworks -->
+<h3 class="fn" translate="no" id="artworks"><span class="type">QStringList</span> Bundle::<span class="name">artworks</span>() const</h3>
+<p>Returns the export covers' glitch artworks the bundle carries (<code translate="no">usr/share/ravving/artworks/glitches</code>), as file URLs. Empty without them (a bundle from before them, a stand-in). The ones the sidebar leaves out (the user's pick) stay on the export covers.</p>
+<!-- @@@artworks -->
 </div>
 <div class="fnitem">
 <!-- $$$checkRequirements[overload1]$$$checkRequirements -->
@@ -500,6 +488,13 @@
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@tryIt -->
 </div>
+<div class="fnitem">
+<!-- $$$unavailable[overload1]$$$unavailable -->
+<h3 class="fn" translate="no" id="unavailable"><span class="type">QStringList</span> Bundle::<span class="name">unavailable</span>() const</h3>
+<p>Returns the packages the last <a href="bundle.html#installRequirements" translate="no">installRequirements</a>() found missing from the device's software sources (<code translate="no">apt-cache policy</code>: no candidate).</p>
+<!-- @@@unavailable -->
+</div>
+</div>
 </article>
 </main>
 <footer class="api-footer">
@@ -509,4 +504,3 @@
 </footer>
 </body>
 </html>
-</div>

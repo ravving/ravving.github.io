@@ -5,9 +5,9 @@
 <!-- keywatch.cpp -->
   <meta name="description" content="Warns when a controller plays in another key than the project's (studio&lt;@op&gt;.&lt;/@op&gt;keyWatch).">
   <meta name="keywords" content="class">
-  <title>KeyWatch Class | ravving C++ API 0.7.0</title>
+  <title>KeyWatch Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -93,6 +93,7 @@
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="keywatch.html#KeyWatch" translate="no">KeyWatch</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="keywatch.html#act" translate="no">act</a></b>(const QString &amp;<i>id</i>, const QString &amp;<i>action</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="keywatch.html#heard" translate="no">heard</a></b>(const QString &amp;<i>controller</i>, int <i>note</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="keywatch.html#pitched-prop" translate="no">pitched</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="keywatch.html#setKey" translate="no">setKey</a></b>(int <i>root</i>, const QList&lt;int&gt; &amp;<i>steps</i>)</td></tr>
@@ -102,11 +103,21 @@
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="keywatch.html#pitched-prop" translate="no">pitchedChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="keywatch.html#transposeRequested" translate="no">transposeRequested</a></b>(const QString &amp;<i>controller</i>, int <i>semitones</i>)</td></tr>
 </table></div>
 <!-- $$$KeyWatch-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
-<p>A controller says nothing of its own key, so its notes are read: of the last Window notes (at least Fewest) a controller played where notes play as notes (<a href="keywatch.html#pitched-prop" translate="no">pitched</a>()), when three or more fall outside the project's key while all of them fit the same scale a few semitones away (and at least five pitch classes were played, so a pad's few notes say nothing), the issues center gets a warning naming the controller and the key its notes fit, which also pops up as a message. It clears once the controller's notes fit the project's key again, or the key changes. Chromatic playing fits no one key and is left alone. GUI thread only.</p>
+<p>A controller says nothing of its own key, so its notes are read, as they play (after its own transpose), where notes play as notes (<a href="keywatch.html#pitched-prop" translate="no">pitched</a>()). Its last Window notes (at least Fewest) are a warning only on strong evidence, since a false one pops up over someone playing:</p>
+<ul>
+<li>at least one in OutsideShare of them outside the project's key, in FewestOutsideClasses pitch classes or more each heard twice (one recurring accidental, a leading tone or a blue note, is colour, and a key a fifth away differs by that one note: it is never named);</li>
+<li>FewestClasses pitch classes or more in all (a pad's few notes say nothing);</li>
+<li>no scale of the table on the project's own root holds them all (C minor played over a C major project is a choice of scale, not a controller set to another key);</li>
+<li>exactly one transposition of the project's scale, −5 to 6 semitones, holds every one;</li>
+<li>the same one on Confirm notes in a row (a phrase lingering on a few notes fits some other key for a moment; a controller set off keeps fitting it).</li>
+</ul>
+<p>Then the issues center gets a warning naming the controller and that key, which also pops up as a message, and the journal gets the pitch classes it was judged on. Its action, <code translate="no">match-key</code> (<a href="keywatch.html#act" translate="no">act</a>()), moves the controller's notes into the project's key with <a href="keywatch.html#transposeRequested" translate="no">transposeRequested</a>().</p>
+<p>A controller is warned once per key: the transpose changes what the player hears and their hands follow it, so a second warning would only name the key the other way. Once out, the warning holds while the notes still fit the key it named, and moves (the same issue, no new message) when they fit another alone on the same evidence, unless the user put it away; it clears when the notes fit the project's key and not the one named, when the key changes (<a href="keywatch.html#setKey" translate="no">setKey</a>(), which also lets every controller be warned again), or when its action is taken. GUI thread only.</p>
 </div>
 <!-- @@@KeyWatch -->
 <div class="prop">
@@ -136,6 +147,12 @@
 <!-- @@@KeyWatch -->
 </div>
 <div class="fnitem">
+<!-- $$$act[overload1]$$$actconstQString&constQString& -->
+<h3 class="fn" translate="no" id="act"><span class="type">bool</span> KeyWatch::<span class="name">act</span>(const <span class="type">QString</span> &amp;<i>id</i>, const <span class="type">QString</span> &amp;<i>action</i>)</h3>
+<p>Carries out the issues center's <i translate="no">action</i> for the issue <i translate="no">id</i> when it is one of this watch's warnings: <code translate="no">match-key</code> asks for the controller's notes to move the semitones its notes were heard off the project's key (<a href="keywatch.html#transposeRequested" translate="no">transposeRequested</a>()), then forgets what it heard from it and clears the warning. Returns whether the action was this watch's.</p>
+<!-- @@@act -->
+</div>
+<div class="fnitem">
 <!-- $$$heard[overload1]$$$heardconstQString&int -->
 <h3 class="fn" translate="no" id="heard"><span class="type">void</span> KeyWatch::<span class="name">heard</span>(const <span class="type">QString</span> &amp;<i>controller</i>, <span class="type">int</span> <i>note</i>)</h3>
 <p>A note, <i translate="no">note</i>, played on <i translate="no">controller</i> (its name as SETTINGS · MIDI shows it).</p>
@@ -151,8 +168,14 @@
 <div class="fnitem">
 <!-- $$$shiftOf[overload1]$$$shiftOfconstQString& -->
 <h3 class="fn" translate="no" id="shiftOf"><span class="type">int</span> KeyWatch::<span class="name">shiftOf</span>(const <span class="type">QString</span> &amp;<i>controller</i>) const</h3>
-<p>Returns how far (in semitones, -5 to 6) the key <i translate="no">controller</i>'s last notes fit is from the project's: 0 when they fit the project's key, or no other key better, or too few were heard.</p>
+<p>Returns how far (in semitones, -5 to 6) the one key <i translate="no">controller</i>'s last notes fit is from the project's: 0 unless the evidence the class description lists is all there.</p>
 <!-- @@@shiftOf -->
+</div>
+<div class="fnitem">
+<!-- $$$transposeRequested[overload1]$$$transposeRequestedconstQString&int -->
+<h3 class="fn" translate="no" id="transposeRequested"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> KeyWatch::<span class="name">transposeRequested</span>(const <span class="type">QString</span> &amp;<i>controller</i>, <span class="type">int</span> <i>semitones</i>)</h3>
+<p>Emitted when the warning about <i translate="no">controller</i> is acted on: its transpose should move by <i translate="no">semitones</i> (−6 to 5) for its notes to fit the project's key.</p>
+<!-- @@@transposeRequested -->
 </div>
 </div>
 </article>

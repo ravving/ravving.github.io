@@ -36,7 +36,9 @@
     "recorder": { caption: "MENU → RECORDER" },
     "mods": { caption: "MODS held: ALL MODS" },
     "playing": { caption: "PLAY: LOCK on, the playhead running" },
-    "song": { caption: "The SONG page" }
+    "song": { caption: "The SONG page" },
+    "live-in": { caption: "Page 5 again: LIVE IN" },
+    "tape": { caption: "Page 5 again: TAPE" }
   };
 
   /* Frames over a screenshot, in percent of its width and height: [x, y, w, h, label].

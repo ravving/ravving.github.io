@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- pedalboard.cpp -->
+  <meta name="description" content="An input's pedals (LIVE IN's, the RECORDER's, a take's, a TAPE lane's): the plugins in its effects rack, each on or off, and when its owner's tail may play them.">
+  <meta name="keywords" content="class">
+  <title>PedalBoard Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>PedalBoard</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#reimplemented-public-functions">Reimplemented Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">PedalBoard Class</h1>
+<!-- $$$PedalBoard-brief -->
+<p>An input's pedals (LIVE IN's, the RECORDER's, a take's, a TAPE lane's): the plugins in its effects rack, each on or off, and when its owner's tail may play them. <a href="#details">More...</a></p>
+<!-- @@@PedalBoard -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;pedalboard.h&gt;</code></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> Inherits:</td><td class="memItemRight bottomAlign"> <a href="historyparticipant.html" translate="no">HistoryParticipant</a> and </td></tr>
+</table></div>
+<ul>
+<li><a href="pedalboard-members.html">List of all members, including inherited members</a></li>
+<li>PedalBoard is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<div class="table"><table class="propsummary" translate="no">
+<tr><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="pedalboard.html#bypassKey-prop" translate="no">bypassKey</a></b> : const int</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#bypassed-prop" translate="no">bypassed</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#canFreeze-prop" translate="no">canFreeze</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#freezeKey-prop" translate="no">freezeKey</a></b> : const int</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#freezing-prop" translate="no">freezing</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#heldKey-prop" translate="no">heldKey</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#heldLong-prop" translate="no">heldLong</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#heldName-prop" translate="no">heldName</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#history-prop" translate="no">history</a></b> : History* const</li>
+</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="pedalboard.html#level-prop" translate="no">level</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#lights-prop" translate="no">lights</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#pedals-prop" translate="no">pedals</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#placeCount-prop" translate="no">placeCount</a></b> : const int</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#playedScene-prop" translate="no">playedScene</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#scene-prop" translate="no">scene</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#sceneCount-prop" translate="no">sceneCount</a></b> : const int</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#sceneKey-prop" translate="no">sceneKey</a></b> : const int</li>
+<li class="fn" translate="no"><b><a href="pedalboard.html#wet-prop" translate="no">wet</a></b> : bool</li>
+</ul>
+</td></tr>
+</table></div>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#PedalBoard" translate="no">PedalBoard</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#anyOn" translate="no">anyOn</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#anyOnIn" translate="no">anyOnIn</a></b>(const QVariantList &amp;<i>pedals</i>, int <i>scene</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#bypassKey" translate="no">bypassKey</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#canFreeze" translate="no">canFreeze</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;FxPlugin&gt; </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#chain" translate="no">chain</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#freezeKey" translate="no">freezeKey</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#heardLevel" translate="no">heardLevel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#heldKey" translate="no">heldKey</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#heldName" translate="no">heldName</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> History *</td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#history" translate="no">history</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#isActive" translate="no">isActive</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#isBypassed" translate="no">isBypassed</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#isFreezing" translate="no">isFreezing</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#isHeldLong" translate="no">isHeldLong</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#isPlayed" translate="no">isPlayed</a></b>(int <i>slot</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#isWet" translate="no">isWet</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#keyDown" translate="no">keyDown</a></b>(int <i>key</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#keyUp" translate="no">keyUp</a></b>(int <i>key</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#level" translate="no">level</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#lights" translate="no">lights</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#movePedal" translate="no">movePedal</a></b>(int <i>from</i>, int <i>to</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#origin" translate="no">origin</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> double </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#pad" translate="no">pad</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#pedalRows" translate="no">pedalRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#pedals" translate="no">pedals</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#pickScene" translate="no">pickScene</a></b>(int <i>scene</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#placeCount" translate="no">placeCount</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#placePedal" translate="no">placePedal</a></b>(int <i>slot</i>, const QString &amp;<i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#playedScene" translate="no">playedScene</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#prepareBoard" translate="no">prepareBoard</a></b>(const QVariantList &amp;<i>pedals</i>, int <i>scene</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> FxRack *</td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#rack" translate="no">rack</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#releaseKey" translate="no">releaseKey</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#removePedal" translate="no">removePedal</a></b>(int <i>slot</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#scene" translate="no">scene</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#sceneCount" translate="no">sceneCount</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#sceneKey" translate="no">sceneKey</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setActive" translate="no">setActive</a></b>(bool <i>active</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setBoard" translate="no">setBoard</a></b>(const QVariantList &amp;<i>pedals</i>, int <i>scene</i>, qreal <i>level</i> = 0)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setBpm" translate="no">setBpm</a></b>(int <i>bpm</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setBypassed" translate="no">setBypassed</a></b>(bool <i>bypassed</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setFreezing" translate="no">setFreezing</a></b>(bool <i>freezing</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setKeyNotes" translate="no">setKeyNotes</a></b>(int <i>notes</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setKnob" translate="no">setKnob</a></b>(int <i>slot</i>, int <i>knob</i>, double <i>value</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setLevel" translate="no">setLevel</a></b>(qreal <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setLibrary" translate="no">setLibrary</a></b>(PedalLibrary *<i>library</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setLook" translate="no">setLook</a></b>(int <i>slot</i>, const QVariantMap &amp;<i>look</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setOn" translate="no">setOn</a></b>(int <i>slot</i>, bool <i>on</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setOrigin" translate="no">setOrigin</a></b>(const QString &amp;<i>origin</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setPad" translate="no">setPad</a></b>(double <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setPedals" translate="no">setPedals</a></b>(const QVariantList &amp;<i>pedals</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setRack" translate="no">setRack</a></b>(FxRack *<i>rack</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#setValue" translate="no">setValue</a></b>(int <i>slot</i>, const QString &amp;<i>symbol</i>, double <i>value</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#switchBoard" translate="no">switchBoard</a></b>(const QVariantList &amp;<i>pedals</i>, int <i>scene</i>, qreal <i>level</i>, int <i>clip</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#takeAll" translate="no">takeAll</a></b>()</td></tr>
+</table></div>
+<h2 id="reimplemented-public-functions">Reimplemented Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#applyHistoryState" translate="no">applyHistoryState</a></b>(const QVariantMap &amp;<i>state</i>) override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#historyKey" translate="no">historyKey</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#historyLabel" translate="no">historyLabel</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#historyMerges" translate="no">historyMerges</a></b>(const QVariantMap &amp;<i>state</i>) const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#historyState" translate="no">historyState</a></b>() const override</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#bypassedChanged" translate="no">bypassedChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#edited" translate="no">edited</a></b>(const QString &amp;<i>kind</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#freezingChanged" translate="no">freezingChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#heardLevelChanged" translate="no">heardLevelChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#heldChanged" translate="no">heldChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#levelChanged" translate="no">levelChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#originChanged" translate="no">originChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#pedalsChanged" translate="no">pedalsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#playedSceneChanged" translate="no">playedSceneChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#sceneChanged" translate="no">sceneChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#scenePicked" translate="no">scenePicked</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#wetChanged" translate="no">wetChanged</a></b>()</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedalboard.html#completed" translate="no">completed</a></b>(const QVariantMap &amp;<i>entry</i>, const PedalLibrary *<i>library</i>)</td></tr>
+</table></div>
+<!-- $$$PedalBoard-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>The board holds the pedals (<a href="pedalboard.html#setPedals" translate="no">setPedals</a>(): a pedal of its library each, or an LV2 plugin named by its uri; on or off, its knobs) and asks its rack (<a href="pedalboard.html#setRack" translate="no">setRack</a>(), its owner's rack in the host: <code translate="no">live</code> between LIVE IN's head and tail, <code translate="no">tape1…</code> between a TAPE lane's send and return) for them as a chain (<a href="pedallibrary.html#plugin" translate="no">PedalLibrary::plugin</a>(): the fixed controls, the knobs' ports, the level trim): a pedal off is the host's bypass (FxPlugin::bypassed, a glide), never a reload, and a knob turned is a <code translate="no">set</code> for each port it moves. A delay's tempo port follows <a href="pedalboard.html#setBpm" translate="no">setBpm</a>(), a pitch corrector's scale ports the project's key (<a href="pedalboard.html#setKeyNotes" translate="no">setKeyNotes</a>()). A pedal that needs another before it (a vocoder its carrier: <a href="pedallibrary.html#needs" translate="no">PedalLibrary::needs</a>()) is played only right behind that pedal, on (pedals off between them let it be), and that pedal only right before one that needs it, on; either lacking the other, it lets the sound by and its row's <code translate="no">waitsFor</code> names what it lacks. It starts nothing and links nothing.</p>
+<p>The board has PedalLibrary::SceneCount scenes, each pedal's on and off and knobs in each (<a href="pedalboard.html#pickScene" translate="no">pickScene</a>()): one press puts the board as a song's part wants it, and what is switched or turned is kept in the scene in use.</p>
+<p><a href="pedalboard.html#isWet" translate="no">isWet</a>() says when the tail may play the rack instead of the head's own sound (<a href="rigblend.html#setWet" translate="no">RigBlend::setWet</a>(), which its <a href="rigloop.html" translate="no">RigLoop</a> tells): while the board is active (<a href="pedalboard.html#setActive" translate="no">setActive</a>(): its owner plays it), not bypassed (<a href="pedalboard.html#setBypassed" translate="no">setBypassed</a>()), a pedal is on and the rack is up and reading. Going wet, the rack reads its input first (<a href="fxrack.html#setInput" translate="no">FxRack::setInput</a>() <code translate="no">lr</code>), and the tail turns to it only once the host has answered every command sent before (<a href="fxrack.html#afterPending" translate="no">FxRack::afterPending</a>()) and the input has glided in (InputGlideMs). Going dry is at once: the tail glides back, and the rack stops reading only after that glide (TailGlideMs), so neither leaves a hole. The rack gone (<a href="fxrack.html#stopped" translate="no">FxRack::stopped</a>()), it is dry at once; started again, wet again the same way. While no pedal is on or its owner does not play it, the rack reads nothing and costs nothing once its effects have rung out.</p>
+<p>A rig put on the board (<a href="pedalboard.html#setBoard" translate="no">setBoard</a>(), <a href="pedalboard.html#switchBoard" translate="no">switchBoard</a>()) is switched whole by the rack. The board follows the host: <a href="pedalboard.html#heardLevel" translate="no">heardLevel</a>() stays the old rig's until the rack says it switched (<a href="fxrack.html#switched" translate="no">FxRack::switched</a>()), and the board stays wet until the old rig's tails rang out (<a href="fxrack.html#rungOut" translate="no">FxRack::rungOut</a>()), even with no pedal on.</p>
+<p>The board has a level (<a href="pedalboard.html#setLevel" translate="no">setLevel</a>(), in dB): the rig's, on what the pedals put out (<a href="rigblend.html#setLevelDb" translate="no">RigBlend::setLevelDb</a>()), the same in every scene. Its owner plays <a href="pedalboard.html#heardLevel" translate="no">heardLevel</a>().</p>
+<p>Its edits (<a href="pedalboard.html#setPedals" translate="no">setPedals</a>(), <a href="pedalboard.html#setOn" translate="no">setOn</a>(), <a href="pedalboard.html#setKnob" translate="no">setKnob</a>(), <a href="pedalboard.html#setValue" translate="no">setValue</a>(), <a href="pedalboard.html#setLook" translate="no">setLook</a>(), <a href="pedalboard.html#movePedal" translate="no">movePedal</a>(), <a href="pedalboard.html#removePedal" translate="no">removePedal</a>(), <a href="pedalboard.html#setLevel" translate="no">setLevel</a>()) are steps of its own history (<a href="pedalboard.html#history" translate="no">history</a>(), the ↶ ↷ of LIVE IN and the RECORDER; a TAPE lane's edits are the project's steps instead, <a href="pedalboard.html#edited" translate="no">edited</a>()), which <a href="pedalboard.html#setBoard" translate="no">setBoard</a>() empties: a rig put on the board starts it afresh. A knob (or a control, or a look) turned again within <a href="history.html#MergeMs-var" translate="no">History::MergeMs</a> joins its step. A scene picked is no step of it (<a href="pedalboard.html#scenePicked" translate="no">scenePicked</a>() tells the owner), and an undo keeps the scene in use.</p>
+<p>Its keys (<a href="pedalboard.html#keyDown" translate="no">keyDown</a>(), <a href="pedalboard.html#keyUp" translate="no">keyUp</a>(): the places' pedals, the scenes, BYPASS and FREEZE, HOLD on the panel) act as they go down. Let go within HoldMs, what a key did stays, as a tap; held past it, letting go takes it back: a scene played while held, the rig out while held, a pedal switched while held, its sound frozen (<a href="pedalboard.html#setFreezing" translate="no">setFreezing</a>(): each pedal naming a freeze port, <a href="pedallibrary.html#freezePort" translate="no">PedalLibrary::freezePort</a>(), freezes while on). Until then it is borrowed: a pedal's flip is in the rack's chain and the rows, not in <a href="pedalboard.html#pedals" translate="no">pedals</a>(); a scene's is <a href="pedalboard.html#playedScene" translate="no">playedScene</a>(), while <a href="pedalboard.html#scene" translate="no">scene</a>() and <a href="pedalboard.html#pedals" translate="no">pedals</a>() say the one before. So a hold that goes back leaves no step, no edit and nothing in a rig, a scene or a save, and a freeze latched before it stays latched. One hold at a time: another key, or a switch (<a href="pedalboard.html#setOn" translate="no">setOn</a>(), <a href="pedalboard.html#pickScene" translate="no">pickScene</a>(), <a href="pedalboard.html#setBypassed" translate="no">setBypassed</a>(), <a href="pedalboard.html#setFreezing" translate="no">setFreezing</a>()), keeps it as a tap; the board put anew gives a pedal's or a scene's back. GUI thread only.</p>
+</div>
+<!-- @@@PedalBoard -->
+<div class="prop">
+<h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$bypassKey-prop$$$bypassKey -->
+<h3 class="fn" translate="no" id="bypassKey-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">bypassKey</span> : const <span class="type">int</span></h3>
+<p>BYPASS's key (BypassKey), after the scenes'.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#bypassKey" translate="no">bypassKey</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@bypassKey -->
+</div>
+<div class="fnitem">
+<!-- $$$bypassed-prop$$$isBypassed$$$setBypassedbool$$$bypassedChanged -->
+<h3 class="fn" translate="no" id="bypassed-prop"><span class="name">bypassed</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the whole rig is taken out of the sound, to hear it without the rig: the board is dry, its pedals, scene, level and history left as they are (<a href="pedalboard.html#setBypassed" translate="no">setBypassed</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#isBypassed" translate="no">isBypassed</a></b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#setBypassed" translate="no">setBypassed</a></b></span>(bool <i>bypassed</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#bypassedChanged" translate="no">bypassedChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@bypassed -->
+</div>
+<div class="fnitem">
+<!-- $$$canFreeze-prop$$$canFreeze$$$pedalsChanged -->
+<h3 class="fn" translate="no" id="canFreeze-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">canFreeze</span> : <span class="type">bool</span></h3>
+<p>This property holds whether a pedal on the board can freeze its sound now: played, on, lacking nothing it needs, and naming a freeze port. Without one, FreezeKey does nothing.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#canFreeze" translate="no">canFreeze</a></b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#pedalsChanged" translate="no">pedalsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@canFreeze -->
+</div>
+<div class="fnitem">
+<!-- $$$freezeKey-prop$$$freezeKey -->
+<h3 class="fn" translate="no" id="freezeKey-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">freezeKey</span> : const <span class="type">int</span></h3>
+<p>FREEZE's key (FreezeKey, HOLD on the panel), after BYPASS's: the board's last.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#freezeKey" translate="no">freezeKey</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@freezeKey -->
+</div>
+<div class="fnitem">
+<!-- $$$freezing-prop$$$isFreezing$$$setFreezingbool$$$freezingChanged -->
+<h3 class="fn" translate="no" id="freezing-prop"><span class="name">freezing</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the pedals that can freeze their sound freeze it (FREEZE, HOLD on the panel), each on and naming a freeze port (<a href="pedallibrary.html#freezePort" translate="no">PedalLibrary::freezePort</a>()): 1 on that port in <a href="pedalboard.html#chain" translate="no">chain</a>(), 0 otherwise. Set by FreezeKey or <a href="pedalboard.html#setFreezing" translate="no">setFreezing</a>(); never in <a href="pedalboard.html#pedals" translate="no">pedals</a>(), a scene, a rig or the history. It lets go once no pedal of the board as kept can freeze (a key's hold that goes back leaves it latched), and when a rig is put on the board.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#isFreezing" translate="no">isFreezing</a></b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#setFreezing" translate="no">setFreezing</a></b></span>(bool <i>freezing</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#freezingChanged" translate="no">freezingChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@freezing -->
+</div>
+<div class="fnitem">
+<!-- $$$heldKey-prop$$$heldKey$$$heldChanged -->
+<h3 class="fn" translate="no" id="heldKey-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">heldKey</span> : <span class="type">int</span></h3>
+<p>This property holds the board key held down (<a href="pedalboard.html#keyDown" translate="no">keyDown</a>()), -1 for none: what letting it go may take back.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#heldKey" translate="no">heldKey</a></b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#heldChanged" translate="no">heldChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@heldKey -->
+</div>
+<div class="fnitem">
+<!-- $$$heldLong-prop$$$isHeldLong$$$heldChanged -->
+<h3 class="fn" translate="no" id="heldLong-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">heldLong</span> : <span class="type">bool</span></h3>
+<p>This property holds whether <a href="pedalboard.html#heldKey" translate="no">heldKey</a> has been held past HoldMs: letting it go takes back what it did.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#isHeldLong" translate="no">isHeldLong</a></b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#heldChanged" translate="no">heldChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@heldLong -->
+</div>
+<div class="fnitem">
+<!-- $$$heldName-prop$$$heldName$$$heldChanged -->
+<h3 class="fn" translate="no" id="heldName-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">heldName</span> : <span class="type">QString</span></h3>
+<p>what <a href="pedalboard.html#heldKey" translate="no">heldKey</a> works on, by name: the pedal's (its look's, else the library's) for a place's key, the pedals freezing (joined with &quot; / &quot;) for FreezeKey, &quot;&quot; for the others.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#heldName" translate="no">heldName</a></b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#heldChanged" translate="no">heldChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@heldName -->
+</div>
+<div class="fnitem">
+<!-- $$$history-prop$$$history -->
+<h3 class="fn" translate="no" id="history-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">history</span> : <span class="type"><a href="history.html" translate="no">History</a></span>* const</h3>
+<p>This property holds the board's edits since its rig was put on it, to undo and redo (canUndo, undo()…).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> History *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#history" translate="no">history</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@history -->
+</div>
+<div class="fnitem">
+<!-- $$$level-prop$$$level$$$levelChanged -->
+<h3 class="fn" translate="no" id="level-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">level</span> : <span class="type">qreal</span></h3>
+<p>This property holds the rig's level, in dB (LiveCore::MinLevelDb to LiveCore::MaxLevelDb, 0 by default): a gain on what the pedals put out, the dry sound's left as it is (<a href="pedalboard.html#setLevel" translate="no">setLevel</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#level" translate="no">level</a></b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#levelChanged" translate="no">levelChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@level -->
+</div>
+<div class="fnitem">
+<!-- $$$lights-prop$$$lights$$$pedalsChanged -->
+<h3 class="fn" translate="no" id="lights-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">lights</span> : <span class="type">QString</span></h3>
+<p>each pedal's light, a letter each in order: <code translate="no">1</code> when it is played and on, else <code translate="no">0</code>. A knob turned leaves it as it is.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#lights" translate="no">lights</a></b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#pedalsChanged" translate="no">pedalsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@lights -->
+</div>
+<div class="fnitem">
+<!-- $$$pedals-prop$$$pedalRows -->
+<h3 class="fn" translate="no" id="pedals-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">pedals</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the pedals in order, as a list model (<a href="pedalboard.html#pedalRows" translate="no">pedalRows</a>()), a row a place: <code translate="no">slot</code> (its place), the entry's own <code translate="no">pedal</code>, <code translate="no">name</code>, <code translate="no">colour</code> and <code translate="no">sticker</code> (its look: &quot;&quot; for none), <code translate="no">on</code>, <code translate="no">knobs</code> (their values) and <code translate="no">scenes</code>, as pedals() has them; what the board shows: <code translate="no">title</code> (its look's name, else the library's; &quot;&quot; for a pedal the library does not know), <code translate="no">face</code> (its colour, its look's or the library's), <code translate="no">stickerImage</code> (the sticker's image, &quot;&quot; for none), <code translate="no">style</code> (the library's), <code translate="no">played</code> (<a href="pedalboard.html#isPlayed" translate="no">isPlayed</a>()), <code translate="no">dials</code> (each knob as a <a href="qml-ravving-controls-stompbox.html" translate="no">StompBox</a> takes it: <code translate="no">name</code>, <code translate="no">position</code> 0..1 and <code translate="no">text</code>, its choice or 0 to 10); and <code translate="no">entry</code>, the entry whole, as <a href="pedalboard.html#setPedals" translate="no">setPedals</a>() takes it back.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#pedalRows" translate="no">pedalRows</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@pedals -->
+</div>
+<div class="fnitem">
+<!-- $$$placeCount-prop$$$placeCount -->
+<h3 class="fn" translate="no" id="placeCount-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">placeCount</span> : const <span class="type">int</span></h3>
+<p>This property holds the places a board shows and the step keys switch (Places): the first keys (<a href="pedalboard.html#keyDown" translate="no">keyDown</a>()), one a place.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#placeCount" translate="no">placeCount</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@placeCount -->
+</div>
+<div class="fnitem">
+<!-- $$$playedScene-prop$$$playedScene$$$playedSceneChanged -->
+<h3 class="fn" translate="no" id="playedScene-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">playedScene</span> : <span class="type">int</span></h3>
+<p>This property holds the scene the pedals play: scene, but while a scene key is held, that key's (what the board shows and the keys light).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#playedScene" translate="no">playedScene</a></b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#playedSceneChanged" translate="no">playedSceneChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@playedScene -->
+</div>
+<div class="fnitem">
+<!-- $$$scene-prop$$$scene$$$sceneChanged -->
+<h3 class="fn" translate="no" id="scene-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">scene</span> : <span class="type">int</span></h3>
+<p>This property holds the scene in use, 0 to PedalLibrary::SceneCount - 1: the pedals are on or off and their knobs where it has them (<a href="pedalboard.html#pickScene" translate="no">pickScene</a>()). The one a save keeps: while a scene key holds another (<a href="pedalboard.html#playedScene" translate="no">playedScene</a>), the one before it, what letting go goes back to.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#scene" translate="no">scene</a></b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#sceneChanged" translate="no">sceneChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@scene -->
+</div>
+<div class="fnitem">
+<!-- $$$sceneCount-prop$$$sceneCount -->
+<h3 class="fn" translate="no" id="sceneCount-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">sceneCount</span> : const <span class="type">int</span></h3>
+<p>This property holds the scenes of a rig (PedalLibrary::SceneCount), a key each from <a href="pedalboard.html#sceneKey" translate="no">sceneKey</a>.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#sceneCount" translate="no">sceneCount</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@sceneCount -->
+</div>
+<div class="fnitem">
+<!-- $$$sceneKey-prop$$$sceneKey -->
+<h3 class="fn" translate="no" id="sceneKey-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">sceneKey</span> : const <span class="type">int</span></h3>
+<p>This property holds the first scene's key (SceneKey, after the places'), the other scenes' after it.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#sceneKey" translate="no">sceneKey</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@sceneKey -->
+</div>
+<div class="fnitem">
+<!-- $$$wet-prop$$$isWet$$$wetChanged -->
+<h3 class="fn" translate="no" id="wet-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">wet</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the tail may play the rack: active, not bypassed, a pedal on (or a rig switched with its tails still ringing), the rack up, reading, and every command to it answered.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#isWet" translate="no">isWet</a></b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedalboard.html#wetChanged" translate="no">wetChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@wet -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$PedalBoard[overload1]$$$PedalBoardQObject* -->
+<h3 class="fn" translate="no" id="PedalBoard"><code class="details extra" translate="no">[explicit]</code> PedalBoard::<span class="name">PedalBoard</span>(<span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs a board with no pedals and no rack, with the given <i translate="no">parent</i>.</p>
+<!-- @@@PedalBoard -->
+</div>
+<div class="fnitem">
+<!-- $$$anyOn[overload1]$$$anyOn -->
+<h3 class="fn" translate="no" id="anyOn"><span class="type">bool</span> PedalBoard::<span class="name">anyOn</span>() const</h3>
+<p>Returns whether a pedal is on and played (one lacking the pedal it needs is not: <a href="pedalboard.html#chain" translate="no">chain</a>()).</p>
+<!-- @@@anyOn -->
+</div>
+<div class="fnitem">
+<!-- $$$anyOnIn[overload1]$$$anyOnInconstQVariantList&int -->
+<h3 class="fn" translate="no" id="anyOnIn"><span class="type">bool</span> PedalBoard::<span class="name">anyOnIn</span>(const <span class="type">QVariantList</span> &amp;<i>pedals</i>, <span class="type">int</span> <i>scene</i>) const</h3>
+<p>Returns whether a pedal of <i translate="no">pedals</i> is played and on in scene <i translate="no">scene</i>, lacking nothing it needs: what <a href="pedalboard.html#anyOn" translate="no">anyOn</a>() would say with them on the board.</p>
+<!-- @@@anyOnIn -->
+</div>
+<div class="fnitem">
+<!-- $$$applyHistoryState[overload1]$$$applyHistoryStateconstQVariantMap& -->
+<h3 class="fn" translate="no" id="applyHistoryState"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> PedalBoard::<span class="name">applyHistoryState</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>)</h3>
+<p>Reimplements: <a href="historyparticipant.html#applyHistoryState" translate="no">HistoryParticipant::applyHistoryState</a>(const QVariantMap &amp;state).</p>
+<p>Puts the pedals and the level of <i translate="no">state</i> on the board, in the scene in use, and brings back the rig they came from.</p>
+<!-- @@@applyHistoryState -->
+</div>
+<div class="fnitem">
+<!-- $$$bypassKey -->
+<h3 class="fn" translate="no" id="bypassKey"><span class="type">int</span> PedalBoard::<span class="name">bypassKey</span>() const</h3>
+<p>Returns BYPASS's key (bypassKey): BypassKey.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property bypassKey. </p>
+</div><!-- @@@bypassKey -->
+</div>
+<div class="fnitem">
+<!-- $$$bypassedChanged -->
+<h3 class="fn" translate="no" id="bypassedChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">bypassedChanged</span>()</h3>
+<p>Emitted when <a href="pedalboard.html#isBypassed" translate="no">isBypassed</a>() changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="pedalboard.html#bypassed-prop" translate="no">bypassed</a>. </p>
+</div><!-- @@@bypassedChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$canFreeze -->
+<h3 class="fn" translate="no" id="canFreeze"><span class="type">bool</span> PedalBoard::<span class="name">canFreeze</span>() const</h3>
+<p>Returns whether a pedal on the board can freeze its sound now (canFreeze).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property canFreeze. </p>
+</div><!-- @@@canFreeze -->
+</div>
+<div class="fnitem">
+<!-- $$$chain[overload1]$$$chain -->
+<h3 class="fn" translate="no" id="chain"><span class="type">QList</span>&lt;<span class="type"><a href="fxplugin.html" translate="no">FxPlugin</a></span>&gt; PedalBoard::<span class="name">chain</span>() const</h3>
+<p>Returns the chain the rack is asked for: the pedals it can play, the ones off bypassed, and a pedal's freeze port at 1 while it freezes (<a href="pedalboard.html#isFreezing" translate="no">isFreezing</a>()), 0 otherwise.</p>
+<!-- @@@chain -->
+</div>
+<div class="fnitem">
+<!-- $$$completed[overload1]$$$completedconstQVariantMap&constPedalLibrary* -->
+<h3 class="fn" translate="no" id="completed"><code class="details extra" translate="no">[static]</code> <span class="type">QVariantMap</span> PedalBoard::<span class="name">completed</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>, const <span class="type"><a href="pedallibrary.html" translate="no">PedalLibrary</a></span> *<i>library</i>)</h3>
+<p>Returns <i translate="no">entry</i> (a pedal as <a href="pedalboard.html#setPedals" translate="no">setPedals</a>() takes it) as the board keeps it, but for the scene in use: a pedal of <i translate="no">library</i> complete (<a href="pedallibrary.html#normalised" translate="no">PedalLibrary::normalised</a>(), its scenes included), a plugin by its uri with its <code translate="no">on</code> and its <code translate="no">scenes</code> (each its on), a pedal <i translate="no">library</i> does not have (or any, with no library) as given.</p>
+<!-- @@@completed -->
+</div>
+<div class="fnitem">
+<!-- $$$edited[overload1]$$$editedconstQString& -->
+<h3 class="fn" translate="no" id="edited"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">edited</span>(const <span class="type">QString</span> &amp;<i>kind</i>)</h3>
+<p>Emitted after an edit became a step of the history: <i translate="no">kind</i> names what a turn changed (<code translate="no">level</code>, <code translate="no">knob SLOT KNOB</code>…; the turns that follow each other on the same one join one step), empty for an edit that is a step of its own. Not for <a href="pedalboard.html#setBoard" translate="no">setBoard</a>(), a scene picked, an undo or a redo.</p>
+<!-- @@@edited -->
+</div>
+<div class="fnitem">
+<!-- $$$freezeKey -->
+<h3 class="fn" translate="no" id="freezeKey"><span class="type">int</span> PedalBoard::<span class="name">freezeKey</span>() const</h3>
+<p>Returns FREEZE's key (freezeKey): FreezeKey.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property freezeKey. </p>
+</div><!-- @@@freezeKey -->
+</div>
+<div class="fnitem">
+<!-- $$$freezingChanged -->
+<h3 class="fn" translate="no" id="freezingChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">freezingChanged</span>()</h3>
+<p>Emitted when <a href="pedalboard.html#isFreezing" translate="no">isFreezing</a>() changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="pedalboard.html#freezing-prop" translate="no">freezing</a>. </p>
+</div><!-- @@@freezingChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$heardLevel[overload1]$$$heardLevel -->
+<h3 class="fn" translate="no" id="heardLevel"><span class="type">qreal</span> PedalBoard::<span class="name">heardLevel</span>() const</h3>
+<p>Returns the level the owner plays the rig at, in dB: <a href="pedalboard.html#level" translate="no">level</a>(), but the old rig's while a rig switch waits for the rack (0 dB when the board was dry: the new rig comes in through the chain still playing).</p>
+<!-- @@@heardLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$heardLevelChanged[overload1]$$$heardLevelChanged -->
+<h3 class="fn" translate="no" id="heardLevelChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">heardLevelChanged</span>()</h3>
+<p>Emitted when <a href="pedalboard.html#heardLevel" translate="no">heardLevel</a>() changes.</p>
+<!-- @@@heardLevelChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$heldChanged -->
+<h3 class="fn" translate="no" id="heldChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">heldChanged</span>()</h3>
+<p>Emitted when <a href="pedalboard.html#heldKey" translate="no">heldKey</a> or <a href="pedalboard.html#heldLong-prop" translate="no">heldLong</a> change, once the board is settled (the scene, the pedals and what the key borrowed as they are after it).</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="pedalboard.html#heldKey" translate="no">heldKey</a>, <a href="pedalboard.html#heldLong-prop" translate="no">heldLong</a>, and <a href="pedalboard.html#heldName" translate="no">heldName</a>. </p>
+</div><!-- @@@heldChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$heldKey -->
+<h3 class="fn" translate="no" id="heldKey"><span class="type">int</span> PedalBoard::<span class="name">heldKey</span>() const</h3>
+<p>Returns the board key held, -1 for none (heldKey).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property heldKey. </p>
+</div><!-- @@@heldKey -->
+</div>
+<div class="fnitem">
+<!-- $$$heldName -->
+<h3 class="fn" translate="no" id="heldName"><span class="type">QString</span> PedalBoard::<span class="name">heldName</span>() const</h3>
+<p>Returns what <a href="pedalboard.html#heldKey" translate="no">heldKey</a>() works on, by name (heldName).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property heldName. </p>
+</div><!-- @@@heldName -->
+</div>
+<div class="fnitem">
+<!-- $$$history -->
+<h3 class="fn" translate="no" id="history"><span class="type"><a href="history.html" translate="no">History</a></span> *PedalBoard::<span class="name">history</span>() const</h3>
+<p>Returns the board's history: its edits since the rig was put on it.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property history. </p>
+</div><!-- @@@history -->
+</div>
+<div class="fnitem">
+<!-- $$$historyKey[overload1]$$$historyKey -->
+<h3 class="fn" translate="no" id="historyKey"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QString</span> PedalBoard::<span class="name">historyKey</span>() const</h3>
+<p>Reimplements: <a href="historyparticipant.html#historyKey" translate="no">HistoryParticipant::historyKey</a>() const.</p>
+<p>The board's one key in its own history: <code translate="no">&quot;pedals&quot;</code>.</p>
+<!-- @@@historyKey -->
+</div>
+<div class="fnitem">
+<!-- $$$historyLabel[overload1]$$$historyLabel -->
+<h3 class="fn" translate="no" id="historyLabel"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QString</span> PedalBoard::<span class="name">historyLabel</span>() const</h3>
+<p>Reimplements: <a href="historyparticipant.html#historyLabel" translate="no">HistoryParticipant::historyLabel</a>() const.</p>
+<!-- @@@historyLabel -->
+</div>
+<div class="fnitem">
+<!-- $$$historyMerges[overload1]$$$historyMergesconstQVariantMap& -->
+<h3 class="fn" translate="no" id="historyMerges"><code class="details extra" translate="no">[override virtual]</code> <span class="type">bool</span> PedalBoard::<span class="name">historyMerges</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>) const</h3>
+<p>Reimplements: <a href="historyparticipant.html#historyMerges" translate="no">HistoryParticipant::historyMerges</a>(const QVariantMap &amp;state) const.</p>
+<p>The same knob, control or look edited again joins its step; any other edit is a step of its own.</p>
+<!-- @@@historyMerges -->
+</div>
+<div class="fnitem">
+<!-- $$$historyState[overload1]$$$historyState -->
+<h3 class="fn" translate="no" id="historyState"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QVariantMap</span> PedalBoard::<span class="name">historyState</span>() const</h3>
+<p>Reimplements: <a href="historyparticipant.html#historyState" translate="no">HistoryParticipant::historyState</a>() const.</p>
+<p>The pedals as <a href="pedalboard.html#pedals" translate="no">pedals</a>() has them, but a played pedal's <code translate="no">on</code> and <code translate="no">knobs</code> left out where its scenes hold them: those are the scene in use's, and a scene picked is no edit; the <code translate="no">level</code>; and the rig it came from (<code translate="no">origin</code>).</p>
+<!-- @@@historyState -->
+</div>
+<div class="fnitem">
+<!-- $$$isActive[overload1]$$$isActive -->
+<h3 class="fn" translate="no" id="isActive"><span class="type">bool</span> PedalBoard::<span class="name">isActive</span>() const</h3>
+<p>Returns whether its owner plays the board (<a href="pedalboard.html#setActive" translate="no">setActive</a>()).</p>
+<!-- @@@isActive -->
+</div>
+<div class="fnitem">
+<!-- $$$isBypassed -->
+<h3 class="fn" translate="no" id="isBypassed"><span class="type">bool</span> PedalBoard::<span class="name">isBypassed</span>() const</h3>
+<p>Returns whether the whole rig is taken out of the sound (<a href="pedalboard.html#setBypassed" translate="no">setBypassed</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="pedalboard.html#bypassed-prop" translate="no">bypassed</a>. </p>
+</div><!-- @@@isBypassed -->
+</div>
+<div class="fnitem">
+<!-- $$$isFreezing -->
+<h3 class="fn" translate="no" id="isFreezing"><span class="type">bool</span> PedalBoard::<span class="name">isFreezing</span>() const</h3>
+<p>Returns whether the pedals that can freeze their sound freeze it (freezing).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="pedalboard.html#freezing-prop" translate="no">freezing</a>. </p>
+</div><!-- @@@isFreezing -->
+</div>
+<div class="fnitem">
+<!-- $$$isHeldLong -->
+<h3 class="fn" translate="no" id="isHeldLong"><span class="type">bool</span> PedalBoard::<span class="name">isHeldLong</span>() const</h3>
+<p>Returns whether <a href="pedalboard.html#heldKey" translate="no">heldKey</a>() has been held past HoldMs (<a href="pedalboard.html#heldLong-prop" translate="no">heldLong</a>).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="pedalboard.html#heldLong-prop" translate="no">heldLong</a>. </p>
+</div><!-- @@@isHeldLong -->
+</div>
+<div class="fnitem">
+<!-- $$$isPlayed[overload1]$$$isPlayedint -->
+<h3 class="fn" translate="no" id="isPlayed"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> PedalBoard::<span class="name">isPlayed</span>(<span class="type">int</span> <i>slot</i>) const</h3>
+<p>Returns whether the pedal in <i translate="no">slot</i> is played: false for one whose plugin is not known.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@isPlayed -->
+</div>
+<div class="fnitem">
+<!-- $$$isWet -->
+<h3 class="fn" translate="no" id="isWet"><span class="type">bool</span> PedalBoard::<span class="name">isWet</span>() const</h3>
+<p>Returns whether the tail may play the rack: active, not bypassed, a pedal on, the rack up, reading, and every command to it answered.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="pedalboard.html#wet-prop" translate="no">wet</a>. </p>
+</div><!-- @@@isWet -->
+</div>
+<div class="fnitem">
+<!-- $$$keyDown[overload1]$$$keyDownint -->
+<h3 class="fn" translate="no" id="keyDown"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> PedalBoard::<span class="name">keyDown</span>(<span class="type">int</span> <i>key</i>)</h3>
+<p>A board key, <i translate="no">key</i>, went down: 0 to Places - 1 switches the pedal in that place, SceneKey on the scenes, BypassKey takes the rig out (<a href="pedalboard.html#setBypassed" translate="no">setBypassed</a>()), FreezeKey freezes the pedals' sound (<a href="pedalboard.html#setFreezing" translate="no">setFreezing</a>()). It acts at once, and until <a href="pedalboard.html#keyUp" translate="no">keyUp</a>() the key is held (<a href="pedalboard.html#heldKey" translate="no">heldKey</a>): what it did is borrowed, in the sound and the rows but not in <a href="pedalboard.html#pedals" translate="no">pedals</a>(), <a href="pedalboard.html#scene" translate="no">scene</a>() or the history. A key that does nothing (an empty place, the scene in use, the scenes or BYPASS with no pedal, FREEZE with none that can freeze) holds nothing. While another key is held, that one is kept as a tap and this one is a plain switch; the key held, down again with no release between, does nothing more. Returns whether <i translate="no">key</i> is one of the board's.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@keyDown -->
+</div>
+<div class="fnitem">
+<!-- $$$keyUp[overload1]$$$keyUpint -->
+<h3 class="fn" translate="no" id="keyUp"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">keyUp</span>(<span class="type">int</span> <i>key</i>)</h3>
+<p>The board key <i translate="no">key</i>, held (<a href="pedalboard.html#heldKey" translate="no">heldKey</a>), was let go: within HoldMs what it did stays, as a tap (a pedal switched is an edit, a step of the history; a scene, a pick, <a href="pedalboard.html#scenePicked" translate="no">scenePicked</a>()); held longer, it goes back (the pedal as it was, the scene before, the rig in or out, FREEZE as it was), leaving nothing. Another key changes nothing.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@keyUp -->
+</div>
+<div class="fnitem">
+<!-- $$$level -->
+<h3 class="fn" translate="no" id="level"><span class="type">qreal</span> PedalBoard::<span class="name">level</span>() const</h3>
+<p>Returns the rig's level, in dB (level).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property level. </p>
+</div><p><b>See also </b><a href="pedalboard.html#setLevel" translate="no">setLevel</a>().</p>
+<!-- @@@level -->
+</div>
+<div class="fnitem">
+<!-- $$$levelChanged -->
+<h3 class="fn" translate="no" id="levelChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">levelChanged</span>()</h3>
+<p>Emitted when <a href="pedalboard.html#level" translate="no">level</a>() changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="pedalboard.html#level" translate="no">level</a>. </p>
+</div><!-- @@@levelChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$lights -->
+<h3 class="fn" translate="no" id="lights"><span class="type">QString</span> PedalBoard::<span class="name">lights</span>() const</h3>
+<p>Returns each pedal's light (lights): <code translate="no">1</code> played and on (lacking nothing it needs), <code translate="no">0</code> not; a key's flip shows while it is held.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property lights. </p>
+</div><!-- @@@lights -->
+</div>
+<div class="fnitem">
+<!-- $$$movePedal[overload1]$$$movePedalintint -->
+<h3 class="fn" translate="no" id="movePedal"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">movePedal</span>(<span class="type">int</span> <i>from</i>, <span class="type">int</span> <i>to</i>)</h3>
+<p>Moves the pedal in place <i translate="no">from</i> to place <i translate="no">to</i>, the pedals between closing up behind it, with its knobs, its look, its switch and its scenes. The rack loads the pedals whose place changed again, each gliding back in. Places out of the board, or the same place, change nothing. A pedal's or a scene's hold is given back first.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@movePedal -->
+</div>
+<div class="fnitem">
+<!-- $$$origin[overload1]$$$origin -->
+<h3 class="fn" translate="no" id="origin"><span class="type">QString</span> PedalBoard::<span class="name">origin</span>() const</h3>
+<p>Returns the id of the rig the board came from: what its owner put on it (<a href="pedalboard.html#setOrigin" translate="no">setOrigin</a>()), or what an undo or a redo brought back. Empty: no rig.</p>
+<p><b>See also </b><a href="pedalboard.html#setOrigin" translate="no">setOrigin</a>().</p>
+<!-- @@@origin -->
+</div>
+<div class="fnitem">
+<!-- $$$originChanged[overload1]$$$originChanged -->
+<h3 class="fn" translate="no" id="originChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">originChanged</span>()</h3>
+<p>Emitted when <a href="pedalboard.html#origin" translate="no">origin</a>() changed: set by the owner, left by <a href="pedalboard.html#takeAll" translate="no">takeAll</a>(), or brought back by an undo or a redo.</p>
+<!-- @@@originChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$pad[overload1]$$$pad -->
+<h3 class="fn" translate="no" id="pad"><span class="type">double</span> PedalBoard::<span class="name">pad</span>() const</h3>
+<p>Returns the pad its pedals play at, in dB (<a href="pedalboard.html#setPad" translate="no">setPad</a>()).</p>
+<p><b>See also </b><a href="pedalboard.html#setPad" translate="no">setPad</a>().</p>
+<!-- @@@pad -->
+</div>
+<div class="fnitem">
+<!-- $$$pedalRows -->
+<h3 class="fn" translate="no" id="pedalRows"><span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span> *PedalBoard::<span class="name">pedalRows</span>() const</h3>
+<p>Returns the pedals as a list model (pedals).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="pedalboard.html#pedals" translate="no">pedals</a>. </p>
+</div><!-- @@@pedalRows -->
+</div>
+<div class="fnitem">
+<!-- $$$pedals[overload1]$$$pedals -->
+<h3 class="fn" translate="no" id="pedals"><span class="type">QVariantList</span> PedalBoard::<span class="name">pedals</span>() const</h3>
+<p>Returns the pedals as <a href="pedalboard.html#setPedals" translate="no">setPedals</a>() takes them, a library pedal's complete, on and off and their knobs as <a href="pedalboard.html#scene" translate="no">scene</a>() has them: a key's hold is not in them.</p>
+<p><b>See also </b><a href="pedalboard.html#setPedals" translate="no">setPedals</a>().</p>
+<!-- @@@pedals -->
+</div>
+<div class="fnitem">
+<!-- $$$pedalsChanged -->
+<h3 class="fn" translate="no" id="pedalsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">pedalsChanged</span>()</h3>
+<p>Emitted when the pedals, their knobs or their on and off change.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="pedalboard.html#canFreeze" translate="no">canFreeze</a> and <a href="pedalboard.html#lights" translate="no">lights</a>. </p>
+</div><!-- @@@pedalsChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$pickScene[overload1]$$$pickSceneint -->
+<h3 class="fn" translate="no" id="pickScene"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">pickScene</span>(<span class="type">int</span> <i>scene</i>)</h3>
+<p>Puts the pedals as scene <i translate="no">scene</i> has them: each on or off (the host's glide) and its knobs (a <code translate="no">set</code> for each port that moves). What is changed from then on (<a href="pedalboard.html#setOn" translate="no">setOn</a>(), <a href="pedalboard.html#setKnob" translate="no">setKnob</a>()) is kept in that scene. One out of range, or the scene played, changes nothing. A key held is kept as a tap first; but while a scene key is held, <a href="pedalboard.html#scene" translate="no">scene</a>() picked again gives that hold back, and nothing is picked.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@pickScene -->
+</div>
+<div class="fnitem">
+<!-- $$$placeCount -->
+<h3 class="fn" translate="no" id="placeCount"><span class="type">int</span> PedalBoard::<span class="name">placeCount</span>() const</h3>
+<p>Returns the places a board shows (placeCount): Places.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property placeCount. </p>
+</div><!-- @@@placeCount -->
+</div>
+<div class="fnitem">
+<!-- $$$placePedal[overload1]$$$placePedalintconstQString& -->
+<h3 class="fn" translate="no" id="placePedal"><code class="details extra" translate="no">[invokable]</code> <span class="type">int</span> PedalBoard::<span class="name">placePedal</span>(<span class="type">int</span> <i>slot</i>, const <span class="type">QString</span> &amp;<i>id</i>)</h3>
+<p>Puts pedal <i translate="no">id</i> in place <i translate="no">slot</i> and returns the place it is in now. The pedal already there picked again stays as it is played; another takes its place, heard at once, and in the other scenes on or off where the one it replaces was. Past the pedals it is added where its kind usually stands (<a href="pedallibrary.html#placeFor" translate="no">PedalLibrary::placeFor</a>()). An empty <i translate="no">id</i> takes the pedal there off (the place returned is then the one before it when it was the last). A pedal that needs another right before it (<a href="pedallibrary.html#needs" translate="no">PedalLibrary::needs</a>()) and lacks it there brings it along, put just before it, while the board has fewer than Places pedals; one that others need, added, goes right before the first of them that lacks it. A step in the history.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@placePedal -->
+</div>
+<div class="fnitem">
+<!-- $$$playedScene -->
+<h3 class="fn" translate="no" id="playedScene"><span class="type">int</span> PedalBoard::<span class="name">playedScene</span>() const</h3>
+<p>Returns the scene the pedals play (playedScene): <a href="pedalboard.html#scene" translate="no">scene</a>(), or a held scene key's.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property playedScene. </p>
+</div><!-- @@@playedScene -->
+</div>
+<div class="fnitem">
+<!-- $$$playedSceneChanged -->
+<h3 class="fn" translate="no" id="playedSceneChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">playedSceneChanged</span>()</h3>
+<p>Emitted when <a href="pedalboard.html#playedScene" translate="no">playedScene</a>() changes: with <a href="pedalboard.html#scene" translate="no">scene</a>(), and as a scene key's hold plays its scene and goes back.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="pedalboard.html#playedScene" translate="no">playedScene</a>. </p>
+</div><!-- @@@playedSceneChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$prepareBoard[overload1]$$$prepareBoardconstQVariantList&int -->
+<h3 class="fn" translate="no" id="prepareBoard"><span class="type">void</span> PedalBoard::<span class="name">prepareBoard</span>(const <span class="type">QVariantList</span> &amp;<i>pedals</i>, <span class="type">int</span> <i>scene</i>)</h3>
+<p>Has the rack make the chain <i translate="no">pedals</i> would play in scene <i translate="no">scene</i> ready beside the one playing (<a href="fxrack.html#prepareChain" translate="no">FxRack::prepareChain</a>()), changing nothing on the board: the next section's rig, so its <a href="pedalboard.html#switchBoard" translate="no">switchBoard</a>() only has to switch.</p>
+<!-- @@@prepareBoard -->
+</div>
+<div class="fnitem">
+<!-- $$$rack[overload1]$$$rack -->
+<h3 class="fn" translate="no" id="rack"><span class="type"><a href="fxrack.html" translate="no">FxRack</a></span> *PedalBoard::<span class="name">rack</span>() const</h3>
+<p>Returns the rack it plays in.</p>
+<p><b>See also </b><a href="pedalboard.html#setRack" translate="no">setRack</a>().</p>
+<!-- @@@rack -->
+</div>
+<div class="fnitem">
+<!-- $$$releaseKey[overload1]$$$releaseKey -->
+<h3 class="fn" translate="no" id="releaseKey"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">releaseKey</span>()</h3>
+<p>Lets go of the key held (<a href="pedalboard.html#heldKey" translate="no">heldKey</a>) as <a href="pedalboard.html#keyUp" translate="no">keyUp</a>() does: its release went elsewhere (another page had the keys by then, or the board's owner went away).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@releaseKey -->
+</div>
+<div class="fnitem">
+<!-- $$$removePedal[overload1]$$$removePedalint -->
+<h3 class="fn" translate="no" id="removePedal"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">removePedal</span>(<span class="type">int</span> <i>slot</i>)</h3>
+<p>Takes the pedal in place <i translate="no">slot</i> off the board, the pedals after it closing up, with its knobs, look, switch and scenes. The rack loads the pedals whose place changed again, each gliding back in. A place off the board changes nothing. A pedal's or a scene's hold is given back first.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@removePedal -->
+</div>
+<div class="fnitem">
+<!-- $$$scene -->
+<h3 class="fn" translate="no" id="scene"><span class="type">int</span> PedalBoard::<span class="name">scene</span>() const</h3>
+<p>Returns the scene in use, the one a save keeps (scene).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property scene. </p>
+</div><!-- @@@scene -->
+</div>
+<div class="fnitem">
+<!-- $$$sceneChanged -->
+<h3 class="fn" translate="no" id="sceneChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">sceneChanged</span>()</h3>
+<p>Emitted when another scene is in use (<a href="pedalboard.html#scene" translate="no">scene</a>()): picked, kept by a scene key's tap, or put with <a href="pedalboard.html#setBoard" translate="no">setBoard</a>(), an undo or a redo.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="pedalboard.html#scene" translate="no">scene</a>. </p>
+</div><!-- @@@sceneChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$sceneCount -->
+<h3 class="fn" translate="no" id="sceneCount"><span class="type">int</span> PedalBoard::<span class="name">sceneCount</span>() const</h3>
+<p>Returns the scenes of a rig (sceneCount): PedalLibrary::SceneCount.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property sceneCount. </p>
+</div><!-- @@@sceneCount -->
+</div>
+<div class="fnitem">
+<!-- $$$sceneKey -->
+<h3 class="fn" translate="no" id="sceneKey"><span class="type">int</span> PedalBoard::<span class="name">sceneKey</span>() const</h3>
+<p>Returns the first scene's key (sceneKey): SceneKey.</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property sceneKey. </p>
+</div><!-- @@@sceneKey -->
+</div>
+<div class="fnitem">
+<!-- $$$scenePicked[overload1]$$$scenePicked -->
+<h3 class="fn" translate="no" id="scenePicked"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">scenePicked</span>()</h3>
+<p>Emitted after <a href="pedalboard.html#pickScene" translate="no">pickScene</a>() put another scene in use: an edit of the board's owner, no step of the board's own history (<a href="pedalboard.html#sceneChanged" translate="no">sceneChanged</a>() also comes with <a href="pedalboard.html#setBoard" translate="no">setBoard</a>(), an undo and a redo).</p>
+<!-- @@@scenePicked -->
+</div>
+<div class="fnitem">
+<!-- $$$setActive[overload1]$$$setActivebool -->
+<h3 class="fn" translate="no" id="setActive"><span class="type">void</span> PedalBoard::<span class="name">setActive</span>(<span class="type">bool</span> <i>active</i>)</h3>
+<p>Sets whether its owner plays the board to <i translate="no">active</i> (LIVE IN through its stage, a TAPE lane with its rig not resting): only then does the rack read.</p>
+<p><b>See also </b><a href="pedalboard.html#isActive" translate="no">isActive</a>().</p>
+<!-- @@@setActive -->
+</div>
+<div class="fnitem">
+<!-- $$$setBoard[overload1]$$$setBoardconstQVariantList&intqreal -->
+<h3 class="fn" translate="no" id="setBoard"><span class="type">void</span> PedalBoard::<span class="name">setBoard</span>(const <span class="type">QVariantList</span> &amp;<i>pedals</i>, <span class="type">int</span> <i>scene</i>, <span class="type">qreal</span> <i>level</i> = 0)</h3>
+<p>Sets the pedals to <i translate="no">pedals</i>, as <a href="pedalboard.html#setPedals" translate="no">setPedals</a>() does, playing their scene <i translate="no">scene</i> (one out of range: the first), at the level <i translate="no">level</i> (<a href="pedalboard.html#setLevel" translate="no">setLevel</a>()): a rig picked, or a source's board as it was left. The rack switches to them whole (<a href="fxrack.html#switchChain" translate="no">FxRack::switchChain</a>()) once it has made them, never slot by slot: the old rig crossfades out, its tails ringing on. Until the rack has switched, <a href="pedalboard.html#heardLevel" translate="no">heardLevel</a>() is the old rig's level; until its tails rang out, the board stays wet. The history starts again from here; a pedal's or a scene's hold is over, and FREEZE lets go.</p>
+<!-- @@@setBoard -->
+</div>
+<div class="fnitem">
+<!-- $$$setBpm[overload1]$$$setBpmint -->
+<h3 class="fn" translate="no" id="setBpm"><span class="type">void</span> PedalBoard::<span class="name">setBpm</span>(<span class="type">int</span> <i>bpm</i>)</h3>
+<p>Sets the studio's tempo to <i translate="no">bpm</i>: the pedals with a tempo port (a delay on the beat) follow.</p>
+<!-- @@@setBpm -->
+</div>
+<div class="fnitem">
+<!-- $$$setBypassed -->
+<h3 class="fn" translate="no" id="setBypassed"><span class="type">void</span> PedalBoard::<span class="name">setBypassed</span>(<span class="type">bool</span> <i>bypassed</i>)</h3>
+<p>Sets whether the whole rig is taken out of the sound to <i translate="no">bypassed</i>: the board goes dry (and wet again) as it does with every pedal off (and one on again), gliding both ways. Its pedals, scene, level and rig stay as they are; it is no edit (no step of the history) and is not kept in <a href="pedalboard.html#pedals" translate="no">pedals</a>() or a rig. A key held is kept as a tap first.</p>
+<div class="admonition note"><p><b>Note: </b>Setter function for property <a href="pedalboard.html#bypassed-prop" translate="no">bypassed</a>. </p>
+</div><p><b>See also </b><a href="pedalboard.html#isBypassed" translate="no">isBypassed</a>().</p>
+<!-- @@@setBypassed -->
+</div>
+<div class="fnitem">
+<!-- $$$setFreezing -->
+<h3 class="fn" translate="no" id="setFreezing"><span class="type">void</span> PedalBoard::<span class="name">setFreezing</span>(<span class="type">bool</span> <i>freezing</i>)</h3>
+<p>Sets whether the pedals that can freeze their sound freeze it to <i translate="no">freezing</i> (freezing): latched until set again. With no pedal that can freeze (<a href="pedalboard.html#canFreeze" translate="no">canFreeze</a>()), it stays off. A key held is kept as a tap first.</p>
+<div class="admonition note"><p><b>Note: </b>Setter function for property <a href="pedalboard.html#freezing-prop" translate="no">freezing</a>. </p>
+</div><p><b>See also </b><a href="pedalboard.html#isFreezing" translate="no">isFreezing</a>().</p>
+<!-- @@@setFreezing -->
+</div>
+<div class="fnitem">
+<!-- $$$setKeyNotes[overload1]$$$setKeyNotesint -->
+<h3 class="fn" translate="no" id="setKeyNotes"><span class="type">void</span> PedalBoard::<span class="name">setKeyNotes</span>(<span class="type">int</span> <i>notes</i>)</h3>
+<p>Sets the project's key to the pitch classes <i translate="no">notes</i> (bit 0 C, bit 11 B; <a href="scales.html#AllNotes-var" translate="no">Scales::AllNotes</a> until given, and for none): the pedals with scale ports (a pitch corrector's notes) follow. The ports are never in <a href="pedalboard.html#pedals" translate="no">pedals</a>(): a board saved keeps no key.</p>
+<!-- @@@setKeyNotes -->
+</div>
+<div class="fnitem">
+<!-- $$$setKnob[overload1]$$$setKnobintintdouble -->
+<h3 class="fn" translate="no" id="setKnob"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">setKnob</span>(<span class="type">int</span> <i>slot</i>, <span class="type">int</span> <i>knob</i>, <span class="type">double</span> <i>value</i>)</h3>
+<p>Turns knob <i translate="no">knob</i> (in the pedal's order) of the library pedal in <i translate="no">slot</i> to <i translate="no">value</i> (0..1): a <code translate="no">set</code> on each port it moves. The scene in use keeps it so.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setKnob -->
+</div>
+<div class="fnitem">
+<!-- $$$setLevel[overload1]$$$setLevelqreal -->
+<h3 class="fn" translate="no" id="setLevel"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">setLevel</span>(<span class="type">qreal</span> <i>db</i>)</h3>
+<p>Sets the rig's level to <i translate="no">db</i>, clamped to LiveCore::MinLevelDb … LiveCore::MaxLevelDb and rounded to a tenth of a dB; one not finite changes nothing. A step in the history, the level turned again joining it.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>See also </b><a href="pedalboard.html#level" translate="no">level</a>().</p>
+<!-- @@@setLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$setLibrary[overload1]$$$setLibraryPedalLibrary* -->
+<h3 class="fn" translate="no" id="setLibrary"><span class="type">void</span> PedalBoard::<span class="name">setLibrary</span>(<span class="type"><a href="pedallibrary.html" translate="no">PedalLibrary</a></span> *<i>library</i>)</h3>
+<p>Plays the pedals of <i translate="no">library</i>: an entry naming a <code translate="no">pedal</code> is played as it says (null: such entries are kept, unplayed). Set before <a href="pedalboard.html#setPedals" translate="no">setPedals</a>().</p>
+<!-- @@@setLibrary -->
+</div>
+<div class="fnitem">
+<!-- $$$setLook[overload1]$$$setLookintconstQVariantMap& -->
+<h3 class="fn" translate="no" id="setLook"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">setLook</span>(<span class="type">int</span> <i>slot</i>, const <span class="type">QVariantMap</span> &amp;<i>look</i>)</h3>
+<p>Gives the library pedal in <i translate="no">slot</i> the parts of <i translate="no">look</i> it has (<code translate="no">name</code>, <code translate="no">colour</code>: <a href="pedallibrary.html#lookOf" translate="no">PedalLibrary::lookOf</a>()); one given empty, or one that makes no sense (a colour not <code translate="no">#rrggbb</code>), goes back to the pedal's own. A <code translate="no">sticker</code> goes on that kind of pedal for good, on every board and in every rig (&quot;&quot; peels it off, an id of no sticker changes nothing: <a href="pedallibrary.html#setOwnSticker" translate="no">PedalLibrary::setOwnSticker</a>()); it is no edit of the board. Its sound does not change; a plugin by its uri has no look.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setLook -->
+</div>
+<div class="fnitem">
+<!-- $$$setOn[overload1]$$$setOnintbool -->
+<h3 class="fn" translate="no" id="setOn"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">setOn</span>(<span class="type">int</span> <i>slot</i>, <span class="type">bool</span> <i>on</i>)</h3>
+<p>Switches the pedal in <i translate="no">slot</i> <i translate="no">on</i> or off: the host's bypass, a glide. The scene in use keeps it so. A key held is kept as a tap first.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setOn -->
+</div>
+<div class="fnitem">
+<!-- $$$setOrigin[overload1]$$$setOriginconstQString& -->
+<h3 class="fn" translate="no" id="setOrigin"><span class="type">void</span> PedalBoard::<span class="name">setOrigin</span>(const <span class="type">QString</span> &amp;<i>origin</i>)</h3>
+<p>Sets the rig the board came from to <i translate="no">origin</i>. It is no edit: the history keeps its steps, and starts the next one from here. Each step remembers the origin it was taken in, so an undo or a redo brings it back (<a href="pedalboard.html#originChanged" translate="no">originChanged</a>()).</p>
+<p><b>See also </b><a href="pedalboard.html#origin" translate="no">origin</a>().</p>
+<!-- @@@setOrigin -->
+</div>
+<div class="fnitem">
+<!-- $$$setPad[overload1]$$$setPaddouble -->
+<h3 class="fn" translate="no" id="setPad"><span class="type">void</span> PedalBoard::<span class="name">setPad</span>(<span class="type">double</span> <i>db</i>)</h3>
+<p>Plays its pedals <i translate="no">db</i> quieter than what comes in, and what they put out as much louder (<a href="fxrack.html#setPad" translate="no">FxRack::setPad</a>()): a source hotter than a guitar heard through pedals made for a guitar's level. Kept for a rack given later.</p>
+<p><b>See also </b><a href="pedalboard.html#pad" translate="no">pad</a>().</p>
+<!-- @@@setPad -->
+</div>
+<div class="fnitem">
+<!-- $$$setPedals[overload1]$$$setPedalsconstQVariantList& -->
+<h3 class="fn" translate="no" id="setPedals"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">setPedals</span>(const <span class="type">QVariantList</span> &amp;<i>pedals</i>)</h3>
+<p>Sets the pedals, in order, to <i translate="no">pedals</i>: each a map, either a pedal of the library (<code translate="no">pedal</code> its id, <code translate="no">on</code>, <code translate="no">knobs</code>: values 0..1 in the pedal's knob order or by the knobs' names, its defaults where missing, and maybe its look: <code translate="no">name</code>, <code translate="no">colour</code>, <code translate="no">sticker</code>) or a plugin by its <code translate="no">uri</code> (<code translate="no">on</code>, <code translate="no">controls</code>: the plugin's control symbols to values, <code translate="no">trim</code> in dB, <code translate="no">tempo</code>: the port that follows the tempo). <code translate="no">on</code> is true when left out. Each may have its <code translate="no">scenes</code> (<a href="pedallibrary.html#scenesOf" translate="no">PedalLibrary::scenesOf</a>(): left out, the same in every scene); it plays the scene in use's on and knobs. One whose plugin is not known (no uri, a pedal the library lacks) keeps its place in <a href="pedalboard.html#pedals" translate="no">pedals</a>(), as given, but is not played (<a href="pedalboard.html#isPlayed" translate="no">isPlayed</a>()), so a board saved from <a href="pedalboard.html#pedals" translate="no">pedals</a>() loses nothing. What is already in the rack keeps running (<a href="fxrack.html#setChain" translate="no">FxRack::setChain</a>()). A step in the history. A pedal's or a scene's hold is given back: the pedals play <a href="pedalboard.html#scene" translate="no">scene</a>().</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>See also </b><a href="pedalboard.html#pedals" translate="no">pedals</a>().</p>
+<!-- @@@setPedals -->
+</div>
+<div class="fnitem">
+<!-- $$$setRack[overload1]$$$setRackFxRack* -->
+<h3 class="fn" translate="no" id="setRack"><span class="type">void</span> PedalBoard::<span class="name">setRack</span>(<span class="type"><a href="fxrack.html" translate="no">FxRack</a></span> *<i>rack</i>)</h3>
+<p>Plays the pedals in <i translate="no">rack</i>; null, nowhere (never wet).</p>
+<p><b>See also </b><a href="pedalboard.html#rack" translate="no">rack</a>().</p>
+<!-- @@@setRack -->
+</div>
+<div class="fnitem">
+<!-- $$$setValue[overload1]$$$setValueintconstQString&double -->
+<h3 class="fn" translate="no" id="setValue"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">setValue</span>(<span class="type">int</span> <i>slot</i>, const <span class="type">QString</span> &amp;<i>symbol</i>, <span class="type">double</span> <i>value</i>)</h3>
+<p>Sets the control <i translate="no">symbol</i> of the plugin in <i translate="no">slot</i>, one named by its uri, to <i translate="no">value</i>, in the plugin's units (a library pedal's controls move with its knobs: <a href="pedalboard.html#setKnob" translate="no">setKnob</a>()), the same in every scene.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setValue -->
+</div>
+<div class="fnitem">
+<!-- $$$switchBoard[overload1]$$$switchBoardconstQVariantList&intqrealint -->
+<h3 class="fn" translate="no" id="switchBoard"><span class="type">void</span> PedalBoard::<span class="name">switchBoard</span>(const <span class="type">QVariantList</span> &amp;<i>pedals</i>, <span class="type">int</span> <i>scene</i>, <span class="type">qreal</span> <i>level</i>, <span class="type">int</span> <i>clip</i>)</h3>
+<p>Sets the pedals to <i translate="no">pedals</i>, their scene <i translate="no">scene</i> and the level <i translate="no">level</i> as <a href="pedalboard.html#setBoard" translate="no">setBoard</a>() does, but the rack switches to them on the first marker of TAPE's clip <i translate="no">clip</i> (0 or 1, <a href="fxrack.html#switchChain" translate="no">FxRack::switchChain</a>()): a lane's rig as a section cued for the next bar has it. Whatever the board played keeps playing until then, at its level (<a href="pedalboard.html#heardLevel" translate="no">heardLevel</a>()), and its tails after.</p>
+<!-- @@@switchBoard -->
+</div>
+<div class="fnitem">
+<!-- $$$takeAll[overload1]$$$takeAll -->
+<h3 class="fn" translate="no" id="takeAll"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalBoard::<span class="name">takeAll</span>()</h3>
+<p>Takes every pedal off the board, leaves the rig it came from (<a href="pedalboard.html#origin" translate="no">origin</a>() empty) and puts the level back at 0 dB, as one step in the history: an undo puts the pedals back, and the rig and its level with them. A board already empty, at 0 dB and of no rig, does nothing.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@takeAll -->
+</div>
+<div class="fnitem">
+<!-- $$$wetChanged -->
+<h3 class="fn" translate="no" id="wetChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalBoard::<span class="name">wetChanged</span>()</h3>
+<p>Emitted when <a href="pedalboard.html#isWet" translate="no">isWet</a>() changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="pedalboard.html#wet-prop" translate="no">wet</a>. </p>
+</div><!-- @@@wetChanged -->
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>
+</div>

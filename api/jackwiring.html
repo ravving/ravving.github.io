@@ -5,9 +5,9 @@
 <!-- jackwiring.cpp -->
   <meta name="description" content="Keeps the JACK graph wired for ravving's tracks, with the topology libravving's tracks expect (the one zynthbox-qml's autoconnect produces for a synth on a sketchpad track).">
   <meta name="keywords" content="class">
-  <title>JackWiring Class | ravving C++ API 0.7.0</title>
+  <title>JackWiring Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -69,6 +69,7 @@
 <h3 id="toc">Contents</h3>
 <ul>
 <li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
 <li class="level1"><a href="#details">Detailed Description</a></li>
 </ul>
 </div>
@@ -87,21 +88,30 @@
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#JackWiring" translate="no">JackWiring</a></b>(int *<i>mixer</i>, int *<i>connections</i>, QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#dtor.JackWiring" translate="no">~JackWiring</a></b>() override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#addClockListener" translate="no">addClockListener</a></b>(const QString &amp;<i>port</i>, AudioInsert *<i>owner</i>, const QString &amp;<i>source</i> = QString())</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#addEffectReturn" translate="no">addEffectReturn</a></b>(AudioInsert *<i>effect</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#addGlobalSamples" translate="no">addGlobalSamples</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#addSends" translate="no">addSends</a></b>(int <i>track</i>, const QStringList &amp;<i>fx1Inputs</i>, const QStringList &amp;<i>fx2Inputs</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#addSynth" translate="no">addSynth</a></b>(SoundEngine *<i>engine</i>, int <i>zynthianChannel</i>, int <i>track</i>, AudioInsert *<i>insert</i> = nullptr, int <i>audioChannel</i> = -1)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#addTrackLane" translate="no">addTrackLane</a></b>(int <i>track</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#isWiring" translate="no">isWiring</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#masterOutputPorts" translate="no">masterOutputPorts</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#removeSynth" translate="no">removeSynth</a></b>(SoundEngine *<i>engine</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#setCaptureMeter" translate="no">setCaptureMeter</a></b>(const QStringList &amp;<i>inputs</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#setInputChain" translate="no">setInputChain</a></b>(const QString &amp;<i>chain</i>, int <i>track</i>, const QList&lt;QStringList&gt; &amp;<i>sources</i>, const QList&lt;AudioInsert *&gt; &amp;<i>inserts</i>, bool <i>monitor</i>, bool <i>record</i>, const QStringList &amp;<i>listeners</i> = {})</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#setInsertActive" translate="no">setInsertActive</a></b>(AudioInsert *<i>insert</i>, bool <i>active</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#setLaneLoop" translate="no">setLaneLoop</a></b>(int <i>track</i>, AudioInsert *<i>insert</i>, const QStringList &amp;<i>dry</i> = {}, const QStringList &amp;<i>wet</i> = {}, const QStringList &amp;<i>out</i> = {})</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#setMasterInserts" translate="no">setMasterInserts</a></b>(const QList&lt;AudioInsert *&gt; &amp;<i>inserts</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#setSampleOutputs" translate="no">setSampleOutputs</a></b>(int <i>track</i>, const QList&lt;int&gt; &amp;<i>samples</i>, int <i>laneTrack</i> = -1)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#setSpeakers" translate="no">setSpeakers</a></b>(const QStringList &amp;<i>ports</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#setSpeakersEnabled" translate="no">setSpeakersEnabled</a></b>(bool <i>enabled</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int *</td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#trackLane" translate="no">trackLane</a></b>(int <i>track</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;QPair&lt;QString, QString&gt;&gt; </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#wantedLinks" translate="no">wantedLinks</a></b>() const</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="jackwiring.html#wired" translate="no">wired</a></b>()</td></tr>
 </table></div>
 <!-- $$$JackWiring-description -->
 <div class="descr">
@@ -112,8 +122,8 @@
              -&gt;  AudioLevels:Channel{t+1}  -&gt;  GlobalPlayback  -&gt;  system:playback
 </code></pre>
 <p>Here <i>z</i> is the Zynthian channel and <i>t</i> the sketchpad track. PipeWire also links every new engine straight to the speakers; those links are removed, so all sound goes through the track (level, mute, effects).</p>
-<p>A synth can have an insert (<a href="trackeffects.html" translate="no">TrackEffects</a>' DRIVE): while active it sits between the engine and its SynthPassthrough, otherwise the engine connects straight to it. The master can run through inserts before the speakers (<a href="jackwiring.html#setMasterInserts" translate="no">setMasterInserts</a>(), <a href="livefx.html#masterInserts" translate="no">LiveFx::masterInserts</a>()), and the device input through its own chain (<a href="jackwiring.html#setInputChain" translate="no">setInputChain</a>()).</p>
-<p>The wiring is declarative: every wanted and unwanted port pair is kept, and each change requests them all through libravving's JackConnectionHandler, retried until every port exists, since engines and passthrough ports appear a moment after they are requested (the startup mark <code translate="no">wired</code> is set once everything is connected). GUI thread only.</p>
+<p>A synth can have an insert (<a href="trackeffects.html" translate="no">TrackEffects</a>' DRIVE): while active it sits between the engine and its SynthPassthrough, otherwise the engine connects straight to it. The master can run through inserts before the speakers (<a href="jackwiring.html#setMasterInserts" translate="no">setMasterInserts</a>(), <a href="livefx.html#masterInserts" translate="no">LiveFx::masterInserts</a>()), and the device input through its own chain (<a href="jackwiring.html#setInputChain" translate="no">setInputChain</a>()). A track's lane can have a loop beside it (<a href="jackwiring.html#setLaneLoop" translate="no">setLaneLoop</a>()): whatever feeds the lane also goes through an insert and comes back into the lane, the lane's own links never moved.</p>
+<p>The wiring is declarative: every wanted and unwanted port pair is kept, and each change requests them all through libravving's JackConnectionHandler, retried until every port exists, since engines and passthrough ports appear a moment after they are requested (the startup mark <code translate="no">wired</code> is set once everything is connected). Its functions are the GUI thread's; each attempt runs on the wiring's own thread with a copy of the pairs, since making a couple of hundred links is as many round trips to the JACK server (about a second at startup), and the GUI thread may be busy for seconds then (the QML loading). Attempts never overlap: one asked for while another runs follows it. JackWiring is libravving's Connections' only user.</p>
 </div>
 <!-- @@@JackWiring -->
 <div class="func">
@@ -123,6 +133,18 @@
 <h3 class="fn" translate="no" id="JackWiring">JackWiring::<span class="name">JackWiring</span>(<span class="type">int</span> *<i>mixer</i>, <span class="type">int</span> *<i>connections</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
 <p>Constructs the wiring over libravving's <i translate="no">mixer</i> (its strips' ports) and <i translate="no">connections</i>, with the given <i translate="no">parent</i>.</p>
 <!-- @@@JackWiring -->
+</div>
+<div class="fnitem">
+<!-- $$$~JackWiring[overload1]$$$~JackWiring -->
+<h3 class="fn" translate="no" id="dtor.JackWiring"><code class="details extra" translate="no">[override virtual noexcept]</code> JackWiring::<span class="name">~JackWiring</span>()</h3>
+<p>Destroys the wiring, after the attempt under way.</p>
+<!-- @@@~JackWiring -->
+</div>
+<div class="fnitem">
+<!-- $$$addClockListener[overload1]$$$addClockListenerconstQString&AudioInsert*constQString& -->
+<h3 class="fn" translate="no" id="addClockListener"><span class="type">void</span> JackWiring::<span class="name">addClockListener</span>(const <span class="type">QString</span> &amp;<i>port</i>, <span class="type"><a href="audioinsert.html" translate="no">AudioInsert</a></span> *<i>owner</i>, const <span class="type">QString</span> &amp;<i>source</i> = QString())</h3>
+<p>Feeds SyncTimer's MIDI clock (its master track: 24 pulses a beat at their frames, Start and Stop) to the MIDI input <i translate="no">port</i>, linked once and again whenever <i translate="no">owner</i>, whose port it is, (re)starts. With a <i translate="no">source</i>, that MIDI output instead (a track's sequencer port: TAPE's markers).</p>
+<!-- @@@addClockListener -->
 </div>
 <div class="fnitem">
 <!-- $$$addEffectReturn[overload1]$$$addEffectReturnAudioInsert* -->
@@ -155,6 +177,12 @@
 <!-- @@@addTrackLane -->
 </div>
 <div class="fnitem">
+<!-- $$$isWiring[overload1]$$$isWiring -->
+<h3 class="fn" translate="no" id="isWiring"><span class="type">bool</span> JackWiring::<span class="name">isWiring</span>() const</h3>
+<p>Returns whether wanted links are still to be made (the next attempt is due); <a href="jackwiring.html#wired" translate="no">wired</a>() says when they are.</p>
+<!-- @@@isWiring -->
+</div>
+<div class="fnitem">
 <!-- $$$masterOutputPorts[overload1]$$$masterOutputPorts -->
 <h3 class="fn" translate="no" id="masterOutputPorts"><span class="type">QStringList</span> JackWiring::<span class="name">masterOutputPorts</span>() const</h3>
 <p>Returns the master's last two output ports, after its inserts: what feeds the speakers.</p>
@@ -185,6 +213,12 @@
 <!-- @@@setInsertActive -->
 </div>
 <div class="fnitem">
+<!-- $$$setLaneLoop[overload1]$$$setLaneLoopintAudioInsert*constQStringList&constQStringList&constQStringList& -->
+<h3 class="fn" translate="no" id="setLaneLoop"><span class="type">void</span> JackWiring::<span class="name">setLaneLoop</span>(<span class="type">int</span> <i>track</i>, <span class="type"><a href="audioinsert.html" translate="no">AudioInsert</a></span> *<i>insert</i>, const <span class="type">QStringList</span> &amp;<i>dry</i> = {}, const <span class="type">QStringList</span> &amp;<i>wet</i> = {}, const <span class="type">QStringList</span> &amp;<i>out</i> = {})</h3>
+<p>Puts a loop beside sketchpad <i translate="no">track</i>'s lane: every port that feeds the lane's inputs (its synths' passthroughs, its samples: whatever is wired into it, now and later) also feeds <i translate="no">insert</i>'s inputs and <i translate="no">dry</i> (left, right); <i translate="no">insert</i>'s outputs feed <i translate="no">wet</i>, and <i translate="no">out</i> feeds the lane's inputs beside them. <i translate="no">dry</i>, <i translate="no">wet</i> and <i translate="no">out</i> are the ports of whoever brings the loop back (<a href="rigreturns.html" translate="no">RigReturns</a>: what it puts out is added to the lane's own sound by JACK). The lane's own links are not touched, so the loop comes and goes without a gap in the sound. A null <i translate="no">insert</i> takes the track's loop away.</p>
+<!-- @@@setLaneLoop -->
+</div>
+<div class="fnitem">
 <!-- $$$setMasterInserts[overload1]$$$setMasterInsertsconstQList<AudioInsert*>& -->
 <h3 class="fn" translate="no" id="setMasterInserts"><span class="type">void</span> JackWiring::<span class="name">setMasterInserts</span>(const <span class="type">QList</span>&lt;<span class="type"><a href="audioinsert.html" translate="no">AudioInsert</a></span> *&gt; &amp;<i>inserts</i>)</h3>
 <p>Runs the master through <i translate="no">inserts</i>, in order, before the speakers, instead of GlobalPlayback straight to them. AudioLevels' master channel (its meter, and the recording Exporter makes) is fed from the last insert too, so a recording has what the speakers play.</p>
@@ -213,6 +247,18 @@
 <h3 class="fn" translate="no" id="trackLane"><span class="type">int</span> *JackWiring::<span class="name">trackLane</span>(<span class="type">int</span> <i>track</i>) const</h3>
 <p>Returns the strip a synth on sketchpad <i translate="no">track</i> plays through (its lane 1, where settings such as pan live), or <code translate="no">nullptr</code>.</p>
 <!-- @@@trackLane -->
+</div>
+<div class="fnitem">
+<!-- $$$wantedLinks[overload1]$$$wantedLinks -->
+<h3 class="fn" translate="no" id="wantedLinks"><span class="type">QList</span>&lt;<span class="type">QPair</span>&lt;<span class="type">QString</span>, <span class="type">QString</span>&gt;&gt; JackWiring::<span class="name">wantedLinks</span>() const</h3>
+<p>Returns every (from, to) port pair wanted linked now, in the order the next attempt asks JACK for them. A port that feeds a lane with a loop beside it (<a href="jackwiring.html#setLaneLoop" translate="no">setLaneLoop</a>()) is linked to the loop's insert and to its dry input just before it is linked to the lane, so a source new to the lane (a sampler's slot loaded) is not heard plain for the time the other links take; the loops' own links (the way back into the lane, then the insert into the return) come last.</p>
+<!-- @@@wantedLinks -->
+</div>
+<div class="fnitem">
+<!-- $$$wired[overload1]$$$wired -->
+<h3 class="fn" translate="no" id="wired"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> JackWiring::<span class="name">wired</span>()</h3>
+<p>Every wanted link is made.</p>
+<!-- @@@wired -->
 </div>
 </div>
 </article>

@@ -5,9 +5,9 @@
 <!-- midiinput.cpp -->
   <meta name="description" content="External MIDI controllers (keyboards, pads, grooveboxes) as a note input and as the device's keys and knobs, published to QML as studio&lt;@op&gt;.&lt;/@op&gt;midiIn: what each message from a controller becomes, and each controller's settings.">
   <meta name="keywords" content="class">
-  <title>MidiInput Class | ravving C++ API 0.7.0</title>
+  <title>MidiInput Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -88,7 +88,9 @@
 </ul>
 <h2 id="properties">Properties</h2>
 <ul>
-<li class="fn" translate="no"><b><a href="midiinput.html#controls-prop" translate="no">controls</a></b> : const QVariantList</li>
+<li class="fn" translate="no"><b><a href="midiinput.html#controls-prop" translate="no">controls</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="midiinput.html#heldNotes-prop" translate="no">heldNotes</a></b> : QList&lt;int&gt;</li>
+<li class="fn" translate="no"><b><a href="midiinput.html#lastTranspose-prop" translate="no">lastTranspose</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="midiinput.html#learning-prop" translate="no">learning</a></b> : Midi::LearnTarget</li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
@@ -97,12 +99,14 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#clearControl" translate="no">clearControl</a></b>(const QString &amp;<i>controller</i>, const QString &amp;<i>control</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#clearHits" translate="no">clearHits</a></b>(const QString &amp;<i>controller</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#control" translate="no">control</a></b>(const QString &amp;<i>id</i>) const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#controls-prop" translate="no">controls</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#controlRows" translate="no">controlRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#controls" translate="no">controls</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#describe" translate="no">describe</a></b>(const QString &amp;<i>message</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#forget" translate="no">forget</a></b>(const QString &amp;<i>controller</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;int&gt; </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#heldNotes-prop" translate="no">heldNotes</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#lastTranspose-prop" translate="no">lastTranspose</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#learn" translate="no">learn</a></b>(const QString &amp;<i>controller</i>, Midi::LearnTarget <i>what</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> Midi::LearnTarget </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#learning-prop" translate="no">learning</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#noteName" translate="no">noteName</a></b>(int <i>note</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#receive" translate="no">receive</a></b>(const MidiMessage &amp;<i>message</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#receive-1" translate="no">receive</a></b>(const QString &amp;<i>connection</i>, int <i>size</i>, quint8 <i>byte0</i>, quint8 <i>byte1</i>, quint8 <i>byte2</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#setClock" translate="no">setClock</a></b>(const std::function&lt;qint64 ()&gt; &amp;<i>now</i>)</td></tr>
@@ -117,15 +121,17 @@
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#cuia" translate="no">cuia</a></b>(const QString &amp;<i>cuia</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#expression" translate="no">expression</a></b>(int <i>status</i>, int <i>data1</i>, int <i>data2</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#expression" translate="no">expression</a></b>(int <i>status</i>, int <i>data1</i>, int <i>data2</i>, const ControllerId &amp;<i>controller</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#heldNotesChanged" translate="no">heldNotesChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#knobMoved" translate="no">knobMoved</a></b>(int <i>knob</i>, qreal <i>value</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#knobTurned" translate="no">knobTurned</a></b>(int <i>knob</i>, int <i>delta</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#lastTransposeChanged" translate="no">lastTransposeChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#learned" translate="no">learned</a></b>(const QString &amp;<i>controller</i>, const QString &amp;<i>message</i>, int <i>note</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#learning-prop" translate="no">learningChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#mixerControl" translate="no">mixerControl</a></b>(const QString &amp;<i>controller</i>, const QString &amp;<i>control</i>, int <i>status</i>, int <i>data1</i>, int <i>data2</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#notePlayed" translate="no">notePlayed</a></b>(const QString &amp;<i>controller</i>, int <i>note</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#padsToggled" translate="no">padsToggled</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#pressed" translate="no">pressed</a></b>(int <i>holder</i>, int <i>note</i>, int <i>velocity</i>, int <i>slot</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#pressed" translate="no">pressed</a></b>(int <i>holder</i>, int <i>note</i>, int <i>velocity</i>, int <i>slot</i>, const ControllerId &amp;<i>controller</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#released" translate="no">released</a></b>(int <i>holder</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="midiinput.html#settingsChanged" translate="no">settingsChanged</a></b>(const QString &amp;<i>controller</i>)</td></tr>
 </table></div>
@@ -143,14 +149,42 @@
 <div class="prop">
 <h2>Property Documentation</h2>
 <div class="fnitem">
-<!-- $$$controls-prop$$$controls -->
-<h3 class="fn" translate="no" id="controls-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">controls</span> : const <span class="type">QVariantList</span></h3>
-<p>This property holds the device's keys and knobs, and the mixer's controls, a controller's notes, CCs and pitch bends can be learned as: a list of maps with <code translate="no">id</code> (<code translate="no">PLAY</code>, <code translate="no">STEP1</code>, <code translate="no">KNOB1</code>, <code translate="no">BIGKNOB</code>, <code translate="no">MIXER1_VOLUME…</code>), <code translate="no">label</code>, <code translate="no">group</code> (<code translate="no">keys</code>, <code translate="no">knobs</code> or <code translate="no">mixer</code>), <code translate="no">knob</code> (true for a knob or a level, which a CC drives), <code translate="no">bend</code> (true for one a pitch bend can drive: a fader) and, for the mixer's, <code translate="no">strip</code> (0 up, -1 the transport).</p>
+<!-- $$$controls-prop$$$controlRows -->
+<h3 class="fn" translate="no" id="controls-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">controls</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the controls a controller's messages can be learned as, as a list model (<a href="midiinput.html#controlRows" translate="no">controlRows</a>()): the roles <code translate="no">id</code>, <code translate="no">label</code>, <code translate="no">group</code>, <code translate="no">knob</code>, <code translate="no">bend</code> and <code translate="no">strip</code> (controls()).</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>controls</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="midiinput.html#controlRows" translate="no">controlRows</a></b></span>() const</td></tr>
 </table></div>
 <!-- @@@controls -->
+</div>
+<div class="fnitem">
+<!-- $$$heldNotes-prop$$$heldNotes$$$heldNotesChanged -->
+<h3 class="fn" translate="no" id="heldNotes-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">heldNotes</span> : <span class="type">QList</span>&lt;<span class="type">int</span>&gt;</h3>
+<p>This property holds the keys the controllers hold down now, every controller's (the screen's touch surface too), as pressed (before the controller's transpose), rising, each once. The touch surface lights them, so a key pressed on a keyboard shows there under the same finger.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QList&lt;int&gt; </td><td class="memItemRight bottomAlign"><span class="name"><b>heldNotes</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="midiinput.html#heldNotesChanged" translate="no">heldNotesChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@heldNotes -->
+</div>
+<div class="fnitem">
+<!-- $$$lastTranspose-prop$$$lastTranspose$$$lastTransposeChanged -->
+<h3 class="fn" translate="no" id="lastTranspose-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">lastTranspose</span> : <span class="type">int</span></h3>
+<p>This property holds the transpose of the controller that played the last note, in semitones (its SETTINGS · MIDI TRANSPOSE, or what TRANSPOSE TO THE KEY set): how far what sounds is from the keys <a href="midiinput.html#heldNotes-prop" translate="no">heldNotes</a> names. 0 until a note is played.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>lastTranspose</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="midiinput.html#lastTransposeChanged" translate="no">lastTransposeChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@lastTranspose -->
 </div>
 <div class="fnitem">
 <!-- $$$learning-prop$$$learning$$$learningChanged -->
@@ -192,10 +226,23 @@
 <div class="fnitem">
 <!-- $$$control[overload1]$$$controlconstQString& -->
 <h3 class="fn" translate="no" id="control"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> MidiInput::<span class="name">control</span>(const <span class="type">QString</span> &amp;<i>id</i>) const</h3>
-<p>Returns the entry of <a href="midiinput.html#controls-prop" translate="no">controls</a>() whose id is <i translate="no">id</i> (its label, group, kind), empty for none.</p>
+<p>Returns the entry of <a href="midiinput.html#controls" translate="no">controls</a>() whose id is <i translate="no">id</i> (its label, group, kind), empty for none.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><p><b>See also </b><a href="midiinput.html#setControl" translate="no">setControl</a>().</p>
 <!-- @@@control -->
+</div>
+<div class="fnitem">
+<!-- $$$controlRows -->
+<h3 class="fn" translate="no" id="controlRows"><span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span> *MidiInput::<span class="name">controlRows</span>() const</h3>
+<p>Returns the controls as a list model (controls).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="midiinput.html#controls" translate="no">controls</a>. </p>
+</div><!-- @@@controlRows -->
+</div>
+<div class="fnitem">
+<!-- $$$controls[overload1]$$$controls -->
+<h3 class="fn" translate="no" id="controls"><span class="type">QVariantList</span> MidiInput::<span class="name">controls</span>() const</h3>
+<p>Returns the device's keys and knobs, and the mixer's controls, a controller's notes, CCs and pitch bends can be learned as: a list of maps with <code translate="no">id</code> (<code translate="no">PLAY</code>, <code translate="no">STEP1</code>, <code translate="no">KNOB1</code>, <code translate="no">BIGKNOB</code>, <code translate="no">MIXER1_VOLUME…</code>), <code translate="no">label</code>, <code translate="no">group</code> (<code translate="no">keys</code>, <code translate="no">knobs</code> or <code translate="no">mixer</code>), <code translate="no">knob</code> (true for a knob or a level, which a CC drives), <code translate="no">bend</code> (true for one a pitch bend can drive: a fader) and, for the mixer's, <code translate="no">strip</code> (0 up, -1 the transport).</p>
+<!-- @@@controls -->
 </div>
 <div class="fnitem">
 <!-- $$$cuia[overload1]$$$cuiaconstQString& -->
@@ -211,9 +258,9 @@
 </div><!-- @@@describe -->
 </div>
 <div class="fnitem">
-<!-- $$$expression[overload1]$$$expressionintintint -->
-<h3 class="fn" translate="no" id="expression"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MidiInput::<span class="name">expression</span>(<span class="type">int</span> <i>status</i>, <span class="type">int</span> <i>data1</i>, <span class="type">int</span> <i>data2</i>)</h3>
-<p>Emitted for a controller's expression while it plays: <i translate="no">status</i> is <code translate="no">0xE0</code> (pitch bend, <i translate="no">data1</i> and <i translate="no">data2</i> its low and high 7 bits, scaled), <code translate="no">0xD0</code> (pressure, <i translate="no">data1</i>) or <code translate="no">0xB0</code> (control change <i translate="no">data1</i> at <i translate="no">data2</i>, never one <a href="enginemidi.html#isChannelState" translate="no">EngineMidi::isChannelState</a>() names), with no channel (<a href="machine.html#sendLive" translate="no">Machine::sendLive</a>()).</p>
+<!-- $$$expression[overload1]$$$expressionintintintconstControllerId& -->
+<h3 class="fn" translate="no" id="expression"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MidiInput::<span class="name">expression</span>(<span class="type">int</span> <i>status</i>, <span class="type">int</span> <i>data1</i>, <span class="type">int</span> <i>data2</i>, const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>controller</i>)</h3>
+<p>Emitted for <i translate="no">controller</i>'s expression while it plays: <i translate="no">status</i> is <code translate="no">0xE0</code> (pitch bend, <i translate="no">data1</i> and <i translate="no">data2</i> its low and high 7 bits, scaled), <code translate="no">0xD0</code> (pressure, <i translate="no">data1</i>) or <code translate="no">0xB0</code> (control change <i translate="no">data1</i> at <i translate="no">data2</i>, never one <a href="enginemidi.html#isChannelState" translate="no">EngineMidi::isChannelState</a>() names), with no channel (<a href="machine.html#sendLive" translate="no">Machine::sendLive</a>()). The bend back at the centre and the pressure at 0 that follow a controller's last key up name that controller too.</p>
 <!-- @@@expression -->
 </div>
 <div class="fnitem">
@@ -222,6 +269,13 @@
 <p>Forgets all of <i translate="no">controller</i>'s settings, hosting and the octave's link included: it starts again from the known defaults.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@forget -->
+</div>
+<div class="fnitem">
+<!-- $$$heldNotesChanged -->
+<h3 class="fn" translate="no" id="heldNotesChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MidiInput::<span class="name">heldNotesChanged</span>()</h3>
+<p>Emitted when a note went down or came up on any controller (<a href="midiinput.html#heldNotes-prop" translate="no">heldNotes</a>).</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="midiinput.html#heldNotes-prop" translate="no">heldNotes</a>. </p>
+</div><!-- @@@heldNotesChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$knobMoved[overload1]$$$knobMovedintqreal -->
@@ -234,6 +288,13 @@
 <h3 class="fn" translate="no" id="knobTurned"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MidiInput::<span class="name">knobTurned</span>(<span class="type">int</span> <i>knob</i>, <span class="type">int</span> <i>delta</i>)</h3>
 <p>Emitted when a learned CC turned <i translate="no">knob</i> (3: the big knob) by <i translate="no">delta</i> detents.</p>
 <!-- @@@knobTurned -->
+</div>
+<div class="fnitem">
+<!-- $$$lastTransposeChanged -->
+<h3 class="fn" translate="no" id="lastTransposeChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MidiInput::<span class="name">lastTransposeChanged</span>()</h3>
+<p>Emitted when a note came from a controller transposed otherwise than the one before (<a href="midiinput.html#lastTranspose-prop" translate="no">lastTranspose</a>).</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="midiinput.html#lastTranspose-prop" translate="no">lastTranspose</a>. </p>
+</div><!-- @@@lastTransposeChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$learn[overload1]$$$learnconstQString&Midi::LearnTarget -->
@@ -255,13 +316,6 @@
 <!-- @@@mixerControl -->
 </div>
 <div class="fnitem">
-<!-- $$$noteName[overload1]$$$noteNameint -->
-<h3 class="fn" translate="no" id="noteName"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> MidiInput::<span class="name">noteName</span>(<span class="type">int</span> <i>note</i>) const</h3>
-<p>Returns MIDI <i translate="no">note</i>'s name, &quot;C4&quot; for 60 (<a href="learnedmessage.html#noteName" translate="no">LearnedMessage::noteName</a>()).</p>
-<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
-</div><!-- @@@noteName -->
-</div>
-<div class="fnitem">
 <!-- $$$notePlayed[overload1]$$$notePlayedconstQString&int -->
 <h3 class="fn" translate="no" id="notePlayed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MidiInput::<span class="name">notePlayed</span>(const <span class="type">QString</span> &amp;<i>controller</i>, <span class="type">int</span> <i>note</i>)</h3>
 <p>Emitted after <a href="midiinput.html#pressed" translate="no">pressed</a>() for a key not learned as a drum row or pad: <i translate="no">note</i> played on <i translate="no">controller</i> (the name SETTINGS · MIDI shows), for the key watch (<a href="keywatch.html" translate="no">KeyWatch</a>).</p>
@@ -274,9 +328,9 @@
 <!-- @@@padsToggled -->
 </div>
 <div class="fnitem">
-<!-- $$$pressed[overload1]$$$pressedintintintint -->
-<h3 class="fn" translate="no" id="pressed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MidiInput::<span class="name">pressed</span>(<span class="type">int</span> <i>holder</i>, <span class="type">int</span> <i>note</i>, <span class="type">int</span> <i>velocity</i>, <span class="type">int</span> <i>slot</i>)</h3>
-<p>Emitted when a key went down on a connected controller: <i translate="no">holder</i> names that key (the controller, its channel and the key, the same for its release), <i translate="no">note</i> is what it plays after the controller's transpose, <i translate="no">velocity</i> 1 to 127 after its velocity settings, <i translate="no">slot</i> the drum row or pad it was learned as (-1 without one). Studio plays it on the machine on screen (<a href="machine.html#press" translate="no">Machine::press</a>(), <a href="machine.html#Hold-enum" translate="no">Machine::Hold::Controller</a>).</p>
+<!-- $$$pressed[overload1]$$$pressedintintintintconstControllerId& -->
+<h3 class="fn" translate="no" id="pressed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MidiInput::<span class="name">pressed</span>(<span class="type">int</span> <i>holder</i>, <span class="type">int</span> <i>note</i>, <span class="type">int</span> <i>velocity</i>, <span class="type">int</span> <i>slot</i>, const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>controller</i>)</h3>
+<p>Emitted when a key went down on the connected <i translate="no">controller</i>: <i translate="no">holder</i> names that key (the controller, its channel and the key, the same for its release), <i translate="no">note</i> is what it plays after the controller's transpose, <i translate="no">velocity</i> 1 to 127 after its velocity settings, <i translate="no">slot</i> the drum row or pad it was learned as (-1 without one). Studio plays it on the machine on screen (<a href="machine.html#press" translate="no">Machine::press</a>(), <a href="machine.html#Hold-enum" translate="no">Machine::Hold::Controller</a>), or sends it out where that machine says (<a href="keysout.html" translate="no">KeysOut</a>).</p>
 <!-- @@@pressed -->
 </div>
 <div class="fnitem">
@@ -306,7 +360,7 @@
 <div class="fnitem">
 <!-- $$$setControl[overload1]$$$setControlconstQString&constQString&constQString& -->
 <h3 class="fn" translate="no" id="setControl"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> MidiInput::<span class="name">setControl</span>(const <span class="type">QString</span> &amp;<i>controller</i>, const <span class="type">QString</span> &amp;<i>message</i>, const <span class="type">QString</span> &amp;<i>control</i>)</h3>
-<p>Has <i translate="no">controller</i>'s <i translate="no">message</i> (from <a href="midiinput.html#learned" translate="no">learned</a>()) work <i translate="no">control</i> (an id of <a href="midiinput.html#controls-prop" translate="no">controls</a>()). A message works one control, and a control is worked by one message.</p>
+<p>Has <i translate="no">controller</i>'s <i translate="no">message</i> (from <a href="midiinput.html#learned" translate="no">learned</a>()) work <i translate="no">control</i> (an id of <a href="midiinput.html#controls" translate="no">controls</a>()). A message works one control, and a control is worked by one message.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><p><b>See also </b><a href="midiinput.html#control" translate="no">control</a>().</p>
 <!-- @@@setControl -->

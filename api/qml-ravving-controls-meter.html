@@ -5,9 +5,9 @@
 <!-- Meter.qml -->
   <meta name="description" content="A peak meter in a dark channel.">
   <meta name="keywords" content="qmltype">
-  <title>Meter QML Type | ravving C++ API 0.7.0</title>
+  <title>Meter QML Type | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -87,39 +87,64 @@
 <ul>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#accent-prop" translate="no">accent</a></b> : color</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#ducking-prop" translate="no">ducking</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#glides-prop" translate="no">glides</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#hot-prop" translate="no">hot</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#hotColor-prop" translate="no">hotColor</a></b> : color</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#level-prop" translate="no">level</a></b> : real</li>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#setting-prop" translate="no">setting</a></b> : real</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#share-prop" translate="no">share</a></b> : real</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#vertical-prop" translate="no">vertical</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#wedge-prop" translate="no">wedge</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-meter.html#wedgeFoot-prop" translate="no">wedgeFoot</a></b> : real</li>
 </ul>
 <!-- $$$Meter-description -->
 <h2 id="details">Detailed Description</h2>
-<p><code translate="no">level</code> in dBFS (−200 silence) fills it from −60 dB up, in the <code translate="no">accent</code> and red from −6 dB, the whole channel red while <code translate="no">hot</code> (the source peaked over −6 dBFS lately: no headroom left); a dot at its foot while <code translate="no">ducking</code> (the voice over has the music down). Horizontal by default, <code translate="no">vertical</code> stands it up (the fill grows from the bottom). Used for the video's mic in SETTINGS · VIDEO and on the project plate.</p>
+<p><code translate="no">level</code> in dBFS (−200 silence) fills it from −60 dB up, in the <code translate="no">accent</code> and red from −6 dB, the whole channel red while <code translate="no">hot</code> (the source peaked over −6 dBFS lately: no headroom left); a dot at its foot while <code translate="no">ducking</code> (the voice over has the music down). Horizontal by default, <code translate="no">vertical</code> stands it up (the fill grows from the bottom). The fill jumps to each reading, so a still level draws nothing; <code translate="no">glides</code> eases it over a tenth of a second instead. The channel's colour and rim are the Rectangle's own (<code translate="no">color</code>, <code translate="no">border</code>).</p>
+<p><code translate="no">wedge</code> stands it up as a ramp, the volume sign ◢: straight on the right, its left edge slanting from <code translate="no">wedgeFoot</code> wide at the foot to the meter's width at the top, and the level fills it from the foot, so a louder one is taller and wider. <code translate="no">setting</code> (0…1, a fader's place) fills it as far, dimmer, under the level: the volume set beside the volume heard. Drawn as a faint wedge with the setting's and the level's over it, each a rotated Rectangle cut by its box (no Shape or Canvas): a level that does not move draws nothing.</p>
+<p>Used for the MIXER's strips, the header's instrument chips (as wedges) and master, the video's mic in SETTINGS · VIDEO and on the project plate.</p>
 <!-- @@@Meter -->
 <h2>Property Documentation</h2>
 <div class="fnitem">
 <!-- $$$accent -->
 <h3 class="fn qml-member qml-property" translate="no" id="accent-prop"><span class="name">accent</span> : <span class="type">color</span></h3>
-<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; and the fill's colour under −6 dB.</p>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
 <!-- @@@accent -->
 </div>
 <div class="fnitem">
 <!-- $$$ducking -->
 <h3 class="fn qml-member qml-property" translate="no" id="ducking-prop"><span class="name">ducking</span> : <span class="type">bool</span></h3>
-<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; and the fill's colour under −6 dB.</p>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
 <!-- @@@ducking -->
+</div>
+<div class="fnitem">
+<!-- $$$glides -->
+<h3 class="fn qml-member qml-property" translate="no" id="glides-prop"><span class="name">glides</span> : <span class="type">bool</span></h3>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
+<!-- @@@glides -->
 </div>
 <div class="fnitem">
 <!-- $$$hot -->
 <h3 class="fn qml-member qml-property" translate="no" id="hot-prop"><span class="name">hot</span> : <span class="type">bool</span></h3>
-<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; and the fill's colour under −6 dB.</p>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
 <!-- @@@hot -->
+</div>
+<div class="fnitem">
+<!-- $$$hotColor -->
+<h3 class="fn qml-member qml-property" translate="no" id="hotColor-prop"><span class="name">hotColor</span> : <span class="type">color</span></h3>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
+<!-- @@@hotColor -->
 </div>
 <div class="fnitem">
 <!-- $$$level -->
 <h3 class="fn qml-member qml-property" translate="no" id="level-prop"><span class="name">level</span> : <span class="type">real</span></h3>
-<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; and the fill's colour under −6 dB.</p>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
 <!-- @@@level -->
+</div>
+<div class="fnitem">
+<!-- $$$setting -->
+<h3 class="fn qml-member qml-property" translate="no" id="setting-prop"><span class="name">setting</span> : <span class="type">real</span></h3>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
+<!-- @@@setting -->
 </div>
 <div class="fnitem">
 <!-- $$$share -->
@@ -130,8 +155,20 @@
 <div class="fnitem">
 <!-- $$$vertical -->
 <h3 class="fn qml-member qml-property" translate="no" id="vertical-prop"><span class="name">vertical</span> : <span class="type">bool</span></h3>
-<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; and the fill's colour under −6 dB.</p>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
 <!-- @@@vertical -->
+</div>
+<div class="fnitem">
+<!-- $$$wedge -->
+<h3 class="fn qml-member qml-property" translate="no" id="wedge-prop"><span class="name">wedge</span> : <span class="type">bool</span></h3>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
+<!-- @@@wedge -->
+</div>
+<div class="fnitem">
+<!-- $$$wedgeFoot -->
+<h3 class="fn qml-member qml-property" translate="no" id="wedgeFoot-prop"><span class="name">wedgeFoot</span> : <span class="type">real</span></h3>
+<p>The level in dBFS (−200: silence); whether the source peaked over −6 dBFS lately (the channel turns red); whether the voice over has the music down (the dot at its foot); standing up; the fill's colour under −6 dB; whether the fill eases to a new level (off: it jumps, as a meter read at the eye's rate should, docs/quality.md); the red over −6 dB; and drawn as a ramp standing up (<code translate="no">vertical</code> then goes without saying), its foot this wide; and on the ramp, the volume set, 0…1 of its height (−1: none shown).</p>
+<!-- @@@wedgeFoot -->
 </div>
 </article>
 </main>

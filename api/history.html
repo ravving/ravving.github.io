@@ -5,9 +5,9 @@
 <!-- history.cpp -->
   <meta name="description" content="The project's undo history, published to QML as studio&lt;@op&gt;.&lt;/@op&gt;history.">
   <meta name="keywords" content="class">
-  <title>History Class | ravving C++ API 0.7.0</title>
+  <title>History Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -106,6 +106,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="history.html#clear" translate="no">clear</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="history.html#end" translate="no">end</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="history.html#forget" translate="no">forget</a></b>(HistoryParticipant *<i>participant</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="history.html#rebase" translate="no">rebase</a></b>(HistoryParticipant *<i>participant</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="history.html#record" translate="no">record</a></b>(HistoryParticipant *<i>participant</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="history.html#redo" translate="no">redo</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="history.html#redoIn" translate="no">redoIn</a></b>(const QString &amp;<i>key</i>)</td></tr>
@@ -262,6 +263,12 @@
 <h3 class="fn" translate="no" id="forget"><span class="type">void</span> History::<span class="name">forget</span>(<span class="type"><a href="historyparticipant.html" translate="no">HistoryParticipant</a></span> *<i>participant</i>)</h3>
 <p>Drops every step entry of <i translate="no">participant</i>, and the steps left empty by that, and takes its current state as its new starting point. Call it when the participant's state is replaced wholesale.</p>
 <!-- @@@forget -->
+</div>
+<div class="fnitem">
+<!-- $$$rebase[overload1]$$$rebaseHistoryParticipant* -->
+<h3 class="fn" translate="no" id="rebase"><span class="type">void</span> History::<span class="name">rebase</span>(<span class="type"><a href="historyparticipant.html" translate="no">HistoryParticipant</a></span> *<i>participant</i>)</h3>
+<p>Takes <i translate="no">participant</i>'s current state as its starting point and keeps its steps: a change that is no edit of its own (where its state came from) is no step, and the next edit's step starts from it.</p>
+<!-- @@@rebase -->
 </div>
 <div class="fnitem">
 <!-- $$$record[overload1]$$$recordHistoryParticipant* -->

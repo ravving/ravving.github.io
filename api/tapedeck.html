@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- tapedeck.cpp -->
+  <meta name="description" content="TAPE's player in the graph: ravving's own JACK clients ravving&lt;@op&gt;-&lt;/@op&gt;tape (the head) running a TapeCore, its regions played in time on the markers of TAPE's track, and ravving&lt;@op&gt;-&lt;/@op&gt;tape&lt;@op&gt;-&lt;/@op&gt;out (the tail) summing its lanes, each dry or through its rig.">
+  <meta name="keywords" content="class">
+  <title>TapeDeck Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>TapeDeck</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#reimplemented-public-functions">Reimplemented Public Functions</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">TapeDeck Class</h1>
+<!-- $$$TapeDeck-brief -->
+<p>TAPE's player in the graph: ravving's own JACK clients <code translate="no">ravving-tape</code> (the head) running a <a href="tapecore.html" translate="no">TapeCore</a>, its regions played in time on the markers of TAPE's track, and <code translate="no">ravving-tape-out</code> (the tail) summing its lanes, each dry or through its rig. <a href="#details">More...</a></p>
+<!-- @@@TapeDeck -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;tapedeck.h&gt;</code></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> Inherits:</td><td class="memItemRight bottomAlign"> <a href="audioinsert.html" translate="no">AudioInsert</a></td></tr>
+</table></div>
+<ul>
+<li><a href="tapedeck-members.html">List of all members, including inherited members</a></li>
+<li>TapeDeck is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<ul>
+<li class="fn" translate="no"><b><a href="tapedeck.html#playing-prop" translate="no">playing</a></b> : bool</li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#TapeDeck" translate="no">TapeDeck</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeCore &amp;</td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#core" translate="no">core</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#heardPorts" translate="no">heardPorts</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#playing-prop" translate="no">isPlaying</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#isValid" translate="no">isValid</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RigBlend &amp;</td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#laneBlend" translate="no">laneBlend</a></b>(int <i>lane</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#laneDryPorts" translate="no">laneDryPorts</a></b>(int <i>lane</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#laneReturnPorts" translate="no">laneReturnPorts</a></b>(int <i>lane</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#laneSendPorts" translate="no">laneSendPorts</a></b>(int <i>lane</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#markerPort" translate="no">markerPort</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> quint32 </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#periodFrames" translate="no">periodFrames</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#setLanePan" translate="no">setLanePan</a></b>(int <i>lane</i>, float <i>pan</i>)</td></tr>
+</table></div>
+<h2 id="reimplemented-public-functions">Reimplemented Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#inputPorts" translate="no">inputPorts</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#outputPorts" translate="no">outputPorts</a></b>() const override</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> const quint32 </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#ChunkFrames-var" translate="no">ChunkFrames</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#Lanes-var" translate="no">Lanes</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="tapedeck.html#MaxMarkers-var" translate="no">MaxMarkers</a></b></td></tr>
+</table></div>
+<!-- $$$TapeDeck-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<ul>
+<li>The head's MIDI input (<a href="tapedeck.html#markerPort" translate="no">markerPort</a>(): <code translate="no">ravving-tape:markers</code>) takes the markers of TAPE's track (<code translate="no">SyncTimer:Track10-Sequencer</code>, linked once by <a href="jackwiring.html#addClockListener" translate="no">JackWiring::addClockListener</a>()): each note-on is a marker, its channel the clip, its number the step.</li>
+<li>The head's inputs (<a href="tapedeck.html#inputPorts" translate="no">inputPorts</a>(): <code translate="no">in_l</code>, <code translate="no">in_r</code>) take the dry input of the lane being recorded, what a take records; its heard pair (<a href="tapedeck.html#heardPorts" translate="no">heardPorts</a>(): <code translate="no">heard_l</code>, <code translate="no">heard_r</code>) takes that input as it is heard (TAPE's input channel's tail), played on the lane in focus (<a href="tapecore.html#setMonitorLane" translate="no">TapeCore::setMonitorLane</a>()) and so through that lane's rig.</li>
+<li>The head plays each lane on a pair of its own (<a href="tapedeck.html#laneSendPorts" translate="no">laneSendPorts</a>(): <code translate="no">lane1_l</code>, <code translate="no">lane1_r…</code>), into the lane's rig and into the tail's dry pair for it (<a href="tapedeck.html#laneDryPorts" translate="no">laneDryPorts</a>(): <code translate="no">dry1_l…</code>).</li>
+<li>The tail takes what each lane's rig made (<a href="tapedeck.html#laneReturnPorts" translate="no">laneReturnPorts</a>(): <code translate="no">wet1_l…</code>), blends it with the lane's dry pair (<a href="tapedeck.html#laneBlend" translate="no">laneBlend</a>(): a <a href="rigblend.html" translate="no">RigBlend</a> each, dry at first and while the rig's links are missing) and sums the lanes into its outputs (<a href="tapedeck.html#outputPorts" translate="no">outputPorts</a>(): <code translate="no">out_l</code>, <code translate="no">out_r</code>), wired into TAPE's lane.</li>
+</ul>
+<p>A period is played in chunks of <a href="tapedeck.html#ChunkFrames-var" translate="no">ChunkFrames</a>, so the tail's buffers are made once, before the clients run. Without JACK, <a href="tapedeck.html#isValid" translate="no">isValid</a>() returns <code translate="no">false</code> and nothing plays.</p>
+<p><a href="tapemachine.html" translate="no">TapeMachine</a> makes it, wires it and hands its <a href="tapedeck.html#core" translate="no">core</a>() the regions itself (<a href="tapecore.html#setSide" translate="no">TapeCore::setSide</a>()).</p>
+</div>
+<!-- @@@TapeDeck -->
+<div class="prop">
+<h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$playing-prop$$$isPlaying -->
+<h3 class="fn" translate="no" id="playing-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">playing</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the markers arrive (as of the last period).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>isPlaying</b></span>() const</td></tr>
+</table></div>
+<!-- @@@playing -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$TapeDeck[overload1]$$$TapeDeckQObject* -->
+<h3 class="fn" translate="no" id="TapeDeck"><code class="details extra" translate="no">[explicit]</code> TapeDeck::<span class="name">TapeDeck</span>(<span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Opens and activates the JACK clients with the given <i translate="no">parent</i>. Without JACK, <a href="tapedeck.html#isValid" translate="no">isValid</a>() returns <code translate="no">false</code>.</p>
+<!-- @@@TapeDeck -->
+</div>
+<div class="fnitem">
+<!-- $$$core[overload1]$$$core -->
+<h3 class="fn" translate="no" id="core"><span class="type"><a href="tapecore.html" translate="no">TapeCore</a></span> &amp;TapeDeck::<span class="name">core</span>()</h3>
+<p>Returns the core, for its tempo, levels and monitor (thread safe by its atomics).</p>
+<!-- @@@core -->
+</div>
+<div class="fnitem">
+<!-- $$$heardPorts[overload1]$$$heardPorts -->
+<h3 class="fn" translate="no" id="heardPorts"><span class="type">QStringList</span> TapeDeck::<span class="name">heardPorts</span>() const</h3>
+<p>Returns the head's heard pair (left, right): the input as it is heard, played on the lane in focus; empty without JACK.</p>
+<!-- @@@heardPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$inputPorts[overload1]$$$inputPorts -->
+<h3 class="fn" translate="no" id="inputPorts"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QStringList</span> TapeDeck::<span class="name">inputPorts</span>() const</h3>
+<p>Reimplements: <a href="audioinsert.html#inputPorts" translate="no">AudioInsert::inputPorts</a>() const.</p>
+<p>Returns the head's inputs (left, right): the armed lane's dry input, which a take records (<a href="taperecorder.html" translate="no">TapeRecorder</a>); empty without JACK.</p>
+<!-- @@@inputPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$isValid[overload1]$$$isValid -->
+<h3 class="fn" translate="no" id="isValid"><span class="type">bool</span> TapeDeck::<span class="name">isValid</span>() const</h3>
+<p>Returns whether the JACK clients are up; <code translate="no">false</code> on a desktop without JACK.</p>
+<!-- @@@isValid -->
+</div>
+<div class="fnitem">
+<!-- $$$laneBlend[overload1]$$$laneBlendint -->
+<h3 class="fn" translate="no" id="laneBlend"><span class="type"><a href="rigblend.html" translate="no">RigBlend</a></span> &amp;TapeDeck::<span class="name">laneBlend</span>(<span class="type">int</span> <i>lane</i>)</h3>
+<p>Returns <i translate="no">lane</i>'s blend (0 to Lanes − 1, clamped): its rig's level and whether the tail plays the rig (<a href="rigblend.html#setWet" translate="no">RigBlend::setWet</a>()). Its links are the deck's to say.</p>
+<!-- @@@laneBlend -->
+</div>
+<div class="fnitem">
+<!-- $$$laneDryPorts[overload1]$$$laneDryPortsint -->
+<h3 class="fn" translate="no" id="laneDryPorts"><span class="type">QStringList</span> TapeDeck::<span class="name">laneDryPorts</span>(<span class="type">int</span> <i>lane</i>) const</h3>
+<p>Returns the tail's pair for <i translate="no">lane</i> as played (left, right), heard while its <a href="tapedeck.html#laneBlend" translate="no">laneBlend</a>() is dry; empty without JACK or for a lane it does not have.</p>
+<!-- @@@laneDryPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$laneReturnPorts[overload1]$$$laneReturnPortsint -->
+<h3 class="fn" translate="no" id="laneReturnPorts"><span class="type">QStringList</span> TapeDeck::<span class="name">laneReturnPorts</span>(<span class="type">int</span> <i>lane</i>) const</h3>
+<p>Returns the tail's pair for what <i translate="no">lane</i>'s rig made (left, right), heard while its <a href="tapedeck.html#laneBlend" translate="no">laneBlend</a>() is wet; empty without JACK or for a lane it does not have.</p>
+<!-- @@@laneReturnPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$laneSendPorts[overload1]$$$laneSendPortsint -->
+<h3 class="fn" translate="no" id="laneSendPorts"><span class="type">QStringList</span> TapeDeck::<span class="name">laneSendPorts</span>(<span class="type">int</span> <i>lane</i>) const</h3>
+<p>Returns the head's pair for <i translate="no">lane</i> (left, right): the lane as played, into its rig and into the tail's <a href="tapedeck.html#laneDryPorts" translate="no">laneDryPorts</a>(); empty without JACK or for a lane it does not have.</p>
+<!-- @@@laneSendPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$markerPort[overload1]$$$markerPort -->
+<h3 class="fn" translate="no" id="markerPort"><span class="type">QString</span> TapeDeck::<span class="name">markerPort</span>() const</h3>
+<p>Returns the MIDI input the markers come in on; empty without JACK.</p>
+<!-- @@@markerPort -->
+</div>
+<div class="fnitem">
+<!-- $$$outputPorts[overload1]$$$outputPorts -->
+<h3 class="fn" translate="no" id="outputPorts"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QStringList</span> TapeDeck::<span class="name">outputPorts</span>() const</h3>
+<p>Reimplements: <a href="audioinsert.html#outputPorts" translate="no">AudioInsert::outputPorts</a>() const.</p>
+<p>Returns the tail's outputs, every lane summed (left, right); empty without JACK.</p>
+<!-- @@@outputPorts -->
+</div>
+<div class="fnitem">
+<!-- $$$periodFrames[overload1]$$$periodFrames -->
+<h3 class="fn" translate="no" id="periodFrames"><span class="type">quint32</span> TapeDeck::<span class="name">periodFrames</span>() const</h3>
+<p>Returns the graph's period in frames (0 without a client).</p>
+<!-- @@@periodFrames -->
+</div>
+<div class="fnitem">
+<!-- $$$setLanePan[overload1]$$$setLanePanintfloat -->
+<h3 class="fn" translate="no" id="setLanePan"><span class="type">void</span> TapeDeck::<span class="name">setLanePan</span>(<span class="type">int</span> <i>lane</i>, <span class="type">float</span> <i>pan</i>)</h3>
+<p>Pans <i translate="no">lane</i> to <i translate="no">pan</i>, −1 left … 0 centre … 1 right, after its rig, where the tail sums the lanes (<a href="tapetail.html#setLanePan" translate="no">TapeTail::setLanePan</a>()). Any thread.</p>
+<!-- @@@setLanePan -->
+</div>
+</div>
+<div class="vars">
+<h2>Member Variable Documentation</h2>
+<div class="fnitem">
+<!-- $$$ChunkFrames -->
+<h3 class="fn" translate="no" id="ChunkFrames-var">const <span class="type">quint32</span> TapeDeck::<span class="name">ChunkFrames</span></h3>
+<p>This variable holds the frames played at a time: a longer period is played in chunks of this (1024).</p>
+<!-- @@@ChunkFrames -->
+</div>
+<div class="fnitem">
+<!-- $$$Lanes -->
+<h3 class="fn" translate="no" id="Lanes-var">const <span class="type">int</span> TapeDeck::<span class="name">Lanes</span></h3>
+<p>This variable holds the lanes it plays (4).</p>
+<!-- @@@Lanes -->
+</div>
+<div class="fnitem">
+<!-- $$$MaxMarkers -->
+<h3 class="fn" translate="no" id="MaxMarkers-var">const <span class="type">int</span> TapeDeck::<span class="name">MaxMarkers</span></h3>
+<p>This variable holds the most markers taken in a period; more are dropped (128).</p>
+<!-- @@@MaxMarkers -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -36,7 +36,9 @@
     "recorder": { caption: "MENU → GRABADORA" },
     "mods": { caption: "MODS mantenido: ALL MODS" },
     "playing": { caption: "PLAY: BLOQUEO activo, el cursor de reproducción en marcha" },
-    "song": { caption: "La página CANCIÓN" }
+    "song": { caption: "La página CANCIÓN" },
+    "live-in": { caption: "Página 5 otra vez: LIVE IN" },
+    "tape": { caption: "Página 5 otra vez: TAPE" }
   };
 
   /* Frames over a screenshot, in percent of its width and height: [x, y, w, h, label].

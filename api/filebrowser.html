@@ -5,9 +5,9 @@
 <!-- filebrowser.cpp -->
   <meta name="description" content="Lists everything in ravving's library (Paths) by kind, and deletes entries; published to QML as files.">
   <meta name="keywords" content="class">
-  <title>FileBrowser Class | ravving C++ API 0.7.0</title>
+  <title>FileBrowser Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -88,16 +88,20 @@
 </ul>
 <h2 id="properties">Properties</h2>
 <ul>
-<li class="fn" translate="no"><b><a href="filebrowser.html#kinds-prop" translate="no">kinds</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="filebrowser.html#kinds-prop" translate="no">kinds</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="filebrowser.html#shown-prop" translate="no">shown</a></b> : FolderRows* const</li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#FileBrowser" translate="no">FileBrowser</a></b>(Studio *<i>studio</i>, const PresetExchange *<i>presets</i>, QObject *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#entries" translate="no">entries</a></b>(const QString &amp;<i>kind</i>) const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#kinds-prop" translate="no">kinds</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#kindInfo" translate="no">kindInfo</a></b>(const QString &amp;<i>key</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#kinds-prop" translate="no">kindRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#kinds" translate="no">kinds</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#presetFile" translate="no">presetFile</a></b>(const QString &amp;<i>id</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#refresh" translate="no">refresh</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#remove" translate="no">remove</a></b>(const QVariantMap &amp;<i>entry</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> FolderRows *</td><td class="memItemRight bottomAlign"><b><a href="filebrowser.html#shown-prop" translate="no">shown</a></b>() const</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -112,18 +116,24 @@
 <div class="prop">
 <h2>Property Documentation</h2>
 <div class="fnitem">
-<!-- $$$kinds-prop$$$kinds$$$changed -->
-<h3 class="fn" translate="no" id="kinds-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">kinds</span> : <span class="type">QVariantList</span></h3>
-<p>This property holds the kinds, as maps with <code translate="no">key</code>, <code translate="no">label</code>, <code translate="no">about</code>, <code translate="no">usbKind</code> (the stick folder a file of this kind is copied to, <a href="removabledrives.html#copyFiles" translate="no">RemovableDrives::copyFiles</a>()) and <code translate="no">count</code>.</p>
+<!-- $$$kinds-prop$$$kindRows -->
+<h3 class="fn" translate="no" id="kinds-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">kinds</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the kinds of files (FILES' sidebar), in order, with the roles <code translate="no">key</code>, <code translate="no">label</code>, <code translate="no">about</code>, <code translate="no">usbKind</code> (the stick folder a file of this kind is copied to, <a href="removabledrives.html#copyFiles" translate="no">RemovableDrives::copyFiles</a>()) and <code translate="no">count</code>. Counted on <a href="filebrowser.html#changed" translate="no">changed</a>() (<a href="filebrowser.html#refresh" translate="no">refresh</a>(), a file removed, the language changed), not before: empty until then.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>kinds</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="filebrowser.html#changed" translate="no">changed</a></b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>kindRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@kinds -->
+</div>
+<div class="fnitem">
+<!-- $$$shown-prop$$$shown -->
+<h3 class="fn" translate="no" id="shown-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">shown</span> : <span class="type"><a href="folderrows.html" translate="no">FolderRows</a></span>* const</h3>
+<p>This property holds the entries of the kind it is set to (<a href="folderrows.html#kind-prop" translate="no">FolderRows::kind</a>, a kinds' key; &quot;&quot; none), a folder at a time (<a href="folderrows.html#browse-prop" translate="no">FolderRows::browse</a>), newest first: the roles of <a href="filebrowser.html#entries" translate="no">entries</a>(), and <code translate="no">key</code> (the preset's id, else the path). Read again on <a href="filebrowser.html#changed" translate="no">changed</a>().</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> FolderRows *</td><td class="memItemRight bottomAlign"><span class="name"><b>shown</b></span>() const</td></tr>
+</table></div>
+<!-- @@@shown -->
 </div>
 </div>
 <div class="func">
@@ -135,18 +145,29 @@
 <!-- @@@FileBrowser -->
 </div>
 <div class="fnitem">
-<!-- $$$changed -->
+<!-- $$$changed[overload1]$$$changed -->
 <h3 class="fn" translate="no" id="changed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> FileBrowser::<span class="name">changed</span>()</h3>
 <p>Emitted when the kinds or their counts changed.</p>
-<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="filebrowser.html#kinds-prop" translate="no">kinds</a>. </p>
-</div><!-- @@@changed -->
+<!-- @@@changed -->
 </div>
 <div class="fnitem">
 <!-- $$$entries[overload1]$$$entriesconstQString& -->
-<h3 class="fn" translate="no" id="entries"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantList</span> FileBrowser::<span class="name">entries</span>(const <span class="type">QString</span> &amp;<i>kind</i>) const</h3>
-<p>Returns the entries of <i translate="no">kind</i>, newest first, as maps with <code translate="no">kind</code>, <code translate="no">name</code>, <code translate="no">detail</code>, <code translate="no">path</code>, <code translate="no">bytes</code>, <code translate="no">modified</code>, and <code translate="no">id</code> (a preset's) or <code translate="no">folder</code> (a sample's subfolder).</p>
+<h3 class="fn" translate="no" id="entries"><span class="type">QVariantList</span> FileBrowser::<span class="name">entries</span>(const <span class="type">QString</span> &amp;<i>kind</i>) const</h3>
+<p>Returns the entries of <i translate="no">kind</i>, newest first, as maps with <code translate="no">kind</code>, <code translate="no">name</code>, <code translate="no">detail</code>, <code translate="no">path</code>, <code translate="no">bytes</code>, <code translate="no">modified</code>, <code translate="no">folder</code> (a sample's subfolder, a preset's instrument), <code translate="no">id</code> (a preset's) and <code translate="no">demo</code> (a project ravving ships); shown lists them a folder at a time.</p>
+<!-- @@@entries -->
+</div>
+<div class="fnitem">
+<!-- $$$kindInfo[overload1]$$$kindInfoconstQString& -->
+<h3 class="fn" translate="no" id="kindInfo"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> FileBrowser::<span class="name">kindInfo</span>(const <span class="type">QString</span> &amp;<i>key</i>) const</h3>
+<p>Returns what the kind <i translate="no">key</i> is, without counting it: <code translate="no">label</code>, <code translate="no">about</code> and <code translate="no">usbKind</code>; empty for an unknown key.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
-</div><!-- @@@entries -->
+</div><!-- @@@kindInfo -->
+</div>
+<div class="fnitem">
+<!-- $$$kinds[overload1]$$$kinds -->
+<h3 class="fn" translate="no" id="kinds"><span class="type">QVariantList</span> FileBrowser::<span class="name">kinds</span>() const</h3>
+<p>Returns the kinds, counted now, as maps with the roles <a href="filebrowser.html#kinds-prop" translate="no">kindRows</a>() has.</p>
+<!-- @@@kinds -->
 </div>
 <div class="fnitem">
 <!-- $$$presetFile[overload1]$$$presetFileconstQString& -->

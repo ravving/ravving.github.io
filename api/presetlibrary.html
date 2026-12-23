@@ -5,9 +5,9 @@
 <!-- presetlibrary.cpp -->
   <meta name="description" content="A machine's pattern presets: the factory ones from its data file and the user's own, kept in a file of their own (NamedStore) so they survive across projects.">
   <meta name="keywords" content="class">
-  <title>PresetLibrary Class | ravving C++ API 0.7.0</title>
+  <title>PresetLibrary Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -68,7 +68,6 @@
 <div class="toc">
 <h3 id="toc">Contents</h3>
 <ul>
-<li class="level1"><a href="#properties">Properties</a></li>
 <li class="level1"><a href="#public-functions">Public Functions</a></li>
 <li class="level1"><a href="#signals">Signals</a></li>
 <li class="level1"><a href="#static-public-members">Static Public Members</a></li>
@@ -87,10 +86,6 @@
 <li><a href="presetlibrary-members.html">List of all members, including inherited members</a></li>
 <li>PresetLibrary is part of <a href="ravving-studio.html">Studio and projects</a>.</li>
 </ul>
-<h2 id="properties">Properties</h2>
-<ul>
-<li class="fn" translate="no"><b><a href="presetlibrary.html#presets-prop" translate="no">presets</a></b> : QVariantList</li>
-</ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#PresetLibrary" translate="no">PresetLibrary</a></b>(const QString &amp;<i>factoryFile</i>, const QString &amp;<i>userFile</i>, QObject *<i>parent</i> = nullptr)</td></tr>
@@ -100,14 +95,14 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#fileName" translate="no">fileName</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#importUserPreset" translate="no">importUserPreset</a></b>(const QVariantMap &amp;<i>preset</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#nextUserName" translate="no">nextUserName</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#presets-prop" translate="no">presets</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#presets" translate="no">presets</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#removeUserPreset" translate="no">removeUserPreset</a></b>(const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#sound" translate="no">sound</a></b>(const QString &amp;<i>name</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#userPresets" translate="no">userPresets</a></b>() const</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#presets-prop" translate="no">presetsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="presetlibrary.html#presetsChanged" translate="no">presetsChanged</a></b>()</td></tr>
 </table></div>
 <h2 id="static-public-members">Static Public Members</h2>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -129,23 +124,6 @@
 <p>A preset may also keep the sound it was made with, under <code translate="no">sound</code> beside its <code translate="no">chart</code>: a subset of <a href="machine.html#soundState" translate="no">Machine::soundState</a>() (<code translate="no">soundSource</code>, <code translate="no">soundPreset</code>, <code translate="no">sound</code>, <code translate="no">sourceSound</code>; a drum machine's <code translate="no">kit</code>). A user preset keeps the parts of the machine's sound that are set (<a href="presetlibrary.html#setParts" translate="no">setParts</a>()); a factory one may name only its source or kit. Loading a preset with its sound restores the parts it names (<a href="machine.html#applySoundParts" translate="no">Machine::applySoundParts</a>()); a preset without one is a pattern only. GUI thread only.</p>
 </div>
 <!-- @@@PresetLibrary -->
-<div class="prop">
-<h2>Property Documentation</h2>
-<div class="fnitem">
-<!-- $$$presets-prop$$$presets$$$presetsChanged -->
-<h3 class="fn" translate="no" id="presets-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">presets</span> : <span class="type">QVariantList</span></h3>
-<p>every preset, factory first then the user's, as maps with <code translate="no">name</code>, <code translate="no">genre</code>, <code translate="no">bars</code>, <code translate="no">user</code>, <code translate="no">sound</code> and <code translate="no">soundKit</code> (<a href="presetlibrary.html#soundFields" translate="no">soundFields</a>()).</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>presets</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>presetsChanged</b></span>()</td></tr>
-</table></div>
-<!-- @@@presets -->
-</div>
-</div>
 <div class="func">
 <h2>Member Function Documentation</h2>
 <div class="fnitem">
@@ -193,7 +171,7 @@
 <div class="fnitem">
 <!-- $$$fitChart[overload1]$$$fitChartconstQVariantMap&int -->
 <h3 class="fn" translate="no" id="fitChart"><code class="details extra" translate="no">[static]</code> <span class="type">QVariantMap</span> PresetLibrary::<span class="name">fitChart</span>(const <span class="type">QVariantMap</span> &amp;<i>chart</i>, <span class="type">int</span> <i>bars</i>)</h3>
-<p>Returns <i translate="no">chart</i> laid over <i translate="no">bars</i> bars instead of its own length (a preset loaded without its bars): every row repeats from its start to fill them (a shorter pattern loops) or is cut at their end; a row of steps by position (the chords' <code translate="no">VOICINGS</code>) follows its steps the same way.</p>
+<p>Returns <i translate="no">chart</i> laid over <i translate="no">bars</i> bars instead of its own length (a preset loaded without its bars): every row repeats from its start to fill them (a shorter pattern loops) or is cut at their end; steps by position (the chords' <code translate="no">VOICINGS</code>) and a list of steps (their <code translate="no">STRIKES</code>) follow their steps the same way; what is no row of steps (a flag, the line's <code translate="no">POLY</code>) stays as it is.</p>
 <!-- @@@fitChart -->
 </div>
 <div class="fnitem">
@@ -213,6 +191,18 @@
 <h3 class="fn" translate="no" id="nextUserName"><span class="type">QString</span> PresetLibrary::<span class="name">nextUserName</span>() const</h3>
 <p>Returns the default name of a new user preset: the factory file's <code translate="no">userName</code> and the next free number (&quot;My Beat 3&quot;, &quot;My Progression 4&quot;...).</p>
 <!-- @@@nextUserName -->
+</div>
+<div class="fnitem">
+<!-- $$$presets[overload1]$$$presets -->
+<h3 class="fn" translate="no" id="presets"><span class="type">QVariantList</span> PresetLibrary::<span class="name">presets</span>() const</h3>
+<p>Returns every preset, factory first then the user's, as maps with <code translate="no">name</code>, <code translate="no">genre</code>, <code translate="no">bars</code>, <code translate="no">user</code>, <code translate="no">sound</code> and <code translate="no">soundKit</code> (<a href="presetlibrary.html#soundFields" translate="no">soundFields</a>()).</p>
+<!-- @@@presets -->
+</div>
+<div class="fnitem">
+<!-- $$$presetsChanged[overload1]$$$presetsChanged -->
+<h3 class="fn" translate="no" id="presetsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PresetLibrary::<span class="name">presetsChanged</span>()</h3>
+<p>The user's presets changed: one added, imported or removed (<a href="presetlibrary.html#presets" translate="no">presets</a>()).</p>
+<!-- @@@presetsChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$removeUserPreset[overload1]$$$removeUserPresetconstQString& -->

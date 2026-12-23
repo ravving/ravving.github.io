@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -105,9 +105,15 @@
 <li><strong>ravving's own Quick Controls style</strong>, <code>Ravving.Style</code> (<code>style/</code>), a static QML module
   <code>main.cpp</code> selects. Every control is drawn in QML: no SVG theme, no KDE Frameworks.</li>
 <li><strong>Its design tokens</strong>, <code>Ravving.Theme</code> (<code>theme/</code>): the palette, sizes, durations, font
-  families and fixed settings the style, the controls and ravving's QML read. <code>Theme</code> is a C++
-  singleton (theme/theme.cpp), and C++ reads it through its static getters too. Its <code>Skin</code>
-  attached property carries a page's colours down to its controls.</li>
+  families and fixed settings the style, the controls and ravving's QML read.<ul>
+<li><code>Theme</code> is a C++ singleton (theme/theme.cpp), and C++ reads it through its static getters
+  too.</li>
+<li><code>Skins</code> (theme/skins.cpp) serves every skin in the skin set picked, as <code>skinColours</code>
+  values, from a table made at build time from theme/tokens.json
+  (theme/tokens-table.cmake). Its <code>Skin</code> attached property carries a page's colours down
+  to its controls.</li>
+</ul>
+</li>
 <li><strong>The device's keys and knobs</strong>, <code>Ravving.Input</code> (<code>input/</code>): the <code>Hardware</code> attached property
   the app feeds and the QML answers.</li>
 <li><strong>ravving's controls</strong>, <code>Ravving.Controls</code> (<code>controls/</code>), a static QML module: the base types
@@ -141,7 +147,7 @@ at run time, and nothing bundles them:</p>
 <ul>
 <li><strong>jalv</strong>, the LV2 host, with the <strong>LV2 plugins</strong> the machines and effects name by URI in
   <code>data/kits.json</code> and <code>src/backend/</code>: TAL NoiseMaker, DISTRHO Nekobi, Calf Monosynth, Calf
-  Crusher and Phaser, Dragonfly Room Reverb, TAP Echo. <code>tools/lv2probe.sh</code> checks a URI on the
+  Crusher and Phaser, Dragonfly Hall Reverb, TAP Echo. <code>tools/lv2probe.sh</code> checks a URI on the
   device.</li>
 <li><strong>FluidSynth 2</strong>, for the drum kits and the soundfont sound sources.</li>
 <li><strong>The soundfonts</strong> under <code>/zynthian/zynthian-data/soundfonts</code>: the SFZ Drum Machines kits, and
@@ -175,6 +181,18 @@ at run time, and nothing bundles them:</p>
 <tr>
 <td>the audio processors and the graph probe (JACK's API; PipeWire's library at run time)</td>
 <td><code>libjack-jackd2-dev</code></td>
+</tr>
+<tr>
+<td>the input effects' host, <code>ravving-fx</code> (LV2 plugins loaded in a program of its own; not built without it)</td>
+<td><code>liblilv-dev</code>, <code>lv2-dev</code></td>
+</tr>
+<tr>
+<td>ravving's own LV2 plugins, <code>ravving.lv2</code> (SLICE, REVERSE; not built without it)</td>
+<td><code>lv2-dev</code></td>
+</tr>
+<tr>
+<td><code>ravving-fx</code>'s lock on FFTW's planners (two convolver plugins loading at once; without it the build warns)</td>
+<td><code>libfftw3-dev</code></td>
 </tr>
 <tr>
 <td>exports: the audio files, their tags, the .ravv bundles</td>
@@ -228,11 +246,14 @@ for typed bindings), so a QML change is a rebuild like any other, and QML errors
 build time. To try QML on the device without rebuilding, copy the <code>qml/</code> folder over and
 start ravving with <code>RAVVING_QML_DIR</code> pointing at it.</p>
 <h2 id="run-on-a-desktop">Run on a desktop</h2>
-<pre><code class="language-sh">tools/desktop.sh --build                  # builds libravving and ravving, then runs this checkout
-tools/desktop.sh RAVVING_SCALE=1.2        # the next runs: VAR=VALUE pairs go to ravving
+<pre><code class="language-sh">tools/desktop.sh                          # brings libravving and ravving up to date, then runs this checkout
+tools/desktop.sh RAVVING_SCALE=1.2        # VAR=VALUE pairs go to ravving
 # the UI alone (silent), straight from the source tree's QML, no rebuild between QML edits:
 RAVVING_NO_ZYNTHBOX=1 RAVVING_QML_DIR=$PWD/qml ./build/ravving
 </code></pre>
+<p>Each run builds both first, which takes no time when they are current. A ravving built against
+another libravving <code>ApiVersion</code> gets no engine from <code>build-desktop/libravving</code> and plays no sound
+("libravving.so is not the version this ravving was built for").</p>
 <p>On a desktop without a terminal, Qt logs to journald; add <code>QT_FORCE_STDERR_LOGGING=1</code> to see
 QML warnings.</p>
 <h3 id="desktop-mode">Desktop mode</h3>
@@ -423,6 +444,14 @@ later is picked up at the next start.</p>
 <td>capture every page to PNGs there, then quit</td>
 </tr>
 <tr>
+<td><code>RAVVING_SCREENSHOT_ONLY</code></td>
+<td>with the tour: save only these shots (comma-separated names)</td>
+</tr>
+<tr>
+<td><code>RAVVING_SCREENSHOT_FROM</code></td>
+<td>with the tour: start at this shot's step, the ones before left out</td>
+</tr>
+<tr>
 <td><code>RAVVING_GDB=1</code></td>
 <td>(service) run under gdb, backtrace to the journal</td>
 </tr>
@@ -447,7 +476,7 @@ themselves are where they were: the split is of the CMake files only):</p>
 <tbody>
 <tr>
 <td><code>CMakeLists.txt</code></td>
-<td>the project: version, C++ standard, AUTOMOC, <code>qt_standard_project_setup</code>, the dependencies (<code>find_package</code> Qt6 / KF6BluezQt / ZLIB, <code>pkg_check_modules</code> jack / sndfile / taglib), <code>RAVVING_DATA_INSTALL_DIR</code>, the build options (<code>RAVVING_QML_AOT</code>, <code>RAVVING_PCH</code>, <code>RAVVING_TIME_TRACE</code>, <code>RAVVING_UNITY</code>, <code>RAVVING_IWYU</code>, <code>RAVVING_TESTS</code>) with <code>ravving_build_settings(&lt;target&gt;)</code>, their per-target side; the <code>add_subdirectory</code> calls; the generated file (<code>VERSION</code>) and the install rules of the project as a whole (<code>data/</code>, systemd and WirePlumber drop-ins, the desktop entry and icons)</td>
+<td>the project: version, C++ standard, AUTOMOC, <code>qt_standard_project_setup</code>, the dependencies (<code>find_package</code> Qt6 / KF6BluezQt / ZLIB, <code>pkg_check_modules</code> jack / sndfile / taglib), <code>RAVVING_DATA_INSTALL_DIR</code>, the build options (<code>RAVVING_QML_AOT</code>, <code>RAVVING_PCH</code>, <code>RAVVING_TIME_TRACE</code>, <code>RAVVING_UNITY</code>, <code>RAVVING_IWYU</code>, <code>RAVVING_TESTS</code>, <code>RAVVING_SANITIZE</code>) with <code>ravving_build_settings(&lt;target&gt;)</code> and <code>ravving_sanitize(&lt;target&gt;)</code>, their per-target side; the <code>add_subdirectory</code> calls; the generated file (<code>VERSION</code>) and the install rules of the project as a whole (<code>data/</code>, systemd and WirePlumber drop-ins, the desktop entry and icons)</td>
 </tr>
 <tr>
 <td><code>src/backend/CMakeLists.txt</code></td>
@@ -462,8 +491,12 @@ themselves are where they were: the split is of the CMake files only):</p>
 <td><code>ravving_style</code>, the <code>Ravving.Style</code> Quick Controls style, a static QML module linked into the app</td>
 </tr>
 <tr>
+<td><code>style/keyboard/CMakeLists.txt</code></td>
+<td><code>ravving_keyboard_style</code>, the on-screen keyboard's style, the static QML module <code>QtQuick.VirtualKeyboard.Styles.ravving</code> linked into the app</td>
+</tr>
+<tr>
 <td><code>theme/CMakeLists.txt</code></td>
-<td><code>ravving_theme</code>, the <code>Ravving.Theme</code> design tokens (<code>Theme</code>) and <code>Skin</code>, C++ in a static QML module the style, the controls and the app read</td>
+<td><code>ravving_theme</code>, the <code>Ravving.Theme</code> design tokens (<code>Theme</code>), the skins (<code>Skins</code>, <code>skinColours</code>) and <code>Skin</code>, C++ in a static QML module the style, the controls and the app read; it makes <code>tokens_table.h</code> from theme/tokens.json at build time (theme/tokens-table.cmake)</td>
 </tr>
 <tr>
 <td><code>input/CMakeLists.txt</code></td>
@@ -476,6 +509,14 @@ themselves are where they were: the split is of the CMake files only):</p>
 <tr>
 <td><code>controls/CMakeLists.txt</code></td>
 <td><code>ravving_controls</code>, the <code>Ravving.Controls</code> base types, a static QML module linked into the app</td>
+</tr>
+<tr>
+<td><code>fxhost/CMakeLists.txt</code></td>
+<td><code>ravving-fx</code>, the input effects' host (<code>build/fxhost/ravving-fx</code>): one file, no Qt, JACK and lilv; installed beside ravving</td>
+</tr>
+<tr>
+<td><code>lv2/CMakeLists.txt</code></td>
+<td><code>ravving-lv2</code>, ravving's own LV2 plugins (SLICE, REVERSE): the bundle <code>build/lv2/ravving.lv2</code> (the module beside its Turtle, as installed), installed into <code>lib/lv2</code>; <code>ravving-fx</code> loads it from beside its own program</td>
 </tr>
 <tr>
 <td><code>setup/CMakeLists.txt</code></td>
@@ -514,6 +555,12 @@ backend class goes into <code>src/backend/CMakeLists.txt</code>, a new QML file 
 <td>the Store AppImage (<code>tools/build-appimage.sh</code>, configured there on each run)</td>
 <td><code>Release</code> at <code>-O2</code> (no debug information; binaries stripped at install), <code>RAVVING_QML_AOT=ON</code>, <code>RAVVING_PCH=ON</code>, prefix <code>/usr</code></td>
 </tr>
+<tr>
+<td><code>build-asan/</code></td>
+<td>laptop</td>
+<td>the leak-checking build: <code>tools/sanitize.sh</code> (<a href="quality.html">quality.md</a> §14)</td>
+<td><code>RAVVING_SANITIZE=address</code></td>
+</tr>
 </tbody>
 </table>
 <p>The tools never remove either one:</p>
@@ -549,8 +596,11 @@ long as a 4-core laptop for the same work.</p>
 <li>Qt's type registration reads the metadata of every QObject class in the QML module's
     target. A backend header inside it would regenerate every QML file's compiled C++.</li>
 <li>QML reaches the backend through context properties (<code>studio</code>, <code>ravving</code>…), which need no
-    registration. The LOOP / SONG values of <code>Sections</code> are two numbers in <code>Rave.qml</code>
-    (<code>Rave.sectionsLoop</code>, <code>Rave.sectionsSong</code>).</li>
+    registration. Enumerations QML compares with are declared in a header-only namespace
+    (<code>midienums.h</code>, <code>sectionplay.h</code>) and registered in the module by <code>src/qmltypes.h</code>
+    (<code>QML_FOREIGN_NAMESPACE</code>): <code>Midi.Ready</code>, <code>SectionPlay.Song</code>.</li>
+<li>A C++ singleton of the module (<code>Music</code>, <code>src/music.h</code>) lives in <code>src/</code>: its header includes
+    no backend header; its <code>.cpp</code> reads the backend (<code>Scales</code>, <code>KeySpelling</code>).</li>
 </ul>
 <h3 id="a-corrupted-ninja-log-rebuilds-everything">A corrupted ninja log rebuilds everything</h3>
 <p><code>ninja: warning: premature end of file; recovering</code> means <code>build/.ninja_deps</code> was cut short (a
@@ -655,20 +705,23 @@ converter otherwise; <code>PAGES</code> in the script lists the documents, their
 <h2 id="the-documentation-rules">The documentation rules</h2>
 <ul>
 <li id="the-docs-and-the-page-follow-every-change"><strong>The docs and the page follow every change.</strong> A feature added, changed or removed isn't done
-  until the same commit updates what says it:</li>
+  until the same commit updates what says it:<ul>
 <li>the developer docs (<code>docs/*.md</code>) it belongs in;</li>
 <li>the manual (<code>docs/manual-interim.md</code>, until the user guide in <code>guide/</code> replaces it);</li>
-<li>the page in <code>site/</code>: the SHORTCUTS row of a key, or the FEATURES highlight or grouped item of
-    a feature, translated through po-site/.</li>
+<li>the page in <code>site/</code>: the SHORTCUTS row of a key, or the FEATURES highlight or grouped item
+  of a feature, translated through po-site/.</li>
 </ul>
-<p>Then run <code>python3 tools/build-site-docs.py</code>, push, and <code>sh tools/publish-site.sh</code> puts it at
-  https://ravving.github.io/. The device's copy follows the next deploy.
-- <strong>The docs say what the code does now.</strong> No dates, no history, no measurements of the day, no
+</li>
+<li id="then-render-and-publish"><strong>Then render and publish.</strong> Run <code>python3 tools/build-site-docs.py</code>, push, and
+  <code>sh tools/publish-site.sh</code> puts it at https://ravving.github.io/. The device's copy follows the
+  next deploy.</li>
+<li id="the-docs-say-what-the-code-does-now"><strong>The docs say what the code does now.</strong> No dates, no history, no measurements of the day, no
   traps met, and no wording from the requests behind a feature. Those go to notes/ for the
-  maintainers; <code>ctest -R docs-history</code> enforces the phrases.
-- <strong>Every new or changed C++ API comes with its QDoc in the same commit</strong>
-  (<a href="writing-code-docs.html">writing-code-docs.md</a>; <code>ctest -R cpp-docs</code>, <code>ctest -R api-docs-current</code>).
-- <strong>Every release has its translations reviewed</strong> (<a href="translations.html">translations.md</a>).</p>
+  maintainers; <code>ctest -R docs-history</code> enforces the phrases.</li>
+<li><strong>Every new or changed C++ API comes with its QDoc in the same commit</strong>
+  (<a href="writing-code-docs.html">writing-code-docs.md</a>; <code>ctest -R cpp-docs</code>, <code>ctest -R api-docs-current</code>).</li>
+<li><strong>Every release has its translations reviewed</strong> (<a href="translations.html">translations.md</a>).</li>
+</ul>
   </article>
 </main>
 <footer>

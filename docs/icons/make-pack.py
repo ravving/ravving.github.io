@@ -88,6 +88,7 @@ NAMES = {
     "mixer": "the mixer",
     "midi": "MIDI",
     "cpu": "the CPU's load",
+    "clock": "the time and the date",
     "lock": "locked",
     "unlock": "unlocked",
     "eye": "the LOOK settings, show a password",
@@ -130,6 +131,12 @@ NAMES = {
     "window-minimize": "the desktop window's minimise",
     "window-maximize": "the desktop window's maximise",
     "window-restore": "the desktop window's restore (back from maximised)",
+    # the on-screen keyboard's own keys
+    "backspace": "the on-screen keyboard's backspace",
+    "shift": "the on-screen keyboard's shift",
+    "caps-lock": "the on-screen keyboard's shift held as caps lock (draw it as shift with a bar under it)",
+    "enter": "the on-screen keyboard's enter",
+    "keyboard-hide": "the on-screen keyboard's key that puts it away",
 }
 
 SMALLEST_GRID, LARGEST_GRID, LONGEST_PATH = 4, 16, 8192

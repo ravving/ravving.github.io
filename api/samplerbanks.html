@@ -5,9 +5,9 @@
 <!-- samplerbanks.cpp -->
   <meta name="description" content="The samplers' banks as a section sees them.">
   <meta name="keywords" content="namespace">
-  <title>SamplerBanks Namespace | ravving C++ API 0.7.0</title>
+  <title>SamplerBanks Namespace | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -87,6 +87,7 @@
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="samplerbanks.html#bars" translate="no">bars</a></b>(const QVariantMap &amp;<i>content</i>, int <i>bank</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="samplerbanks.html#hasHits" translate="no">hasHits</a></b>(const QVariantMap &amp;<i>content</i>, int <i>bank</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="samplerbanks.html#playsSamples" translate="no">playsSamples</a></b>(const QVariantMap &amp;<i>samples</i>, const QVariantMap &amp;<i>hits</i>, const QString &amp;<i>samplesKey</i>, int <i>bank</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="samplerbanks.html#withHits" translate="no">withHits</a></b>(QVariantMap <i>current</i>, const QVariantMap &amp;<i>section</i>, const QString &amp;<i>samplesKey</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="samplerbanks.html#withoutSamples" translate="no">withoutSamples</a></b>(QVariantMap <i>content</i>, const QString &amp;<i>samplesKey</i>)</td></tr>
 </table></div>
@@ -101,7 +102,7 @@
 <div class="fnitem">
 <!-- $$$bars[overload1]$$$barsconstQVariantMap&int -->
 <h3 class="fn" translate="no" id="bars"><span class="type">int</span> SamplerBanks::<span class="name">bars</span>(const <span class="type">QVariantMap</span> &amp;<i>content</i>, <span class="type">int</span> <i>bank</i>)</h3>
-<p>Returns the bars of bank <i translate="no">bank</i> in <i translate="no">content</i>.</p>
+<p>Returns the bars of bank <i translate="no">bank</i> in <i translate="no">content</i>, 1 to libravving::Pattern::MaxBars, as <a href="machine.html#MaxBars-var" translate="no">Machine::MaxBars</a> (what the machine plays of it).</p>
 <!-- @@@bars -->
 </div>
 <div class="fnitem">
@@ -109,6 +110,12 @@
 <h3 class="fn" translate="no" id="hasHits"><span class="type">bool</span> SamplerBanks::<span class="name">hasHits</span>(const <span class="type">QVariantMap</span> &amp;<i>content</i>, <span class="type">int</span> <i>bank</i>)</h3>
 <p>Returns whether bank <i translate="no">bank</i> in <i translate="no">content</i> has a hit.</p>
 <!-- @@@hasHits -->
+</div>
+<div class="fnitem">
+<!-- $$$playsSamples[overload1]$$$playsSamplesconstQVariantMap&constQVariantMap&constQString&int -->
+<h3 class="fn" translate="no" id="playsSamples"><span class="type">bool</span> SamplerBanks::<span class="name">playsSamples</span>(const <span class="type">QVariantMap</span> &amp;<i>samples</i>, const <span class="type">QVariantMap</span> &amp;<i>hits</i>, const <span class="type">QString</span> &amp;<i>samplesKey</i>, <span class="type">int</span> <i>bank</i>)</h3>
+<p>Returns whether bank <i translate="no">bank</i> of <i translate="no">hits</i> has a hit on a sample that <i translate="no">samples</i> has loaded in that bank, so it is heard. <i translate="no">samples</i> is a sampler's state, each bank's samples under <i translate="no">samplesKey</i> (<code translate="no">slots</code>, <code translate="no">pads</code>), an entry with a <code translate="no">path</code> when loaded; <i translate="no">hits</i> is that state or a section's part of it. A lane <code translate="no">&quot;N&quot;</code> plays sample N; the pads' level hits (<code translate="no">levels</code>, while <code translate="no">on</code>) play their <code translate="no">pad</code>.</p>
+<!-- @@@playsSamples -->
 </div>
 <div class="fnitem">
 <!-- $$$withHits[overload1]$$$withHitsQVariantMapconstQVariantMap&constQString& -->

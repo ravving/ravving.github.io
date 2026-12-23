@@ -5,9 +5,9 @@
 <!-- DialFace.qml -->
   <meta name="description" content="A dial's face, drawn in vector so it stays crisp at any size (the theme's SVG dial blurs and breaks up at the 26&ndash;40 px the machines use).">
   <meta name="keywords" content="qmltype">
-  <title>DialFace QML Type | ravving C++ API 0.7.0</title>
+  <title>DialFace QML Type | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -88,6 +88,7 @@
 <ul>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-dialface.html#accent-prop" translate="no">accent</a></b> : color</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-dialface.html#diameter-prop" translate="no">diameter</a></b> : real</li>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-dialface.html#domed-prop" translate="no">domed</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-dialface.html#gap-prop" translate="no">gap</a></b> : real</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-dialface.html#ink-prop" translate="no">ink</a></b> : color</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-dialface.html#originPosition-prop" translate="no">originPosition</a></b> : real</li>
@@ -111,8 +112,8 @@
  from the centre (`origin`) <span class="keyword">for</span> a range around zero (pan<span class="operator">,</span> pitch<span class="operator">,</span> dB);
 </code></pre>
 <p>- a body: a dark disc inside the ring; - a pointer: a short rounded line on the body, at the value.</p>
-<p>The ring and the value arc are a Shape (curves stay crisp), made again at each size (see there why); the body and its pointer are a Rectangle and a turned bar (see the body). It only draws: Knob puts it behind a QQC Dial, which keeps the touch handling.</p>
-<p>An owner that dims it (opacity &lt; 1) must render through a layer (<code translate="no">layer.enabled</code>): blended item by item, the groove and the arc stack where they overlap and the face looks off-centre.</p>
+<p>The ring and the value arc are drawn by a fragment shader (<code translate="no">shaders/dialarc.frag</code>: a distance to each arc, round caps, antialiased), from the dial's size on every frame; on the software scene graph, which runs no shaders, by a Shape made again at each size (see there why). The body and its pointer are a Rectangle and a turned bar (see the body). It only draws: Knob puts it behind a QQC Dial, which keeps the touch handling.</p>
+<p>On the software scene graph, an owner that dims it (opacity &lt; 1) must render through a layer (<code translate="no">layer.enabled</code>): blended item by item, the Shapes' groove and arc stack where they overlap and the face looks off-centre. With the shader they are one item, and no layer is needed: a layer at a sub-pixel position is sampled across its texels' edges, which tears the arc.</p>
 <!-- @@@DialFace -->
 <h2>Property Documentation</h2>
 <div class="fnitem">
@@ -126,6 +127,12 @@
 <h3 class="fn qml-member qml-property" translate="no" id="diameter-prop"><span class="name">diameter</span> : <span class="type">real</span> <code class="details extra" translate="no">[read-only]</code></h3>
 <p>The travel: 270°, from the lower left clockwise to the lower right (Shape angles run clockwise from 3 o'clock).</p>
 <!-- @@@diameter -->
+</div>
+<div class="fnitem">
+<!-- $$$domed -->
+<h3 class="fn qml-member qml-property" translate="no" id="domed-prop"><span class="name">domed</span> : <span class="type">bool</span></h3>
+<p>The body as a domed cap, lit from above, on a soft shadow (a pedal's knob); flat by default.</p>
+<!-- @@@domed -->
 </div>
 <div class="fnitem">
 <!-- $$$gap -->

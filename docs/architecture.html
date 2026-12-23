@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -122,6 +122,14 @@
 </code></pre>
 <p><strong>Rule:</strong> ravving runs no Python. When it needs something zynthbox-qml does in Python, that
 piece is ported to C++ under <code>src/</code>, and the class doc names the Python it came from.</p>
+<p><strong>Rule:</strong> every list the C++ hands to QML is a list model (a <code>ListModel</code>, <code>RowsModel</code> or
+<code>KeyedListModel</code>; a QSortFilterProxyModel such as <code>ChoiceFilter</code> to narrow one), never a
+QVariantList, QStringList or QJsonArray property or invokable.</p>
+<ul>
+<li>QML reads its rows through the roles and the change signals.</li>
+<li>Typed value lists (QList<int>, QList<qreal>, QList<bool>) are only for small fixed sets.</li>
+<li>ctest <code>list-models</code> checks it (<a href="quality.html">quality.md</a>, §10).</li>
+</ul>
 <h2 id="input-flow-the-hardware-attached-property">Input flow: the <code>Hardware</code> attached property</h2>
 <p>The device's keys and knobs reach QML the way the keyboard does through <code>Keys</code>: as events
 delivered to the item with <strong>active focus</strong>, bubbling to its parents until a handler accepts
@@ -149,9 +157,15 @@ FocusScope {
 <p>Signals: <code>knob1Up/Down … knob3Up/Down</code>, <code>bigKnobUp/Down</code>, <code>knob1Moved … knob3Moved</code>,
 generic <code>knobTurned</code> / <code>knobMoved</code>, <code>up/down/left/right/select/back/menu/play/stop/record/metronome
 Pressed</code>, <code>stepPressed</code> (index 0–15), <code>numberPressed</code> (index 0–4), and <code>pressed</code> for anything
-else. As with <code>Keys</code>, the specific signal goes first and the generic one gets whatever is
-still not accepted. A handler that runs accepts the event unless it sets
-<code>event.accepted = false</code>.</p>
+else.</p>
+<ul>
+<li><code>Hardware.enabled: false</code> silences an item's handlers.</li>
+<li><code>Hardware.ahead: true</code> offers it every event before the focused item, for a layer that never
+  takes the focus (the touch surface's drawer and its BACK), bound to the layer being up.</li>
+<li>As with <code>Keys</code>, the specific signal goes first and the generic one gets whatever is still not
+  accepted.</li>
+<li>A handler that runs accepts the event unless it sets <code>event.accepted = false</code>.</li>
+</ul>
 <h3 id="focus">Focus</h3>
 <ul>
 <li>The open page (a <code>RavePage</code>, i.e. a FocusScope) has the focus. ▲ at a page's top edge is left
@@ -168,19 +182,38 @@ still not accepted. A handler that runs accepts the event unless it sets
 <li><code>focusUp()</code> returns false from the strip, so ▲ bubbles to the header. ▼ from the header
     lands on the page's <code>focusTop()</code>, the strip.</li>
 </ul>
+<h4 id="where-the-focus-returns">Where the focus returns</h4>
+<ul>
+<li>MODS, FXs or FEEL tapped (or SELECT on it) opens its section with the focus on its first group
+  of dials. Closing it gives the focus back to what had it before (<code>ModuleSections</code>). ▼ from the
+  strip into an open section goes to the card last used.</li>
+<li>A hidden item never keeps the keys. Qt leaves the focus on an item that hides. When a key or
+  knob comes while the focus is on one with nothing shown above it but the overlay (no visible
+  page or dialog to bubble to), <code>Ravving</code> emits <code>focusPageRequested()</code> first. <code>Main.qml</code> then
+  focuses the page (<code>focusPage()</code>) before the event is dispatched.</li>
+<li>A notice's button (<code>Toast</code>) never takes the focus at all (<code>focusPolicy: Qt.NoFocus</code>): a tap
+  acts, the keys stay with the page.</li>
+</ul>
 <h3 id="the-knobs">The knobs</h3>
 <ul>
 <li>A <code>KnobGroup</code> (FocusScope) hands its <code>targets</code> to the knobs: knob n → targets[n], and the big
   knob → targets[3], or fine steps on targets[0].</li>
 <li>It can also hold <code>navItems</code>, which its <code>navKnob</code> steps through and SELECT activates. The
     <code>navKnob</code> is the big knob by default, and knob 1 for INSTRUMENTS.</li>
-<li>Targets show a <code>KnobBadge</code>: a tiny knob icon with the knob number and a value arc, pulsing
-    while a Z2_V5B pot waits for pick-up.</li>
+<li>Targets show a <code>KnobBadge</code>: a tiny knob icon with the knob number and a value arc; while a
+    Z2_V5B pot waits for pick-up it pulses three times, then stays dimmed (an idle screen draws
+    nothing).</li>
+<li>A device knob that changes a target emits <code>targetTurned(target)</code>: a control that writes
+    only what a hand does (a <code>StoredKnob</code>: TAPE's band, TAPE's lane dialog) writes on it and on its
+    own <code>moved</code>.</li>
 <li>Inside a page, the big knob is always the volume of the machine on screen (<code>RavePage.module</code>,
   <code>MachineModule.nudgeLevel()</code>), and the fader wears the big-knob badge.</li>
 <li>Groups in a page (<code>ParamCard</code>, the machine strip) set <code>ownsBigKnob: false</code>, so it passes
     through to the page.</li>
 <li>Popups and the header, outside the page, keep using it.</li>
+</ul>
+<h4 id="the-machine-strips-knobs">The machine strip's knobs</h4>
+<ul>
 <li>A machine's strip (role, PAN knob, VOL <code>Fader</code>) is a <code>KnobGroup</code>. Tap it, and knob 1 pans
   and knob 2 sets the level. BACK or a tap in the grid give the knobs back to the rows
   (<code>StepGrid.knobsActive</code> is off while the strip has them).</li>
@@ -203,6 +236,22 @@ still not accepted. A handler that runs accepts the event unless it sets
   beat, …, then ■.</li>
 <li>RECORD anywhere else (the header focused, a view over the pages) is the open instrument's
   take too: <code>Main.qml</code> hands it to the page's <code>recordKey()</code>.</li>
+<li>RECORD acts on its release (<code>Hardware.onRecordPressed</code>, with <code>heldMs</code>), except where the
+  machine on screen acts on its press (<code>MachineModule.recordsOnPress</code>: TAPE). There
+  <code>Hardware.onRecordDown</code> goes to the page's <code>recordDown()</code> and the release to the module's
+  <code>recordUp(heldMs)</code>. A screen that takes RECORD's release for itself (the RECORDER, the input
+  popup) takes its press too, so the instrument under it never starts a take.</li>
+<li>The take follows the player (<code>TakeRecorder</code>). When <code>Studio::playedMachine</code> changes to a
+  machine that plays notes, the take goes on there as an overdub; LIVE IN, TAPE or no machine
+  leave it where it is.</li>
+<li>When another section becomes current the take goes on in that one
+  (<code>Sections::currentAboutToChange()</code> lets it close its part first, trimmed and written). Each
+  machine in each section is one undo step.</li>
+<li>Main.qml says where the take went ("● REC → BASS"), and Session moves LIVE along with it. ●
+  on the page it went to ends it.</li>
+</ul>
+<h4 id="live-rec-and-the-metronome">LIVE REC and the metronome</h4>
+<ul>
 <li>ALT + RECORD anywhere is the global recording, LIVE REC. Off, it opens LIVE REC's dialog
   (<code>Session.liveRecAsked</code>; the dialog is Main's). On, it starts the next recording, and
   ■ ends it. The plate shows ● REC, and the RECORD LED is red.</li>
@@ -210,15 +259,39 @@ still not accepted. A handler that runs accepts the event unless it sets
   <code>Studio</code> hands to <code>Clock::setMetronomeSounds()</code>. SamplerSynth's <code>global-sketch1</code> outputs are
   wired to the master.</li>
 </ul>
+<h4 id="the-count-in">The count-in</h4>
+<ul>
+<li>A take started with the transport stopped or paused counts in through
+  <code>Studio::playAfterCountIn()</code>. Only the count clicks; then the transport starts on the bar line,
+  and every machine, the sections, the song and the take start together, from bar 1 or from
+  where the pause left them.</li>
+<li>The count runs in libravving's JACK cycle: <code>Sequencer::startAfterCountIn()</code> hands it to
+  SyncTimer (<code>SyncTimer::countIn()</code>). It clicks each beat with the metronome's sounds, switched on
+  or off, the transport still stopped. On the 16th after its last it starts the transport, as a start
+  command on its last subbeat would: sample accurate, timed by nothing on the application's
+  thread.</li>
+</ul>
+<h5 id="one-object-owns-it">One object owns it</h5>
+<ul>
+<li><code>CountIn</code> (<code>studio.countIn</code>) takes the sequencer's reports (<code>Sequencer::onCountIn</code>). It says
+  where the count is: <code>running</code>, <code>beat</code>, <code>lastSixteenth()</code>.</li>
+<li>It says how it ended. <code>finished()</code>: the transport started. <code>cancelled()</code>: STOP or the take
+  ended it, the transport as it was. PLAY starts the transport at once, which finishes it too.</li>
+<li>On a desktop a timer stands in for the sequencer, silent.</li>
+<li>The recorders only follow it. A pattern take records from <code>lastSixteenth()</code>: a hit then lands
+  on the first step (<code>Machine::recordLeadIn()</code>), early by what was left of the 16th
+  (<code>intoLastSixteenth()</code>) with Q off. TAPE's take is handed to the capture before the count-in
+  and waits there for its beat.</li>
+</ul>
 <h3 id="an-external-midi-controller">An external MIDI controller</h3>
 <p>A controller plays the machine on screen, on every page, through the same path as the step keys,
 so REC records it. LIVE, which may be left on another machine, is the step keys' only. The
 controllers go through four layers, each with one job.</p>
 <h4 id="the-registry">The registry</h4>
 <ul>
-<li><code>ConnectionRegistry</code> (<code>studio.controllers</code>) reads libravving's router: which ports are
-  controllers, and which ports are one controller. It is the one place a port's name is
-  understood:</li>
+<li><code>ConnectionRegistry</code> (<code>studio.controllers</code>) reads libravving's router: which ports are MIDI
+  devices, which ports are one device, and which devices are controllers. It is the one place a
+  port's name is understood:</li>
 <li><code>keyOf</code>: PipeWire's bridge prefix and underscores go, so a message's name and the list's
     name are one key;</li>
 <li><code>transportOf</code>: USB, Bluetooth, the serial MIDI, a virtual port;</li>
@@ -227,18 +300,36 @@ controllers go through four layers, each with one job.</p>
 <li>A <code>Controller</code> has one <code>ControllerId</code>, a known controller's label (<code>ControllerProfiles</code>) or
   its connection's key, and its <code>Connection</code>s (a cable's several ports, its radio beside its
   cable). One of them is primary, the one what is sent to it goes through (a cable before
-  Bluetooth). QML lists <code>ids</code> and reads <code>describe(id)</code> (title, label, connections with their
-  transport).</li>
-<li>The registry parks every controller's raw notes on an unused track as it comes, so they
-    reach <code>MidiInput</code> only.</li>
+  Bluetooth).</li>
+<li>QML lists <code>devices</code> (every one) and <code>ids</code> (the controllers), and reads
+  <code>describe(id)</code> (title, label, connections with their transport).</li>
+<li>The registry parks every device's raw notes on an unused track as it comes, so they reach
+    <code>MidiInput</code> only.</li>
+</ul>
+<h4 id="controllers-and-sound-modules">Controllers and sound modules</h4>
+<ul>
+<li>A device is a <strong>controller</strong> (it plays ravving) or a <strong>sound module</strong> (a synth with no keys,
+  the DSI Tetra: ravving only sends to it, with KEYS TO). Its settings' <code>plays</code> says which: its
+  profile's, else a controller, until the user picks in SETTINGS · MIDI (KIND).</li>
+<li><code>devices</code>, <code>outputRows()</code>, <code>reaches()</code>, <code>sendTargets()</code>, <code>deviceAdded()</code> / <code>deviceRemoved()</code> and
+    the plugged / unplugged toasts cover every device; <code>ids</code>, <code>titles</code>, <code>controllers()</code> and
+    <code>controllerAdded()</code> / <code>controllerRemoved()</code> the controllers only. So nothing that follows
+    controllers knows a sound module: no driver hosts it, no octave is linked, no learned mixer
+    lights it, the control center's MIDI card does not count it.</li>
+<li>A device turned from one kind to the other while plugged in comes or goes as a controller
+    (its held notes end), without the toasts.</li>
+<li>The store gives the registry the kinds (<code>ControllerSettingsStore::tellKinds()</code>, before
+  anything else follows the store), so the registry does not depend on it.</li>
 </ul>
 <h4 id="the-multiplexer-and-the-transport">The multiplexer and the transport</h4>
 <ul>
 <li><code>ConnectionMultiplexer</code> turns the router's messages into one stream of <code>MidiMessage</code>s, each
   stamped with its controller and connection. The same message come from another of the
   controller's connections within 150 ms is the one copy the bridges and the radio make, and is
-  dropped. A repeat on one connection (a knob's ticks) always passes. System Exclusive goes the
-  same way (<code>sysex(controller, bytes)</code>).</li>
+  dropped. A repeat on one connection (a knob's ticks) always passes.</li>
+<li>System Exclusive goes the same way (<code>sysex(controller, bytes)</code>).</li>
+<li>What a sound module sends is dropped here, the one reader of the router's messages. Its notes, knobs, arpeggio and its echo of what KEYS TO sends
+  it never play, are never learned, never reach a driver.</li>
 <li><code>MidiTransport</code> is the way out: anything sent to a controller (a driver's SysEx, a surface's
   lights) names the controller, and <code>RouterTransport</code> takes it to the primary connection's send
   target. Tests use a <code>FakeTransport</code> that records.</li>
@@ -248,8 +339,10 @@ controllers go through four layers, each with one job.</p>
 <ul>
 <li>Each controller has settings of its own, by its id: <code>ravving/midi</code> in QSettings, a readable
   INI with the drum keys as <code>note=slot</code> and the controls as <code>CONTROL=message</code> (<code>note 1 60</code>,
-  <code>cc 1 7</code>, <code>bend 1</code>). SETTINGS · MIDI (<code>MidiSettings</code>) lists the controllers, one row each
-  however many ways it is connected (<code>ControllerInfo</code> says how), and opens one at a time.</li>
+  <code>cc 1 7</code>, <code>bend 1</code>).</li>
+<li>SETTINGS · MIDI (<code>MidiSettings</code>) lists the MIDI devices, one row each
+  however many ways it is connected (<code>ControllerInfo</code> says how, and says a sound module is one),
+  and opens one at a time. A sound module shows its KIND and FORGET only.</li>
 <li>The settings:</li>
 </ul>
 <table>
@@ -260,6 +353,10 @@ controllers go through four layers, each with one job.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>plays</td>
+<td>its kind: a controller (true, the default) or a sound module (false: what it sends plays nothing)</td>
+</tr>
 <tr>
 <td>channel</td>
 <td>the one it is heard on; all by default (an MPE controller plays each note on a channel of its own)</td>
@@ -369,15 +466,97 @@ controllers go through four layers, each with one job.</p>
   <code>released</code>). A second MPE touch on a note, or two notes on one chord degree, is not ended by
   the other's release.</li>
 <li><code>Studio</code> plays it on the machine on screen (<code>Studio::playedMachine</code>, which maps the note with
-  <code>Machine::keyForNote</code>). Its release goes to every machine, so a page changed while the key is
+  <code>Machine::keyForNote</code>); in the MIXER, the one picked there (<code>Session.mixPicked</code>). Its release goes to every machine, so a page changed while the key is
   down still ends it.</li>
 <li>Every press gets one release (<code>MidiInput::releaseNote</code>). A key's release is read before any
   other filter: a surface hosted, a learn begun, the key learned as a control or the channel
   changed while it was held cannot keep it. A key down again without its release ends its first
   note.</li>
 <li>All notes off (<code>Studio::allNotesOff</code>, <code>Machine::silence</code>) forgets every hold.</li>
+</ul>
+<h5 id="keys-out-to-an-external-instrument">Keys out to an external instrument</h5>
+<ul>
+<li>A machine may name an external instrument the keys play while it is the one on screen:
+  <code>Machine::keysTarget()</code> gives a <code>KeysTarget</code>, a MIDI device's id and a channel. Most name
+  none.</li>
+<li>TAPE names the one of the lane its input plays on (<code>TapeRecorder::lane()</code>), while that
+  lane's instrument takes keys (<code>InputSources::takesKeys()</code>: a LINE). The device and channel
+  are the lane's <code>keysTo</code> and <code>keysChannel</code> (<code>TapeMachine::setLaneKeys()</code>), the project's.</li>
+<li>LIVE IN names its input's (<code>InputChannel::keysTarget()</code>) while its source takes keys: the
+  source's own (<code>setKeys()</code>), kept on the device (<code>InputSettings</code>), in no history.</li>
+<li><code>Studio</code> gives the played machine's target to <code>KeysOut</code> (<code>studio.keysOut</code>), and offers it
+  every controller's note and expression first.</li>
+<li>With a target they go to the device on its channel through the <code>MidiTransport</code>, and reach
+  no machine. libravving's <code>Router::sendMidi()</code> writes the device's own ring, drained in the
+  audio cycle.</li>
+<li>The device is a controller plugged in, or the device's own 5-pin MIDI OUT.<ul>
+<li>That socket is serial MIDI behind ttymidi, which <code>ConnectionRegistry</code> keeps out of the
+  controllers: what comes in there plays nothing.</li>
+<li>Its out has one id everywhere, <code>ConnectionRegistry::serialOut()</code>, listed first in
+  <code>outputRows()</code>, and <code>RouterTransport</code> sends to it through <code>sendTargets()</code>.</li>
+</ul>
+</li>
+<li>The sound comes back on the input jacks, which carry no MIDI.</li>
+</ul>
+<h5 id="in-key">IN KEY</h5>
+<ul>
+<li>A <code>KeysTarget</code> also carries <code>inKey</code>, a mode (<code>InKey::Mode</code>, QML's <code>InKey.Snap</code>): OFF, SNAP
+  or FILTER. A TAPE lane keeps a whole <code>KeysTarget</code> (<code>setLaneKeysInKey()</code>, the project's), and
+  so does LIVE IN's source (<code>setKeysInKey()</code>, on the device). Both save it through
+  <code>KeysTarget::toState()</code> / <code>fromState()</code>, IN KEY by name (<code>off</code>, <code>snap</code>, <code>filter</code>).</li>
+<li><code>Studio</code> asks <code>ControllerScales::noteFor()</code> for the note sent. It is the note itself with OFF
+  or in key, the key's nearest note with SNAP, and none (-1) with FILTER.</li>
+<li>SNAP takes the lower of two notes as near, by <code>Scales::snap()</code>. The LEAD's ribbon snaps by
+  it too. SETTINGS · KEYS's NOTES OUTSIDE THE SCALE plays no part: it is for ravving's pages.</li>
+<li><code>KeysOut</code> keeps the note each key sent, so its note-off ends that note whatever the key does
+  meanwhile. Two keys on one note are counted. A note mapped to none sends nothing, nor does
+  its release.</li>
+<li>The expression goes out as it comes.</li>
+</ul>
+<h5 id="what-the-external-instrument-is-spared">What the external instrument is spared</h5>
+<ul>
+<li>A note two keys share is struck once and ends with the last of them.</li>
+<li>What the target device itself plays is not sent back to it. <code>MidiInput::pressed</code> and
+  <code>expression</code> name the controller they come from for this.</li>
+<li>The target changes with another lane, another machine, another source on LIVE IN, or the
+  device or channel picked.
+  Every note the keys hold there then ends at once.<ul>
+<li>The hold pedals come up, the bend is centred and the pressure goes to 0, each only if it
+  was moved.</li>
+<li>A key let go afterwards sends nothing.</li>
+</ul>
+</li>
+</ul>
+<h5 id="unplugged-keyboards-quitting-and-takes">Unplugged keyboards, quitting and takes</h5>
+<ul>
+<li>Nothing goes to a device that is not plugged in. It plays again when it is back.</li>
+<li>A keyboard unplugged (or turned into a sound module) with a hold pedal down lets it up on the
+  target, unless another keyboard holds the same pedal. <code>KeysOut</code> keeps the pedals down by the
+  keyboard holding them and follows <code>controllerRemoved()</code> for them, its devices'
+  <code>deviceAdded()</code> / <code>deviceRemoved()</code> for the rest; <code>MidiInput</code> lets the keyboard's keys up.</li>
+<li>ravving quitting (<code>shutDown</code> in main.cpp) ends what the keys hold (<code>KeysOut::endHeld()</code>),
+  then waits two JACK periods for the router to send it before the process goes.</li>
 <li>A take records the keys a pad or a controller holds (<code>Machine::keyPressed</code>, <code>keyReleased</code>), and
   STEP entry writes them (<code>MachinePanel</code>).</li>
+</ul>
+<h5 id="a-device-that-goes-and-all-notes-off">A device that goes, and ALL NOTES OFF</h5>
+<ul>
+<li>A device unplugged with a note held may sound on: a synth with its own power never gets the
+  key coming up. <code>KeysOut</code> owes it those endings, whatever target is picked meanwhile.<ul>
+<li>Back, it gets them first, on the channel they were played on.</li>
+<li>Then it is silenced whole, as any device the keys have played is when it comes back. A
+  key let go just before the unplugging was noticed sent its note-off nowhere.</li>
+</ul>
+</li>
+<li><code>Studio::allNotesOff</code> and a session change call <code>KeysOut::silence()</code>. It ends what the keys
+  hold, then silences every device the keys have played, on each channel used there.<ul>
+<li>Sustain off, All Sound Off and All Notes Off go at once.</li>
+<li>A note-off for each of the 128 notes follows, 32 every 40 ms: some synths ignore the
+  channel's mode messages and end a note only on its own note-off. A serial MIDI out
+  keeps up with that pace.</li>
+<li>A note struck meanwhile is left alone. A device that is away gets all this when it is back.</li>
+</ul>
+</li>
 </ul>
 <h4 id="its-expression-in-a-take">Its expression in a take</h4>
 <ul>
@@ -403,6 +582,24 @@ controllers go through four layers, each with one job.</p>
 <li>Debug: <code>QT_LOGGING_RULES="ravving.midi.debug=true"</code> (the multiplexer's messages),
   <code>ravving.midi.rpn.debug=true</code> (a controller saying its bend range),
   <code>ravving.midi.profiles.debug=true</code> (the known controllers read).</li>
+</ul>
+<h4 id="the-touch-surface">The touch surface</h4>
+<ul>
+<li>The screen's keyboard and pads (<code>TouchSurfacePanel</code>) are a controller of their own.
+  <code>TouchSurface</code> (<code>studio.touchSurface</code>) hands <code>MidiInput::receive()</code> the <code>MidiMessage</code> the
+  multiplexer would, from the controller <code>touch-surface</code>.</li>
+<li>From there it is any controller's note. The machine played maps it, KEYS TO and IN KEY apply,
+  a take records it, and its release ends it wherever the page has gone.</li>
+<li>It has no connection, so the registry does not list it: no KEYS TO device, no toast, not in
+  SETTINGS · MIDI. Its settings are kept by its id all the same (FULL VELOCITY is its fixed
+  velocity).</li>
+<li>data/midi-devices.json gives it a profile with no expression: its last key up sends no bend
+  or pressure back to the centre.</li>
+<li>The key watch does not hear it: its keys draw the key.</li>
+<li>Never unplugged, it ends what it holds itself when put away (<code>releaseAll()</code>). A note two
+  touches hold is struck again by the second and ends with the last.</li>
+<li>The drawer is not modal and never takes the focus: the page keeps its touches and the
+  device's keys and knobs. A second finger does not cancel the first, as a modal overlay's would.</li>
 </ul>
 <h3 id="controller-drivers-and-their-capabilities">Controller drivers and their capabilities</h3>
 <p><code>ControllerDrivers</code> (<code>studio.drivers</code>) runs a <code>ControllerDriver</code> for each controller the
@@ -478,7 +675,7 @@ control center work from the <code>ControllerDrivers</code> list.</p>
 <li><code>ControllerScale</code>, hub <code>ControllerScales</code> (<code>studio.scales</code>): the project's key and scale
   (<code>followKey(root, steps)</code>), for a controller that lights or limits its notes by them.</li>
 <li><code>ControllerMixer</code>, hub <code>ControllerMixers</code> (<code>studio.mixers</code>): mixer strips. <code>MixerLink.qml</code>
-  sets each of <code>Rave.instruments</code> as a strip (<code>setStrip(index, {level, unity, pan, muted,
+  sets each of <code>studio.instruments</code> as a strip (<code>setStrip(index, {level, unity, pan, muted,
   soloed, paused, take})</code>) whenever any of them changes, wherever from, and the transport
   (<code>setTransport(playing, recording)</code>). The hub passes on what changed only (<code>followStrip</code>,
   <code>followTransport</code>), and the whole mix to a controller that connects.</li>
@@ -507,10 +704,36 @@ control center work from the <code>ControllerDrivers</code> list.</p>
   read. <code>MidiInput::notePlayed(controller, note)</code> (every note-on not learned as a drum row or
   pad) feeds <code>heard()</code> while <code>pitched</code> (bound in <code>Main.qml</code> to the page on screen's
   <code>scaleBound</code>: the lead, the bass, the chords' NOTES).</li>
-<li>Of a controller's last 16 notes (at least 12, five pitch classes or more), three or more
-    outside the key while all fit the same scale a few semitones away is a warning. It is
-    <code>offkey:&lt;controller&gt;</code> (component <code>midi</code>), naming the key they fit. It clears when they fit
-    the project's key again, and on <code>setKey</code>.</li>
+<li>A warning needs strong evidence, since it pops up over someone playing. Of a controller's
+    last 24 notes (judged from 16 on):<ul>
+<li>a fifth or more are outside the key, in two pitch classes or more each heard twice;</li>
+<li>five pitch classes or more in all;</li>
+<li>no scale of the table on the project's own root holds them (pitch classes heard once
+    ignored there);</li>
+<li>and exactly one transposition of the scale (−5 to 6 semitones) holds every note, the
+    same one on 12 notes in a row.</li>
+</ul>
+</li>
+<li>A key a fifth away differs by one note and is never named; nor is a borrowed mode on
+    the root. It is <code>offkey:&lt;controller&gt;</code> (component <code>midi</code>), naming the key they fit, and the
+    journal gets <code>ravving: key watch …</code> with the pitch classes judged and their counts.</li>
+</ul>
+<h5 id="the-warning-and-its-action">The warning and its action</h5>
+<ul>
+<li>A controller is warned once per key: after the warning (acted on, dismissed or cleared) it is
+  not warned again until <code>setKey</code>.</li>
+<li>The warning holds while the notes still fit the key it named. It moves (the same issue, no
+  new toast) when they fit another alone on the same evidence, unless the user put it away.</li>
+<li>It clears when every note fits the project's key and one of them is not in the named key, on
+  <code>setKey</code>, or when its action is taken.</li>
+<li>Its action, <code>match-key</code> (TRANSPOSE TO THE KEY), reaches <code>act()</code> through
+  <code>Diagnostics::actionRequested</code>. <code>transposeRequested(controller, semitones)</code> asks for the
+  controller's transpose to move by the semitones its notes were off (−6 to 5).</li>
+<li><code>Studio</code> sets it (<code>MidiInput::setOption</code>, kept in SETTINGS · MIDI) and says so with
+  <code>controllerTransposed(controller, transpose)</code>, which the toast naming the new transpose
+  reads. The watch forgets what it heard from the controller and clears the warning.</li>
+<li>A warning's toast (<code>Main.qml</code>, from <code>Diagnostics::reported</code>) goes away when its issue is
+  cleared (<code>Toast.withdraw()</code>), so its button never acts on an issue that is gone.</li>
 </ul>
 <h4 id="the-blocks-host">The BLOCKS host</h4>
 <h5 id="bringing-the-blocks-up">Bringing the blocks up</h5>
@@ -722,11 +945,20 @@ page. In it:</p>
     <code>Machine::MaxBars</code>. The take's end drops the empty bars it added.</li>
 <li><strong>Where:</strong> FXs on the strip opens the SOUND EFFECTS under it, where the SOUND MODIFIERS open,
   and closes the MODS (one section at a time).</li>
+<li><strong>PAN</strong> is the instrument's own PAN knob, so its FXs don't show it again
+  (<code>TrackEffects::setPanElsewhere()</code>); the RECORDER take's FXs, which have no PAN knob, do.</li>
+</ul>
+<h4 id="the-cards-the-switches-and-rig">The cards, the switches and RIG</h4>
+<ul>
 <li><strong>The cards:</strong> SELECT switches the focused card's effect on or off, ▲ goes to the switches,
   BACK closes the section and the focus goes back to the editor (<code>ParamCardRow.selectAndBack</code>).</li>
-<li><strong>The switches</strong> take the focus from ▼ on the strip (<code>FxChain.focusBar()</code>). There ◀ ▶ ring
-  the chips, SELECT switches the ringed effect and ▼ goes to its card. Then ▲ / BACK go back to
-  the strip. The editor is the bottom: ▼ past its last row goes nowhere.</li>
+<li><strong>The switches</strong> take the focus from ▼ on the strip (<code>FxChain.focusBar()</code>: on the effect
+  last touched). There ◀ ▶ ring the bar's stops, SELECT switches the ringed effect and ▼ goes
+  to its card. Then ▲ / BACK go back to the strip. The editor is the bottom: ▼ past its last
+  row goes nowhere.</li>
+<li><strong>RIG</strong> starts an instrument's bar, before the chips, as the rig plays before the effects.
+  It is the bar's first stop, ◀ from the first chip: SELECT or ▼ open its rig (<code>RigPopup</code>),
+  which takes the keys.</li>
 </ul>
 <h3 id="dialogs-and-the-menu">Dialogs and the menu</h3>
 <p>Dialogs (<code>Dialog</code>: ChoicePopup, InputPopup), drop-down lists and the menu darken the page
@@ -853,11 +1085,16 @@ UI the device runs; both lean on <code>tools/default-app.sh</code>. See <a href=
 <li>a well: <code>Frame</code>; the line between groups: <code>ToolSeparator</code>.</li>
 <li><code>theme/</code>: <code>Ravving.Theme</code>, the design tokens, the C++ <code>Theme</code> singleton: the palette, sizes,
   durations, font families and fixed settings. C++ reads them through its static getters
-  (<code>ThemeColors::accent()</code>). Its <code>Skin</code> attached property carries a page's colours down.</li>
+  (<code>ThemeColors::accent()</code>). <code>Skins</code> serves the skins of the skin set picked (theme/tokens.json's
+  own, built in, with the set's file laid over them). Its <code>Skin</code> attached property carries a
+  page's colours down.</li>
 <li><code>input/</code>: <code>Ravving.Input</code>, the device's keys and knobs (the <code>Hardware</code> attached property).</li>
 <li><code>controls/</code>: <code>Ravving.Controls</code>, the controls with behaviour of their own (Knob, KnobGroup,
   Dialog, ComboBox, Meter, KeyCap, Toast…). They know nothing of the app. What they need of its
   state comes in as properties, or through the <code>Interaction</code> singleton.</li>
+</ul>
+<h3 id="which-way-the-layers-point">Which way the layers point</h3>
+<ul>
 <li>The layers point one way: Theme and Input ← Style ← Controls ← the app's QML (<code>qml/</code>). See
   <a href="ui-rules.html">the UI rules</a>, "Where a control lives".</li>
 <li>The Fonts class: the three typefaces, built in. To change the look, change the code.</li>
@@ -878,7 +1115,7 @@ written: ravving reads the device's sample library and writes only to its own pl
 <tr>
 <td>config</td>
 <td><code>~/.config/ravving</code></td>
-<td>settings (the input set-up, the UI's choices)</td>
+<td>settings (the input set-up, the UI's choices), the stickers put on pedals (<code>pedal-stickers.json</code>)</td>
 </tr>
 <tr>
 <td>state</td>
@@ -1064,13 +1301,14 @@ picks the look, from the next start: ANIME, GLOW, STILL, ZOOM, ARU or OFF.</p>
 <li><strong>ARU</strong> is a species (octopus, wolf pup, alien) in a look: the plain hello or one of the
   party's seven moods (the About page's dancers).</li>
 <li><code>SplashLights::aruFrames()</code> and <code>aruHolds()</code> say which frames the show steps through and
-    how long each holds; <code>StartupSplash</code> hands them to SplashLook (<code>aruFrames</code>, <code>aruHolds</code>),
+    how long each holds; <code>StartupSplash</code> hands them to SplashLook (<code>aruFrames</code>, a <code>RowsModel</code>:
+    step, stem; <code>aruHolds</code>),
     and the lights take the mood's colour. <code>RAVVING_SPLASH_PICK</code> sets the pick, to test a look.</li>
 </ul>
 <h3 id="arus-party-while-the-studio-loads">ARU's party while the studio loads</h3>
 <ul>
 <li>The ARU look shows the party on a stage (qml/SplashStage.qml).
-  <code>SplashLights::aruParty()</code> makes it, and StartupSplash hands it over as <code>aruParty</code>.</li>
+  <code>SplashLights::aruParty()</code> makes it, and StartupSplash hands it over as <code>aruParty</code> (a <code>RowsModel</code>: place, species, frames, pace).</li>
 <li>The picked character stands in the middle. The other two species come on at its sides at
   the studio and page marks, over a floor line filled to <code>progress</code>.</li>
 <li>Each startup step is a still tableau, every dancer in another frame of its loop. The

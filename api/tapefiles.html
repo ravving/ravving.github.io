@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- tapefiles.cpp -->
+  <meta name="description" content="TAPE's recordings in memory: each one wanted now, read whole on a worker thread and handed out as a TapeAudio the audio thread can play.">
+  <meta name="keywords" content="class">
+  <title>TapeFiles Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>TapeFiles</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-types">Public Types</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">TapeFiles Class</h1>
+<!-- $$$TapeFiles-brief -->
+<p>TAPE's recordings in memory: each one wanted now, read whole on a worker thread and handed out as a <a href="tapeaudio.html" translate="no">TapeAudio</a> the audio thread can play. <a href="#details">More...</a></p>
+<!-- @@@TapeFiles -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;tapefiles.h&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="tapefiles-members.html">List of all members, including inherited members</a></li>
+<li>TapeFiles is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="public-types">Public Types</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="tapefiles-read.html" translate="no">Read</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> enum class </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#Failure-enum" translate="no">Failure</a></b> { None, Missing, Unreadable, Rate, TooLong }</td></tr>
+</table></div>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#TapeFiles" translate="no">TapeFiles</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#adopt" translate="no">adopt</a></b>(const QString &amp;<i>path</i>, std::shared_ptr&lt;const TapeAudio&gt; <i>audio</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> std::shared_ptr&lt;const TapeAudio&gt; </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#audio" translate="no">audio</a></b>(const QString &amp;<i>path</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#error" translate="no">error</a></b>(const QString &amp;<i>path</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#failedPaths" translate="no">failedPaths</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#isLoading" translate="no">isLoading</a></b>(const QString &amp;<i>path</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#keep" translate="no">keep</a></b>(const QStringList &amp;<i>paths</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#kept" translate="no">kept</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#recheck" translate="no">recheck</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> double </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#sampleRate" translate="no">sampleRate</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#setSampleRate" translate="no">setSampleRate</a></b>(double <i>sampleRate</i>)</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#failed" translate="no">failed</a></b>(const QString &amp;<i>path</i>, const QString &amp;<i>reason</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#loaded" translate="no">loaded</a></b>(const QString &amp;<i>path</i>)</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#BlockFrames-var" translate="no">BlockFrames</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#MaxSeconds-var" translate="no">MaxSeconds</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeFiles::Read </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#read" translate="no">read</a></b>(const QString &amp;<i>path</i>, double <i>sampleRate</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="tapefiles.html#reason" translate="no">reason</a></b>(const TapeFiles::Read &amp;<i>read</i>, double <i>sampleRate</i>)</td></tr>
+</table></div>
+<!-- $$$TapeFiles-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p><a href="tapefiles.html#keep" translate="no">keep</a>() says which recordings are wanted (the regions' of the two sections a <a href="tapecore.html" translate="no">TapeCore</a> holds). Each is read once, whole, by a worker (QtConcurrent; a watcher a file), after <a href="paths.html#relocated" translate="no">Paths::relocated</a>() found it; <a href="tapefiles.html#loaded" translate="no">loaded</a>() or <a href="tapefiles.html#failed" translate="no">failed</a>() says how it went, on the thread of the object. A recording <a href="tapefiles.html#keep" translate="no">keep</a>() leaves out is let go: its memory is freed once nothing plays it (the <a href="tapeaudio.html" translate="no">TapeAudio</a> is shared), and a read still under way is dropped when it ends.</p>
+<p>Nothing is resampled: a recording at another rate than <a href="tapefiles.html#sampleRate" translate="no">sampleRate</a>() fails, as does one longer than <a href="tapefiles.html#MaxSeconds-var" translate="no">MaxSeconds</a> (it would not fit a section, and is read whole). <a href="tapefiles.html#keep" translate="no">keep</a>() reads nothing twice; <a href="tapefiles.html#recheck" translate="no">recheck</a>() looks at the files again (one that failed, one that went). <a href="tapefiles.html#adopt" translate="no">adopt</a>() takes a recording that is already in memory (a take, played before its file is written).</p>
+</div>
+<!-- @@@TapeFiles -->
+<div class="types">
+<h2>Member Type Documentation</h2>
+<div class="fnitem">
+<!-- $$$Failure$$$None$$$Missing$$$Unreadable$$$Rate$$$TooLong -->
+<h3 class="fn" translate="no" id="Failure-enum">enum class TapeFiles::<span class="name">Failure</span></h3>
+<p>Why <a href="tapefiles.html#read" translate="no">read</a>() gave no recording.</p>
+<div class="table"><table class="valuelist"><tr valign="top" class="odd"><th class="tblConst">Constant</th><th class="tblval">Value</th><th class="tbldscr">Description</th></tr>
+<tr><td class="topAlign"><code translate="no">TapeFiles::Failure::None</code></td><td class="topAlign tblval"><code translate="no">0</code></td><td class="topAlign">It read.</td></tr>
+<tr><td class="topAlign"><code translate="no">TapeFiles::Failure::Missing</code></td><td class="topAlign tblval"><code translate="no">1</code></td><td class="topAlign">No file is there.</td></tr>
+<tr><td class="topAlign"><code translate="no">TapeFiles::Failure::Unreadable</code></td><td class="topAlign tblval"><code translate="no">2</code></td><td class="topAlign">The file is not sound a reader knows, or has no frames.</td></tr>
+<tr><td class="topAlign"><code translate="no">TapeFiles::Failure::Rate</code></td><td class="topAlign tblval"><code translate="no">3</code></td><td class="topAlign">It is at another sample rate than the graph's.</td></tr>
+<tr><td class="topAlign"><code translate="no">TapeFiles::Failure::TooLong</code></td><td class="topAlign tblval"><code translate="no">4</code></td><td class="topAlign">It is longer than <a href="tapefiles.html#MaxSeconds-var" translate="no">MaxSeconds</a>.</td></tr>
+</table></div>
+<!-- @@@Failure -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$TapeFiles[overload1]$$$TapeFilesQObject* -->
+<h3 class="fn" translate="no" id="TapeFiles"><code class="details extra" translate="no">[explicit]</code> TapeFiles::<span class="name">TapeFiles</span>(<span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs a store that keeps nothing yet, at 48 kHz until <a href="tapefiles.html#setSampleRate" translate="no">setSampleRate</a>(), with the given <i translate="no">parent</i>.</p>
+<!-- @@@TapeFiles -->
+</div>
+<div class="fnitem">
+<!-- $$$adopt[overload1]$$$adoptconstQString&std::shared_ptr<constTapeAudio> -->
+<h3 class="fn" translate="no" id="adopt"><span class="type">void</span> TapeFiles::<span class="name">adopt</span>(const <span class="type">QString</span> &amp;<i>path</i>, <span class="type">std::shared_ptr</span>&lt;const <span class="type"><a href="tapeaudio.html" translate="no">TapeAudio</a></span>&gt; <i>audio</i>)</h3>
+<p>Keeps <i translate="no">audio</i> as the recording at <i translate="no">path</i> without reading a file (a take, in memory before its file is written), in place of whatever was kept or being read for that path, and says <a href="tapefiles.html#loaded" translate="no">loaded</a>(). It is kept until a <a href="tapefiles.html#keep" translate="no">keep</a>() leaves its path out, so whoever adopts it names it in its next <a href="tapefiles.html#keep" translate="no">keep</a>(). A null <i translate="no">audio</i> is ignored.</p>
+<p>A take is kept with its margins: <a href="tapecore.html#FadeMs-var" translate="no">TapeCore::FadeMs</a> or more of what was recorded before its first bar and after its last, around the window its region plays. The core fades in and out on them; a recording that starts and ends on its region's own edges is spliced instead, as a loop cut to length.</p>
+<!-- @@@adopt -->
+</div>
+<div class="fnitem">
+<!-- $$$audio[overload1]$$$audioconstQString& -->
+<h3 class="fn" translate="no" id="audio"><span class="type">std::shared_ptr</span>&lt;const <span class="type"><a href="tapeaudio.html" translate="no">TapeAudio</a></span>&gt; TapeFiles::<span class="name">audio</span>(const <span class="type">QString</span> &amp;<i>path</i>) const</h3>
+<p>Returns the recording at <i translate="no">path</i>, or null while it is not in memory (not kept, being read, or failed).</p>
+<!-- @@@audio -->
+</div>
+<div class="fnitem">
+<!-- $$$error[overload1]$$$errorconstQString& -->
+<h3 class="fn" translate="no" id="error"><span class="type">QString</span> TapeFiles::<span class="name">error</span>(const <span class="type">QString</span> &amp;<i>path</i>) const</h3>
+<p>Returns why the kept recording at <i translate="no">path</i> could not be read, translated; empty when it could, or is still being read.</p>
+<!-- @@@error -->
+</div>
+<div class="fnitem">
+<!-- $$$failed[overload1]$$$failedconstQString&constQString& -->
+<h3 class="fn" translate="no" id="failed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeFiles::<span class="name">failed</span>(const <span class="type">QString</span> &amp;<i>path</i>, const <span class="type">QString</span> &amp;<i>reason</i>)</h3>
+<p>Emitted when the recording at <i translate="no">path</i> could not be read; <i translate="no">reason</i> says why, translated.</p>
+<!-- @@@failed -->
+</div>
+<div class="fnitem">
+<!-- $$$failedPaths[overload1]$$$failedPaths -->
+<h3 class="fn" translate="no" id="failedPaths"><span class="type">QStringList</span> TapeFiles::<span class="name">failedPaths</span>() const</h3>
+<p>Returns the kept paths whose recording could not be read, sorted.</p>
+<!-- @@@failedPaths -->
+</div>
+<div class="fnitem">
+<!-- $$$isLoading[overload1]$$$isLoadingconstQString& -->
+<h3 class="fn" translate="no" id="isLoading"><span class="type">bool</span> TapeFiles::<span class="name">isLoading</span>(const <span class="type">QString</span> &amp;<i>path</i>) const</h3>
+<p>Returns whether the recording at <i translate="no">path</i> is being read.</p>
+<!-- @@@isLoading -->
+</div>
+<div class="fnitem">
+<!-- $$$keep[overload1]$$$keepconstQStringList& -->
+<h3 class="fn" translate="no" id="keep"><span class="type">void</span> TapeFiles::<span class="name">keep</span>(const <span class="type">QStringList</span> &amp;<i>paths</i>)</h3>
+<p>Keeps the recordings at <i translate="no">paths</i> and lets every other go. A path that is new is read (a worker; <a href="tapefiles.html#loaded" translate="no">loaded</a>() or <a href="tapefiles.html#failed" translate="no">failed</a>() follows); one already kept stays as it is.</p>
+<!-- @@@keep -->
+</div>
+<div class="fnitem">
+<!-- $$$kept[overload1]$$$kept -->
+<h3 class="fn" translate="no" id="kept"><span class="type">QStringList</span> TapeFiles::<span class="name">kept</span>() const</h3>
+<p>Returns the paths kept: in memory, being read, or failed.</p>
+<!-- @@@kept -->
+</div>
+<div class="fnitem">
+<!-- $$$loaded[overload1]$$$loadedconstQString& -->
+<h3 class="fn" translate="no" id="loaded"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeFiles::<span class="name">loaded</span>(const <span class="type">QString</span> &amp;<i>path</i>)</h3>
+<p>Emitted when the recording at <i translate="no">path</i> is in memory (<a href="tapefiles.html#audio" translate="no">audio</a>()).</p>
+<!-- @@@loaded -->
+</div>
+<div class="fnitem">
+<!-- $$$read[overload1]$$$readconstQString&double -->
+<h3 class="fn" translate="no" id="read"><code class="details extra" translate="no">[static]</code> <span class="type"><a href="tapefiles-read.html" translate="no">TapeFiles::Read</a></span> TapeFiles::<span class="name">read</span>(const <span class="type">QString</span> &amp;<i>path</i>, <span class="type">double</span> <i>sampleRate</i>)</h3>
+<p>Reads the file at <i translate="no">path</i> whole, for a graph at <i translate="no">sampleRate</i>: both channels of a stereo file, a mono file on both sides. Reentrant: it runs on a worker thread.</p>
+<!-- @@@read -->
+</div>
+<div class="fnitem">
+<!-- $$$reason[overload1]$$$reasonconstTapeFiles::Read&double -->
+<h3 class="fn" translate="no" id="reason"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> TapeFiles::<span class="name">reason</span>(const <span class="type"><a href="tapefiles-read.html" translate="no">TapeFiles::Read</a></span> &amp;<i>read</i>, <span class="type">double</span> <i>sampleRate</i>)</h3>
+<p>Returns why <i translate="no">read</i> failed for a graph at <i translate="no">sampleRate</i>, translated, for an issue's line; empty when it did not fail.</p>
+<!-- @@@reason -->
+</div>
+<div class="fnitem">
+<!-- $$$recheck[overload1]$$$recheck -->
+<h3 class="fn" translate="no" id="recheck"><span class="type">void</span> TapeFiles::<span class="name">recheck</span>()</h3>
+<p>Looks at the kept recordings' files again: one that could not be read is read again (its file may be back), and so is one whose file is gone, which then fails and is said. One being read, or adopted from memory, is left as it is. For when a whole list of regions is taken (a project opened): <a href="tapefiles.html#keep" translate="no">keep</a>() alone reads nothing twice.</p>
+<!-- @@@recheck -->
+</div>
+<div class="fnitem">
+<!-- $$$sampleRate[overload1]$$$sampleRate -->
+<h3 class="fn" translate="no" id="sampleRate"><span class="type">double</span> TapeFiles::<span class="name">sampleRate</span>() const</h3>
+<p>Returns the graph's rate the recordings are read for.</p>
+<p><b>See also </b><a href="tapefiles.html#setSampleRate" translate="no">setSampleRate</a>().</p>
+<!-- @@@sampleRate -->
+</div>
+<div class="fnitem">
+<!-- $$$setSampleRate[overload1]$$$setSampleRatedouble -->
+<h3 class="fn" translate="no" id="setSampleRate"><span class="type">void</span> TapeFiles::<span class="name">setSampleRate</span>(<span class="type">double</span> <i>sampleRate</i>)</h3>
+<p>Sets the graph's rate to <i translate="no">sampleRate</i>. At another rate every kept recording is read again: one that failed for its rate may play, one that played may not.</p>
+<p><b>See also </b><a href="tapefiles.html#sampleRate" translate="no">sampleRate</a>().</p>
+<!-- @@@setSampleRate -->
+</div>
+</div>
+<div class="vars">
+<h2>Member Variable Documentation</h2>
+<div class="fnitem">
+<!-- $$$BlockFrames -->
+<h3 class="fn" translate="no" id="BlockFrames-var">const <span class="type">int</span> TapeFiles::<span class="name">BlockFrames</span></h3>
+<p>This variable holds the frames read from a file at a time (4096), and written to one by <a href="taperecorder.html" translate="no">TapeRecorder</a>.</p>
+<!-- @@@BlockFrames -->
+</div>
+<div class="fnitem">
+<!-- $$$MaxSeconds -->
+<h3 class="fn" translate="no" id="MaxSeconds-var">const <span class="type">int</span> TapeFiles::<span class="name">MaxSeconds</span></h3>
+<p>This variable holds the longest recording read, in seconds (120).</p>
+<!-- @@@MaxSeconds -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

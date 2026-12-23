@@ -5,9 +5,9 @@
 <!-- hardwareports.cpp -->
   <meta name="description" content="A sound card's ports on the JACK graph, found by the card, never by a fixed JACK name.">
   <meta name="keywords" content="namespace">
-  <title>HardwarePorts Namespace | ravving C++ API 0.7.0</title>
+  <title>HardwarePorts Namespace | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -87,6 +87,7 @@
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="hardwareports.html#captureOf" translate="no">captureOf</a></b>(const QString &amp;<i>card</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="hardwareports.html#playbackOf" translate="no">playbackOf</a></b>(const QString &amp;<i>card</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="hardwareports.html#prefetch" translate="no">prefetch</a></b>()</td></tr>
 </table></div>
 <!-- $$$HardwarePorts-description -->
 <div class="descr">
@@ -96,7 +97,7 @@
  HardwarePorts::captureOf(&quot;HiFiBerry DAC+ADC Pro HiFi multicodec-0&quot;)
      // {&quot;system:capture_1&quot;, &quot;system:capture_2&quot;}, or wherever they are this time
 </code></pre>
-<p>Each call runs pw-dump and blocks until it ends: call it at start and before using the ports again (arming the input), not per frame.</p>
+<p>Each call runs pw-dump and blocks until it ends: call it at start and before using the ports again (arming the input), not per frame. At start, <a href="hardwareports.html#prefetch" translate="no">prefetch</a>() reads the graph once on a thread of its own, early, and the first <a href="hardwareports.html#captureOf" translate="no">captureOf</a>() and the first <a href="hardwareports.html#playbackOf" translate="no">playbackOf</a>() after it take their answer from that reading.</p>
 </div>
 <!-- @@@HardwarePorts -->
 <div class="func">
@@ -112,6 +113,12 @@
 <h3 class="fn" translate="no" id="playbackOf"><span class="type">QStringList</span> HardwarePorts::<span class="name">playbackOf</span>(const <span class="type">QString</span> &amp;<i>card</i>)</h3>
 <p>Returns the JACK playback ports (left, right) of <i translate="no">card</i> (<code translate="no">&lt;card&gt;:playback_FL</code> and <code translate="no">&lt;card&gt;:playback_FR</code>); empty when the card is not there.</p>
 <!-- @@@playbackOf -->
+</div>
+<div class="fnitem">
+<!-- $$$prefetch[overload1]$$$prefetch -->
+<h3 class="fn" translate="no" id="prefetch"><span class="type">void</span> HardwarePorts::<span class="name">prefetch</span>()</h3>
+<p>Starts reading the graph (pw-dump, the JACK ports) on a thread of its own, so the first <a href="hardwareports.html#captureOf" translate="no">captureOf</a>() and the first <a href="hardwareports.html#playbackOf" translate="no">playbackOf</a>() after it find their answer there instead of each running pw-dump on the GUI thread. Called once, early in the start: the cards' ports do not move meanwhile.</p>
+<!-- @@@prefetch -->
 </div>
 </div>
 </article>

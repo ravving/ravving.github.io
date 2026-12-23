@@ -5,9 +5,9 @@
 <!-- mix.cpp -->
   <meta name="description" content="The machines' mutes and solos, and which of them that makes silent (studio&lt;@op&gt;.&lt;/@op&gt;mix).">
   <meta name="keywords" content="class">
-  <title>Mix Class | ravving C++ API 0.7.0</title>
+  <title>Mix Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -71,7 +71,6 @@
 <li class="level1"><a href="#properties">Properties</a></li>
 <li class="level1"><a href="#public-functions">Public Functions</a></li>
 <li class="level1"><a href="#signals">Signals</a></li>
-<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
 <li class="level1"><a href="#details">Detailed Description</a></li>
 </ul>
 </div>
@@ -90,7 +89,7 @@
 <h2 id="properties">Properties</h2>
 <div class="table"><table class="propsummary" translate="no">
 <tr><td class="topAlign"><ul>
-<li class="fn" translate="no"><b><a href="mix.html#activeSampler-prop" translate="no">activeSampler</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="mix.html#heldSixth-prop" translate="no">heldSixth</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="mix.html#liveMachine-prop" translate="no">liveMachine</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="mix.html#muted-prop" translate="no">muted</a></b> : QVariantMap</li>
 </ul></td><td class="topAlign"><ul>
@@ -101,8 +100,8 @@
 </table></div>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="mix.html#Mix" translate="no">Mix</a></b>(const QStringList &amp;<i>keys</i>, QObject *<i>parent</i> = nullptr)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="mix.html#activeSampler-prop" translate="no">activeSampler</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="mix.html#Mix" translate="no">Mix</a></b>(const QStringList &amp;<i>keys</i>, const QStringList &amp;<i>sixth</i> = {}, QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="mix.html#heldSixth-prop" translate="no">heldSixth</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="mix.html#isHeardLive" translate="no">isHeardLive</a></b>(const QString &amp;<i>key</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="mix.html#isMuted" translate="no">isMuted</a></b>(const QString &amp;<i>key</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="mix.html#isSilenced" translate="no">isSilenced</a></b>(const QString &amp;<i>key</i>) const</td></tr>
@@ -110,11 +109,13 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="mix.html#liveMachine-prop" translate="no">liveMachine</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="mix.html#muted-prop" translate="no">muted</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#restore" translate="no">restore</a></b>(const QVariantMap &amp;<i>muted</i>, const QVariantMap &amp;<i>soloed</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#activeSampler-prop" translate="no">setActiveSampler</a></b>(const QString &amp;<i>key</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#setHeldSixth" translate="no">setHeldSixth</a></b>(const QString &amp;<i>key</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#liveMachine-prop" translate="no">setLiveMachine</a></b>(const QString &amp;<i>key</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#setMonitoring" translate="no">setMonitoring</a></b>(const QString &amp;<i>key</i>, bool <i>monitoring</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#setMuted" translate="no">setMuted</a></b>(const QString &amp;<i>key</i>, bool <i>muted</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#setSoloed" translate="no">setSoloed</a></b>(const QString &amp;<i>key</i>, bool <i>soloed</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="mix.html#silenced-prop" translate="no">silenced</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="mix.html#sixthKeys" translate="no">sixthKeys</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#soloOnly" translate="no">soloOnly</a></b>(const QString &amp;<i>key</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="mix.html#soloed-prop" translate="no">soloed</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#toggleMuted" translate="no">toggleMuted</a></b>(const QString &amp;<i>key</i>)</td></tr>
@@ -122,35 +123,29 @@
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#activeSampler-prop" translate="no">changed</a></b>()</td></tr>
-</table></div>
-<h2 id="static-public-members">Static Public Members</h2>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> const QString </td><td class="memItemRight bottomAlign"><b><a href="mix.html#PadSampler-var" translate="no">PadSampler</a></b></td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> const QString </td><td class="memItemRight bottomAlign"><b><a href="mix.html#SlotSampler-var" translate="no">SlotSampler</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="mix.html#heldSixth-prop" translate="no">changed</a></b>()</td></tr>
 </table></div>
 <!-- $$$Mix-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
-<p>One mute and one solo per machine, by its key (<code translate="no">drums1</code>, <code translate="no">chords</code>, <code translate="no">pads…</code>). A machine is silenced when it is muted, when another machine is soloed and it is not, or when it is the sampler not playing (the SLOT SAMPLER and the PAD SAMPLER take turns: <a href="mix.html#activeSampler-prop" translate="no">activeSampler</a>()). The machine played LIVE (<a href="mix.html#liveMachine-prop" translate="no">liveMachine</a>) and left out only by another's solo is still heard live: its patterns are silent, what is played on it is not (<a href="mix.html#isHeardLive" translate="no">isHeardLive</a>()). The studio hands each machine its verdicts (<a href="machine.html#muted-prop" translate="no">Machine::muted</a>, <a href="machine.html#heardLive" translate="no">Machine::heardLive</a>) and saves the mutes and solos with the session; the screens, the device's keys and the control surfaces all change them here. A key that is not one of the machines' is left out: it is neither kept nor saved. GUI thread only.</p>
+<p>One mute and one solo per machine, by its key (<code translate="no">drums1</code>, <code translate="no">chords</code>, <code translate="no">pads…</code>). A machine is silenced when it is muted, when another machine is soloed and it is not, or when it is one of the sixth instrument's machines and not the one it holds (<a href="mix.html#sixthKeys" translate="no">sixthKeys</a>(), <a href="mix.html#heldSixth-prop" translate="no">heldSixth</a>()). The machine played LIVE (<a href="mix.html#liveMachine-prop" translate="no">liveMachine</a>) and left out only by another's solo is still heard live: its patterns are silent, what is played on it is not (<a href="mix.html#isHeardLive" translate="no">isHeardLive</a>()). The studio hands each machine its verdicts (<a href="machine.html#muted-prop" translate="no">Machine::muted</a>, <a href="machine.html#heardLive" translate="no">Machine::heardLive</a>) and saves the mutes and solos with the session; the screens, the device's keys and the control surfaces all change them here. A key that is not one of the machines' is left out: it is neither kept nor saved. GUI thread only.</p>
 </div>
 <!-- @@@Mix -->
 <div class="prop">
 <h2>Property Documentation</h2>
 <div class="fnitem">
-<!-- $$$activeSampler-prop$$$activeSampler$$$setActiveSamplerconstQString&$$$changed -->
-<h3 class="fn" translate="no" id="activeSampler-prop"><span class="name">activeSampler</span> : <span class="type">QString</span></h3>
-<p>This property holds the sampler that plays, <a href="mix.html#SlotSampler-var" translate="no">SlotSampler</a> or <a href="mix.html#PadSampler-var" translate="no">PadSampler</a>; the other one is silenced. Any other key set is taken as <a href="mix.html#SlotSampler-var" translate="no">SlotSampler</a>.</p>
+<!-- $$$heldSixth-prop$$$heldSixth$$$changed -->
+<h3 class="fn" translate="no" id="heldSixth-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">heldSixth</span> : <span class="type">QString</span></h3>
+<p>This property holds the machine the sixth instrument holds; its other machines are silenced. <a href="sixthslot.html" translate="no">SixthSlot</a> says which (<a href="mix.html#setHeldSixth" translate="no">setHeldSixth</a>()).</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>activeSampler</b></span>() const</td></tr>
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setActiveSampler</b></span>(const QString &amp;<i>key</i>)</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>heldSixth</b></span>() const</td></tr>
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>changed</b></span>()</td></tr>
 </table></div>
-<!-- @@@activeSampler -->
+<!-- @@@heldSixth -->
 </div>
 <div class="fnitem">
 <!-- $$$liveMachine-prop$$$liveMachine$$$setLiveMachineconstQString&$$$changed -->
@@ -163,7 +158,7 @@
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="mix.html#activeSampler-prop" translate="no">changed</a></b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="mix.html#heldSixth-prop" translate="no">changed</a></b></span>()</td></tr>
 </table></div>
 <!-- @@@liveMachine -->
 </div>
@@ -177,7 +172,7 @@
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="mix.html#activeSampler-prop" translate="no">changed</a></b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="mix.html#heldSixth-prop" translate="no">changed</a></b></span>()</td></tr>
 </table></div>
 <!-- @@@muted -->
 </div>
@@ -191,7 +186,7 @@
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="mix.html#activeSampler-prop" translate="no">changed</a></b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="mix.html#heldSixth-prop" translate="no">changed</a></b></span>()</td></tr>
 </table></div>
 <!-- @@@silenced -->
 </div>
@@ -205,7 +200,7 @@
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="mix.html#activeSampler-prop" translate="no">changed</a></b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="mix.html#heldSixth-prop" translate="no">changed</a></b></span>()</td></tr>
 </table></div>
 <!-- @@@soloed -->
 </div>
@@ -213,15 +208,15 @@
 <div class="func">
 <h2>Member Function Documentation</h2>
 <div class="fnitem">
-<!-- $$$Mix[overload1]$$$MixconstQStringList&QObject* -->
-<h3 class="fn" translate="no" id="Mix"><code class="details extra" translate="no">[explicit]</code> Mix::<span class="name">Mix</span>(const <span class="type">QStringList</span> &amp;<i>keys</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
-<p>Constructs the mix of the machines <i translate="no">keys</i> with <i translate="no">parent</i>: nothing muted or soloed, the SLOT SAMPLER playing.</p>
+<!-- $$$Mix[overload1]$$$MixconstQStringList&constQStringList&QObject* -->
+<h3 class="fn" translate="no" id="Mix"><code class="details extra" translate="no">[explicit]</code> Mix::<span class="name">Mix</span>(const <span class="type">QStringList</span> &amp;<i>keys</i>, const <span class="type">QStringList</span> &amp;<i>sixth</i> = {}, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs the mix of the machines <i translate="no">keys</i> with <i translate="no">parent</i>: nothing muted or soloed. Those of <i translate="no">keys</i> in <i translate="no">sixth</i> are the sixth instrument's, which holds the first of them.</p>
 <!-- @@@Mix -->
 </div>
 <div class="fnitem">
 <!-- $$$isHeardLive[overload1]$$$isHeardLiveconstQString& -->
 <h3 class="fn" translate="no" id="isHeardLive"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> Mix::<span class="name">isHeardLive</span>(const <span class="type">QString</span> &amp;<i>key</i>) const</h3>
-<p>Returns whether the machine <i translate="no">key</i> is silenced but still heard live: it is the <a href="mix.html#liveMachine-prop" translate="no">liveMachine</a> and is left out only by another machine's solo (not muted, not the sampler resting). Its patterns stay silent; what is played on it is heard.</p>
+<p>Returns whether the machine <i translate="no">key</i> is silenced but still heard live: it is the <a href="mix.html#liveMachine-prop" translate="no">liveMachine</a>, or monitoring its input (<a href="mix.html#setMonitoring" translate="no">setMonitoring</a>()), and is left out only by another machine's solo (not muted, not one the sixth does not hold). Its patterns stay silent; what is played on it is heard.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@isHeardLive -->
 </div>
@@ -235,7 +230,7 @@
 <div class="fnitem">
 <!-- $$$isSilenced[overload1]$$$isSilencedconstQString& -->
 <h3 class="fn" translate="no" id="isSilenced"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> Mix::<span class="name">isSilenced</span>(const <span class="type">QString</span> &amp;<i>key</i>) const</h3>
-<p>Returns whether the machine <i translate="no">key</i> is silent: muted, left out by another machine's solo, or the sampler not playing. Played LIVE and left out only by a solo, it is still heard live (<a href="mix.html#isHeardLive" translate="no">isHeardLive</a>()).</p>
+<p>Returns whether the machine <i translate="no">key</i> is silent: muted, left out by another machine's solo, or one the sixth instrument does not hold. Played LIVE and left out only by a solo, it is still heard live (<a href="mix.html#isHeardLive" translate="no">isHeardLive</a>()).</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@isSilenced -->
 </div>
@@ -249,8 +244,21 @@
 <div class="fnitem">
 <!-- $$$restore[overload1]$$$restoreconstQVariantMap&constQVariantMap& -->
 <h3 class="fn" translate="no" id="restore"><span class="type">void</span> Mix::<span class="name">restore</span>(const <span class="type">QVariantMap</span> &amp;<i>muted</i>, const <span class="type">QVariantMap</span> &amp;<i>soloed</i>)</h3>
-<p>Takes a session's or a project's <i translate="no">muted</i> and <i translate="no">soloed</i> (key → bool, as saved) at once. The sampler playing stays: it is the one on screen.</p>
+<p>Takes a session's or a project's <i translate="no">muted</i> and <i translate="no">soloed</i> (key → bool, as saved) at once. The machine the sixth holds stays: the project says it apart (<a href="sixthslot.html" translate="no">SixthSlot</a>).</p>
 <!-- @@@restore -->
+</div>
+<div class="fnitem">
+<!-- $$$setHeldSixth[overload1]$$$setHeldSixthconstQString& -->
+<h3 class="fn" translate="no" id="setHeldSixth"><span class="type">void</span> Mix::<span class="name">setHeldSixth</span>(const <span class="type">QString</span> &amp;<i>key</i>)</h3>
+<p>Makes <i translate="no">key</i> the machine the sixth instrument holds. A key that is not one of <a href="mix.html#sixthKeys" translate="no">sixthKeys</a>() is left out: what it held stays.</p>
+<p><b>See also </b><a href="mix.html#heldSixth-prop" translate="no">heldSixth</a>().</p>
+<!-- @@@setHeldSixth -->
+</div>
+<div class="fnitem">
+<!-- $$$setMonitoring[overload1]$$$setMonitoringconstQString&bool -->
+<h3 class="fn" translate="no" id="setMonitoring"><span class="type">void</span> Mix::<span class="name">setMonitoring</span>(const <span class="type">QString</span> &amp;<i>key</i>, <span class="type">bool</span> <i>monitoring</i>)</h3>
+<p>Says the machine <i translate="no">key</i> is <i translate="no">monitoring</i> its input (TAPE with a lane's input playing): as the <a href="mix.html#liveMachine-prop" translate="no">liveMachine</a>, it is then heard live when only another machine's solo leaves it out (<a href="mix.html#isHeardLive" translate="no">isHeardLive</a>()).</p>
+<!-- @@@setMonitoring -->
 </div>
 <div class="fnitem">
 <!-- $$$setMuted[overload1]$$$setMutedconstQString&bool -->
@@ -267,6 +275,12 @@
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><p><b>See also </b><a href="mix.html#soloed-prop" translate="no">soloed</a>().</p>
 <!-- @@@setSoloed -->
+</div>
+<div class="fnitem">
+<!-- $$$sixthKeys[overload1]$$$sixthKeys -->
+<h3 class="fn" translate="no" id="sixthKeys"><span class="type">QStringList</span> Mix::<span class="name">sixthKeys</span>() const</h3>
+<p>Returns the keys of the machines the sixth instrument can hold, of which one sounds at a time.</p>
+<!-- @@@sixthKeys -->
 </div>
 <div class="fnitem">
 <!-- $$$soloOnly[overload1]$$$soloOnlyconstQString& -->
@@ -289,22 +303,6 @@
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@toggleSoloed -->
 </div>
-<div class="vars">
-<h2>Member Variable Documentation</h2>
-</div>
-<div class="fnitem">
-<!-- $$$PadSampler -->
-<h3 class="fn" translate="no" id="PadSampler-var">const <span class="type">QString</span> Mix::<span class="name">PadSampler</span></h3>
-<p>This variable holds the PAD SAMPLER's key, <code translate="no">pads</code>.</p>
-<!-- @@@PadSampler -->
-</div>
-<div class="fnitem">
-<!-- $$$SlotSampler -->
-<h3 class="fn" translate="no" id="SlotSampler-var">const <span class="type">QString</span> Mix::<span class="name">SlotSampler</span></h3>
-<p>This variable holds the SLOT SAMPLER's key, <code translate="no">sampler</code>.</p>
-<!-- @@@SlotSampler -->
-</div>
-</div>
 </article>
 </main>
 <footer class="api-footer">
@@ -314,3 +312,4 @@
 </footer>
 </body>
 </html>
+</div>

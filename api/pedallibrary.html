@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- pedallibrary.cpp -->
+  <meta name="description" content="LIVE IN's pedals and rigs as data: what each pedal is (data&lt;@op&gt;/&lt;/@op&gt;pedals&lt;@op&gt;.&lt;/@op&gt;json), the rigs that ship (data&lt;@op&gt;/&lt;/@op&gt;rigs&lt;@op&gt;.&lt;/@op&gt;json) and the user's own (a folder in the library), and a pedal of a rig turned into the plugin its rack runs.">
+  <meta name="keywords" content="class">
+  <title>PedalLibrary Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>PedalLibrary</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#related-non-members">Related Non-Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">PedalLibrary Class</h1>
+<!-- $$$PedalLibrary-brief -->
+<p>LIVE IN's pedals and rigs as data: what each pedal is (<code translate="no">data/pedals.json</code>), the rigs that ship (<code translate="no">data/rigs.json</code>) and the user's own (a folder in the library), and a pedal of a rig turned into the plugin its rack runs. <a href="#details">More...</a></p>
+<!-- @@@PedalLibrary -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;pedallibrary.h&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="pedallibrary-members.html">List of all members, including inherited members</a></li>
+<li>PedalLibrary is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<ul>
+<li class="fn" translate="no"><b><a href="pedallibrary.html#ownStickers-prop" translate="no">ownStickers</a></b> : QVariantMap</li>
+<li class="fn" translate="no"><b><a href="pedallibrary.html#pedals-prop" translate="no">pedals</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="pedallibrary.html#stickers-prop" translate="no">stickers</a></b> : RowsModel* const</li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#PedalLibrary" translate="no">PedalLibrary</a></b>(const QString &amp;<i>pedalsFile</i>, const QString &amp;<i>rigsFile</i>, const QString &amp;<i>ownRigsFolder</i>, const QString &amp;<i>ownStickersFile</i> = QString(), QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#described" translate="no">described</a></b>(const QVariantMap &amp;<i>entry</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#freeRigName" translate="no">freeRigName</a></b>(const QString &amp;<i>base</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#freezePort" translate="no">freezePort</a></b>(const QVariantMap &amp;<i>entry</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#kinds" translate="no">kinds</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#neededBy" translate="no">neededBy</a></b>(const QString &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#needs" translate="no">needs</a></b>(const QVariantMap &amp;<i>entry</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#ownStickers-prop" translate="no">ownStickers</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#pedal" translate="no">pedal</a></b>(const QString &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#pedalRows" translate="no">pedalRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#pedals" translate="no">pedals</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#placeFor" translate="no">placeFor</a></b>(const QVariantList &amp;<i>entries</i>, const QString &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> FxPlugin </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#plugin" translate="no">plugin</a></b>(const QVariantMap &amp;<i>entry</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#reload" translate="no">reload</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#removeRig" translate="no">removeRig</a></b>(const QString &amp;<i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#rig" translate="no">rig</a></b>(const QString &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#rigFile" translate="no">rigFile</a></b>(const QString &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#rigs" translate="no">rigs</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#saveRig" translate="no">saveRig</a></b>(const QString &amp;<i>name</i>, const QVariantList &amp;<i>pedals</i>, const QStringList &amp;<i>modes</i>, const QString &amp;<i>id</i> = QString(), qreal <i>level</i> = 0)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#scalePorts" translate="no">scalePorts</a></b>(const QVariantMap &amp;<i>entry</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#setOwnSticker" translate="no">setOwnSticker</a></b>(const QString &amp;<i>pedal</i>, const QString &amp;<i>sticker</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#stickerRows" translate="no">stickerRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#stickerSource" translate="no">stickerSource</a></b>(const QString &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#stickers" translate="no">stickers</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#takeRig" translate="no">takeRig</a></b>(const QVariantMap &amp;<i>rig</i>, bool *<i>had</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#tempoPort" translate="no">tempoPort</a></b>(const QVariantMap &amp;<i>entry</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#withOwnSticker" translate="no">withOwnSticker</a></b>(const QVariantMap &amp;<i>entry</i>) const</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#ownStickers-prop" translate="no">ownStickersChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#rigsChanged" translate="no">rigsChanged</a></b>()</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#lookOf" translate="no">lookOf</a></b>(const QVariantMap &amp;<i>entry</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#normalised" translate="no">normalised</a></b>(const QVariantMap &amp;<i>entry</i>, const QVariantMap &amp;<i>pedal</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> FxPlugin </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#pluginByUri" translate="no">pluginByUri</a></b>(const QVariantMap &amp;<i>entry</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#scenesOf" translate="no">scenesOf</a></b>(const QVariantMap &amp;<i>entry</i>, const QVariantMap &amp;<i>pedal</i>)</td></tr>
+</table></div>
+<h2 id="related-non-members">Related Non-Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="pedallibrary.html#knobOnPort" translate="no">knobOnPort</a></b>(const QVariantMap &amp;<i>port</i>, qreal <i>value</i>)</td></tr>
+</table></div>
+<!-- $$$PedalLibrary-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>A pedal is an LV2 plugin with its fixed controls, up to three knobs (0..1: each moves its ports across a range, linearly or by equal ratios, or steps through choices, each maybe with a trim of its own), its trim (the level that makes it on as loud as off, in dB), the port that follows the tempo if it has one, the twelve ports that take the project's key if it has them (<code translate="no">scalePorts</code>, C to B), the pedal it needs before it on a board if any (<code translate="no">needs</code>: a carrier it shapes), the switch that freezes its sound if it has one (<code translate="no">freeze</code>), its kind, colour and words. A rig is pedals in order, each <code translate="no">{&quot;pedal&quot;: ID, &quot;on&quot;: BOOL, &quot;knobs&quot;: {NAME: VALUE}}</code> (or the knobs' values as a list, in the pedal's order) with maybe its look (<code translate="no">name</code>, <code translate="no">colour</code>, <code translate="no">sticker</code>: <a href="pedallibrary.html#lookOf" translate="no">lookOf</a>()); <a href="pedalboard.html" translate="no">PedalBoard</a> plays such entries through <a href="pedallibrary.html#plugin" translate="no">plugin</a>() <a href="pedallibrary.html#tempoPort" translate="no">tempoPort</a>() and <a href="pedallibrary.html#scalePorts" translate="no">scalePorts</a>(). The user's own rigs are JSON files in their folder, each a rig (or a <code translate="no">rigs</code> list, the shipped file's form); one with a shipped rig's id is played instead of it. A rig with no <code translate="no">id</code> takes the file's name (and its place in the file's list), one with no <code translate="no">name</code> its id; one with no <code translate="no">pedals</code> list is left out, with a warning naming the file. <a href="pedallibrary.html#reload" translate="no">reload</a>() reads the rigs again. The shipped files are never written; the user's rigs are saved (<a href="pedallibrary.html#saveRig" translate="no">saveRig</a>()) and taken away (<a href="pedallibrary.html#removeRig" translate="no">removeRig</a>()) in their folder. tools/check-pedals.py checks the files against the plugins' ports.</p>
+</div>
+<!-- @@@PedalLibrary -->
+<div class="prop">
+<h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$ownStickers-prop$$$ownStickers$$$ownStickersChanged -->
+<h3 class="fn" translate="no" id="ownStickers-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">ownStickers</span> : <span class="type">QVariantMap</span></h3>
+<p>This property holds the stickers the user put on their pedals: a pedal's id to a sticker's id (<a href="pedallibrary.html#stickers" translate="no">stickers</a>()), &quot;&quot; for one peeled off. A kind of pedal wears its sticker on every board and in every rig (<a href="pedallibrary.html#withOwnSticker" translate="no">withOwnSticker</a>()); one never stickered wears its rig's.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><span class="name"><b>ownStickers</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>ownStickersChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@ownStickers -->
+</div>
+<div class="fnitem">
+<!-- $$$pedals-prop$$$pedalRows -->
+<h3 class="fn" translate="no" id="pedals-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">pedals</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>every pedal, as a list model to pick one from (<a href="pedallibrary.html#pedalRows" translate="no">pedalRows</a>()): the roles <code translate="no">id</code>, <code translate="no">name</code>, <code translate="no">group</code> (its kind) and <code translate="no">about</code>.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedallibrary.html#pedalRows" translate="no">pedalRows</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@pedals -->
+</div>
+<div class="fnitem">
+<!-- $$$stickers-prop$$$stickerRows -->
+<h3 class="fn" translate="no" id="stickers-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">stickers</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the stickers a pedal on the board can wear, as a list model (<a href="pedallibrary.html#stickerRows" translate="no">stickerRows</a>()): the roles <code translate="no">sticker</code> (its id in stickers()) and <code translate="no">image</code> (its file).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="pedallibrary.html#stickerRows" translate="no">stickerRows</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@stickers -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$PedalLibrary[overload1]$$$PedalLibraryconstQString&constQString&constQString&constQString&QObject* -->
+<h3 class="fn" translate="no" id="PedalLibrary">PedalLibrary::<span class="name">PedalLibrary</span>(const <span class="type">QString</span> &amp;<i>pedalsFile</i>, const <span class="type">QString</span> &amp;<i>rigsFile</i>, const <span class="type">QString</span> &amp;<i>ownRigsFolder</i>, const <span class="type">QString</span> &amp;<i>ownStickersFile</i> = QString(), <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs the library from <i translate="no">pedalsFile</i> (<code translate="no">data/pedals.json</code>) and <i translate="no">rigsFile</i> (<code translate="no">data/rigs.json</code>), with the user's rigs in <i translate="no">ownRigsFolder</i> (empty: none) and the stickers they put on their pedals kept in <i translate="no">ownStickersFile</i> (empty: not kept), with the given <i translate="no">parent</i>.</p>
+<!-- @@@PedalLibrary -->
+</div>
+<div class="fnitem">
+<!-- $$$described[overload1]$$$describedconstQVariantMap& -->
+<h3 class="fn" translate="no" id="described"><span class="type">QVariantMap</span> PedalLibrary::<span class="name">described</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>) const</h3>
+<p>Returns <i translate="no">entry</i> (a board's pedal, as <a href="pedalboard.html#pedals" translate="no">PedalBoard::pedals</a>() has it) as a saved rig keeps it: a library pedal by its id, <code translate="no">on</code> and its <code translate="no">knobs</code> by name (<code translate="no">{&quot;DRIVE&quot;: 0.3, …}</code>) as its first scene has them (the one a rig opens on), <code translate="no">scenes</code> (each <code translate="no">on</code> and <code translate="no">knobs</code> by name) only when they differ, and its look (<a href="pedallibrary.html#lookOf" translate="no">lookOf</a>()); a plugin by its uri as it is.</p>
+<!-- @@@described -->
+</div>
+<div class="fnitem">
+<!-- $$$freeRigName[overload1]$$$freeRigNameconstQString& -->
+<h3 class="fn" translate="no" id="freeRigName"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> PedalLibrary::<span class="name">freeRigName</span>(const <span class="type">QString</span> &amp;<i>base</i>) const</h3>
+<p>Returns <i translate="no">base</i> (trimmed) when no rig is named so, else <i translate="no">base</i> with the first number from 2 that makes it a name no rig has (&quot;LEAD 2&quot;).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@freeRigName -->
+</div>
+<div class="fnitem">
+<!-- $$$freezePort[overload1]$$$freezePortconstQVariantMap& -->
+<h3 class="fn" translate="no" id="freezePort"><span class="type">QString</span> PedalLibrary::<span class="name">freezePort</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>) const</h3>
+<p>Returns the port of <i translate="no">entry</i>'s plugin that freezes its sound while 1 (its <code translate="no">freeze</code>'s <code translate="no">symbol</code>), or &quot;&quot;. The board writes it (<a href="pedalboard.html#setFreezing" translate="no">PedalBoard::setFreezing</a>()); no rig or scene keeps it.</p>
+<!-- @@@freezePort -->
+</div>
+<div class="fnitem">
+<!-- $$$kinds[overload1]$$$kinds -->
+<h3 class="fn" translate="no" id="kinds"><span class="type">QStringList</span> PedalLibrary::<span class="name">kinds</span>() const</h3>
+<p>Returns the kinds of pedal, in a board's usual order: the gate first, then what goes into the amp (wah, compressor, volume, pitch, drive), the amp and its cabinet, then modulation, delay and reverb (<a href="pedallibrary.html#placeFor" translate="no">placeFor</a>()).</p>
+<!-- @@@kinds -->
+</div>
+<div class="fnitem">
+<!-- $$$lookOf[overload1]$$$lookOfconstQVariantMap& -->
+<h3 class="fn" translate="no" id="lookOf"><code class="details extra" translate="no">[static]</code> <span class="type">QVariantMap</span> PedalLibrary::<span class="name">lookOf</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>)</h3>
+<p>Returns the look <i translate="no">entry</i> (a rig's pedal) gives its pedal on the board, as far as it makes sense: <code translate="no">name</code> (the name on it, at most 24 characters), <code translate="no">colour</code> (its enclosure, <code translate="no">#rrggbb</code>) and <code translate="no">sticker</code> (a sticker's id, <a href="pedallibrary.html#stickers" translate="no">stickers</a>()), each only when the entry has one.</p>
+<!-- @@@lookOf -->
+</div>
+<div class="fnitem">
+<!-- $$$neededBy[overload1]$$$neededByconstQString& -->
+<h3 class="fn" translate="no" id="neededBy"><span class="type">QStringList</span> PedalLibrary::<span class="name">neededBy</span>(const <span class="type">QString</span> &amp;<i>id</i>) const</h3>
+<p>Returns the pedals that need pedal <i translate="no">id</i> right before them (<a href="pedallibrary.html#needs" translate="no">needs</a>()), in the library's order: a carrier's users.</p>
+<!-- @@@neededBy -->
+</div>
+<div class="fnitem">
+<!-- $$$needs[overload1]$$$needsconstQVariantMap& -->
+<h3 class="fn" translate="no" id="needs"><span class="type">QString</span> PedalLibrary::<span class="name">needs</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>) const</h3>
+<p>Returns the pedal <i translate="no">entry</i>'s pedal needs right before it on a board, on, to be played (a vocoder's carrier), or &quot;&quot;.</p>
+<!-- @@@needs -->
+</div>
+<div class="fnitem">
+<!-- $$$normalised[overload1]$$$normalisedconstQVariantMap&constQVariantMap& -->
+<h3 class="fn" translate="no" id="normalised"><code class="details extra" translate="no">[static]</code> <span class="type">QVariantMap</span> PedalLibrary::<span class="name">normalised</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>, const <span class="type">QVariantMap</span> &amp;<i>pedal</i>)</h3>
+<p>Returns <i translate="no">entry</i> (a rig's pedal: <code translate="no">pedal</code>, <code translate="no">on</code>, <code translate="no">knobs</code>) complete for <i translate="no">pedal</i> (its definition): <code translate="no">on</code> true when left out, a value for every knob (the pedal's default where the entry has none, or one that is no finite number), each within 0..1, in the pedal's knob order. The entry's <code translate="no">knobs</code> are values in that order, or a map of the knobs' names to values (a saved rig's, <a href="pedallibrary.html#described" translate="no">described</a>()). Its <code translate="no">scenes</code> come complete too (<a href="pedallibrary.html#scenesOf" translate="no">scenesOf</a>()), and its look (<a href="pedallibrary.html#lookOf" translate="no">lookOf</a>()) is kept.</p>
+<!-- @@@normalised -->
+</div>
+<div class="fnitem">
+<!-- $$$pedal[overload1]$$$pedalconstQString& -->
+<h3 class="fn" translate="no" id="pedal"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> PedalLibrary::<span class="name">pedal</span>(const <span class="type">QString</span> &amp;<i>id</i>) const</h3>
+<p>Returns the pedal named <i translate="no">id</i>, as <a href="pedallibrary.html#pedals" translate="no">pedals</a>() has it; empty when there is none.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@pedal -->
+</div>
+<div class="fnitem">
+<!-- $$$pedalRows -->
+<h3 class="fn" translate="no" id="pedalRows"><span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span> *PedalLibrary::<span class="name">pedalRows</span>() const</h3>
+<p>Returns the pedals as a list model (pedals).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="pedallibrary.html#pedals" translate="no">pedals</a>. </p>
+</div><!-- @@@pedalRows -->
+</div>
+<div class="fnitem">
+<!-- $$$pedals[overload1]$$$pedals -->
+<h3 class="fn" translate="no" id="pedals"><span class="type">QVariantList</span> PedalLibrary::<span class="name">pedals</span>() const</h3>
+<p>Returns every pedal, as data/pedals.json has it: <code translate="no">id</code>, <code translate="no">name</code>, <code translate="no">kind</code>, <code translate="no">channels</code>, <code translate="no">colour</code>, <code translate="no">about</code>, <code translate="no">uri</code>, <code translate="no">controls</code>, <code translate="no">knobs</code>, <code translate="no">trim</code> and maybe <code translate="no">tempo</code>, <code translate="no">scalePorts</code>, <code translate="no">needs</code> and <code translate="no">freeze</code>.</p>
+<!-- @@@pedals -->
+</div>
+<div class="fnitem">
+<!-- $$$placeFor[overload1]$$$placeForconstQVariantList&constQString& -->
+<h3 class="fn" translate="no" id="placeFor"><span class="type">int</span> PedalLibrary::<span class="name">placeFor</span>(const <span class="type">QVariantList</span> &amp;<i>entries</i>, const <span class="type">QString</span> &amp;<i>id</i>) const</h3>
+<p>Returns the place pedal <i translate="no">id</i> takes when added to a board of <i translate="no">entries</i>, in the usual order of the kinds (<a href="pedallibrary.html#kinds" translate="no">kinds</a>(): a wah, a compressor and the drives before the amp, the modulation, delays and reverbs after it): after the last pedal whose kind comes before its own or is its own, else first. Entries the library does not know are passed over; a pedal it does not know goes at the end.</p>
+<!-- @@@placeFor -->
+</div>
+<div class="fnitem">
+<!-- $$$plugin[overload1]$$$pluginconstQVariantMap& -->
+<h3 class="fn" translate="no" id="plugin"><span class="type"><a href="fxplugin.html" translate="no">FxPlugin</a></span> PedalLibrary::<span class="name">plugin</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>) const</h3>
+<p>Returns the plugin <i translate="no">entry</i> plays: for a pedal of the library (<code translate="no">pedal</code>, <code translate="no">on</code>, <code translate="no">knobs</code>), its plugin with its fixed controls, its knobs' ports at their values and its trim (with the <code translate="no">trim</code> of each knob's choice, when it has one; within ±24 dB) and its part in a pair (a pedal with <code translate="no">needs</code> is <a href="fxplugin.html#Pairing-enum" translate="no">FxPlugin::Pairing::Fed</a>, one another pedal needs is its <code translate="no">Carrier</code>); for a plugin named by <code translate="no">uri</code> (<code translate="no">on</code>, <code translate="no">controls</code>, <code translate="no">trim</code> in dB), that. A pedal the library does not have is a plugin with no uri.</p>
+<!-- @@@plugin -->
+</div>
+<div class="fnitem">
+<!-- $$$pluginByUri[overload1]$$$pluginByUriconstQVariantMap& -->
+<h3 class="fn" translate="no" id="pluginByUri"><code class="details extra" translate="no">[static]</code> <span class="type"><a href="fxplugin.html" translate="no">FxPlugin</a></span> PedalLibrary::<span class="name">pluginByUri</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>)</h3>
+<p>Returns the plugin <i translate="no">entry</i> names by its <code translate="no">uri</code>, with its <code translate="no">controls</code> (symbol to value, in the plugin's units; one that is no finite number is left out), <code translate="no">on</code> (true when left out) and <code translate="no">trim</code> (dB, within ±24).</p>
+<!-- @@@pluginByUri -->
+</div>
+<div class="fnitem">
+<!-- $$$reload[overload1]$$$reload -->
+<h3 class="fn" translate="no" id="reload"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalLibrary::<span class="name">reload</span>()</h3>
+<p>Reads the rigs again: the shipped ones and the user's.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@reload -->
+</div>
+<div class="fnitem">
+<!-- $$$removeRig[overload1]$$$removeRigconstQString& -->
+<h3 class="fn" translate="no" id="removeRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> PedalLibrary::<span class="name">removeRig</span>(const <span class="type">QString</span> &amp;<i>id</i>)</h3>
+<p>Takes the user's rig <i translate="no">id</i> away (its file), and reads the rigs again. Returns false for a shipped rig, one sharing its file with others, or a file that could not be removed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@removeRig -->
+</div>
+<div class="fnitem">
+<!-- $$$rig[overload1]$$$rigconstQString& -->
+<h3 class="fn" translate="no" id="rig"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> PedalLibrary::<span class="name">rig</span>(const <span class="type">QString</span> &amp;<i>id</i>) const</h3>
+<p>Returns the rig named <i translate="no">id</i> (the user's before a shipped one of the same id), as <a href="pedallibrary.html#rigs" translate="no">rigs</a>() has it; empty when there is none.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@rig -->
+</div>
+<div class="fnitem">
+<!-- $$$rigFile[overload1]$$$rigFileconstQString& -->
+<h3 class="fn" translate="no" id="rigFile"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> PedalLibrary::<span class="name">rigFile</span>(const <span class="type">QString</span> &amp;<i>id</i>) const</h3>
+<p>Returns the rig <i translate="no">id</i> as a rig file has it (what <a href="pedallibrary.html#takeRig" translate="no">takeRig</a>() takes back, a stick's file): the user's or a shipped one, without what reading it added (<code translate="no">own</code>, <code translate="no">file</code>, <code translate="no">shared</code>); an empty map for none.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@rigFile -->
+</div>
+<div class="fnitem">
+<!-- $$$rigs[overload1]$$$rigs -->
+<h3 class="fn" translate="no" id="rigs"><span class="type">QVariantList</span> PedalLibrary::<span class="name">rigs</span>() const</h3>
+<p>Returns every rig, the user's first: <code translate="no">id</code>, <code translate="no">name</code>, <code translate="no">group</code> (its style: <code translate="no">clean</code>, <code translate="no">drive</code>, <code translate="no">echo</code>, <code translate="no">space</code>), <code translate="no">about</code> (what it is for), <code translate="no">modes</code> (the sources it is offered for; empty: all), <code translate="no">pedals</code>, maybe <code translate="no">level</code> (dB on what the pedals put out, <a href="pedalboard.html#level" translate="no">PedalBoard::level</a>(); left out: 0) and <code translate="no">own</code> (the user's); a user's also <code translate="no">file</code> (where it was read) and <code translate="no">shared</code> (that file holds other rigs too: it is not saved over nor removed).</p>
+<!-- @@@rigs -->
+</div>
+<div class="fnitem">
+<!-- $$$rigsChanged[overload1]$$$rigsChanged -->
+<h3 class="fn" translate="no" id="rigsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> PedalLibrary::<span class="name">rigsChanged</span>()</h3>
+<p>Emitted when the rigs have been read again.</p>
+<!-- @@@rigsChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$saveRig[overload1]$$$saveRigconstQString&constQVariantList&constQStringList&constQString&qreal -->
+<h3 class="fn" translate="no" id="saveRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> PedalLibrary::<span class="name">saveRig</span>(const <span class="type">QString</span> &amp;<i>name</i>, const <span class="type">QVariantList</span> &amp;<i>pedals</i>, const <span class="type">QStringList</span> &amp;<i>modes</i>, const <span class="type">QString</span> &amp;<i>id</i> = QString(), <span class="type">qreal</span> <i>level</i> = 0)</h3>
+<p>Saves <i translate="no">pedals</i> (in order, as <a href="pedalboard.html#pedals" translate="no">PedalBoard::pedals</a>() has them) as the user's rig named <i translate="no">name</i>, offered for <i translate="no">modes</i> (empty: every source), at <i translate="no">level</i> (dB; 0 is left out), into their rigs folder, a file of its own: each pedal by its id, on or off, its knobs by name (<a href="pedallibrary.html#described" translate="no">described</a>()). With <i translate="no">id</i>, one of the user's rigs alone in its file, it is saved over, its other fields (<code translate="no">group</code>, <code translate="no">about</code>) kept; without, a new rig (an id no rig has). The rigs are read again. Returns the rig's id, or an empty string when it could not be saved (no name, no folder, <i translate="no">id</i> not the user's or sharing its file, the file not written).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@saveRig -->
+</div>
+<div class="fnitem">
+<!-- $$$scalePorts[overload1]$$$scalePortsconstQVariantMap& -->
+<h3 class="fn" translate="no" id="scalePorts"><span class="type">QStringList</span> PedalLibrary::<span class="name">scalePorts</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>) const</h3>
+<p>Returns the twelve ports of <i translate="no">entry</i>'s plugin that take the project's key, one a pitch class from C to B (a note it may tune to: 1 in the key, 0 not), or none: a list not of twelve is none.</p>
+<!-- @@@scalePorts -->
+</div>
+<div class="fnitem">
+<!-- $$$scenesOf[overload1]$$$scenesOfconstQVariantMap&constQVariantMap& -->
+<h3 class="fn" translate="no" id="scenesOf"><code class="details extra" translate="no">[static]</code> <span class="type">QVariantList</span> PedalLibrary::<span class="name">scenesOf</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>, const <span class="type">QVariantMap</span> &amp;<i>pedal</i>)</h3>
+<p>Returns the SceneCount scenes of <i translate="no">entry</i> (a rig's pedal), complete: each its <code translate="no">on</code> and, for a library pedal (<i translate="no">pedal</i> its definition; empty for a plugin by its uri), its <code translate="no">knobs</code>, as <a href="pedallibrary.html#normalised" translate="no">normalised</a>() completes them. A scene the entry's <code translate="no">scenes</code> leave out, or a value one leaves out, is as the entry's own <code translate="no">on</code> and <code translate="no">knobs</code>: an entry with no scenes is the same in all.</p>
+<!-- @@@scenesOf -->
+</div>
+<div class="fnitem">
+<!-- $$$setOwnSticker[overload1]$$$setOwnStickerconstQString&constQString& -->
+<h3 class="fn" translate="no" id="setOwnSticker"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> PedalLibrary::<span class="name">setOwnSticker</span>(const <span class="type">QString</span> &amp;<i>pedal</i>, const <span class="type">QString</span> &amp;<i>sticker</i>)</h3>
+<p>Puts sticker <i translate="no">sticker</i> (an id of <a href="pedallibrary.html#stickers" translate="no">stickers</a>(); &quot;&quot; peels it off) on every pedal <i translate="no">pedal</i>, for good: kept in the stickers file and worn on every board (<a href="pedallibrary.html#ownStickers-prop" translate="no">ownStickers</a>()). An unknown pedal or sticker changes nothing.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setOwnSticker -->
+</div>
+<div class="fnitem">
+<!-- $$$stickerRows -->
+<h3 class="fn" translate="no" id="stickerRows"><span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span> *PedalLibrary::<span class="name">stickerRows</span>() const</h3>
+<p>Returns the stickers as a list model (stickers).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="pedallibrary.html#stickers" translate="no">stickers</a>. </p>
+</div><!-- @@@stickerRows -->
+</div>
+<div class="fnitem">
+<!-- $$$stickerSource[overload1]$$$stickerSourceconstQString& -->
+<h3 class="fn" translate="no" id="stickerSource"><span class="type">QString</span> PedalLibrary::<span class="name">stickerSource</span>(const <span class="type">QString</span> &amp;<i>id</i>) const</h3>
+<p>Returns the image of the sticker <i translate="no">id</i> (its <code translate="no">source</code> in <a href="pedallibrary.html#stickers" translate="no">stickers</a>()), empty for none.</p>
+<!-- @@@stickerSource -->
+</div>
+<div class="fnitem">
+<!-- $$$stickers[overload1]$$$stickers -->
+<h3 class="fn" translate="no" id="stickers"><span class="type">QVariantList</span> PedalLibrary::<span class="name">stickers</span>() const</h3>
+<p>Returns the stickers a pedal on the board can wear (a rig's <code translate="no">sticker</code>): <code translate="no">id</code> and <code translate="no">source</code>, the image's URL; the shipped <code translate="no">artworks/stickers</code>, by name.</p>
+<!-- @@@stickers -->
+</div>
+<div class="fnitem">
+<!-- $$$takeRig[overload1]$$$takeRigconstQVariantMap&bool* -->
+<h3 class="fn" translate="no" id="takeRig"><span class="type">QString</span> PedalLibrary::<span class="name">takeRig</span>(const <span class="type">QVariantMap</span> &amp;<i>rig</i>, <span class="type">bool</span> *<i>had</i> = nullptr)</h3>
+<p>Takes <i translate="no">rig</i> (a rig file's map, as a store's or a stick's: <code translate="no">name</code>, <code translate="no">pedals</code>, <code translate="no">modes</code>, <code translate="no">level</code>, <code translate="no">group</code>, <code translate="no">about</code>) in among the user's rigs, in a file of its own. When a rig of its name (any case) has the same pedals and level, nothing changes and that rig's id is returned, with <i translate="no">had</i> (when not null) true; else it is written under its name, or the next free one when another rig has that name (<a href="pedallibrary.html#freeRigName" translate="no">freeRigName</a>(): &quot;NEBULA 2&quot;), and the new id is returned: one no rig ever gets again (freeRigId() and a random part), so what takes it back by id (the Store's REMOVE) never meets a rig saved later. Nothing is written over. Returns an empty string for a rig with no pedals list, or a file that could not be written.</p>
+<!-- @@@takeRig -->
+</div>
+<div class="fnitem">
+<!-- $$$tempoPort[overload1]$$$tempoPortconstQVariantMap& -->
+<h3 class="fn" translate="no" id="tempoPort"><span class="type">QString</span> PedalLibrary::<span class="name">tempoPort</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>) const</h3>
+<p>Returns the port of <i translate="no">entry</i>'s plugin that follows the studio's tempo (a delay's), or &quot;&quot;.</p>
+<!-- @@@tempoPort -->
+</div>
+<div class="fnitem">
+<!-- $$$withOwnSticker[overload1]$$$withOwnStickerconstQVariantMap& -->
+<h3 class="fn" translate="no" id="withOwnSticker"><span class="type">QVariantMap</span> PedalLibrary::<span class="name">withOwnSticker</span>(const <span class="type">QVariantMap</span> &amp;<i>entry</i>) const</h3>
+<p>Returns <i translate="no">entry</i> (a board's or a rig's) wearing the sticker the user put on its kind of pedal (<a href="pedallibrary.html#ownStickers-prop" translate="no">ownStickers</a>()), or none if they peeled it off; as it is when they never stickered one.</p>
+<!-- @@@withOwnSticker -->
+</div>
+</div>
+<div class="relnonmem">
+<h2>Related Non-Members</h2>
+<div class="fnitem">
+<!-- $$$knobOnPort[overload1]$$$knobOnPortconstQVariantMap&qreal -->
+<h3 class="fn" translate="no" id="knobOnPort"><span class="type">qreal</span> <span class="name">knobOnPort</span>(const <span class="type">QVariantMap</span> &amp;<i>port</i>, <span class="type">qreal</span> <i>value</i>)</h3>
+<p>Returns where a knob at <i translate="no">value</i> (0..1) puts one of its ports, <i translate="no">port</i>: a map with <code translate="no">from</code> and <code translate="no">to</code> (the port's values at either end, in the plugin's units) and <code translate="no">curve</code>: across the range linearly, or by equal ratios with <code translate="no">log</code> (frequencies, times; both ends above 0). The input effects' knobs (data/input-fx.json) and the pedals' (data/pedals.json) both read so.</p>
+<!-- @@@knobOnPort -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

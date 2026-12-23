@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The undo history · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -104,10 +104,26 @@ undo stack of its own.</p>
 <h2 id="what-is-undone">What is undone</h2>
 <p>The <strong>patterns</strong>: every machine's notes, steps, chords, slots, accents, slides, lengths,
 automation, live timing and its preset's name (<code>Machine::historyState()</code>).</p>
+<p>The chords' <strong>chord set</strong> is part of their pattern (<code>chordSet</code>, <code>chordSetId</code>, <code>chordSetDef</code>):
+a set picked, a chord learned in LEARN and RESET are each a step.</p>
+<ul>
+<li>SAVE SET… under a new name puts the saved set in use, and that is a step too. An undo goes
+  back to the edited set it came from, and the saved set stays in MY SETS.</li>
+<li>The sets the user keeps are the library's, not the project's: saving, renaming and deleting
+  one is never undone.</li>
+</ul>
 <p>The <strong>sound chosen</strong> (<code>Machine::soundChoice()</code>): the source, the factory sound, a drum kit and a
 section's own sound. A preset loaded with its sound is undone in one step.</p>
-<p>Not the sound's knobs (MODS), the mix (level, pan, mute), the effects or the project's settings
-(tempo, swing, key). Anything can join by becoming a participant (below).</p>
+<h3 id="an-instruments-rig">An instrument's rig</h3>
+<p>An <strong>instrument's rig</strong> is a participant of its own beside its machine's pattern (<code>RigLoop</code>:
+<code>bass-rig</code>, said as "BASS · RIG").</p>
+<ul>
+<li>A step each: a rig picked, a pedal placed, switched, moved or taken off, a scene picked,
+  CLEAR, a save.</li>
+<li>The turns of one knob, or of LEVEL, join one step.</li>
+<li>A TAPE lane's rig is the section's, so its edits are steps of TAPE's own.</li>
+</ul>
+<h3 id="the-arrangement">The arrangement</h3>
 <p>And the <strong>arrangement</strong> (<code>Sections::historyState()</code>, "SECTIONS"): which sections there are,
 their order, names, colours and lengths, and the song.</p>
 <ul>
@@ -119,6 +135,9 @@ their order, names, colours and lengths, and the song.</p>
   then undone: the first section takes over.</li>
 <li><strong>Opening a project</strong> forgets the removed sections.</li>
 </ul>
+<h3 id="what-is-not-undone">What is not undone</h3>
+<p>Not the sound's knobs (MODS), the mix (level, pan, mute), the effects or the project's settings
+(tempo, swing, key). Anything can join by becoming a participant (below).</p>
 <h2 id="two-ways-back">Two ways back</h2>
 <table>
 <thead>
@@ -138,6 +157,11 @@ their order, names, colours and lengths, and the song.</p>
 <td><strong>One machine</strong></td>
 <td>that machine's last change only, wherever it is in the timeline</td>
 <td>the pattern toolbar's ↶ ↷ (<code>machine.undo()</code> / <code>redo()</code>, <code>machine.canUndo</code> / <code>canRedo</code>), BACK on its grid for ↶ (the cursor to <code>machine.editStep</code> in STEP entry)</td>
+</tr>
+<tr>
+<td><strong>One rig</strong></td>
+<td>that instrument's rig's last change only</td>
+<td>the rig dialog's ↶ ↷ (<code>machine.rigLoop.undo()</code> / <code>redo()</code>, <code>canUndo</code> / <code>canRedo</code>)</td>
 </tr>
 </tbody>
 </table>

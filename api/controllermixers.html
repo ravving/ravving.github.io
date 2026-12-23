@@ -5,9 +5,9 @@
 <!-- controllermixer.cpp -->
   <meta name="description" content="The controllers with mixer strips (studio&lt;@op&gt;.&lt;/@op&gt;mixers): the instruments' mix goes to each of them, and their strips' controls come back as requests.">
   <meta name="keywords" content="class">
-  <title>ControllerMixers Class | ravving C++ API 0.7.0</title>
+  <title>ControllerMixers Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -68,7 +68,6 @@
 <div class="toc">
 <h3 id="toc">Contents</h3>
 <ul>
-<li class="level1"><a href="#properties">Properties</a></li>
 <li class="level1"><a href="#public-functions">Public Functions</a></li>
 <li class="level1"><a href="#reimplemented-public-functions">Reimplemented Public Functions</a></li>
 <li class="level1"><a href="#signals">Signals</a></li>
@@ -88,14 +87,10 @@
 <li><a href="controllermixers-members.html">List of all members, including inherited members</a></li>
 <li>ControllerMixers is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
 </ul>
-<h2 id="properties">Properties</h2>
-<ul>
-<li class="fn" translate="no"><b><a href="controllermixers.html#controllers-prop" translate="no">controllers</a></b> : QStringList</li>
-</ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#ControllerMixers" translate="no">ControllerMixers</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#controllers-prop" translate="no">controllers</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#controllers" translate="no">controllers</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#setStrip" translate="no">setStrip</a></b>(int <i>strip</i>, const QVariantMap &amp;<i>state</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#setTransport" translate="no">setTransport</a></b>(bool <i>playing</i>, int <i>recording</i>, bool <i>paused</i> = false)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> MixerStrip </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#strip" translate="no">strip</a></b>(int <i>strip</i>) const</td></tr>
@@ -107,7 +102,7 @@
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#controllers-prop" translate="no">controllersChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#controllersChanged" translate="no">controllersChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#levelRequested" translate="no">levelRequested</a></b>(int <i>strip</i>, qreal <i>level</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#muteRequested" translate="no">muteRequested</a></b>(int <i>strip</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllermixers.html#pageStepRequested" translate="no">pageStepRequested</a></b>(int <i>delta</i>)</td></tr>
@@ -124,23 +119,6 @@
 <p>The app tells it each strip's instrument as it changes (<a href="controllermixers.html#setStrip" translate="no">setStrip</a>(), from <code translate="no">MixerLink.qml</code>: a change from the screen, the device's keys, a project opened, a section switched) and the transport (<a href="controllermixers.html#setTransport" translate="no">setTransport</a>()); it hands each to every controller, and the whole mix to one that starts later (a Bluetooth controller connecting again). A strip with no instrument set is empty (MixerStrip::present). The strips' controls come back as <a href="controllermixers.html#levelRequested" translate="no">levelRequested</a>(), <a href="controllermixers.html#panRequested" translate="no">panRequested</a>(), <a href="controllermixers.html#muteRequested" translate="no">muteRequested</a>(), <a href="controllermixers.html#soloRequested" translate="no">soloRequested</a>(), <a href="controllermixers.html#recordRequested" translate="no">recordRequested</a>() and <a href="controllermixers.html#stopRequested" translate="no">stopRequested</a>(), a transport key's as <a href="controllermixers.html#pauseRequested" translate="no">pauseRequested</a>() and the page keys' as <a href="controllermixers.html#pageStepRequested" translate="no">pageStepRequested</a>(), which the app does as its own controls would. <a href="controllerdrivers.html" translate="no">ControllerDrivers</a> attaches each driver while it runs (a <a href="controllerhub.html" translate="no">ControllerHub</a>). A controller plugged in several ways at once is one controller here (<a href="controllerdrivers.html" translate="no">ControllerDrivers</a>, <a href="learnedmixers.html" translate="no">LearnedMixers</a>: one per <a href="controllerid.html" translate="no">ControllerId</a>), its messages told from their copies before they reach it (<a href="connectionmultiplexer.html" translate="no">ConnectionMultiplexer</a>). GUI thread only.</p>
 </div>
 <!-- @@@ControllerMixers -->
-<div class="prop">
-<h2>Property Documentation</h2>
-<div class="fnitem">
-<!-- $$$controllers-prop$$$controllers$$$controllersChanged -->
-<h3 class="fn" translate="no" id="controllers-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">controllers</span> : <span class="type">QStringList</span></h3>
-<p>This property holds the names of the controllers with mixer strips, connected now.</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>controllers</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>controllersChanged</b></span>()</td></tr>
-</table></div>
-<!-- @@@controllers -->
-</div>
-</div>
 <div class="func">
 <h2>Member Function Documentation</h2>
 <div class="fnitem">
@@ -155,6 +133,18 @@
 <p>Reimplements: <a href="controllerhub.html#attach" translate="no">ControllerHub::attach</a>(QObject *driver).</p>
 <p>Links <i translate="no">driver</i> if it has mixer strips (add()).</p>
 <!-- @@@attach -->
+</div>
+<div class="fnitem">
+<!-- $$$controllers[overload1]$$$controllers -->
+<h3 class="fn" translate="no" id="controllers"><span class="type">QStringList</span> ControllerMixers::<span class="name">controllers</span>() const</h3>
+<p>Returns the names of the controllers with mixer strips, connected now.</p>
+<!-- @@@controllers -->
+</div>
+<div class="fnitem">
+<!-- $$$controllersChanged[overload1]$$$controllersChanged -->
+<h3 class="fn" translate="no" id="controllersChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ControllerMixers::<span class="name">controllersChanged</span>()</h3>
+<p>Emitted when a controller with mixer strips came or went (<a href="controllermixers.html#controllers" translate="no">controllers</a>()).</p>
+<!-- @@@controllersChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$detach[overload1]$$$detachQObject* -->

@@ -12,6 +12,10 @@ window.ravNav = [
     "href": "ravving-module.html"
    },
    {
+    "title": "API map",
+    "href": "api-map.html"
+   },
+   {
     "title": "Writing code documentation",
     "href": "../docs/writing-code-docs.html"
    }
@@ -21,6 +25,10 @@ window.ravNav = [
   "label": "App and hardware input",
   "href": "ravving-app.html",
   "pages": [
+   {
+    "title": "ChoiceFilter",
+    "href": "choicefilter.html"
+   },
    {
     "title": "CuiaFifo",
     "href": "cuiafifo.html"
@@ -54,6 +62,10 @@ window.ravNav = [
     "href": "hardwareswitches.html"
    },
    {
+    "title": "InputSourceNames",
+    "href": "inputsourcenames.html"
+   },
+   {
     "title": "KeyedListModel",
     "href": "keyedlistmodel.html"
    },
@@ -62,8 +74,16 @@ window.ravNav = [
     "href": "leds.html"
    },
    {
+    "title": "LiveWaveItem",
+    "href": "livewaveitem.html"
+   },
+   {
     "title": "MouseWatcher",
     "href": "mousewatcher.html"
+   },
+   {
+    "title": "Music",
+    "href": "music.html"
    },
    {
     "title": "PotFilter",
@@ -90,6 +110,14 @@ window.ravNav = [
     "href": "screenshottour.html"
    },
    {
+    "title": "SgBars",
+    "href": "sgbars.html"
+   },
+   {
+    "title": "SpectrumItem",
+    "href": "spectrumitem.html"
+   },
+   {
     "title": "SplashLights",
     "href": "splashlights.html"
    },
@@ -100,6 +128,10 @@ window.ravNav = [
    {
     "title": "StderrWatch",
     "href": "stderrwatch.html"
+   },
+   {
+    "title": "TapeTour",
+    "href": "tapetour.html"
    },
    {
     "title": "UnixSignals",
@@ -115,6 +147,10 @@ window.ravNav = [
   "label": "Studio and projects",
   "href": "ravving-studio.html",
   "pages": [
+   {
+    "title": "CountIn",
+    "href": "countin.html"
+   },
    {
     "title": "GitCommandSnapshotStore",
     "href": "gitcommandsnapshotstore.html"
@@ -140,6 +176,18 @@ window.ravNav = [
     "href": "iconprovider.html"
    },
    {
+    "title": "InputSources",
+    "href": "inputsources.html"
+   },
+   {
+    "title": "Instrument",
+    "href": "instrument.html"
+   },
+   {
+    "title": "Instruments",
+    "href": "instruments.html"
+   },
+   {
     "title": "KeySpelling",
     "href": "keyspelling.html"
    },
@@ -156,6 +204,10 @@ window.ravNav = [
     "href": "libgit2snapshotstore.html"
    },
    {
+    "title": "ListModel",
+    "href": "listmodel.html"
+   },
+   {
     "title": "Localization",
     "href": "localization.html"
    },
@@ -170,6 +222,10 @@ window.ravNav = [
    {
     "title": "PatternClip",
     "href": "patternclip.html"
+   },
+   {
+    "title": "PresetChoices",
+    "href": "presetchoices.html"
    },
    {
     "title": "PresetExchange",
@@ -200,12 +256,36 @@ window.ravNav = [
     "href": "rolenames.html"
    },
    {
+    "title": "RowsModel",
+    "href": "rowsmodel.html"
+   },
+   {
+    "title": "SamplerTurns",
+    "href": "samplerturns.html"
+   },
+   {
+    "title": "Scales",
+    "href": "scales.html"
+   },
+   {
+    "title": "SectionPlay",
+    "href": "sectionplay.html"
+   },
+   {
+    "title": "SectionPlayEnums",
+    "href": "sectionplayenums.html"
+   },
+   {
     "title": "Sections",
     "href": "sections.html"
    },
    {
     "title": "Sections::Host",
     "href": "sections-host.html"
+   },
+   {
+    "title": "SixthSlot",
+    "href": "sixthslot.html"
    },
    {
     "title": "Sketchpad",
@@ -222,6 +302,22 @@ window.ravNav = [
    {
     "title": "SoundPreviews",
     "href": "soundpreviews.html"
+   },
+   {
+    "title": "StepCell",
+    "href": "stepcell.html"
+   },
+   {
+    "title": "StepLane",
+    "href": "steplane.html"
+   },
+   {
+    "title": "StepRow",
+    "href": "steprow.html"
+   },
+   {
+    "title": "StepRows",
+    "href": "steprows.html"
    },
    {
     "title": "Studio",
@@ -246,8 +342,24 @@ window.ravNav = [
   "href": "ravving-machines.html",
   "pages": [
    {
+    "title": "ChordDegree",
+    "href": "chorddegree.html"
+   },
+   {
     "title": "ChordMachine",
     "href": "chordmachine.html"
+   },
+   {
+    "title": "ChordSet",
+    "href": "chordset.html"
+   },
+   {
+    "title": "ChordSetLibrary",
+    "href": "chordsetlibrary.html"
+   },
+   {
+    "title": "ChordShape",
+    "href": "chordshape.html"
    },
    {
     "title": "DrumKit",
@@ -276,6 +388,10 @@ window.ravNav = [
    {
     "title": "FeelStore",
     "href": "feelstore.html"
+   },
+   {
+    "title": "LiveMachine",
+    "href": "livemachine.html"
    },
    {
     "title": "Machine",
@@ -324,6 +440,22 @@ window.ravNav = [
    {
     "title": "SoundControls::Readout",
     "href": "soundcontrols-readout.html"
+   },
+   {
+    "title": "TapeMachine",
+    "href": "tapemachine.html"
+   },
+   {
+    "title": "TapeRegions",
+    "href": "taperegions.html"
+   },
+   {
+    "title": "TapeRegions::Grid",
+    "href": "taperegions-grid.html"
+   },
+   {
+    "title": "TapeRegions::Region",
+    "href": "taperegions-region.html"
    }
   ]
  },
@@ -412,6 +544,14 @@ window.ravNav = [
     "href": "soundfontfile-preset.html"
    },
    {
+    "title": "SoundfontTags",
+    "href": "soundfonttags.html"
+   },
+   {
+    "title": "SoundfontTags::Tags",
+    "href": "soundfonttags-tags.html"
+   },
+   {
     "title": "SoundPresets",
     "href": "soundpresets.html"
    },
@@ -462,6 +602,10 @@ window.ravNav = [
     "href": "audiofile-cut.html"
    },
    {
+    "title": "AudioFile::Excerpt",
+    "href": "audiofile-excerpt.html"
+   },
+   {
     "title": "AudioFile::Info",
     "href": "audiofile-info.html"
    },
@@ -480,6 +624,10 @@ window.ravNav = [
    {
     "title": "AudioTap",
     "href": "audiotap.html"
+   },
+   {
+    "title": "BoardRig",
+    "href": "boardrig.html"
    },
    {
     "title": "Connection",
@@ -566,36 +714,108 @@ window.ravNav = [
     "href": "exporter.html"
    },
    {
+    "title": "FadeCurve",
+    "href": "fadecurve.html"
+   },
+   {
     "title": "FaderPickup",
     "href": "faderpickup.html"
+   },
+   {
+    "title": "FxHost",
+    "href": "fxhost.html"
+   },
+   {
+    "title": "FxPlugin",
+    "href": "fxplugin.html"
+   },
+   {
+    "title": "FxRack",
+    "href": "fxrack.html"
+   },
+   {
+    "title": "FxTransport",
+    "href": "fxtransport.html"
+   },
+   {
+    "title": "GapCounter",
+    "href": "gapcounter.html"
    },
    {
     "title": "HardwarePorts",
     "href": "hardwareports.html"
    },
    {
+    "title": "InKey",
+    "href": "inkey.html"
+   },
+   {
+    "title": "InKeyEnums",
+    "href": "inkeyenums.html"
+   },
+   {
     "title": "InputCard",
     "href": "inputcard.html"
+   },
+   {
+    "title": "InputChannel",
+    "href": "inputchannel.html"
    },
    {
     "title": "InputEffects",
     "href": "inputeffects.html"
    },
    {
+    "title": "InputLine",
+    "href": "inputline.html"
+   },
+   {
     "title": "InputMixer",
     "href": "inputmixer.html"
+   },
+   {
+    "title": "InputPath",
+    "href": "inputpath.html"
    },
    {
     "title": "InputRecorder",
     "href": "inputrecorder.html"
    },
    {
+    "title": "Inputs",
+    "href": "inputs.html"
+   },
+   {
+    "title": "InputSettings",
+    "href": "inputsettings.html"
+   },
+   {
+    "title": "InputWatch",
+    "href": "inputwatch.html"
+   },
+   {
     "title": "JackWiring",
     "href": "jackwiring.html"
    },
    {
+    "title": "KeysOut",
+    "href": "keysout.html"
+   },
+   {
+    "title": "KeysTarget",
+    "href": "keystarget.html"
+   },
+   {
     "title": "KeyWatch",
     "href": "keywatch.html"
+   },
+   {
+    "title": "LargeBlockAllocator",
+    "href": "largeblockallocator.html"
+   },
+   {
+    "title": "LargeBlocks",
+    "href": "largeblocks.html"
    },
    {
     "title": "LearnedMessage",
@@ -610,12 +830,24 @@ window.ravNav = [
     "href": "learnedmixers.html"
    },
    {
+    "title": "LevelFinder",
+    "href": "levelfinder.html"
+   },
+   {
+    "title": "LiveCore",
+    "href": "livecore.html"
+   },
+   {
     "title": "LiveRecMic",
     "href": "liverecmic.html"
    },
    {
     "title": "LiveRecordings",
     "href": "liverecordings.html"
+   },
+   {
+    "title": "LiveStage",
+    "href": "livestage.html"
    },
    {
     "title": "MackieControl",
@@ -628,6 +860,14 @@ window.ravNav = [
    {
     "title": "MackieSurface",
     "href": "mackiesurface.html"
+   },
+   {
+    "title": "Metronome",
+    "href": "metronome.html"
+   },
+   {
+    "title": "MetronomeHold",
+    "href": "metronomehold.html"
    },
    {
     "title": "Midi",
@@ -678,12 +918,40 @@ window.ravNav = [
     "href": "outputwatch.html"
    },
    {
+    "title": "PedalBoard",
+    "href": "pedalboard.html"
+   },
+   {
+    "title": "PedalLibrary",
+    "href": "pedallibrary.html"
+   },
+   {
     "title": "PitchDetector",
     "href": "pitchdetector.html"
    },
    {
     "title": "RelativeEncoder",
     "href": "relativeencoder.html"
+   },
+   {
+    "title": "RigBlend",
+    "href": "rigblend.html"
+   },
+   {
+    "title": "RigBudget",
+    "href": "rigbudget.html"
+   },
+   {
+    "title": "RigLoop",
+    "href": "rigloop.html"
+   },
+   {
+    "title": "RigReturns",
+    "href": "rigreturns.html"
+   },
+   {
+    "title": "RigReturnsClient",
+    "href": "rigreturnsclient.html"
    },
    {
     "title": "RoliBlocks",
@@ -698,8 +966,72 @@ window.ravNav = [
     "href": "soundactivity.html"
    },
    {
+    "title": "SpectrumBands",
+    "href": "spectrumbands.html"
+   },
+   {
+    "title": "SteadyCheck",
+    "href": "steadycheck.html"
+   },
+   {
+    "title": "SteadyMeter",
+    "href": "steadymeter.html"
+   },
+   {
+    "title": "TapeAudio",
+    "href": "tapeaudio.html"
+   },
+   {
+    "title": "TapeCapture",
+    "href": "tapecapture.html"
+   },
+   {
+    "title": "TapeCore",
+    "href": "tapecore.html"
+   },
+   {
+    "title": "TapeDeck",
+    "href": "tapedeck.html"
+   },
+   {
+    "title": "TapeFiles",
+    "href": "tapefiles.html"
+   },
+   {
+    "title": "TapeFiles::Read",
+    "href": "tapefiles-read.html"
+   },
+   {
+    "title": "TapeMarker",
+    "href": "tapemarker.html"
+   },
+   {
+    "title": "TapeRecorder",
+    "href": "taperecorder.html"
+   },
+   {
+    "title": "TapeRegion",
+    "href": "taperegion.html"
+   },
+   {
+    "title": "TapeSide",
+    "href": "tapeside.html"
+   },
+   {
+    "title": "TapeTake",
+    "href": "tapetake.html"
+   },
+   {
     "title": "TapTempo",
     "href": "taptempo.html"
+   },
+   {
+    "title": "TouchSurface",
+    "href": "touchsurface.html"
+   },
+   {
+    "title": "TrackView",
+    "href": "trackview.html"
    },
    {
     "title": "Tuner",
@@ -708,6 +1040,10 @@ window.ravNav = [
    {
     "title": "VideoRecorder",
     "href": "videorecorder.html"
+   },
+   {
+    "title": "XrunTrace",
+    "href": "xruntrace.html"
    }
   ]
  },
@@ -752,6 +1088,14 @@ window.ravNav = [
     "href": "filesuffixes.html"
    },
    {
+    "title": "FolderRows",
+    "href": "folderrows.html"
+   },
+   {
+    "title": "IconPacks",
+    "href": "iconpacks.html"
+   },
+   {
     "title": "Issues",
     "href": "issues.html"
    },
@@ -776,12 +1120,20 @@ window.ravNav = [
     "href": "secondpress.html"
    },
    {
+    "title": "SkinFiles",
+    "href": "skinfiles.html"
+   },
+   {
     "title": "Store",
     "href": "store.html"
    },
    {
     "title": "StoreTaker",
     "href": "storetaker.html"
+   },
+   {
+    "title": "StoreView",
+    "href": "storeview.html"
    },
    {
     "title": "UsbLibrary",
@@ -839,8 +1191,12 @@ window.ravNav = [
     "href": "feel.html"
    },
    {
-    "title": "IconPacks",
-    "href": "iconpacks.html"
+    "title": "Inputs::Handover",
+    "href": "inputs-handover.html"
+   },
+   {
+    "title": "InputSettings::Source",
+    "href": "inputsettings-source.html"
    },
    {
     "title": "Machine::KeyboardContext",
@@ -849,6 +1205,10 @@ window.ravNav = [
    {
     "title": "ProjectHistory::Limits",
     "href": "projecthistory-limits.html"
+   },
+   {
+    "title": "RigLoop::Patch",
+    "href": "rigloop-patch.html"
    },
    {
     "title": "Sections::SkipBounds",
@@ -863,16 +1223,24 @@ window.ravNav = [
     "href": "skin.html"
    },
    {
-    "title": "SkinFiles",
-    "href": "skinfiles.html"
+    "title": "SkinColours",
+    "href": "skincolours.html"
    },
    {
-    "title": "SoundfontTags",
-    "href": "soundfonttags.html"
+    "title": "SkinMap",
+    "href": "skinmap.html"
    },
    {
-    "title": "SoundfontTags::Tags",
-    "href": "soundfonttags-tags.html"
+    "title": "Skins",
+    "href": "skins.html"
+   },
+   {
+    "title": "TapeTail",
+    "href": "tapetail.html"
+   },
+   {
+    "title": "TapeTail::Pair",
+    "href": "tapetail-pair.html"
    },
    {
     "title": "Theme",
@@ -1057,6 +1425,10 @@ window.ravNav = [
     "href": "qml-ravving-controls-pathrow.html"
    },
    {
+    "title": "PedalLight",
+    "href": "qml-ravving-controls-pedallight.html"
+   },
+   {
     "title": "PickUp",
     "href": "qml-ravving-controls-pickup.html"
    },
@@ -1065,8 +1437,16 @@ window.ravNav = [
     "href": "qml-ravving-controls-plate.html"
    },
    {
+    "title": "PowderCoat",
+    "href": "qml-ravving-controls-powdercoat.html"
+   },
+   {
     "title": "RimGlow",
     "href": "qml-ravving-controls-rimglow.html"
+   },
+   {
+    "title": "Screw",
+    "href": "qml-ravving-controls-screw.html"
    },
    {
     "title": "SecondPress",
@@ -1077,8 +1457,24 @@ window.ravNav = [
     "href": "qml-ravving-controls-sidebaritem.html"
    },
    {
+    "title": "SoftShadow",
+    "href": "qml-ravving-controls-softshadow.html"
+   },
+   {
     "title": "Stepper",
     "href": "qml-ravving-controls-stepper.html"
+   },
+   {
+    "title": "Sticker",
+    "href": "qml-ravving-controls-sticker.html"
+   },
+   {
+    "title": "StompBox",
+    "href": "qml-ravving-controls-stompbox.html"
+   },
+   {
+    "title": "StoredKnob",
+    "href": "qml-ravving-controls-storedknob.html"
    },
    {
     "title": "StripButton",
@@ -1127,6 +1523,10 @@ window.ravNav = [
    {
     "title": "Skin",
     "href": "qml-ravving-theme-skin.html"
+   },
+   {
+    "title": "Skins",
+    "href": "qml-ravving-theme-skins.html"
    },
    {
     "title": "Theme",

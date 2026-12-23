@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- choicefilter.cpp -->
+  <meta name="description" content="A list model's rows narrowed by the words searched, a group, the favourites and facets, with the groups and facet values found among them.">
+  <meta name="keywords" content="class">
+  <title>ChoiceFilter Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>ChoiceFilter</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-types">Public Types</a></li>
+<li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#reimplemented-public-functions">Reimplemented Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#reimplemented-protected-functions">Reimplemented Protected Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">ChoiceFilter Class</h1>
+<!-- $$$ChoiceFilter-brief -->
+<p>A list model's rows narrowed by the words searched, a group, the favourites and facets, with the groups and facet values found among them. <a href="#details">More...</a></p>
+<!-- @@@ChoiceFilter -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;choicefilter.h&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="choicefilter-members.html">List of all members, including inherited members</a></li>
+<li>ChoiceFilter is part of <a href="ravving-app.html">App and hardware input</a>.</li>
+</ul>
+<h2 id="public-types">Public Types</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> enum </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#Role-enum" translate="no">Role</a></b> { ItemRole, GroupRole }</td></tr>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="table"><table class="propsummary" translate="no">
+<tr><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="choicefilter.html#allText-prop" translate="no">allText</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#count-prop" translate="no">count</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#facetChoices-prop" translate="no">facetChoices</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#facetModel-prop" translate="no">facetModel</a></b> : KeyedListModel* const</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#favouriteCount-prop" translate="no">favouriteCount</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#favouriteRole-prop" translate="no">favouriteRole</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#favouritesText-prop" translate="no">favouritesText</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#group-prop" translate="no">group</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#groupLabel-prop" translate="no">groupLabel</a></b> : QJSValue</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#grouped-prop" translate="no">grouped</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#highlighted-prop" translate="no">highlighted</a></b> : int</li>
+</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="choicefilter.html#highlightedItem-prop" translate="no">highlightedItem</a></b> : QVariant</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#nameRole-prop" translate="no">nameRole</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#organised-prop" translate="no">organised</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#otherGroup-prop" translate="no">otherGroup</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#revision-prop" translate="no">revision</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#search-prop" translate="no">search</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#searchedCount-prop" translate="no">searchedCount</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#searching-prop" translate="no">searching</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#sideModel-prop" translate="no">sideModel</a></b> : KeyedListModel* const</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#subtitleRole-prop" translate="no">subtitleRole</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="choicefilter.html#valueRole-prop" translate="no">valueRole</a></b> : QString</li>
+</ul>
+</td></tr>
+</table></div>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#ChoiceFilter" translate="no">ChoiceFilter</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#allText-prop" translate="no">allText</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#count-prop" translate="no">count</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#facetChoices-prop" translate="no">facetChoices</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#facetInForce" translate="no">facetInForce</a></b>(const QString &amp;<i>role</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> KeyedListModel *</td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#facetModel-prop" translate="no">facetModel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#facetPicks" translate="no">facetPicks</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#facetRoles" translate="no">facetRoles</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#facetValues" translate="no">facetValues</a></b>(const QString &amp;<i>role</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#favouriteCount-prop" translate="no">favouriteCount</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#favouriteRole-prop" translate="no">favouriteRole</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#favourites" translate="no">favourites</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#favouritesText-prop" translate="no">favouritesText</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#get" translate="no">get</a></b>(int <i>row</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#group-prop" translate="no">group</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#groupCount" translate="no">groupCount</a></b>(const QString &amp;<i>row</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#groupExists" translate="no">groupExists</a></b>(const QString &amp;<i>group</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QJSValue </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#groupLabel-prop" translate="no">groupLabel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#groupRows" translate="no">groupRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#grouped-prop" translate="no">grouped</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#groups" translate="no">groups</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#hasValue" translate="no">hasValue</a></b>(const QVariant &amp;<i>value</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#highlighted-prop" translate="no">highlighted</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariant </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#highlightedItem-prop" translate="no">highlightedItem</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#nameRole-prop" translate="no">nameRole</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#organised-prop" translate="no">organised</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#otherGroup-prop" translate="no">otherGroup</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#revision-prop" translate="no">revision</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#rowOf" translate="no">rowOf</a></b>(const QVariant &amp;<i>value</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#search-prop" translate="no">search</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#searchedCount-prop" translate="no">searchedCount</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#searching-prop" translate="no">searching</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#allText-prop" translate="no">setAllText</a></b>(const QString &amp;<i>text</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#setFacetPicks" translate="no">setFacetPicks</a></b>(const QStringList &amp;<i>picks</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#setFacetRoles" translate="no">setFacetRoles</a></b>(const QStringList &amp;<i>roles</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#favouriteRole-prop" translate="no">setFavouriteRole</a></b>(const QString &amp;<i>role</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#setFavourites" translate="no">setFavourites</a></b>(const QStringList &amp;<i>favourites</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#favouritesText-prop" translate="no">setFavouritesText</a></b>(const QString &amp;<i>text</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#group-prop" translate="no">setGroup</a></b>(const QString &amp;<i>group</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#groupLabel-prop" translate="no">setGroupLabel</a></b>(const QJSValue &amp;<i>label</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#grouped-prop" translate="no">setGrouped</a></b>(bool <i>grouped</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#highlighted-prop" translate="no">setHighlighted</a></b>(int <i>row</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#nameRole-prop" translate="no">setNameRole</a></b>(const QString &amp;<i>role</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#organised-prop" translate="no">setOrganised</a></b>(bool <i>organised</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#otherGroup-prop" translate="no">setOtherGroup</a></b>(const QString &amp;<i>text</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#search-prop" translate="no">setSearch</a></b>(const QString &amp;<i>search</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#subtitleRole-prop" translate="no">setSubtitleRole</a></b>(const QString &amp;<i>role</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#valueRole-prop" translate="no">setValueRole</a></b>(const QString &amp;<i>role</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> KeyedListModel *</td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#sideModel-prop" translate="no">sideModel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#subtitleRole-prop" translate="no">subtitleRole</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#valueRole-prop" translate="no">valueRole</a></b>() const</td></tr>
+</table></div>
+<h2 id="reimplemented-public-functions">Reimplemented Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#classBegin" translate="no">classBegin</a></b>() override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#componentComplete" translate="no">componentComplete</a></b>() override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QVariant </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#data" translate="no">data</a></b>(const QModelIndex &amp;<i>index</i>, int <i>role</i>) const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QHash&lt;int, QByteArray&gt; </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#roleNames" translate="no">roleNames</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#setSourceModel" translate="no">setSourceModel</a></b>(QAbstractItemModel *<i>source</i>) override</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#count-prop" translate="no">countChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#facetPicksChanged" translate="no">facetPicksChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#favouritesChanged" translate="no">favouritesChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#group-prop" translate="no">groupChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#facetChoices-prop" translate="no">groupingChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#highlighted-prop" translate="no">highlightedChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#highlightedItem-prop" translate="no">highlightedItemChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#revision-prop" translate="no">revisionChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#search-prop" translate="no">searchChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b>()</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#fold" translate="no">fold</a></b>(const QString &amp;<i>text</i>)</td></tr>
+</table></div>
+<h2 id="reimplemented-protected-functions">Reimplemented Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="choicefilter.html#filterAcceptsRow" translate="no">filterAcceptsRow</a></b>(int <i>sourceRow</i>, const QModelIndex &amp;<i>sourceParent</i>) const override</td></tr>
+</table></div>
+<!-- $$$ChoiceFilter-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>Its source is any list model whose rows have the roles it is told: <a href="choicefilter.html#nameRole-prop" translate="no">nameRole</a>, <a href="choicefilter.html#subtitleRole-prop" translate="no">subtitleRole</a>, <a href="choicefilter.html#valueRole-prop" translate="no">valueRole</a> (what names an item), <a href="choicefilter.html#favouriteRole-prop" translate="no">favouriteRole</a>, <a href="choicefilter.html#facetRoles" translate="no">facetRoles</a>, and optionally <code translate="no">group</code> and <code translate="no">folder</code>. The rows it shows are the source's, in the source's order:</p>
+<ul>
+<li>FIND (<a href="choicefilter.html#search-prop" translate="no">search</a>): the rows whose name, subtitle and group hold every word typed, in any case and with or without accents; a typed word a letter or two longer than one of theirs counts too (&quot;saxo&quot; finds &quot;Sax&quot;). An empty search keeps every row.</li>
+<li>With <a href="choicefilter.html#organised-prop" translate="no">organised</a>: the <a href="choicefilter.html#group-prop" translate="no">group</a> picked among them: <code translate="no">ALL</code>, <code translate="no">★</code> (the <a href="choicefilter.html#favourites" translate="no">favourites</a>), a group, or &quot;group/folder&quot; (that folder and the ones below it).</li>
+<li>The facets (<a href="choicefilter.html#facetRoles" translate="no">facetRoles</a>, <a href="choicefilter.html#facetPicks" translate="no">facetPicks</a>): each pick narrows the group's rows to that value, while the group offers it (<a href="choicefilter.html#facetInForce" translate="no">facetInForce</a>()).</li>
+</ul>
+<p>A row's group is its <code translate="no">group</code> role, else its name's prefix before &quot; · &quot;, else its subtitle, else <a href="choicefilter.html#otherGroup-prop" translate="no">otherGroup</a>. The groups, their folders, their counts and the facets' values are read from the rows FIND keeps, and QML reads them through two list models: <a href="choicefilter.html#sideModel-prop" translate="no">sideModel</a> (the sidebar: ALL, ★, then each group and its folders) and <a href="choicefilter.html#facetModel-prop" translate="no">facetModel</a> (a row per facet, with its values). <a href="choicefilter.html#groupLabel-prop" translate="no">groupLabel</a> gives each group's and subtitle's text as shown, which FIND reads too. A change of the source is followed at once.</p>
+</div>
+<!-- @@@ChoiceFilter -->
+<div class="types">
+<h2>Member Type Documentation</h2>
+<div class="fnitem">
+<!-- $$$Role$$$ItemRole$$$GroupRole -->
+<h3 class="fn" translate="no" id="Role-enum">enum ChoiceFilter::<span class="name">Role</span></h3>
+<p>The roles it adds to its source's.</p>
+<div class="table"><table class="valuelist"><tr valign="top" class="odd"><th class="tblConst">Constant</th><th class="tblval">Value</th><th class="tbldscr">Description</th></tr>
+<tr><td class="topAlign"><code translate="no">ChoiceFilter::ItemRole</code></td><td class="topAlign tblval"><code translate="no">Qt::UserRole + 1000</code></td><td class="topAlign">The row as a map of its source's roles (a delegate's <code translate="no">modelData</code>).</td></tr>
+<tr><td class="topAlign"><code translate="no">ChoiceFilter::GroupRole</code></td><td class="topAlign tblval"><code translate="no">1257</code></td><td class="topAlign">The row's group.</td></tr>
+</table></div>
+<!-- @@@Role -->
+</div>
+</div>
+<div class="prop">
+<h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$allText-prop$$$allText$$$setAllTextconstQString&$$$settingsChanged -->
+<h3 class="fn" translate="no" id="allText-prop"><span class="name">allText</span> : <span class="type">QString</span></h3>
+<p>This property holds the text of the sidebar's row of every item (translated by the caller).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>allText</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setAllText</b></span>(const QString &amp;<i>text</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>settingsChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@allText -->
+</div>
+<div class="fnitem">
+<!-- $$$count-prop$$$count$$$countChanged -->
+<h3 class="fn" translate="no" id="count-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">count</span> : <span class="type">int</span></h3>
+<p>This property holds the rows shown.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>count</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>countChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@count -->
+</div>
+<div class="fnitem">
+<!-- $$$facetChoices-prop$$$facetChoices$$$groupingChanged -->
+<h3 class="fn" translate="no" id="facetChoices-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">facetChoices</span> : <span class="type">bool</span></h3>
+<p>This property holds whether a facet has more than one value to pick from among the group's rows.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>facetChoices</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>groupingChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@facetChoices -->
+</div>
+<div class="fnitem">
+<!-- $$$facetModel-prop$$$facetModel -->
+<h3 class="fn" translate="no" id="facetModel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">facetModel</span> : <span class="type"><a href="keyedlistmodel.html" translate="no">KeyedListModel</a></span>* const</h3>
+<p>This property holds a row per facet of <a href="choicefilter.html#facetRoles" translate="no">facetRoles</a>, keyed by <code translate="no">role</code>: <code translate="no">role</code>, <code translate="no">pick</code> (the value in force, empty for any), <code translate="no">count</code> (how many values the group's rows take) and <code translate="no">values</code>, a list model of those values (each row's <code translate="no">value</code>), in the order they first appear.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> KeyedListModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>facetModel</b></span>() const</td></tr>
+</table></div>
+<!-- @@@facetModel -->
+</div>
+<div class="fnitem">
+<!-- $$$favouriteCount-prop$$$favouriteCount$$$groupingChanged -->
+<h3 class="fn" translate="no" id="favouriteCount-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">favouriteCount</span> : <span class="type">int</span></h3>
+<p>This property holds the favourites among the rows FIND keeps.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>favouriteCount</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#facetChoices-prop" translate="no">groupingChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@favouriteCount -->
+</div>
+<div class="fnitem">
+<!-- $$$favouriteRole-prop$$$favouriteRole$$$setFavouriteRoleconstQString&$$$settingsChanged -->
+<h3 class="fn" translate="no" id="favouriteRole-prop"><span class="name">favouriteRole</span> : <span class="type">QString</span></h3>
+<p>This property holds the role the favourites are kept by (<a href="choicefilter.html#valueRole-prop" translate="no">valueRole</a> when empty).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>favouriteRole</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setFavouriteRole</b></span>(const QString &amp;<i>role</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@favouriteRole -->
+</div>
+<div class="fnitem">
+<!-- $$$favouritesText-prop$$$favouritesText$$$setFavouritesTextconstQString&$$$settingsChanged -->
+<h3 class="fn" translate="no" id="favouritesText-prop"><span class="name">favouritesText</span> : <span class="type">QString</span></h3>
+<p>This property holds the text of the sidebar's row of the favourites (translated by the caller).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>favouritesText</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setFavouritesText</b></span>(const QString &amp;<i>text</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@favouritesText -->
+</div>
+<div class="fnitem">
+<!-- $$$group-prop$$$group$$$setGroupconstQString&$$$groupChanged -->
+<h3 class="fn" translate="no" id="group-prop"><span class="name">group</span> : <span class="type">QString</span></h3>
+<p>This property holds the group shown: <code translate="no">ALL</code>, <code translate="no">★</code>, a group, or &quot;group/folder&quot;.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>group</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setGroup</b></span>(const QString &amp;<i>group</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>groupChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@group -->
+</div>
+<div class="fnitem">
+<!-- $$$groupLabel-prop$$$groupLabel$$$setGroupLabelconstQJSValue&$$$settingsChanged -->
+<h3 class="fn" translate="no" id="groupLabel-prop"><span class="name">groupLabel</span> : <span class="type">QJSValue</span></h3>
+<p>This property holds a function from a group's or subtitle's name to its text as shown (translated), which FIND reads beside the name; unset, names are read as they are.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QJSValue </td><td class="memItemRight bottomAlign"><span class="name"><b>groupLabel</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setGroupLabel</b></span>(const QJSValue &amp;<i>label</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@groupLabel -->
+</div>
+<div class="fnitem">
+<!-- $$$grouped-prop$$$grouped$$$setGroupedbool$$$settingsChanged -->
+<h3 class="fn" translate="no" id="grouped-prop"><span class="name">grouped</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the rows fall in groups (<a href="choicefilter.html#groups" translate="no">groups</a>); off, every row's group is empty.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>grouped</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setGrouped</b></span>(bool <i>grouped</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@grouped -->
+</div>
+<div class="fnitem">
+<!-- $$$highlighted-prop$$$highlighted$$$setHighlightedint$$$highlightedChanged -->
+<h3 class="fn" translate="no" id="highlighted-prop"><span class="name">highlighted</span> : <span class="type">int</span></h3>
+<p>This property holds the row the device's cursor is on (a row shown; −1 none): the dialog sets it.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>highlighted</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setHighlighted</b></span>(int <i>row</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>highlightedChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@highlighted -->
+</div>
+<div class="fnitem">
+<!-- $$$highlightedItem-prop$$$highlightedItem$$$highlightedItemChanged -->
+<h3 class="fn" translate="no" id="highlightedItem-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">highlightedItem</span> : <span class="type">QVariant</span></h3>
+<p>This property holds the item of the <a href="choicefilter.html#highlighted-prop" translate="no">highlighted</a> row as the source gives it, or undefined when that row is not shown; read again whenever the rows shown change.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QVariant </td><td class="memItemRight bottomAlign"><span class="name"><b>highlightedItem</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>highlightedItemChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@highlightedItem -->
+</div>
+<div class="fnitem">
+<!-- $$$nameRole-prop$$$nameRole$$$setNameRoleconstQString&$$$settingsChanged -->
+<h3 class="fn" translate="no" id="nameRole-prop"><span class="name">nameRole</span> : <span class="type">QString</span></h3>
+<p>This property holds the role with an item's name (<code translate="no">name</code>).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>nameRole</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setNameRole</b></span>(const QString &amp;<i>role</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@nameRole -->
+</div>
+<div class="fnitem">
+<!-- $$$organised-prop$$$organised$$$setOrganisedbool$$$settingsChanged -->
+<h3 class="fn" translate="no" id="organised-prop"><span class="name">organised</span> : <span class="type">bool</span></h3>
+<p>This property holds whether <a href="choicefilter.html#group-prop" translate="no">group</a>, the favourites and the facets narrow the rows (a ChoicePopup's).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>organised</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setOrganised</b></span>(bool <i>organised</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@organised -->
+</div>
+<div class="fnitem">
+<!-- $$$otherGroup-prop$$$otherGroup$$$setOtherGroupconstQString&$$$settingsChanged -->
+<h3 class="fn" translate="no" id="otherGroup-prop"><span class="name">otherGroup</span> : <span class="type">QString</span></h3>
+<p>This property holds the group of a row that names none, as shown (translated by the caller).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>otherGroup</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setOtherGroup</b></span>(const QString &amp;<i>text</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@otherGroup -->
+</div>
+<div class="fnitem">
+<!-- $$$revision-prop$$$revision$$$revisionChanged -->
+<h3 class="fn" translate="no" id="revision-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">revision</span> : <span class="type">int</span></h3>
+<p>Counts the passes: the rows shown, the facets' values and the picks in force are read again when it changes.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>revision</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>revisionChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@revision -->
+</div>
+<div class="fnitem">
+<!-- $$$search-prop$$$search$$$setSearchconstQString&$$$searchChanged -->
+<h3 class="fn" translate="no" id="search-prop"><span class="name">search</span> : <span class="type">QString</span></h3>
+<p>What FIND holds.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>search</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setSearch</b></span>(const QString &amp;<i>search</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>searchChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@search -->
+</div>
+<div class="fnitem">
+<!-- $$$searchedCount-prop$$$searchedCount$$$groupingChanged -->
+<h3 class="fn" translate="no" id="searchedCount-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">searchedCount</span> : <span class="type">int</span></h3>
+<p>This property holds the rows FIND keeps, whatever the group.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>searchedCount</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#facetChoices-prop" translate="no">groupingChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@searchedCount -->
+</div>
+<div class="fnitem">
+<!-- $$$searching-prop$$$searching$$$searchChanged -->
+<h3 class="fn" translate="no" id="searching-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">searching</span> : <span class="type">bool</span></h3>
+<p>This property holds whether FIND holds a word.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>searching</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#search-prop" translate="no">searchChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@searching -->
+</div>
+<div class="fnitem">
+<!-- $$$sideModel-prop$$$sideModel -->
+<h3 class="fn" translate="no" id="sideModel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">sideModel</span> : <span class="type"><a href="keyedlistmodel.html" translate="no">KeyedListModel</a></span>* const</h3>
+<p>This property holds the sidebar's rows (with <a href="choicefilter.html#organised-prop" translate="no">organised</a>; none otherwise), keyed by <code translate="no">key</code>: <code translate="no">ALL</code>, <code translate="no">★</code>, then, when the rows fall in more than one group, each group and &quot;group/folder&quot; for its folders (a folder's own folders after it).</p>
+<p>Each row has <code translate="no">key</code> (what <a href="choicefilter.html#group-prop" translate="no">group</a> takes), <code translate="no">text</code> (as shown: <a href="choicefilter.html#allText-prop" translate="no">allText</a>, <a href="choicefilter.html#favouritesText-prop" translate="no">favouritesText</a>, a group's label in capitals, &quot;› &quot; and a folder's name), <code translate="no">glyph</code> (an Icon name, or empty), <code translate="no">detail</code> (how many rows FIND keeps in it) and <code translate="no">indent</code> (how far a folder's name is set in, 16 per level).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> KeyedListModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>sideModel</b></span>() const</td></tr>
+</table></div>
+<!-- @@@sideModel -->
+</div>
+<div class="fnitem">
+<!-- $$$subtitleRole-prop$$$subtitleRole$$$setSubtitleRoleconstQString&$$$settingsChanged -->
+<h3 class="fn" translate="no" id="subtitleRole-prop"><span class="name">subtitleRole</span> : <span class="type">QString</span></h3>
+<p>This property holds the role with the line under an item's name; empty for none.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>subtitleRole</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setSubtitleRole</b></span>(const QString &amp;<i>role</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@subtitleRole -->
+</div>
+<div class="fnitem">
+<!-- $$$valueRole-prop$$$valueRole$$$setValueRoleconstQString&$$$settingsChanged -->
+<h3 class="fn" translate="no" id="valueRole-prop"><span class="name">valueRole</span> : <span class="type">QString</span></h3>
+<p>This property holds the role that names an item (<code translate="no">path</code>): what is chosen, and what <a href="choicefilter.html#rowOf" translate="no">rowOf</a>() finds.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>valueRole</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setValueRole</b></span>(const QString &amp;<i>role</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="choicefilter.html#allText-prop" translate="no">settingsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@valueRole -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$ChoiceFilter[overload1]$$$ChoiceFilterQObject* -->
+<h3 class="fn" translate="no" id="ChoiceFilter"><code class="details extra" translate="no">[explicit]</code> ChoiceFilter::<span class="name">ChoiceFilter</span>(<span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs a filter with no source and the given <i translate="no">parent</i>.</p>
+<!-- @@@ChoiceFilter -->
+</div>
+<div class="fnitem">
+<!-- $$$classBegin[overload1]$$$classBegin -->
+<h3 class="fn" translate="no" id="classBegin"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> ChoiceFilter::<span class="name">classBegin</span>()</h3>
+<p>Declared in QML, the filter waits for all its settings before reading the source.</p>
+<!-- @@@classBegin -->
+</div>
+<div class="fnitem">
+<!-- $$$componentComplete[overload1]$$$componentComplete -->
+<h3 class="fn" translate="no" id="componentComplete"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> ChoiceFilter::<span class="name">componentComplete</span>()</h3>
+<!-- @@@componentComplete -->
+</div>
+<div class="fnitem">
+<!-- $$$data[overload1]$$$dataconstQModelIndex&int -->
+<h3 class="fn" translate="no" id="data"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QVariant</span> ChoiceFilter::<span class="name">data</span>(const <span class="type">QModelIndex</span> &amp;<i>index</i>, <span class="type">int</span> <i>role</i>) const</h3>
+<!-- @@@data -->
+</div>
+<div class="fnitem">
+<!-- $$$facetInForce[overload1]$$$facetInForceconstQString& -->
+<h3 class="fn" translate="no" id="facetInForce"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> ChoiceFilter::<span class="name">facetInForce</span>(const <span class="type">QString</span> &amp;<i>role</i>) const</h3>
+<p>Returns the value picked for facet <i translate="no">role</i> when the group shown offers it; empty (any value) otherwise.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@facetInForce -->
+</div>
+<div class="fnitem">
+<!-- $$$facetPicks[overload1]$$$facetPicks -->
+<h3 class="fn" translate="no" id="facetPicks"><span class="type">QStringList</span> ChoiceFilter::<span class="name">facetPicks</span>() const</h3>
+<p>Returns the value picked for each facet, by its place in <a href="choicefilter.html#facetRoles" translate="no">facetRoles</a>(); empty for any.</p>
+<p><b>See also </b><a href="choicefilter.html#setFacetPicks" translate="no">setFacetPicks</a>().</p>
+<!-- @@@facetPicks -->
+</div>
+<div class="fnitem">
+<!-- $$$facetPicksChanged[overload1]$$$facetPicksChanged -->
+<h3 class="fn" translate="no" id="facetPicksChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ChoiceFilter::<span class="name">facetPicksChanged</span>()</h3>
+<p>Emitted when the facet picks changed (<a href="choicefilter.html#setFacetPicks" translate="no">setFacetPicks</a>()).</p>
+<!-- @@@facetPicksChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$facetRoles[overload1]$$$facetRoles -->
+<h3 class="fn" translate="no" id="facetRoles"><span class="type">QStringList</span> ChoiceFilter::<span class="name">facetRoles</span>() const</h3>
+<p>Returns the roles the rows can be narrowed by, in order.</p>
+<p><b>See also </b><a href="choicefilter.html#setFacetRoles" translate="no">setFacetRoles</a>().</p>
+<!-- @@@facetRoles -->
+</div>
+<div class="fnitem">
+<!-- $$$facetValues[overload1]$$$facetValuesconstQString& -->
+<h3 class="fn" translate="no" id="facetValues"><span class="type">QStringList</span> ChoiceFilter::<span class="name">facetValues</span>(const <span class="type">QString</span> &amp;<i>role</i>) const</h3>
+<p>Returns the values facet <i translate="no">role</i> takes among the group's rows, in the order they first appear (QML reads them through <a href="choicefilter.html#facetModel-prop" translate="no">facetModel</a>).</p>
+<!-- @@@facetValues -->
+</div>
+<div class="fnitem">
+<!-- $$$favourites[overload1]$$$favourites -->
+<h3 class="fn" translate="no" id="favourites"><span class="type">QStringList</span> ChoiceFilter::<span class="name">favourites</span>() const</h3>
+<p>Returns the favourites' values.</p>
+<p><b>See also </b><a href="choicefilter.html#setFavourites" translate="no">setFavourites</a>().</p>
+<!-- @@@favourites -->
+</div>
+<div class="fnitem">
+<!-- $$$favouritesChanged[overload1]$$$favouritesChanged -->
+<h3 class="fn" translate="no" id="favouritesChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ChoiceFilter::<span class="name">favouritesChanged</span>()</h3>
+<p>Emitted when the favourites changed (<a href="choicefilter.html#setFavourites" translate="no">setFavourites</a>()).</p>
+<!-- @@@favouritesChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$filterAcceptsRow[overload1]$$$filterAcceptsRowintconstQModelIndex& -->
+<h3 class="fn" translate="no" id="filterAcceptsRow"><code class="details extra" translate="no">[override virtual protected]</code> <span class="type">bool</span> ChoiceFilter::<span class="name">filterAcceptsRow</span>(<span class="type">int</span> <i>sourceRow</i>, const <span class="type">QModelIndex</span> &amp;<i>sourceParent</i>) const</h3>
+<!-- @@@filterAcceptsRow -->
+</div>
+<div class="fnitem">
+<!-- $$$fold[overload1]$$$foldconstQString& -->
+<h3 class="fn" translate="no" id="fold"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> ChoiceFilter::<span class="name">fold</span>(const <span class="type">QString</span> &amp;<i>text</i>)</h3>
+<p>Returns <i translate="no">text</i> in lower case without its Latin accents, as FIND compares it (other scripts' marks, as Japanese dakuten, are kept: they make another letter).</p>
+<!-- @@@fold -->
+</div>
+<div class="fnitem">
+<!-- $$$get[overload1]$$$getint -->
+<h3 class="fn" translate="no" id="get"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> ChoiceFilter::<span class="name">get</span>(<span class="type">int</span> <i>row</i>) const</h3>
+<p>Returns shown row <i translate="no">row</i> as a map of its roles (and its <code translate="no">group</code>); empty outside the rows.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@get -->
+</div>
+<div class="fnitem">
+<!-- $$$groupCount[overload1]$$$groupCountconstQString& -->
+<h3 class="fn" translate="no" id="groupCount"><span class="type">int</span> ChoiceFilter::<span class="name">groupCount</span>(const <span class="type">QString</span> &amp;<i>row</i>) const</h3>
+<p>Returns how many rows FIND keeps in sidebar row <i translate="no">row</i> (a group, or &quot;group/folder&quot; with the folders below it): its <a href="choicefilter.html#sideModel-prop" translate="no">sideModel</a> row's <code translate="no">detail</code>.</p>
+<!-- @@@groupCount -->
+</div>
+<div class="fnitem">
+<!-- $$$groupExists[overload1]$$$groupExistsconstQString& -->
+<h3 class="fn" translate="no" id="groupExists"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> ChoiceFilter::<span class="name">groupExists</span>(const <span class="type">QString</span> &amp;<i>group</i>) const</h3>
+<p>Returns whether any row falls in <i translate="no">group</i> (ALL and ★ always), whatever FIND holds.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@groupExists -->
+</div>
+<div class="fnitem">
+<!-- $$$groupRows[overload1]$$$groupRows -->
+<h3 class="fn" translate="no" id="groupRows"><span class="type">QStringList</span> ChoiceFilter::<span class="name">groupRows</span>() const</h3>
+<p>Returns the sidebar's group rows: each group, then &quot;group/folder&quot; for its folders (a folder's own folders after it). QML reads them through <a href="choicefilter.html#sideModel-prop" translate="no">sideModel</a>.</p>
+<!-- @@@groupRows -->
+</div>
+<div class="fnitem">
+<!-- $$$groups[overload1]$$$groups -->
+<h3 class="fn" translate="no" id="groups"><span class="type">QStringList</span> ChoiceFilter::<span class="name">groups</span>() const</h3>
+<p>Returns the groups the rows FIND keeps fall in, in the order they first appear (QML reads them through <a href="choicefilter.html#sideModel-prop" translate="no">sideModel</a>).</p>
+<!-- @@@groups -->
+</div>
+<div class="fnitem">
+<!-- $$$hasValue[overload1]$$$hasValueconstQVariant& -->
+<h3 class="fn" translate="no" id="hasValue"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> ChoiceFilter::<span class="name">hasValue</span>(const <span class="type">QVariant</span> &amp;<i>value</i>) const</h3>
+<p>Returns whether any row of the source, shown or not, has <i translate="no">value</i>.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@hasValue -->
+</div>
+<div class="fnitem">
+<!-- $$$roleNames[overload1]$$$roleNames -->
+<h3 class="fn" translate="no" id="roleNames"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QHash</span>&lt;<span class="type">int</span>, <span class="type">QByteArray</span>&gt; ChoiceFilter::<span class="name">roleNames</span>() const</h3>
+<!-- @@@roleNames -->
+</div>
+<div class="fnitem">
+<!-- $$$rowOf[overload1]$$$rowOfconstQVariant& -->
+<h3 class="fn" translate="no" id="rowOf"><code class="details extra" translate="no">[invokable]</code> <span class="type">int</span> ChoiceFilter::<span class="name">rowOf</span>(const <span class="type">QVariant</span> &amp;<i>value</i>) const</h3>
+<p>Returns the shown row whose <a href="choicefilter.html#valueRole-prop" translate="no">valueRole</a> is <i translate="no">value</i>; -1 when none shows.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@rowOf -->
+</div>
+<div class="fnitem">
+<!-- $$$setFacetPicks[overload1]$$$setFacetPicksconstQStringList& -->
+<h3 class="fn" translate="no" id="setFacetPicks"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> ChoiceFilter::<span class="name">setFacetPicks</span>(const <span class="type">QStringList</span> &amp;<i>picks</i>)</h3>
+<p>Sets the value picked for each facet to <i translate="no">picks</i>, by its place in <a href="choicefilter.html#facetRoles" translate="no">facetRoles</a>(); an empty one for any.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>See also </b><a href="choicefilter.html#facetPicks" translate="no">facetPicks</a>().</p>
+<!-- @@@setFacetPicks -->
+</div>
+<div class="fnitem">
+<!-- $$$setFacetRoles[overload1]$$$setFacetRolesconstQStringList& -->
+<h3 class="fn" translate="no" id="setFacetRoles"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> ChoiceFilter::<span class="name">setFacetRoles</span>(const <span class="type">QStringList</span> &amp;<i>roles</i>)</h3>
+<p>Sets the roles the rows can be narrowed by to <i translate="no">roles</i>, in order: a facet each in <a href="choicefilter.html#facetModel-prop" translate="no">facetModel</a>.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>See also </b><a href="choicefilter.html#facetRoles" translate="no">facetRoles</a>().</p>
+<!-- @@@setFacetRoles -->
+</div>
+<div class="fnitem">
+<!-- $$$setFavourites[overload1]$$$setFavouritesconstQStringList& -->
+<h3 class="fn" translate="no" id="setFavourites"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> ChoiceFilter::<span class="name">setFavourites</span>(const <span class="type">QStringList</span> &amp;<i>favourites</i>)</h3>
+<p>Sets the favourites' values to <i translate="no">favourites</i> (their <a href="choicefilter.html#favouriteRole-prop" translate="no">favouriteRole</a>'s): the ★ group and the rows' <code translate="no">favourite</code> follow.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>See also </b><a href="choicefilter.html#favourites" translate="no">favourites</a>().</p>
+<!-- @@@setFavourites -->
+</div>
+<div class="fnitem">
+<!-- $$$setSourceModel[overload1]$$$setSourceModelQAbstractItemModel* -->
+<h3 class="fn" translate="no" id="setSourceModel"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> ChoiceFilter::<span class="name">setSourceModel</span>(<span class="type">QAbstractItemModel</span> *<i>source</i>)</h3>
+<p>The filter reads the rows a change of the source touches before the proxy maps them; the groups and the facets follow in one pass once the changes are done.</p>
+<!-- @@@setSourceModel -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

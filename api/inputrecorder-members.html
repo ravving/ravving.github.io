@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
 <!-- inputrecorder.cpp -->
-  <meta name="description" content="The device's audio input, recorded into the samplers or kept as played (LiveRecordings); published to QML as studio&lt;@op&gt;.&lt;/@op&gt;input.">
+  <meta name="description" content="The device's audio input, recorded into the samplers or kept as played (LiveRecordings); published to QML as studio&lt;@op&gt;.&lt;/@op&gt;input (the RECORDER's) and studio&lt;@op&gt;.&lt;/@op&gt;takeInput (the samplers' takes').">
   <meta name="keywords" content="auto-generated">
-  <title>List of All Members for InputRecorder | ravving C++ API 0.7.0</title>
+  <title>List of All Members for InputRecorder | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -69,7 +69,8 @@
 <p>This is the complete list of members for <a href="inputrecorder.html">InputRecorder</a>, including inherited members.</p>
 <div class="table"><table class="propsummary" translate="no">
 <tr><td class="topAlign"><ul>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#InputRecorder" translate="no">InputRecorder</a></b></span>(const QVariantMap &amp;, int *, JackWiring *, InputEffects *, Tuner *, QObject *)</li>
+<li class="fn" translate="no">enum class <span class="name"><b><a href="inputrecorder.html#User-enum" translate="no">User</a></b></span></li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#InputRecorder" translate="no">InputRecorder</a></b></span>(InputRecorder::User, Inputs *, const QVariantMap &amp;, int *, JackWiring *, FxHost *, Tuner *, QObject *)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#activeJack-prop" translate="no">activeJack</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#activeJack-prop" translate="no">activeJackChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#armed-prop" translate="no">armed</a></b></span>() const : bool</li>
@@ -78,50 +79,59 @@
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#autoStopHoldMs-prop" translate="no">autoStopHoldMs</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#autoStopThreshold-prop" translate="no">autoStopThreshold</a></b></span>() const : qreal</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#available-prop" translate="no">available</a></b></span>() const : bool</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#card" translate="no">card</a></b></span>() const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#channel" translate="no">channel</a></b></span>() const : InputChannel *</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#effects-prop" translate="no">effects</a></b></span>() const : QObject *</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#effects-prop" translate="no">effectsChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#folder-prop" translate="no">folder</a></b></span>() const : QString</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#gain-prop" translate="no">gain</a></b></span>() const : qreal</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#held-prop" translate="no">held</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#heldBy-prop" translate="no">heldBy</a></b></span>() const : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#heldByChanged" translate="no">heldByChanged</a></b></span>()</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#hold" translate="no">hold</a></b></span>(const QString &amp;) : bool</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#jackLevels-prop" translate="no">jackLevels</a></b></span>() const : QVariantList</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#heldByName-prop" translate="no">heldByName</a></b></span>() const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#inUse" translate="no">inUse</a></b></span>() const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#inUseChanged" translate="no">inUseChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#jackLevels-prop" translate="no">jackLevels</a></b></span>() const : QList&lt;qreal&gt;</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#keepIn-prop" translate="no">keepIn</a></b></span>() const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#leads" translate="no">leads</a></b></span>() const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#lender-prop" translate="no">lender</a></b></span>() const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#lender-prop" translate="no">lenderChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#lenderName-prop" translate="no">lenderName</a></b></span>() const : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#level-prop" translate="no">level</a></b></span>() const : qreal</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#level-prop" translate="no">levelChanged</a></b></span>()</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#maxGain-prop" translate="no">maxGain</a></b></span>() const : qreal</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#maxMonitorLevel-prop" translate="no">maxMonitorLevel</a></b></span>() const : qreal</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#minGain-prop" translate="no">minGain</a></b></span>() const : qreal</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#minMonitorLevel-prop" translate="no">minMonitorLevel</a></b></span>() const : qreal</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#mode-prop" translate="no">mode</a></b></span>() const : QString</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#modes-prop" translate="no">modes</a></b></span>() const : QStringList</li>
-</ul></td><td class="topAlign"><ul>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#monitor-prop" translate="no">monitor</a></b></span>() const : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#monitorLevel-prop" translate="no">monitorLevel</a></b></span>() const : qreal</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#ports-prop" translate="no">ports</a></b></span>() const : QStringList</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#portsChanged" translate="no">portsChanged</a></b></span>()</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#record" translate="no">record</a></b></span>(bool) : bool</li>
+</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#mutedLenderName-prop" translate="no">mutedLenderName</a></b></span>() const : QString</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#record" translate="no">record</a></b></span>() : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#recordAsPlayed" translate="no">recordAsPlayed</a></b></span>() : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#recordInto" translate="no">recordInto</a></b></span>(QObject *, int) : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#recording" translate="no">recording</a></b></span>() const : bool</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#recordingChanged" translate="no">recordingChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#recordingReady" translate="no">recordingReady</a></b></span>(const QString &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#recordings-prop" translate="no">recordings</a></b></span>() const : QObject *</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#release" translate="no">release</a></b></span>(const QString &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#seconds-prop" translate="no">seconds</a></b></span>() const : qreal</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#seconds-prop" translate="no">secondsChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#armed-prop" translate="no">setArmed</a></b></span>(bool)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#autoStop-prop" translate="no">setAutoStop</a></b></span>(bool)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#autoStopHoldMs-prop" translate="no">setAutoStopHoldMs</a></b></span>(int)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#autoStopThreshold-prop" translate="no">setAutoStopThreshold</a></b></span>(qreal)</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#gain-prop" translate="no">setGain</a></b></span>(qreal)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#setEffects" translate="no">setEffects</a></b></span>(TrackEffects *)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#keepIn-prop" translate="no">setKeepIn</a></b></span>(const QString &amp;)</li>
-<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#mode-prop" translate="no">setMode</a></b></span>(const QString &amp;)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#monitor-prop" translate="no">setMonitor</a></b></span>(bool)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#monitorLevel-prop" translate="no">setMonitorLevel</a></b></span>(qreal)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#setPeer" translate="no">setPeer</a></b></span>(InputRecorder *)</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#autoStop-prop" translate="no">settingsChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#status-prop" translate="no">status</a></b></span>() const : QString</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#status-prop" translate="no">statusChanged</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#stop" translate="no">stop</a></b></span>()</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#takeFailed" translate="no">takeFailed</a></b></span>(const QString &amp;)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#takeOver" translate="no">takeOver</a></b></span>() : bool</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#takeReady" translate="no">takeReady</a></b></span>(const QString &amp;, qreal, qreal)</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#target-prop" translate="no">target</a></b></span>() const : QObject *</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#target-prop" translate="no">targetChanged</a></b></span>()</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#targetIndex-prop" translate="no">targetIndex</a></b></span>() const : int</li>
+<li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#track" translate="no">track</a></b></span>() const : int</li>
 <li class="fn" translate="no"><span class="name"><b><a href="inputrecorder.html#tuner-prop" translate="no">tuner</a></b></span>() const : QObject *</li>
 </ul>
 </td></tr>

@@ -5,9 +5,9 @@
 <!-- localization.cpp -->
   <meta name="description" content="The interface's language (KI18n), published to QML as localization.">
   <meta name="keywords" content="class">
-  <title>Localization Class | ravving C++ API 0.7.0</title>
+  <title>Localization Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -88,18 +88,24 @@
 <li>Localization is part of <a href="ravving-studio.html">Studio and projects</a>.</li>
 </ul>
 <h2 id="properties">Properties</h2>
-<ul>
+<div class="table"><table class="propsummary" translate="no">
+<tr><td class="topAlign"><ul>
 <li class="fn" translate="no"><b><a href="localization.html#current-prop" translate="no">current</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="localization.html#currentName-prop" translate="no">currentName</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="localization.html#language-prop" translate="no">language</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="localization.html#languages-prop" translate="no">languages</a></b> : QVariantList</li>
+</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="localization.html#languages-prop" translate="no">languages</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="localization.html#restartAdvised-prop" translate="no">restartAdvised</a></b> : bool</li>
 </ul>
+</td></tr>
+</table></div>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="localization.html#Localization" translate="no">Localization</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="localization.html#current-prop" translate="no">current</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="localization.html#currentName-prop" translate="no">currentName</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="localization.html#language-prop" translate="no">language</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="localization.html#languages-prop" translate="no">languages</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="localization.html#languages-prop" translate="no">languageRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="localization.html#restartAdvised-prop" translate="no">restartAdvised</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="localization.html#language-prop" translate="no">setLanguage</a></b>(const QString &amp;<i>code</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="localization.html#setUp" translate="no">setUp</a></b>(QQmlEngine *<i>engine</i>)</td></tr>
@@ -137,6 +143,20 @@
 <!-- @@@current -->
 </div>
 <div class="fnitem">
+<!-- $$$currentName-prop$$$currentName$$$languageChanged -->
+<h3 class="fn" translate="no" id="currentName-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">currentName</span> : <span class="type">QString</span></h3>
+<p>This property holds the language the interface is in now (current), by its own name.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>currentName</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="localization.html#language-prop" translate="no">languageChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@currentName -->
+</div>
+<div class="fnitem">
 <!-- $$$language-prop$$$language$$$setLanguageconstQString&$$$languageChanged -->
 <h3 class="fn" translate="no" id="language-prop"><span class="name">language</span> : <span class="type">QString</span></h3>
 <p>This property holds the choice: empty for the system's language (LANGUAGE, LC_*, LANG, as KI18n reads them), else a code from languages (<code translate="no">en</code>, <code translate="no">es</code>, <code translate="no">ja</code>).</p>
@@ -152,16 +172,12 @@
 <!-- @@@language -->
 </div>
 <div class="fnitem">
-<!-- $$$languages-prop$$$languages$$$languageChanged -->
-<h3 class="fn" translate="no" id="languages-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">languages</span> : <span class="type">QVariantList</span></h3>
-<p>This property holds the choices, as maps with <code translate="no">code</code> and <code translate="no">name</code> (in its own language, such as &quot;Español&quot; or &quot;日本語&quot;); the system's first, with an empty code and a translated name.</p>
+<!-- $$$languages-prop$$$languageRows -->
+<h3 class="fn" translate="no" id="languages-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">languages</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the choices, with the roles <code translate="no">code</code> and <code translate="no">name</code> (in its own language, such as &quot;Español&quot; or &quot;日本語&quot;); the system's first, with an empty code and a translated name.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>languages</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="localization.html#language-prop" translate="no">languageChanged</a></b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>languageRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@languages -->
 </div>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- livecore.cpp -->
+  <meta name="description" content="LIVE IN's head and tail, the signal processing with no JACK in it: the live stage runs it in its callback, and the tests run it on known input.">
+  <meta name="keywords" content="class">
+  <title>LiveCore Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>LiveCore</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LiveCore Class</h1>
+<!-- $$$LiveCore-brief -->
+<p>LIVE IN's head and tail, the signal processing with no JACK in it: the live stage runs it in its callback, and the tests run it on known input. <a href="#details">More...</a></p>
+<!-- @@@LiveCore -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;livecore.h&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="livecore-members.html">List of all members, including inherited members</a></li>
+<li>LiveCore is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#LiveCore" translate="no">LiveCore</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RigBlend &amp;</td><td class="memItemRight bottomAlign"><b><a href="livecore.html#blend" translate="no">blend</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#clearClip" translate="no">clearClip</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#clipped" translate="no">clipped</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#copyScope" translate="no">copyScope</a></b>(float *<i>into</i>, quint32 <i>frames</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#gateDb" translate="no">gateDb</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#gateOpen" translate="no">gateOpen</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#isMuted" translate="no">isMuted</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#isScoping" translate="no">isScoping</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#isStereo" translate="no">isStereo</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#lowCut" translate="no">lowCut</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#pan" translate="no">pan</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#prepare" translate="no">prepare</a></b>(double <i>sampleRate</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#process" translate="no">process</a></b>(const float *<i>inLeft</i>, const float *<i>inRight</i>, float *<i>outLeft</i>, float *<i>outRight</i>, quint32 <i>frames</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#processHead" translate="no">processHead</a></b>(const float *<i>inLeft</i>, const float *<i>inRight</i>, float *<i>outLeft</i>, float *<i>outRight</i>, quint32 <i>frames</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#processTail" translate="no">processTail</a></b>(const float *<i>wetLeft</i>, const float *<i>wetRight</i>, const float *<i>dryLeft</i>, const float *<i>dryRight</i>, float *<i>outLeft</i>, float *<i>outRight</i>, quint32 <i>frames</i>, bool <i>dryOnly</i> = false)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> double </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#sampleRate" translate="no">sampleRate</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#setGateDb" translate="no">setGateDb</a></b>(float <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#setLowCut" translate="no">setLowCut</a></b>(float <i>hertz</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#setMuted" translate="no">setMuted</a></b>(bool <i>muted</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#setPan" translate="no">setPan</a></b>(float <i>pan</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#setScoping" translate="no">setScoping</a></b>(bool <i>scoping</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#setSide" translate="no">setSide</a></b>(int <i>side</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#setStereo" translate="no">setStereo</a></b>(bool <i>stereo</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#setTrimDb" translate="no">setTrimDb</a></b>(float <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#setVolumeDb" translate="no">setVolumeDb</a></b>(float <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#side" translate="no">side</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#takeInputPeak" translate="no">takeInputPeak</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#takeJackPeak" translate="no">takeJackPeak</a></b>(int <i>jack</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#takeOutputPeak" translate="no">takeOutputPeak</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#trimDb" translate="no">trimDb</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#volumeDb" translate="no">volumeDb</a></b>() const</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#CeilingDb-var" translate="no">CeilingDb</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#ClipLevel-var" translate="no">ClipLevel</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#FadeInMs-var" translate="no">FadeInMs</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#GateHysteresisDb-var" translate="no">GateHysteresisDb</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#GateOff-var" translate="no">GateOff</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#LowCutOff-var" translate="no">LowCutOff</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#MaxGateDb-var" translate="no">MaxGateDb</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#MaxLowCut-var" translate="no">MaxLowCut</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#MaxSample-var" translate="no">MaxSample</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#MaxTrimDb-var" translate="no">MaxTrimDb</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#MinGateDb-var" translate="no">MinGateDb</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#MinTrimDb-var" translate="no">MinTrimDb</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#MuteMs-var" translate="no">MuteMs</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const float </td><td class="memItemRight bottomAlign"><b><a href="livecore.html#WetMs-var" translate="no">WetMs</a></b></td></tr>
+</table></div>
+<!-- $$$LiveCore-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>What comes in from the jacks goes, in this order, through:</p>
+<ol class="1" type="1"><li>a guard: a sample that is not finite, or beyond <a href="livecore.html#MaxSample-var" translate="no">MaxSample</a>, is passed on as silence;</li>
+<li>the input meter (<a href="livecore.html#takeInputPeak" translate="no">takeInputPeak</a>()) and the clip light (<a href="livecore.html#clipped" translate="no">clipped</a>(), latched until <a href="livecore.html#clearClip" translate="no">clearClip</a>()), on the capture itself: a sample at <a href="livecore.html#ClipLevel-var" translate="no">ClipLevel</a> or above means the card's gain is too high; and each input's own level (<a href="livecore.html#takeJackPeak" translate="no">takeJackPeak</a>()), read or not;</li>
+<li>the trim (<a href="livecore.html#setTrimDb" translate="no">setTrimDb</a>(), <a href="livecore.html#MinTrimDb-var" translate="no">MinTrimDb</a> to <a href="livecore.html#MaxTrimDb-var" translate="no">MaxTrimDb</a>, glided over 20 ms);</li>
+<li>the low cut (<a href="livecore.html#setLowCut" translate="no">setLowCut</a>(), a 12 dB per octave high-pass; at <a href="livecore.html#LowCutOff-var" translate="no">LowCutOff</a>, its off, it still keeps DC out, so turning it on or off never switches a filter in or out);</li>
+<li>the noise gate (<a href="livecore.html#setGateDb" translate="no">setGateDb</a>(); off at <a href="livecore.html#GateOff-var" translate="no">GateOff</a>): it opens when the level reaches the threshold and closes once it has stayed <a href="livecore.html#GateHysteresisDb-var" translate="no">GateHysteresisDb</a> below it for 60 ms, gliding in over 1 ms and out over 80 ms; closed it is silence (<a href="livecore.html#gateOpen" translate="no">gateOpen</a>()). The head (<a href="livecore.html#processHead" translate="no">processHead</a>()) ends here: its output goes to the effects and, as it is, to the tail;</li>
+<li>the effects' output at the rig's level (<a href="rigblend.html#setLevelDb" translate="no">RigBlend::setLevelDb</a>(), MinLevelDb to MaxLevelDb, glided over 20 ms) or the head's own, crossfaded over <a href="livecore.html#WetMs-var" translate="no">WetMs</a> (<a href="rigblend.html#setWet" translate="no">RigBlend::setWet</a>(); dry at first), the tail's start (<a href="livecore.html#processTail" translate="no">processTail</a>());</li>
+<li>the mute (<a href="livecore.html#setMuted" translate="no">setMuted</a>()), an S-curve out over <a href="livecore.html#MuteMs-var" translate="no">MuteMs</a> and back in over <a href="livecore.html#FadeInMs-var" translate="no">FadeInMs</a>, silent until the first <a href="livecore.html#setMuted" translate="no">setMuted</a>(false);</li>
+<li>the volume and the pan (<a href="livecore.html#setVolumeDb" translate="no">setVolumeDb</a>(), <a href="livecore.html#setPan" translate="no">setPan</a>()), glided over 20 ms: what is heard of it, the head's output (what the effects and a take get) left as it is;</li>
+<li>the safety limiter: nothing leaves above <a href="livecore.html#CeilingDb-var" translate="no">CeilingDb</a> (-1 dBFS) whatever comes in, with no look-ahead (no added latency), letting go over 150 ms;</li>
+<li>the output meter (<a href="livecore.html#takeOutputPeak" translate="no">takeOutputPeak</a>()), and what went out, kept while scoping (<a href="livecore.html#setScoping" translate="no">setScoping</a>(), <a href="livecore.html#copyScope" translate="no">copyScope</a>()) for a spectrum.</li>
+</ol>
+<p>Mono (the default, <a href="livecore.html#setStereo" translate="no">setStereo</a>()) reads one input, the left or the right (<a href="livecore.html#setSide" translate="no">setSide</a>()), and puts it on both outputs: both inputs stay connected, and changing side is a crossfade over 20 ms in here, never a change of the graph's links. Stereo runs each side through its own filter, one gate and one limiter for both.</p>
+<p>The GUI thread calls the setters and takes the meters; the audio thread reads only atomics and the glides, and allocates nothing. The head and the tail may run in two callbacks (the stage's two JACK clients, the effects between), the head first; <a href="livecore.html#process" translate="no">process</a>() runs both with nothing between. <a href="livecore.html#prepare" translate="no">prepare</a>() runs before them, on either thread.</p>
+</div>
+<!-- @@@LiveCore -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$LiveCore[overload1]$$$LiveCore -->
+<h3 class="fn" translate="no" id="LiveCore">LiveCore::<span class="name">LiveCore</span>()</h3>
+<p>Constructs a silent core at 48 kHz, mono, trim 0 dB, low cut and gate off.</p>
+<!-- @@@LiveCore -->
+</div>
+<div class="fnitem">
+<!-- $$$blend[overload1]$$$blend -->
+<h3 class="fn" translate="no" id="blend"><span class="type"><a href="rigblend.html" translate="no">RigBlend</a></span> &amp;LiveCore::<span class="name">blend</span>()</h3>
+<p>Returns the tail's blend of the effects' output and the head's own, for whoever plays a rig through the core (<a href="rigloop.html#setBlend" translate="no">RigLoop::setBlend</a>(): wet or dry, the rig's level) and whoever watches its returns' links (<a href="rigblend.html#setReturnsLinked" translate="no">RigBlend::setReturnsLinked</a>()).</p>
+<!-- @@@blend -->
+</div>
+<div class="fnitem">
+<!-- $$$clearClip[overload1]$$$clearClip -->
+<h3 class="fn" translate="no" id="clearClip"><span class="type">void</span> LiveCore::<span class="name">clearClip</span>()</h3>
+<p>Puts the clip light out.</p>
+<!-- @@@clearClip -->
+</div>
+<div class="fnitem">
+<!-- $$$clipped[overload1]$$$clipped -->
+<h3 class="fn" translate="no" id="clipped"><span class="type">bool</span> LiveCore::<span class="name">clipped</span>() const</h3>
+<p>Returns whether the capture reached <a href="livecore.html#ClipLevel-var" translate="no">ClipLevel</a> since the last <a href="livecore.html#clearClip" translate="no">clearClip</a>().</p>
+<!-- @@@clipped -->
+</div>
+<div class="fnitem">
+<!-- $$$copyScope[overload1]$$$copyScopefloat*quint32 -->
+<h3 class="fn" translate="no" id="copyScope"><span class="type">void</span> LiveCore::<span class="name">copyScope</span>(<span class="type">float</span> *<i>into</i>, <span class="type">quint32</span> <i>frames</i>) const</h3>
+<p>Copies the last <i translate="no">frames</i> frames that went out (at most ScopeFrames), mono, the oldest first, into <i translate="no">into</i>: what a spectrum or a scope draws. Frames from before scoping started, or while it was off, are what was kept then (silence at first). Any thread but the audio one.</p>
+<!-- @@@copyScope -->
+</div>
+<div class="fnitem">
+<!-- $$$gateDb[overload1]$$$gateDb -->
+<h3 class="fn" translate="no" id="gateDb"><span class="type">float</span> LiveCore::<span class="name">gateDb</span>() const</h3>
+<p>Returns the gate's threshold, in dBFS (<a href="livecore.html#GateOff-var" translate="no">GateOff</a> when off).</p>
+<p><b>See also </b><a href="livecore.html#setGateDb" translate="no">setGateDb</a>().</p>
+<!-- @@@gateDb -->
+</div>
+<div class="fnitem">
+<!-- $$$gateOpen[overload1]$$$gateOpen -->
+<h3 class="fn" translate="no" id="gateOpen"><span class="type">bool</span> LiveCore::<span class="name">gateOpen</span>() const</h3>
+<p>Returns whether the gate lets the sound through (always, while it is off).</p>
+<!-- @@@gateOpen -->
+</div>
+<div class="fnitem">
+<!-- $$$isMuted[overload1]$$$isMuted -->
+<h3 class="fn" translate="no" id="isMuted"><span class="type">bool</span> LiveCore::<span class="name">isMuted</span>() const</h3>
+<p>Returns what <a href="livecore.html#setMuted" translate="no">setMuted</a>() asked last (muted until the first <a href="livecore.html#setMuted" translate="no">setMuted</a>(false)).</p>
+<!-- @@@isMuted -->
+</div>
+<div class="fnitem">
+<!-- $$$isScoping[overload1]$$$isScoping -->
+<h3 class="fn" translate="no" id="isScoping"><span class="type">bool</span> LiveCore::<span class="name">isScoping</span>() const</h3>
+<p>Returns whether what goes out is kept for <a href="livecore.html#copyScope" translate="no">copyScope</a>().</p>
+<!-- @@@isScoping -->
+</div>
+<div class="fnitem">
+<!-- $$$isStereo[overload1]$$$isStereo -->
+<h3 class="fn" translate="no" id="isStereo"><span class="type">bool</span> LiveCore::<span class="name">isStereo</span>() const</h3>
+<p>Returns the input a mono source is read from: 0 the left, 1 the right.</p>
+<!-- @@@isStereo -->
+</div>
+<div class="fnitem">
+<!-- $$$lowCut[overload1]$$$lowCut -->
+<h3 class="fn" translate="no" id="lowCut"><span class="type">float</span> LiveCore::<span class="name">lowCut</span>() const</h3>
+<p>Returns the low cut's corner, in Hz (<a href="livecore.html#LowCutOff-var" translate="no">LowCutOff</a> when off).</p>
+<p><b>See also </b><a href="livecore.html#setLowCut" translate="no">setLowCut</a>().</p>
+<!-- @@@lowCut -->
+</div>
+<div class="fnitem">
+<!-- $$$pan[overload1]$$$pan -->
+<h3 class="fn" translate="no" id="pan"><span class="type">float</span> LiveCore::<span class="name">pan</span>() const</h3>
+<p>Returns the pan of what is heard, −1 … 1.</p>
+<p><b>See also </b><a href="livecore.html#setPan" translate="no">setPan</a>().</p>
+<!-- @@@pan -->
+</div>
+<div class="fnitem">
+<!-- $$$prepare[overload1]$$$preparedouble -->
+<h3 class="fn" translate="no" id="prepare"><span class="type">void</span> LiveCore::<span class="name">prepare</span>(<span class="type">double</span> <i>sampleRate</i>)</h3>
+<p>Sets the sample rate to <i translate="no">sampleRate</i> (48 kHz when not positive) and starts the filter, the gate and the limiter from rest. Not while <a href="livecore.html#process" translate="no">process</a>() runs.</p>
+<!-- @@@prepare -->
+</div>
+<div class="fnitem">
+<!-- $$$process[overload1]$$$processconstfloat*constfloat*float*float*quint32 -->
+<h3 class="fn" translate="no" id="process"><span class="type">void</span> LiveCore::<span class="name">process</span>(const <span class="type">float</span> *<i>inLeft</i>, const <span class="type">float</span> *<i>inRight</i>, <span class="type">float</span> *<i>outLeft</i>, <span class="type">float</span> *<i>outRight</i>, <span class="type">quint32</span> <i>frames</i>)</h3>
+<p>Runs the head and the tail on <i translate="no">frames</i> frames of <i translate="no">inLeft</i> and <i translate="no">inRight</i> (<i translate="no">inRight</i> may be null: the left alone) into <i translate="no">outLeft</i> and <i translate="no">outRight</i>, with nothing between them: the tail plays the head's output whatever <a href="rigblend.html#setWet" translate="no">RigBlend::setWet</a>() says. For the tests, and a stage with no effects host.</p>
+<!-- @@@process -->
+</div>
+<div class="fnitem">
+<!-- $$$processHead[overload1]$$$processHeadconstfloat*constfloat*float*float*quint32 -->
+<h3 class="fn" translate="no" id="processHead"><span class="type">void</span> LiveCore::<span class="name">processHead</span>(const <span class="type">float</span> *<i>inLeft</i>, const <span class="type">float</span> *<i>inRight</i>, <span class="type">float</span> *<i>outLeft</i>, <span class="type">float</span> *<i>outRight</i>, <span class="type">quint32</span> <i>frames</i>)</h3>
+<p>Runs the head on <i translate="no">frames</i> frames of <i translate="no">inLeft</i> and <i translate="no">inRight</i> (<i translate="no">inRight</i> may be null: the left alone) into <i translate="no">outLeft</i> and <i translate="no">outRight</i>: the guard, the input meter and the clip light, the side (mono) or both (stereo), the trim, the low cut and the gate. A mono source comes out on both sides. What it puts out goes to the effects and to the tail's dry inputs.</p>
+<!-- @@@processHead -->
+</div>
+<div class="fnitem">
+<!-- $$$processTail[overload1]$$$processTailconstfloat*constfloat*constfloat*constfloat*float*float*quint32bool -->
+<h3 class="fn" translate="no" id="processTail"><span class="type">void</span> LiveCore::<span class="name">processTail</span>(const <span class="type">float</span> *<i>wetLeft</i>, const <span class="type">float</span> *<i>wetRight</i>, const <span class="type">float</span> *<i>dryLeft</i>, const <span class="type">float</span> *<i>dryRight</i>, <span class="type">float</span> *<i>outLeft</i>, <span class="type">float</span> *<i>outRight</i>, <span class="type">quint32</span> <i>frames</i>, <span class="type">bool</span> <i>dryOnly</i> = false)</h3>
+<p>Runs the tail on <i translate="no">frames</i> frames into <i translate="no">outLeft</i> and <i translate="no">outRight</i>: <i translate="no">wetLeft</i> and <i translate="no">wetRight</i> (what the effects made of the head's output) and <i translate="no">dryLeft</i> and <i translate="no">dryRight</i> (the head's output itself), the wet at the rig's level (<a href="rigblend.html#setLevelDb" translate="no">RigBlend::setLevelDb</a>()), crossfaded by <a href="rigblend.html#setWet" translate="no">RigBlend::setWet</a>() (and dry while <a href="rigblend.html#setReturnsLinked" translate="no">RigBlend::setReturnsLinked</a>() says the effects are not linked), or the dry alone when <i translate="no">dryOnly</i>; then the mute, the volume and pan, the limiter, the output meter and the scope. A dry sample that is not finite, or beyond <a href="livecore.html#MaxSample-var" translate="no">MaxSample</a>, is silence; such a wet sample is replaced by the dry one. Both sides always: an effect may make a mono source stereo.</p>
+<!-- @@@processTail -->
+</div>
+<div class="fnitem">
+<!-- $$$sampleRate[overload1]$$$sampleRate -->
+<h3 class="fn" translate="no" id="sampleRate"><span class="type">double</span> LiveCore::<span class="name">sampleRate</span>() const</h3>
+<p>Returns the sample rate <a href="livecore.html#prepare" translate="no">prepare</a>() was given (48000 before).</p>
+<!-- @@@sampleRate -->
+</div>
+<div class="fnitem">
+<!-- $$$setGateDb[overload1]$$$setGateDbfloat -->
+<h3 class="fn" translate="no" id="setGateDb"><span class="type">void</span> LiveCore::<span class="name">setGateDb</span>(<span class="type">float</span> <i>db</i>)</h3>
+<p>Sets the gate's threshold to <i translate="no">db</i>, clamped to <a href="livecore.html#MaxGateDb-var" translate="no">MaxGateDb</a>; under <a href="livecore.html#MinGateDb-var" translate="no">MinGateDb</a> the gate is off (<a href="livecore.html#GateOff-var" translate="no">GateOff</a>).</p>
+<p><b>See also </b><a href="livecore.html#gateDb" translate="no">gateDb</a>().</p>
+<!-- @@@setGateDb -->
+</div>
+<div class="fnitem">
+<!-- $$$setLowCut[overload1]$$$setLowCutfloat -->
+<h3 class="fn" translate="no" id="setLowCut"><span class="type">void</span> LiveCore::<span class="name">setLowCut</span>(<span class="type">float</span> <i>hertz</i>)</h3>
+<p>Sets the low cut's corner to <i translate="no">hertz</i>, clamped to <a href="livecore.html#LowCutOff-var" translate="no">LowCutOff</a> (off) … <a href="livecore.html#MaxLowCut-var" translate="no">MaxLowCut</a>; it glides there over about 30 ms.</p>
+<p><b>See also </b><a href="livecore.html#lowCut" translate="no">lowCut</a>().</p>
+<!-- @@@setLowCut -->
+</div>
+<div class="fnitem">
+<!-- $$$setMuted[overload1]$$$setMutedbool -->
+<h3 class="fn" translate="no" id="setMuted"><span class="type">void</span> LiveCore::<span class="name">setMuted</span>(<span class="type">bool</span> <i>muted</i>)</h3>
+<p>Glides the sound out over <a href="livecore.html#MuteMs-var" translate="no">MuteMs</a> when <i translate="no">muted</i>, back in over <a href="livecore.html#FadeInMs-var" translate="no">FadeInMs</a> when not.</p>
+<p><b>See also </b><a href="livecore.html#isMuted" translate="no">isMuted</a>().</p>
+<!-- @@@setMuted -->
+</div>
+<div class="fnitem">
+<!-- $$$setPan[overload1]$$$setPanfloat -->
+<h3 class="fn" translate="no" id="setPan"><span class="type">void</span> LiveCore::<span class="name">setPan</span>(<span class="type">float</span> <i>pan</i>)</h3>
+<p>Sets the pan of what is heard to <i translate="no">pan</i>, clamped to −1 (left) … 1 (right), glided over 20 ms, with the tracks' balance law: centred, both sides at unity; turned, the other side goes down, to silence at the end.</p>
+<p><b>See also </b><a href="livecore.html#pan" translate="no">pan</a>().</p>
+<!-- @@@setPan -->
+</div>
+<div class="fnitem">
+<!-- $$$setScoping[overload1]$$$setScopingbool -->
+<h3 class="fn" translate="no" id="setScoping"><span class="type">void</span> LiveCore::<span class="name">setScoping</span>(<span class="type">bool</span> <i>scoping</i>)</h3>
+<p>Starts (<i translate="no">scoping</i>) or stops keeping what goes out for <a href="livecore.html#copyScope" translate="no">copyScope</a>(); off, the audio thread does nothing for it. Any thread.</p>
+<p><b>See also </b><a href="livecore.html#isScoping" translate="no">isScoping</a>().</p>
+<!-- @@@setScoping -->
+</div>
+<div class="fnitem">
+<!-- $$$setSide[overload1]$$$setSideint -->
+<h3 class="fn" translate="no" id="setSide"><span class="type">void</span> LiveCore::<span class="name">setSide</span>(<span class="type">int</span> <i>side</i>)</h3>
+<p>Reads a mono source from <i translate="no">side</i>: 0 the left input, 1 the right. A change crossfades over 20 ms. A stereo source reads both whatever it says.</p>
+<p><b>See also </b><a href="livecore.html#side" translate="no">side</a>().</p>
+<!-- @@@setSide -->
+</div>
+<div class="fnitem">
+<!-- $$$setStereo[overload1]$$$setStereobool -->
+<h3 class="fn" translate="no" id="setStereo"><span class="type">void</span> LiveCore::<span class="name">setStereo</span>(<span class="type">bool</span> <i>stereo</i>)</h3>
+<p>Reads both inputs as a stereo pair when <i translate="no">stereo</i>, else the left one alone onto both outputs.</p>
+<p><b>See also </b><a href="livecore.html#isStereo" translate="no">isStereo</a>().</p>
+<!-- @@@setStereo -->
+</div>
+<div class="fnitem">
+<!-- $$$setTrimDb[overload1]$$$setTrimDbfloat -->
+<h3 class="fn" translate="no" id="setTrimDb"><span class="type">void</span> LiveCore::<span class="name">setTrimDb</span>(<span class="type">float</span> <i>db</i>)</h3>
+<p>Sets the trim to <i translate="no">db</i>, clamped to <a href="livecore.html#MinTrimDb-var" translate="no">MinTrimDb</a> … <a href="livecore.html#MaxTrimDb-var" translate="no">MaxTrimDb</a>.</p>
+<p><b>See also </b><a href="livecore.html#trimDb" translate="no">trimDb</a>().</p>
+<!-- @@@setTrimDb -->
+</div>
+<div class="fnitem">
+<!-- $$$setVolumeDb[overload1]$$$setVolumeDbfloat -->
+<h3 class="fn" translate="no" id="setVolumeDb"><span class="type">void</span> LiveCore::<span class="name">setVolumeDb</span>(<span class="type">float</span> <i>db</i>)</h3>
+<p>Sets the volume of what is heard to <i translate="no">db</i>, clamped to MinVolumeDb (silent) … MaxVolumeDb: a gain after the mute (<a href="livecore.html#processTail" translate="no">processTail</a>()), glided over 20 ms. The head's output keeps its level.</p>
+<p><b>See also </b><a href="livecore.html#volumeDb" translate="no">volumeDb</a>().</p>
+<!-- @@@setVolumeDb -->
+</div>
+<div class="fnitem">
+<!-- $$$side[overload1]$$$side -->
+<h3 class="fn" translate="no" id="side"><span class="type">int</span> LiveCore::<span class="name">side</span>() const</h3>
+<p>Returns whether both inputs are read.</p>
+<p><b>See also </b><a href="livecore.html#setSide" translate="no">setSide</a>().</p>
+<!-- @@@side -->
+</div>
+<div class="fnitem">
+<!-- $$$takeInputPeak[overload1]$$$takeInputPeak -->
+<h3 class="fn" translate="no" id="takeInputPeak"><span class="type">float</span> LiveCore::<span class="name">takeInputPeak</span>()</h3>
+<p>Returns the capture's largest sample since the last call, and starts again from zero.</p>
+<!-- @@@takeInputPeak -->
+</div>
+<div class="fnitem">
+<!-- $$$takeJackPeak[overload1]$$$takeJackPeakint -->
+<h3 class="fn" translate="no" id="takeJackPeak"><span class="type">float</span> LiveCore::<span class="name">takeJackPeak</span>(<span class="type">int</span> <i>jack</i>)</h3>
+<p>Returns input <i translate="no">jack</i>'s (0 left, 1 right) largest sample since the last call, whether it is read or not (a mono source reads one), and starts again from zero.</p>
+<!-- @@@takeJackPeak -->
+</div>
+<div class="fnitem">
+<!-- $$$takeOutputPeak[overload1]$$$takeOutputPeak -->
+<h3 class="fn" translate="no" id="takeOutputPeak"><span class="type">float</span> LiveCore::<span class="name">takeOutputPeak</span>()</h3>
+<p>Returns the output's largest sample since the last call, and starts again from zero.</p>
+<!-- @@@takeOutputPeak -->
+</div>
+<div class="fnitem">
+<!-- $$$trimDb[overload1]$$$trimDb -->
+<h3 class="fn" translate="no" id="trimDb"><span class="type">float</span> LiveCore::<span class="name">trimDb</span>() const</h3>
+<p>Returns the trim, in dB.</p>
+<p><b>See also </b><a href="livecore.html#setTrimDb" translate="no">setTrimDb</a>().</p>
+<!-- @@@trimDb -->
+</div>
+<div class="fnitem">
+<!-- $$$volumeDb[overload1]$$$volumeDb -->
+<h3 class="fn" translate="no" id="volumeDb"><span class="type">float</span> LiveCore::<span class="name">volumeDb</span>() const</h3>
+<p>Returns the volume of what is heard, in dB.</p>
+<p><b>See also </b><a href="livecore.html#setVolumeDb" translate="no">setVolumeDb</a>().</p>
+<!-- @@@volumeDb -->
+</div>
+</div>
+<div class="vars">
+<h2>Member Variable Documentation</h2>
+<div class="fnitem">
+<!-- $$$CeilingDb -->
+<h3 class="fn" translate="no" id="CeilingDb-var">const <span class="type">float</span> LiveCore::<span class="name">CeilingDb</span></h3>
+<p>This variable holds the limiter's ceiling, in dBFS: no sample leaves above it.</p>
+<!-- @@@CeilingDb -->
+</div>
+<div class="fnitem">
+<!-- $$$ClipLevel -->
+<h3 class="fn" translate="no" id="ClipLevel-var">const <span class="type">float</span> LiveCore::<span class="name">ClipLevel</span></h3>
+<p>This variable holds the capture level (-0.1 dBFS) at which the clip light comes on.</p>
+<!-- @@@ClipLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$FadeInMs -->
+<h3 class="fn" translate="no" id="FadeInMs-var">const <span class="type">float</span> LiveCore::<span class="name">FadeInMs</span></h3>
+<p>This variable holds the glide back in when unmuted, in milliseconds: long, so whatever is on the jack (a buzz, a plug's pop, a source left loud) rises where it can be heard and stopped, not at once.</p>
+<!-- @@@FadeInMs -->
+</div>
+<div class="fnitem">
+<!-- $$$GateHysteresisDb -->
+<h3 class="fn" translate="no" id="GateHysteresisDb-var">const <span class="type">float</span> LiveCore::<span class="name">GateHysteresisDb</span></h3>
+<p>how far under its threshold the level stays before the gate closes, in dB.</p>
+<!-- @@@GateHysteresisDb -->
+</div>
+<div class="fnitem">
+<!-- $$$GateOff -->
+<h3 class="fn" translate="no" id="GateOff-var">const <span class="type">float</span> LiveCore::<span class="name">GateOff</span></h3>
+<p>This variable holds the gate's threshold when it is off, in dBFS: any threshold under <a href="livecore.html#MinGateDb-var" translate="no">MinGateDb</a> is this.</p>
+<!-- @@@GateOff -->
+</div>
+<div class="fnitem">
+<!-- $$$LowCutOff -->
+<h3 class="fn" translate="no" id="LowCutOff-var">const <span class="type">float</span> LiveCore::<span class="name">LowCutOff</span></h3>
+<p>This variable holds the low cut's lowest frequency, in Hz: off, keeping only DC out.</p>
+<!-- @@@LowCutOff -->
+</div>
+<div class="fnitem">
+<!-- $$$MaxGateDb -->
+<h3 class="fn" translate="no" id="MaxGateDb-var">const <span class="type">float</span> LiveCore::<span class="name">MaxGateDb</span></h3>
+<p>This variable holds the highest threshold the gate takes, in dBFS.</p>
+<!-- @@@MaxGateDb -->
+</div>
+<div class="fnitem">
+<!-- $$$MaxLowCut -->
+<h3 class="fn" translate="no" id="MaxLowCut-var">const <span class="type">float</span> LiveCore::<span class="name">MaxLowCut</span></h3>
+<p>This variable holds the low cut's highest frequency, in Hz.</p>
+<!-- @@@MaxLowCut -->
+</div>
+<div class="fnitem">
+<!-- $$$MaxSample -->
+<h3 class="fn" translate="no" id="MaxSample-var">const <span class="type">float</span> LiveCore::<span class="name">MaxSample</span></h3>
+<p>This variable holds the largest sample let in: anything beyond (or not finite) is garbage, not sound.</p>
+<!-- @@@MaxSample -->
+</div>
+<div class="fnitem">
+<!-- $$$MaxTrimDb -->
+<h3 class="fn" translate="no" id="MaxTrimDb-var">const <span class="type">float</span> LiveCore::<span class="name">MaxTrimDb</span></h3>
+<p>This variable holds the highest trim, in dB.</p>
+<!-- @@@MaxTrimDb -->
+</div>
+<div class="fnitem">
+<!-- $$$MinGateDb -->
+<h3 class="fn" translate="no" id="MinGateDb-var">const <span class="type">float</span> LiveCore::<span class="name">MinGateDb</span></h3>
+<p>This variable holds the lowest threshold the gate takes, in dBFS.</p>
+<!-- @@@MinGateDb -->
+</div>
+<div class="fnitem">
+<!-- $$$MinTrimDb -->
+<h3 class="fn" translate="no" id="MinTrimDb-var">const <span class="type">float</span> LiveCore::<span class="name">MinTrimDb</span></h3>
+<p>This variable holds the lowest trim, in dB.</p>
+<!-- @@@MinTrimDb -->
+</div>
+<div class="fnitem">
+<!-- $$$MuteMs -->
+<h3 class="fn" translate="no" id="MuteMs-var">const <span class="type">float</span> LiveCore::<span class="name">MuteMs</span></h3>
+<p>This variable holds the mute's glide out, in milliseconds.</p>
+<!-- @@@MuteMs -->
+</div>
+<div class="fnitem">
+<!-- $$$WetMs -->
+<h3 class="fn" translate="no" id="WetMs-var">const <span class="type">float</span> LiveCore::<span class="name">WetMs</span></h3>
+<p>how long <a href="rigblend.html#setWet" translate="no">RigBlend::setWet</a>() takes to cross from the dry sound to the effects' and back, in ms.</p>
+<!-- @@@WetMs -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

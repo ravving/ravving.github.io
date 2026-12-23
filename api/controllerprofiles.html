@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
 <!-- controllerprofiles.cpp -->
-  <meta name="description" content="The known controllers' defaults (data/midi-devices.json): which profile a controller is, by its name and, when the profile says, the USB id of the sound card it is on.">
+  <meta name="description" content="The known MIDI devices' defaults (data/midi-devices.json): which profile a device is, by its name and, when the profile says, the USB id of the sound card it is on.">
   <meta name="keywords" content="class">
-  <title>ControllerProfiles Class | ravving C++ API 0.7.0</title>
+  <title>ControllerProfiles Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -75,7 +75,7 @@
 <div class="sidebar-content" id="sidebar-content"></div></div>
 <h1 class="title" translate="no">ControllerProfiles Class</h1>
 <!-- $$$ControllerProfiles-brief -->
-<p>The known controllers' defaults (data/midi-devices.json): which profile a controller is, by its name and, when the profile says, the USB id of the sound card it is on. <a href="#details">More...</a></p>
+<p>The known MIDI devices' defaults (data/midi-devices.json): which profile a device is, by its name and, when the profile says, the USB id of the sound card it is on. <a href="#details">More...</a></p>
 <!-- @@@ControllerProfiles -->
 <div class="table"><table class="alignedsummary requisites" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;controllerprofiles.h&gt;</code></td></tr>
@@ -98,7 +98,7 @@
 <!-- $$$ControllerProfiles-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
-<p>The file is <code translate="no">{&quot;devices&quot;: [ … ]}</code>, each entry a profile: <code translate="no">match</code>, a part of the controller's port name (case does not matter); <code translate="no">usb</code>, the &quot;vendor:product&quot; its chip reports, for a name many controllers share (&quot;USB Composite Device&quot;); <code translate="no">label</code>, the name the controller is shown and kept under, its <a href="controllerid.html" translate="no">ControllerId</a> on every connection it has; and the settings it starts with (<a href="controllersettings.html" translate="no">ControllerSettings</a>): the numbers <code translate="no">channel</code>, <code translate="no">transpose</code>, <code translate="no">velocity</code>, <code translate="no">curve</code>, <code translate="no">pressure</code> and <code translate="no">bendRange</code>, the booleans <code translate="no">expression</code> and <code translate="no">lights</code>, the texts <code translate="no">surface</code> (a driver's id) and <code translate="no">knobs</code> (a <a href="relativeencoder.html" translate="no">RelativeEncoder</a> mode's name), <code translate="no">hits</code> (an object: a note's number → a drum row or pad) and <code translate="no">controls</code> (an object: a control id → the message that works it, <a href="learnedmessage.html#text" translate="no">LearnedMessage::text</a>()). The first profile in file order that a controller fits is its (<a href="controllerprofiles.html#match" translate="no">match</a>()).</p>
+<p>The file is <code translate="no">{&quot;devices&quot;: [ … ]}</code>, each entry a profile: <code translate="no">match</code>, a part of the device's port name (case does not matter); <code translate="no">usb</code>, the &quot;vendor:product&quot; its chip reports, for a name many devices share (&quot;USB Composite Device&quot;); <code translate="no">label</code>, the name the device is shown and kept under, its <a href="controllerid.html" translate="no">ControllerId</a> on every connection it has; and the settings it starts with (<a href="controllersettings.html" translate="no">ControllerSettings</a>): the numbers <code translate="no">channel</code>, <code translate="no">transpose</code>, <code translate="no">velocity</code>, <code translate="no">curve</code>, <code translate="no">pressure</code> and <code translate="no">bendRange</code>, the booleans <code translate="no">expression</code>, <code translate="no">lights</code> and <code translate="no">plays</code> (false for a sound module, a device ravving only sends to), the texts <code translate="no">surface</code> (a driver's id) and <code translate="no">knobs</code> (a <a href="relativeencoder.html" translate="no">RelativeEncoder</a> mode's name), <code translate="no">hits</code> (an object: a note's number → a drum row or pad) and <code translate="no">controls</code> (an object: a control id → the message that works it, <a href="learnedmessage.html#text" translate="no">LearnedMessage::text</a>()). The first profile in file order that a device fits is its (<a href="controllerprofiles.html#match" translate="no">match</a>()).</p>
 <p>What a profile says that is none of these, or not of that type, is dropped and said in the log (<a href="controllerprofiles.html#problems" translate="no">problems</a>()); a profile with neither <code translate="no">match</code> nor <code translate="no">usb</code> is dropped whole. A controller's USB id comes from the sound cards' list (<a href="controllerprofiles.html#setSoundCardsDir" translate="no">setSoundCardsDir</a>(); <code translate="no">/proc/asound</code>): the card whose name its port name starts with, the longest when several do. No file, or one that is not JSON, is no known controller, said once in the log.</p>
 </div>
 <!-- @@@ControllerProfiles -->

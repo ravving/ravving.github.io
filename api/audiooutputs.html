@@ -5,9 +5,9 @@
 <!-- audiooutputs.cpp -->
   <meta name="description" content="Where the sound goes: the device's jacks, an HDMI screen, or a connected Bluetooth speaker or headphones; published to QML as outputs.">
   <meta name="keywords" content="class">
-  <title>AudioOutputs Class | ravving C++ API 0.7.0</title>
+  <title>AudioOutputs Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -94,7 +94,7 @@
 <li class="fn" translate="no"><b><a href="audiooutputs.html#currentKind-prop" translate="no">currentKind</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="audiooutputs.html#currentSink-prop" translate="no">currentSink</a></b> : QString</li>
 </ul></td><td class="topAlign"><ul>
-<li class="fn" translate="no"><b><a href="audiooutputs.html#outputs-prop" translate="no">outputs</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="audiooutputs.html#outputs-prop" translate="no">outputs</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="audiooutputs.html#preferSbcXq-prop" translate="no">preferSbcXq</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="audiooutputs.html#sbcXqByDevice-prop" translate="no">sbcXqByDevice</a></b> : QVariantMap</li>
 <li class="fn" translate="no"><b><a href="audiooutputs.html#volume-prop" translate="no">volume</a></b> : qreal</li>
@@ -110,7 +110,8 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#currentSink-prop" translate="no">currentSink</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#fallBack" translate="no">fallBack</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#outputForAddress" translate="no">outputForAddress</a></b>(const QString &amp;<i>address</i>) const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#outputs-prop" translate="no">outputs</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#outputRows" translate="no">outputRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#outputs" translate="no">outputs</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#preferSbcXq-prop" translate="no">preferSbcXq</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#preferredAddress" translate="no">preferredAddress</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#refresh" translate="no">refresh</a></b>()</td></tr>
@@ -128,7 +129,7 @@
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#current-prop" translate="no">currentChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#notify" translate="no">notify</a></b>(const QString &amp;<i>text</i>, const QString &amp;<i>color</i>)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#outputs-prop" translate="no">outputsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#outputsChanged" translate="no">outputsChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#preferSbcXq-prop" translate="no">preferSbcXqChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#sbcXqByDevice-prop" translate="no">sbcXqByDeviceChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="audiooutputs.html#volume-prop" translate="no">volumeChanged</a></b>()</td></tr>
@@ -201,16 +202,12 @@
 <!-- @@@currentSink -->
 </div>
 <div class="fnitem">
-<!-- $$$outputs-prop$$$outputs$$$outputsChanged -->
-<h3 class="fn" translate="no" id="outputs-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">outputs</span> : <span class="type">QVariantList</span></h3>
-<p>PipeWire's audio sinks, as maps with the keys <code translate="no">name</code> (<code translate="no">jacks</code> for the device's own), <code translate="no">description</code>, <code translate="no">kind</code> (<code translate="no">jacks</code>, <code translate="no">hdmi</code>, <code translate="no">bluetooth</code> or <code translate="no">other</code>), <code translate="no">address</code> (Bluetooth), <code translate="no">id</code> (the PipeWire node), <code translate="no">volume</code> (0..1 as wpctl shows it), <code translate="no">muted</code>, <code translate="no">headsetOnly</code> and <code translate="no">device</code> (the PipeWire device id).</p>
+<!-- $$$outputs-prop$$$outputRows -->
+<h3 class="fn" translate="no" id="outputs-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">outputs</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>PipeWire's audio sinks, as a list model to pick one from (<a href="audiooutputs.html#outputRows" translate="no">outputRows</a>()): the roles <code translate="no">key</code> (the sink's name, <code translate="no">jacks</code> for the device's own), <code translate="no">name</code> (its description) and <code translate="no">kind</code> (<code translate="no">jacks</code>, <code translate="no">hdmi</code>, <code translate="no">bluetooth</code> or <code translate="no">other</code>).</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>outputs</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>outputsChanged</b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="audiooutputs.html#outputRows" translate="no">outputRows</a></b></span>() const</td></tr>
 </table></div>
 <!-- @@@outputs -->
 </div>
@@ -287,6 +284,25 @@
 </div><!-- @@@outputForAddress -->
 </div>
 <div class="fnitem">
+<!-- $$$outputRows -->
+<h3 class="fn" translate="no" id="outputRows"><span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span> *AudioOutputs::<span class="name">outputRows</span>() const</h3>
+<p>Returns the sinks as a list model (outputs).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="audiooutputs.html#outputs" translate="no">outputs</a>. </p>
+</div><!-- @@@outputRows -->
+</div>
+<div class="fnitem">
+<!-- $$$outputs[overload1]$$$outputs -->
+<h3 class="fn" translate="no" id="outputs"><span class="type">QVariantList</span> AudioOutputs::<span class="name">outputs</span>() const</h3>
+<p>Returns PipeWire's audio sinks, as maps with the keys <code translate="no">name</code> (<code translate="no">jacks</code> for the device's own), <code translate="no">description</code>, <code translate="no">kind</code> (<code translate="no">jacks</code>, <code translate="no">hdmi</code>, <code translate="no">bluetooth</code> or <code translate="no">other</code>), <code translate="no">address</code> (Bluetooth), <code translate="no">id</code> (the PipeWire node), <code translate="no">volume</code> (0..1 as wpctl shows it), <code translate="no">muted</code>, <code translate="no">headsetOnly</code> and <code translate="no">device</code> (the PipeWire device id).</p>
+<!-- @@@outputs -->
+</div>
+<div class="fnitem">
+<!-- $$$outputsChanged[overload1]$$$outputsChanged -->
+<h3 class="fn" translate="no" id="outputsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> AudioOutputs::<span class="name">outputsChanged</span>()</h3>
+<p>Emitted when the sinks were read again (<a href="audiooutputs.html#outputs" translate="no">outputs</a>(), the <a href="audiooutputs.html#outputs" translate="no">outputs</a> rows).</p>
+<!-- @@@outputsChanged -->
+</div>
+<div class="fnitem">
 <!-- $$$preferredAddress[overload1]$$$preferredAddress -->
 <h3 class="fn" translate="no" id="preferredAddress"><span class="type">QString</span> AudioOutputs::<span class="name">preferredAddress</span>() const</h3>
 <p>Returns the Bluetooth address of the selected output; empty for the jacks or any other output. Bluetooth reconnects that device when the adapter comes on, since its sink exists only while connected.</p>
@@ -295,7 +311,7 @@
 <div class="fnitem">
 <!-- $$$refresh[overload1]$$$refresh -->
 <h3 class="fn" translate="no" id="refresh"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> AudioOutputs::<span class="name">refresh</span>()</h3>
-<p>Reads PipeWire's sinks again (asynchronously; <a href="audiooutputs.html#outputs-prop" translate="no">outputsChanged</a>() follows when they changed), then falls back to the jacks when the output in use is gone, routes again when its node was replaced (a profile or codec change), returns to the kept output when it is back, unmutes jacks left muted, and applies the codec preference.</p>
+<p>Reads PipeWire's sinks again (asynchronously; <a href="audiooutputs.html#outputsChanged" translate="no">outputsChanged</a>() follows when they changed), then falls back to the jacks when the output in use is gone, routes again when its node was replaced (a profile or codec change), returns to the kept output when it is back, unmutes jacks left muted, and applies the codec preference.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@refresh -->
 </div>

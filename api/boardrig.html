@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- boardrig.cpp -->
+  <meta name="description" content="A PedalBoard and the rig it was given: which rig (rig()), whether the board differs from it (rigEdited()), and the PedalLibrary's rigs offered for its source (rigs()), to pick, save, start afresh or take away.">
+  <meta name="keywords" content="class">
+  <title>BoardRig Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>BoardRig</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">BoardRig Class</h1>
+<!-- $$$BoardRig-brief -->
+<p>A <a href="pedalboard.html" translate="no">PedalBoard</a> and the rig it was given: which rig (<a href="boardrig.html#rig-prop" translate="no">rig</a>()), whether the board differs from it (<a href="boardrig.html#rigEdited-prop" translate="no">rigEdited</a>()), and the <a href="pedallibrary.html" translate="no">PedalLibrary</a>'s rigs offered for its source (<a href="boardrig.html#rigs" translate="no">rigs</a>()), to pick, save, start afresh or take away. <a href="#details">More...</a></p>
+<!-- @@@BoardRig -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;boardrig.h&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="boardrig-members.html">List of all members, including inherited members</a></li>
+<li>BoardRig is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<div class="table"><table class="propsummary" translate="no">
+<tr><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="boardrig.html#library-prop" translate="no">library</a></b> : QObject*</li>
+<li class="fn" translate="no"><b><a href="boardrig.html#pedals-prop" translate="no">pedals</a></b> : QObject* const</li>
+<li class="fn" translate="no"><b><a href="boardrig.html#rig-prop" translate="no">rig</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="boardrig.html#rigEditable-prop" translate="no">rigEditable</a></b> : bool</li>
+</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="boardrig.html#rigEdited-prop" translate="no">rigEdited</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="boardrig.html#rigName-prop" translate="no">rigName</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="boardrig.html#rigs-prop" translate="no">rigs</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="boardrig.html#triedRig-prop" translate="no">triedRig</a></b> : QString</li>
+</ul>
+</td></tr>
+</table></div>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#BoardRig" translate="no">BoardRig</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> PedalBoard *</td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#board" translate="no">board</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#boardFile" translate="no">boardFile</a></b>(const QString &amp;<i>name</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#followPadding" translate="no">followPadding</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#forgetVanishedRig" translate="no">forgetVanishedRig</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#isOffered" translate="no">isOffered</a></b>(const QString &amp;<i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#keepRig" translate="no">keepRig</a></b>(const QVariantMap &amp;<i>rig</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QObject *</td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#library-prop" translate="no">library</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#newRig" translate="no">newRig</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> PedalLibrary *</td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#pedalLibrary" translate="no">pedalLibrary</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QObject *</td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#pedals-prop" translate="no">pedals</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#pickRig" translate="no">pickRig</a></b>(const QString &amp;<i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#removeRig" translate="no">removeRig</a></b>(const QString &amp;<i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rig-prop" translate="no">rig</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigEditable-prop" translate="no">rigEditable</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigEdited-prop" translate="no">rigEdited</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigName-prop" translate="no">rigName</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigRows" translate="no">rigRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigs" translate="no">rigs</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#saveRig" translate="no">saveRig</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#saveRigAs" translate="no">saveRigAs</a></b>(const QString &amp;<i>name</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#setLibrary" translate="no">setLibrary</a></b>(PedalLibrary *<i>library</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#setRig" translate="no">setRig</a></b>(const QString &amp;<i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#setSource" translate="no">setSource</a></b>(const QString &amp;<i>source</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#source" translate="no">source</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#triedRig-prop" translate="no">triedRig</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#tryRig" translate="no">tryRig</a></b>(const QVariantMap &amp;<i>rig</i>)</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#boardReplaced" translate="no">boardReplaced</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#libraryChanged" translate="no">libraryChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigChanged" translate="no">rigChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigEditedChanged" translate="no">rigEditedChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigNameChanged" translate="no">rigNameChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigSaved" translate="no">rigSaved</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#rigsChanged" translate="no">rigsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#triedRig-prop" translate="no">triedRigChanged</a></b>()</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> double </td><td class="memItemRight bottomAlign"><b><a href="boardrig.html#padFor" translate="no">padFor</a></b>(const QString &amp;<i>source</i>)</td></tr>
+</table></div>
+<!-- $$$BoardRig-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>It is what a rig screen (InstrumentPanel.qml) works on: LIVE IN's, the RECORDER's and a sample take's through their <a href="inputchannel.html" translate="no">InputChannel</a>, a TAPE lane's through <a href="tapemachine.html#rigLoopOf" translate="no">TapeMachine::rigLoopOf</a>(), an instrument's through <a href="machine.html#rigLoop" translate="no">Machine::rigLoop</a>. In the sound it sits in a <a href="rigloop.html" translate="no">RigLoop</a> (<a href="rigloop.html#rig-prop" translate="no">RigLoop::rig</a>). Its owner keeps what it says: the rig picked (<a href="boardrig.html#rigChanged" translate="no">rigChanged</a>()) and the board as played (<a href="pedalboard.html#pedalsChanged" translate="no">PedalBoard::pedalsChanged</a>()). GUI thread only.</p>
+</div>
+<!-- @@@BoardRig -->
+<div class="prop">
+<h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$library-prop$$$library$$$libraryChanged -->
+<h3 class="fn" translate="no" id="library-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">library</span> : <span class="type">QObject</span>*</h3>
+<p>This property holds the <a href="pedallibrary.html" translate="no">PedalLibrary</a> its pedals and rigs come from (null until set).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QObject *</td><td class="memItemRight bottomAlign"><span class="name"><b>library</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="boardrig.html#libraryChanged" translate="no">libraryChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@library -->
+</div>
+<div class="fnitem">
+<!-- $$$pedals-prop$$$pedals -->
+<h3 class="fn" translate="no" id="pedals-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">pedals</span> : <span class="type">QObject</span>* const</h3>
+<p>its <a href="pedalboard.html" translate="no">PedalBoard</a> (<a href="boardrig.html#board" translate="no">board</a>()), as QML reaches it.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QObject *</td><td class="memItemRight bottomAlign"><span class="name"><b>pedals</b></span>() const</td></tr>
+</table></div>
+<!-- @@@pedals -->
+</div>
+<div class="fnitem">
+<!-- $$$rig-prop$$$rig$$$rigChanged -->
+<h3 class="fn" translate="no" id="rig-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">rig</span> : <span class="type">QString</span></h3>
+<p>This property holds the id of the rig put on the board last (&quot;&quot; for none); the board's pedals as played since (on, off, knobs) may differ from the rig's own.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>rig</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="boardrig.html#rigChanged" translate="no">rigChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@rig -->
+</div>
+<div class="fnitem">
+<!-- $$$rigEditable-prop$$$rigEditable$$$rigNameChanged -->
+<h3 class="fn" translate="no" id="rigEditable-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">rigEditable</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the rig picked is the user's own, alone in its file (<code translate="no">editable</code> in <a href="boardrig.html#rigs" translate="no">rigs</a>()): <a href="boardrig.html#saveRig" translate="no">saveRig</a>() saves over it rather than a copy.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>rigEditable</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="boardrig.html#rigNameChanged" translate="no">rigNameChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@rigEditable -->
+</div>
+<div class="fnitem">
+<!-- $$$rigEdited-prop$$$rigEdited$$$rigEditedChanged -->
+<h3 class="fn" translate="no" id="rigEdited-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">rigEdited</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the board differs from the rig picked (rig): a pedal switched, a knob turned, a pedal added, taken off or swapped, its look changed, the level; with no rig picked, whether it has pedals or a level at all (a board not saved as a rig). Which scene is in use is no edit.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>rigEdited</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="boardrig.html#rigEditedChanged" translate="no">rigEditedChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@rigEdited -->
+</div>
+<div class="fnitem">
+<!-- $$$rigName-prop$$$rigName$$$rigNameChanged -->
+<h3 class="fn" translate="no" id="rigName-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">rigName</span> : <span class="type">QString</span></h3>
+<p>This property holds the name of the rig picked (rig), &quot;&quot; with none or one not offered.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>rigName</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="boardrig.html#rigNameChanged" translate="no">rigNameChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@rigName -->
+</div>
+<div class="fnitem">
+<!-- $$$rigs-prop$$$rigRows -->
+<h3 class="fn" translate="no" id="rigs-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">rigs</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the rigs offered for its source, as a list model (<a href="boardrig.html#rigRows" translate="no">rigRows</a>()): the roles <code translate="no">id</code>, <code translate="no">name</code>, <code translate="no">group</code> (the rig's style; <code translate="no">mine</code> for the user's own, <code translate="no">other</code> for one of no style), <code translate="no">about</code> and <code translate="no">editable</code> (rigs()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="boardrig.html#rigRows" translate="no">rigRows</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@rigs -->
+</div>
+<div class="fnitem">
+<!-- $$$triedRig-prop$$$triedRig$$$triedRigChanged -->
+<h3 class="fn" translate="no" id="triedRig-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">triedRig</span> : <span class="type">QString</span></h3>
+<p>This property holds the name of the rig of another source (ONLINE, a stick) <a href="boardrig.html#tryRig" translate="no">tryRig</a>() put on the board, &quot;&quot; when the board came from none: no rig is picked then (rig is &quot;&quot;), and <a href="boardrig.html#keepRig" translate="no">keepRig</a>() of it picks the one it became.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>triedRig</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>triedRigChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@triedRig -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$BoardRig[overload1]$$$BoardRigQObject* -->
+<h3 class="fn" translate="no" id="BoardRig"><code class="details extra" translate="no">[explicit]</code> BoardRig::<span class="name">BoardRig</span>(<span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs a rig with an empty board, no library and no source, with the given <i translate="no">parent</i>.</p>
+<!-- @@@BoardRig -->
+</div>
+<div class="fnitem">
+<!-- $$$board[overload1]$$$board -->
+<h3 class="fn" translate="no" id="board"><span class="type"><a href="pedalboard.html" translate="no">PedalBoard</a></span> *BoardRig::<span class="name">board</span>() const</h3>
+<p>Returns its board.</p>
+<!-- @@@board -->
+</div>
+<div class="fnitem">
+<!-- $$$boardFile[overload1]$$$boardFileconstQString& -->
+<h3 class="fn" translate="no" id="boardFile"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantMap</span> BoardRig::<span class="name">boardFile</span>(const <span class="type">QString</span> &amp;<i>name</i>) const</h3>
+<p>Returns the board as a rig file called <i translate="no">name</i> (what <a href="usblibrary.html#saveRig" translate="no">UsbLibrary::saveRig</a>() writes and <a href="pedallibrary.html#takeRig" translate="no">PedalLibrary::takeRig</a>() takes back): its pedals as a saved rig keeps them (<a href="pedallibrary.html#described" translate="no">PedalLibrary::described</a>()), the sources it is for (its source's, or every one with none), its level when it has one, and the style and line of the rig it came from (picked or tried). An empty map without a library.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@boardFile -->
+</div>
+<div class="fnitem">
+<!-- $$$boardReplaced[overload1]$$$boardReplaced -->
+<h3 class="fn" translate="no" id="boardReplaced"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> BoardRig::<span class="name">boardReplaced</span>()</h3>
+<p>Emitted after a rig was put on the board (<a href="boardrig.html#pickRig" translate="no">pickRig</a>()) or it started afresh (<a href="boardrig.html#newRig" translate="no">newRig</a>()): an edit of the board's owner, which <a href="pedalboard.html#edited" translate="no">PedalBoard::edited</a>() does not tell.</p>
+<!-- @@@boardReplaced -->
+</div>
+<div class="fnitem">
+<!-- $$$followPadding[overload1]$$$followPadding -->
+<h3 class="fn" translate="no" id="followPadding"><span class="type">void</span> BoardRig::<span class="name">followPadding</span>()</h3>
+<p>Has the board follow its source's pad: a shipped rig picked (or a rig of another source tried) whose board is that rig as picked for the other pad (its GATE on where the source is padded now, or off where it is not: the source changed, or a board kept from before) becomes the rig as picked for this one (<a href="boardrig.html#pickRig" translate="no">pickRig</a>()), its scene and level kept; edited or the user's own, it stays. Then says again whether the board is the rig's (<a href="boardrig.html#rigEdited-prop" translate="no">rigEdited</a>).</p>
+<!-- @@@followPadding -->
+</div>
+<div class="fnitem">
+<!-- $$$forgetVanishedRig[overload1]$$$forgetVanishedRig -->
+<h3 class="fn" translate="no" id="forgetVanishedRig"><span class="type">void</span> BoardRig::<span class="name">forgetVanishedRig</span>()</h3>
+<p>Forgets the rig picked when the library does not offer it for the source (a user's rig taken away); its pedals stay as played. With no library yet, nothing is offered: the rig waits.</p>
+<!-- @@@forgetVanishedRig -->
+</div>
+<div class="fnitem">
+<!-- $$$isOffered[overload1]$$$isOfferedconstQString& -->
+<h3 class="fn" translate="no" id="isOffered"><span class="type">bool</span> BoardRig::<span class="name">isOffered</span>(const <span class="type">QString</span> &amp;<i>id</i>) const</h3>
+<p>Returns whether the rig <i translate="no">id</i> is offered for its source (<a href="boardrig.html#rigs" translate="no">rigs</a>()).</p>
+<!-- @@@isOffered -->
+</div>
+<div class="fnitem">
+<!-- $$$keepRig[overload1]$$$keepRigconstQVariantMap& -->
+<h3 class="fn" translate="no" id="keepRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> BoardRig::<span class="name">keepRig</span>(const <span class="type">QVariantMap</span> &amp;<i>rig</i>)</h3>
+<p>Takes <i translate="no">rig</i>, a rig file of another source, among the user's rigs (<a href="pedallibrary.html#takeRig" translate="no">PedalLibrary::takeRig</a>(): the same rig again is left as it is, another of its name gets the next free one), offered for this board's source as well as for those it names. The rig tried (<a href="boardrig.html#triedRig-prop" translate="no">triedRig</a>) of its name is picked as the one it became (its edits since show as edits). Returns a translated line on what it came to.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@keepRig -->
+</div>
+<div class="fnitem">
+<!-- $$$libraryChanged -->
+<h3 class="fn" translate="no" id="libraryChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> BoardRig::<span class="name">libraryChanged</span>()</h3>
+<p>Emitted when library changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="boardrig.html#library-prop" translate="no">library</a>. </p>
+</div><!-- @@@libraryChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$newRig[overload1]$$$newRig -->
+<h3 class="fn" translate="no" id="newRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> BoardRig::<span class="name">newRig</span>()</h3>
+<p>Starts a board of its own, no rig picked: a guitar's with the GATE alone (every guitar rig starts with it), another source's empty. The pedals are added from there (<a href="pedalboard.html#setPedals" translate="no">PedalBoard::setPedals</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@newRig -->
+</div>
+<div class="fnitem">
+<!-- $$$padFor[overload1]$$$padForconstQString& -->
+<h3 class="fn" translate="no" id="padFor"><code class="details extra" translate="no">[static]</code> <span class="type">double</span> BoardRig::<span class="name">padFor</span>(const <span class="type">QString</span> &amp;<i>source</i>)</h3>
+<p>Returns the pad, in dB, a board for <i translate="no">source</i> plays its pedals at (<a href="pedalboard.html#setPad" translate="no">PedalBoard::setPad</a>()): 18 for none (an instrument) and <code translate="no">line</code>, sources hotter than the guitar the pedals were made for; 0 for <code translate="no">guitar</code> and <code translate="no">voice</code>, whose card gain brings them there.</p>
+<!-- @@@padFor -->
+</div>
+<div class="fnitem">
+<!-- $$$pedalLibrary[overload1]$$$pedalLibrary -->
+<h3 class="fn" translate="no" id="pedalLibrary"><span class="type"><a href="pedallibrary.html" translate="no">PedalLibrary</a></span> *BoardRig::<span class="name">pedalLibrary</span>() const</h3>
+<p>Returns the library, typed.</p>
+<!-- @@@pedalLibrary -->
+</div>
+<div class="fnitem">
+<!-- $$$pickRig[overload1]$$$pickRigconstQString& -->
+<h3 class="fn" translate="no" id="pickRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> BoardRig::<span class="name">pickRig</span>(const <span class="type">QString</span> &amp;<i>id</i>)</h3>
+<p>Puts the rig named <i translate="no">id</i> on the board, its pedals and its level as the rig has them, on its first scene; &quot;&quot; takes every pedal off (the plain sound). On a padded source (<a href="boardrig.html#padFor" translate="no">padFor</a>(): an instrument, a line) a shipped rig's GATE comes switched off. An id not offered for its source (rigs) changes nothing.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@pickRig -->
+</div>
+<div class="fnitem">
+<!-- $$$removeRig[overload1]$$$removeRigconstQString& -->
+<h3 class="fn" translate="no" id="removeRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> BoardRig::<span class="name">removeRig</span>(const <span class="type">QString</span> &amp;<i>id</i>)</h3>
+<p>Takes the user's own rig <i translate="no">id</i> away (<code translate="no">editable</code> in <a href="boardrig.html#rigs" translate="no">rigs</a>()); picked, its pedals stay on the board, now a board of its own, or the shipped rig of the same id's when there is one (the user's had hidden it). Returns whether it was taken away.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@removeRig -->
+</div>
+<div class="fnitem">
+<!-- $$$rigChanged -->
+<h3 class="fn" translate="no" id="rigChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> BoardRig::<span class="name">rigChanged</span>()</h3>
+<p>Emitted when rig changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="boardrig.html#rig-prop" translate="no">rig</a>. </p>
+</div><!-- @@@rigChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$rigEditedChanged -->
+<h3 class="fn" translate="no" id="rigEditedChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> BoardRig::<span class="name">rigEditedChanged</span>()</h3>
+<p>Emitted when <a href="boardrig.html#rigEdited-prop" translate="no">rigEdited</a> changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="boardrig.html#rigEdited-prop" translate="no">rigEdited</a>. </p>
+</div><!-- @@@rigEditedChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$rigNameChanged -->
+<h3 class="fn" translate="no" id="rigNameChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> BoardRig::<span class="name">rigNameChanged</span>()</h3>
+<p>Emitted when <a href="boardrig.html#rigName-prop" translate="no">rigName</a> or <a href="boardrig.html#rigEditable-prop" translate="no">rigEditable</a> may have changed: another rig picked, or the rigs offered changed.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="boardrig.html#rigEditable-prop" translate="no">rigEditable</a> and <a href="boardrig.html#rigName-prop" translate="no">rigName</a>. </p>
+</div><!-- @@@rigNameChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$rigRows -->
+<h3 class="fn" translate="no" id="rigRows"><span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span> *BoardRig::<span class="name">rigRows</span>() const</h3>
+<p>Returns the rigs offered as a list model (rigs).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="boardrig.html#rigs" translate="no">rigs</a>. </p>
+</div><!-- @@@rigRows -->
+</div>
+<div class="fnitem">
+<!-- $$$rigSaved[overload1]$$$rigSaved -->
+<h3 class="fn" translate="no" id="rigSaved"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> BoardRig::<span class="name">rigSaved</span>()</h3>
+<p>Emitted after the board was saved as a rig of the user's own and is now that rig (<a href="boardrig.html#saveRigAs" translate="no">saveRigAs</a>(), <a href="boardrig.html#saveRig" translate="no">saveRig</a>() of a shipped one): an edit of the board's owner, as <a href="boardrig.html#boardReplaced" translate="no">boardReplaced</a>().</p>
+<!-- @@@rigSaved -->
+</div>
+<div class="fnitem">
+<!-- $$$rigs[overload1]$$$rigs -->
+<h3 class="fn" translate="no" id="rigs"><span class="type">QVariantList</span> BoardRig::<span class="name">rigs</span>() const</h3>
+<p>Returns the rigs offered for its source (a rig's <code translate="no">modes</code>; one without is for all, and with no source every rig is offered), the user's first: <code translate="no">id</code>, <code translate="no">name</code>, <code translate="no">group</code>, <code translate="no">about</code>, <code translate="no">own</code> (the user's) and <code translate="no">editable</code> (the user's, alone in its file: <a href="boardrig.html#saveRig" translate="no">saveRig</a>() can save over it, <a href="boardrig.html#removeRig" translate="no">removeRig</a>() take it away).</p>
+<!-- @@@rigs -->
+</div>
+<div class="fnitem">
+<!-- $$$rigsChanged[overload1]$$$rigsChanged -->
+<h3 class="fn" translate="no" id="rigsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> BoardRig::<span class="name">rigsChanged</span>()</h3>
+<p>Emitted when rigs changes: the library's rigs, or the source.</p>
+<!-- @@@rigsChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$saveRig[overload1]$$$saveRig -->
+<h3 class="fn" translate="no" id="saveRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> BoardRig::<span class="name">saveRig</span>()</h3>
+<p>Saves the board as the rig picked. Over it when it is the user's own (<code translate="no">editable</code> in <a href="boardrig.html#rigs" translate="no">rigs</a>()); a shipped rig is never changed: the board becomes a copy of the user's under a name no rig has (<a href="pedallibrary.html#freeRigName" translate="no">PedalLibrary::freeRigName</a>(): &quot;CLEAN 2&quot;), picked from then on (<a href="boardrig.html#saveRigAs" translate="no">saveRigAs</a>()). Returns the id of the rig written, empty when nothing was (no rig picked, or no file).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@saveRig -->
+</div>
+<div class="fnitem">
+<!-- $$$saveRigAs[overload1]$$$saveRigAsconstQString& -->
+<h3 class="fn" translate="no" id="saveRigAs"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> BoardRig::<span class="name">saveRigAs</span>(const <span class="type">QString</span> &amp;<i>name</i>)</h3>
+<p>Saves the board as the user's own rig named <i translate="no">name</i>, offered for its source (with none: for every source), and picks it: its pedals in order, on or off, their knobs and looks, and its level (<a href="pedallibrary.html#saveRig" translate="no">PedalLibrary::saveRig</a>()). The rig it came from stays as it is. Returns the new rig's id, or an empty string when it could not be saved.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@saveRigAs -->
+</div>
+<div class="fnitem">
+<!-- $$$setLibrary[overload1]$$$setLibraryPedalLibrary* -->
+<h3 class="fn" translate="no" id="setLibrary"><span class="type">void</span> BoardRig::<span class="name">setLibrary</span>(<span class="type"><a href="pedallibrary.html" translate="no">PedalLibrary</a></span> *<i>library</i>)</h3>
+<p>Takes its pedals and rigs from <i translate="no">library</i> (the board's too). A rig picked that the library no longer offers is forgotten (its pedals stay as played).</p>
+<p><b>See also </b><a href="boardrig.html#library-prop" translate="no">library</a>().</p>
+<!-- @@@setLibrary -->
+</div>
+<div class="fnitem">
+<!-- $$$setRig[overload1]$$$setRigconstQString& -->
+<h3 class="fn" translate="no" id="setRig"><span class="type">void</span> BoardRig::<span class="name">setRig</span>(const <span class="type">QString</span> &amp;<i>id</i>)</h3>
+<p>Says the board holds the rig <i translate="no">id</i> (&quot;&quot; for none), as its owner kept it: nothing is put on the board, and a rig tried (<a href="boardrig.html#triedRig-prop" translate="no">triedRig</a>) is forgotten.</p>
+<p><b>See also </b><a href="boardrig.html#rig-prop" translate="no">rig</a>().</p>
+<!-- @@@setRig -->
+</div>
+<div class="fnitem">
+<!-- $$$setSource[overload1]$$$setSourceconstQString& -->
+<h3 class="fn" translate="no" id="setSource"><span class="type">void</span> BoardRig::<span class="name">setSource</span>(const <span class="type">QString</span> &amp;<i>source</i>)</h3>
+<p>Sets the source whose rigs are offered (<a href="boardrig.html#rigs" translate="no">rigs</a>()) to <i translate="no">source</i>: <code translate="no">guitar</code>, <code translate="no">voice</code>, <code translate="no">line</code>; empty (as at first), every rig is offered: an instrument's sound is no one source's. The rig picked stays; its board follows the source's pad (<a href="boardrig.html#followPadding" translate="no">followPadding</a>()).</p>
+<p><b>See also </b><a href="boardrig.html#source" translate="no">source</a>().</p>
+<!-- @@@setSource -->
+</div>
+<div class="fnitem">
+<!-- $$$source[overload1]$$$source -->
+<h3 class="fn" translate="no" id="source"><span class="type">QString</span> BoardRig::<span class="name">source</span>() const</h3>
+<p>Returns the source whose rigs are offered.</p>
+<p><b>See also </b><a href="boardrig.html#setSource" translate="no">setSource</a>().</p>
+<!-- @@@source -->
+</div>
+<div class="fnitem">
+<!-- $$$tryRig[overload1]$$$tryRigconstQVariantMap& -->
+<h3 class="fn" translate="no" id="tryRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> BoardRig::<span class="name">tryRig</span>(const <span class="type">QVariantMap</span> &amp;<i>rig</i>)</h3>
+<p>Puts <i translate="no">rig</i>, a rig file of another source (<a href="store.html#rig" translate="no">Store::rig</a>(), <a href="usblibrary.html#stickRig" translate="no">UsbLibrary::stickRig</a>()), on the board as <a href="boardrig.html#pickRig" translate="no">pickRig</a>() puts one of the library's (as picked for the source's pad), without taking it in: no rig is picked from then on, and <a href="boardrig.html#triedRig-prop" translate="no">triedRig</a> names it. A rig with no pedals list changes nothing.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@tryRig -->
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>
+</div>

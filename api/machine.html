@@ -5,9 +5,9 @@
 <!-- machine.cpp -->
   <meta name="description" content="The base class of the studio's instruments: one sketchpad track playing a pattern of steps from its clips (PatternClip, published to libravving's sequencer) through a sound engine.">
   <meta name="keywords" content="class">
-  <title>Machine Class | ravving C++ API 0.7.0</title>
+  <title>Machine Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -75,6 +75,7 @@
 <li class="level1"><a href="#signals">Signals</a></li>
 <li class="level1"><a href="#static-public-members">Static Public Members</a></li>
 <li class="level1"><a href="#protected-functions">Protected Functions</a></li>
+<li class="level1"><a href="#static-protected-members">Static Protected Members</a></li>
 <li class="level1"><a href="#details">Detailed Description</a></li>
 </ul>
 </div>
@@ -86,7 +87,7 @@
 <div class="table"><table class="alignedsummary requisites" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;machine.h&gt;</code></td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> Inherits:</td><td class="memItemRight bottomAlign"> <a href="historyparticipant.html" translate="no">HistoryParticipant</a> and </td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> Inherited By:</td><td class="memItemRight bottomAlign"> <p><a href="chordmachine.html" translate="no">ChordMachine</a>, <a href="drummachine.html" translate="no">DrumMachine</a>, <a href="monomachine.html" translate="no">MonoMachine</a>, <a href="padsamplermachine.html" translate="no">PadSamplerMachine</a>, and <a href="samplermachine.html" translate="no">SamplerMachine</a></p>
+<tr><td class="memItemLeft rightAlign topAlign"> Inherited By:</td><td class="memItemRight bottomAlign"> <p><a href="chordmachine.html" translate="no">ChordMachine</a>, <a href="drummachine.html" translate="no">DrumMachine</a>, <a href="livemachine.html" translate="no">LiveMachine</a>, <a href="monomachine.html" translate="no">MonoMachine</a>, <a href="padsamplermachine.html" translate="no">PadSamplerMachine</a>, <a href="samplermachine.html" translate="no">SamplerMachine</a>, and <a href="tapemachine.html" translate="no">TapeMachine</a></p>
 </td></tr>
 </table></div>
 <ul>
@@ -98,6 +99,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="machine-keyboardcontext.html" translate="no">KeyboardContext</a></b></td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> enum class </td><td class="memItemRight bottomAlign"><b><a href="machine.html#Hold-enum" translate="no">Hold</a></b> { Machine, Pad, Controller, Preview, Latch, Audition }</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> enum </td><td class="memItemRight bottomAlign"><b><a href="machine.html#KickMode-enum" translate="no">KickMode</a></b> { AllDrums, NoKick, OnlyKick }</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> enum class </td><td class="memItemRight bottomAlign"><b><a href="machine.html#Rigs-enum" translate="no">Rigs</a></b> { BesideLane, Own }</td></tr>
 </table></div>
 <h2 id="properties">Properties</h2>
 <div class="table"><table class="propsummary" translate="no">
@@ -114,15 +116,19 @@
 <li class="fn" translate="no"><b><a href="machine.html#effects-prop" translate="no">effects</a></b> : QObject* const</li>
 <li class="fn" translate="no"><b><a href="machine.html#engineTitle-prop" translate="no">engineTitle</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="machine.html#feel-prop" translate="no">feel</a></b> : QVariantMap</li>
-<li class="fn" translate="no"><b><a href="machine.html#feelCards-prop" translate="no">feelCards</a></b> : const QVariantList</li>
-<li class="fn" translate="no"><b><a href="machine.html#feelKeys-prop" translate="no">feelKeys</a></b> : const QStringList</li>
+<li class="fn" translate="no"><b><a href="machine.html#feelCards-prop" translate="no">feelCards</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="machine.html#feelCount-prop" translate="no">feelCount</a></b> : const int</li>
 <li class="fn" translate="no"><b><a href="machine.html#feelStore-prop" translate="no">feelStore</a></b> : QObject* const</li>
 <li class="fn" translate="no"><b><a href="machine.html#follow-prop" translate="no">follow</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="machine.html#grid-prop" translate="no">grid</a></b> : StepRows* const</li>
 <li class="fn" translate="no"><b><a href="machine.html#hasAutomation-prop" translate="no">hasAutomation</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="machine.html#hasNotes-prop" translate="no">hasNotes</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="machine.html#hasSoundPresets-prop" translate="no">hasSoundPresets</a></b> : const bool</li>
 <li class="fn" translate="no"><b><a href="machine.html#heldKeys-prop" translate="no">heldKeys</a></b> : QList&lt;int&gt;</li>
 <li class="fn" translate="no"><b><a href="machine.html#heldPads-prop" translate="no">heldPads</a></b> : QList&lt;int&gt;</li>
 <li class="fn" translate="no"><b><a href="machine.html#key-prop" translate="no">key</a></b> : const QString</li>
+<li class="fn" translate="no"><b><a href="machine.html#kind-prop" translate="no">kind</a></b> : const QString</li>
+<li class="fn" translate="no"><b><a href="machine.html#label-prop" translate="no">label</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="machine.html#level-prop" translate="no">level</a></b> : qreal</li>
 <li class="fn" translate="no"><b><a href="machine.html#levelDb-prop" translate="no">levelDb</a></b> : qreal</li>
 <li class="fn" translate="no"><b><a href="machine.html#loopBar-prop" translate="no">loopBar</a></b> : bool</li>
@@ -133,33 +139,37 @@
 <li class="fn" translate="no"><b><a href="machine.html#once-prop" translate="no">once</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="machine.html#pan-prop" translate="no">pan</a></b> : qreal</li>
 <li class="fn" translate="no"><b><a href="machine.html#paused-prop" translate="no">paused</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="machine.html#plateSound-prop" translate="no">plateSound</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="machine.html#playPosition-prop" translate="no">playPosition</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="machine.html#playhead-prop" translate="no">playhead</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="machine.html#playsNotes-prop" translate="no">playsNotes</a></b> : const bool</li>
+<li class="fn" translate="no"><b><a href="machine.html#playsSections-prop" translate="no">playsSections</a></b> : const bool</li>
 <li class="fn" translate="no"><b><a href="machine.html#polyphonic-prop" translate="no">polyphonic</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="machine.html#presetEdited-prop" translate="no">presetEdited</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="machine.html#presetName-prop" translate="no">presetName</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="machine.html#presets-prop" translate="no">presets</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="machine.html#presets-prop" translate="no">presets</a></b> : PresetChoices* const</li>
 <li class="fn" translate="no"><b><a href="machine.html#quantise-prop" translate="no">quantise</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="machine.html#rigLoop-prop" translate="no">rigLoop</a></b> : RigLoop* const</li>
 <li class="fn" translate="no"><b><a href="machine.html#shapes-prop" translate="no">shapes</a></b> : QVariantMap</li>
+<li class="fn" translate="no"><b><a href="machine.html#shapesRevision-prop" translate="no">shapesRevision</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="machine.html#sound-prop" translate="no">sound</a></b> : QObject* const</li>
 <li class="fn" translate="no"><b><a href="machine.html#soundControlsApply-prop" translate="no">soundControlsApply</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="machine.html#soundPreset-prop" translate="no">soundPreset</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="machine.html#soundPresets-prop" translate="no">soundPresets</a></b> : const QVariantList</li>
 <li class="fn" translate="no"><b><a href="machine.html#soundSource-prop" translate="no">soundSource</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="machine.html#soundSourceName-prop" translate="no">soundSourceName</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="machine.html#soundSources-prop" translate="no">soundSources</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="machine.html#soundSources-prop" translate="no">soundSources</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="machine.html#soundTitle-prop" translate="no">soundTitle</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="machine.html#sounds-prop" translate="no">sounds</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="machine.html#stepCount-prop" translate="no">stepCount</a></b> : const int</li>
 <li class="fn" translate="no"><b><a href="machine.html#track-prop" translate="no">track</a></b> : const int</li>
 <li class="fn" translate="no"><b><a href="machine.html#unityLevel-prop" translate="no">unityLevel</a></b> : qreal</li>
-<li class="fn" translate="no"><b><a href="machine.html#userSounds-prop" translate="no">userSounds</a></b> : QStringList</li>
 <li class="fn" translate="no"><b><a href="machine.html#viewBar-prop" translate="no">viewBar</a></b> : int</li>
 </ul>
 </td></tr>
 </table></div>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="machine.html#Machine" translate="no">Machine</a></b>(const QVariantMap &amp;<i>config</i>, const QVariantMap &amp;<i>state</i>, PresetLibrary *<i>presets</i>, GlobalEffects *<i>globalEffects</i>, QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="machine.html#Machine" translate="no">Machine</a></b>(const QVariantMap &amp;<i>config</i>, const QVariantMap &amp;<i>state</i>, PresetLibrary *<i>presets</i>, GlobalEffects *<i>globalEffects</i>, QObject *<i>parent</i> = nullptr, Machine::Rigs <i>rigs</i> = Rigs::BesideLane)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#activeEngineName-prop" translate="no">activeEngineName</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#activeExpressions" translate="no">activeExpressions</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> SoundControls *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#activeSound-prop" translate="no">activeSound</a></b>() const</td></tr>
@@ -174,16 +184,16 @@
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#barHasNotes" translate="no">barHasNotes</a></b>(int <i>bar</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#bars-prop" translate="no">bars</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#beginEditGroup" translate="no">beginEditGroup</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#canRedo-prop" translate="no">canRedo</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#canRedo-prop" translate="no">canRedo</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#canSavePresets-prop" translate="no">canSavePresets</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#canUndo-prop" translate="no">canUndo</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#canUndo-prop" translate="no">canUndo</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#checkSaved" translate="no">checkSaved</a></b>(const QVariantMap &amp;<i>state</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#chooseSectionSoundSource" translate="no">chooseSectionSoundSource</a></b>(const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#chooseSoundSource" translate="no">chooseSoundSource</a></b>(const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#clear" translate="no">clear</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#clearAutomation" translate="no">clearAutomation</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#clip" translate="no">clip</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#copyHits" translate="no">copyHits</a></b>(const QVariantList &amp;<i>picks</i>, const QVariantList &amp;<i>targets</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;QList&lt;int&gt;&gt; </td><td class="memItemRight bottomAlign"><b><a href="machine.html#copyHits" translate="no">copyHits</a></b>(const QVariantList &amp;<i>picks</i>, const QVariantList &amp;<i>targets</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#cueSectionContent" translate="no">cueSectionContent</a></b>(const QVariantMap &amp;<i>content</i>, int <i>span</i>, bool <i>intoSpare</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#cursor-prop" translate="no">cursor</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#deleteHits" translate="no">deleteHits</a></b>(const QVariantList &amp;<i>picks</i>)</td></tr>
@@ -196,28 +206,37 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#engineKind" translate="no">engineKind</a></b>(int <i>source</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#engineKindFor" translate="no">engineKindFor</a></b>(const QVariantMap &amp;<i>sound</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#engineTitle-prop" translate="no">engineTitle</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#expectRestart" translate="no">expectRestart</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#expressionsOf" translate="no">expressionsOf</a></b>(int <i>source</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#feel-prop" translate="no">feel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#feelCards-prop" translate="no">feelCardRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#feelCards" translate="no">feelCards</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QStringList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#feelChoices" translate="no">feelChoices</a></b>(const QString &amp;<i>key</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#feelCount-prop" translate="no">feelCount</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QStringList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#feelKeys" translate="no">feelKeys</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#feelMax" translate="no">feelMax</a></b>(const QString &amp;<i>key</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QObject *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#feelStore-prop" translate="no">feelStore</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#feelValue" translate="no">feelValue</a></b>(const QString &amp;<i>key</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#follow-prop" translate="no">follow</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#followPicks" translate="no">followPicks</a></b>(const QList&lt;int&gt; &amp;<i>positions</i>, int <i>stepsPerBar</i>, int <i>dx</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#grid-prop" translate="no">grid</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#hasAutomation-prop" translate="no">hasAutomation</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#hasNotes-prop" translate="no">hasNotes</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#hasPreset" translate="no">hasPreset</a></b>(const QString &amp;<i>name</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#hasSectionSound" translate="no">hasSectionSound</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#hasSoundChoice" translate="no">hasSoundChoice</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#hasSoundPresets-prop" translate="no">hasSoundPresets</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#heardLive" translate="no">heardLive</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QList&lt;int&gt; </td><td class="memItemRight bottomAlign"><b><a href="machine.html#heldKeys-prop" translate="no">heldKeys</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QList&lt;int&gt; </td><td class="memItemRight bottomAlign"><b><a href="machine.html#heldPads-prop" translate="no">heldPads</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#hitsOf" translate="no">hitsOf</a></b>(const QVariantList &amp;<i>notes</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;QList&lt;int&gt;&gt; </td><td class="memItemRight bottomAlign"><b><a href="machine.html#hitsOf" translate="no">hitsOf</a></b>(const QVariantList &amp;<i>notes</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#holdsLiveNotes" translate="no">holdsLiveNotes</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#importUserSound" translate="no">importUserSound</a></b>(const QVariantMap &amp;<i>entry</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#key-prop" translate="no">key</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#keyForNote" translate="no">keyForNote</a></b>(int <i>note</i>, int <i>slot</i>, const Machine::KeyboardContext &amp;<i>context</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual KeysTarget </td><td class="memItemRight bottomAlign"><b><a href="machine.html#keysTarget" translate="no">keysTarget</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#kind-prop" translate="no">kind</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#kitNameOf" translate="no">kitNameOf</a></b>(const QString &amp;<i>path</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#label-prop" translate="no">label</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#landSectionMods" translate="no">landSectionMods</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="machine.html#level-prop" translate="no">level</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="machine.html#levelAt" translate="no">levelAt</a></b>(qreal <i>db</i>) const</td></tr>
@@ -229,22 +248,27 @@
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#loopBar-prop" translate="no">loopBar</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#maxOctave-prop" translate="no">maxOctave</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#minOctave-prop" translate="no">minOctave</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#moveHits" translate="no">moveHits</a></b>(const QVariantList &amp;<i>picks</i>, const QVariantList &amp;<i>targets</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;QList&lt;int&gt;&gt; </td><td class="memItemRight bottomAlign"><b><a href="machine.html#moveHits" translate="no">moveHits</a></b>(const QVariantList &amp;<i>picks</i>, const QVariantList &amp;<i>targets</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#muted-prop" translate="no">muted</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#once-prop" translate="no">once</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#padKey" translate="no">padKey</a></b>(int <i>pad</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="machine.html#pan-prop" translate="no">pan</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#paused-prop" translate="no">paused</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#plateSound-prop" translate="no">plateSound</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#playLive" translate="no">playLive</a></b>(int <i>key</i>, bool <i>accented</i>, int <i>touch</i> = 0)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#playPosition-prop" translate="no">playPosition</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#playhead-prop" translate="no">playhead</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#playingSound" translate="no">playingSound</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#playsNotes-prop" translate="no">playsNotes</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#playsSections-prop" translate="no">playsSections</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#polyphonic-prop" translate="no">polyphonic</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#prepareSectionContent" translate="no">prepareSectionContent</a></b>(const QVariantMap &amp;<i>content</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#presets-prop" translate="no">presetChoices</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#presetEdited-prop" translate="no">presetEdited</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#presetEntry" translate="no">presetEntry</a></b>(const QString &amp;<i>name</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> PresetLibrary *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#presetLibrary" translate="no">presetLibrary</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#presetName-prop" translate="no">presetName</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#presets-prop" translate="no">presets</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#presets" translate="no">presets</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#press" translate="no">press</a></b>(Machine::Hold <i>hold</i>, int <i>id</i>, int <i>key</i>, bool <i>accented</i>, int <i>touch</i> = 0)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#pressPad" translate="no">pressPad</a></b>(int <i>pad</i>, int <i>key</i>, bool <i>accented</i>, int <i>touch</i> = 0)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#preview" translate="no">preview</a></b>(int <i>key</i>)</td></tr>
@@ -253,8 +277,9 @@
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#projectSource" translate="no">projectSource</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#quantise-prop" translate="no">quantise</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#recordExpression" translate="no">recordExpression</a></b>(int <i>status</i>, int <i>data1</i>, int <i>data2</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#recordLeadIn" translate="no">recordLeadIn</a></b>(int <i>key</i>, bool <i>accented</i>, int <i>touch</i>, double <i>into</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#recordLive" translate="no">recordLive</a></b>(int <i>key</i>, bool <i>accented</i>, int <i>touch</i> = 0)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#redo" translate="no">redo</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#redo" translate="no">redo</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#release" translate="no">release</a></b>(Machine::Hold <i>hold</i>, int <i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#releaseAll" translate="no">releaseAll</a></b>(Machine::Hold <i>hold</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#releaseLive" translate="no">releaseLive</a></b>(int <i>key</i>)</td></tr>
@@ -265,6 +290,8 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#removeSound" translate="no">removeSound</a></b>(const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#restore" translate="no">restore</a></b>(const QVariantMap &amp;<i>state</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#restrikeLive" translate="no">restrikeLive</a></b>(int <i>key</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#retranslate" translate="no">retranslate</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RigLoop *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#rigLoop" translate="no">rigLoop</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#rowNote" translate="no">rowNote</a></b>(int <i>row</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#saveAsPreset" translate="no">saveAsPreset</a></b>(const QString &amp;<i>name</i> = QString())</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#saveSound" translate="no">saveSound</a></b>(const QString &amp;<i>name</i>)</td></tr>
@@ -306,6 +333,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#viewBar-prop" translate="no">setViewBar</a></b>(int <i>bar</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#shapeSettings" translate="no">shapeSettings</a></b>(const QVariantList &amp;<i>picks</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#shapes-prop" translate="no">shapes</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#shapesRevision-prop" translate="no">shapesRevision</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#silence" translate="no">silence</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#skipped" translate="no">skipped</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> SoundControls *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#sound-prop" translate="no">sound</a></b>() const</td></tr>
@@ -316,12 +344,14 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundPreset-prop" translate="no">soundPreset</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundPresetControls" translate="no">soundPresetControls</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundPresetControlsOf" translate="no">soundPresetControlsOf</a></b>(const QString &amp;<i>name</i>) const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundPresets-prop" translate="no">soundPresets</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundPresets" translate="no">soundPresets</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundSource-prop" translate="no">soundSource</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundSourceName-prop" translate="no">soundSourceName</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundSources-prop" translate="no">soundSources</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundSourceOf" translate="no">soundSourceOf</a></b>(const QString &amp;<i>pick</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundSources-prop" translate="no">soundSourceRows</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundState" translate="no">soundState</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundTitle-prop" translate="no">soundTitle</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="machine.html#sounds-prop" translate="no">sounds</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#sourceEngine" translate="no">sourceEngine</a></b>(const QString &amp;<i>name</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#sourceEngineKind" translate="no">sourceEngineKind</a></b>(const QString &amp;<i>name</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#sourceOfKind" translate="no">sourceOfKind</a></b>(const QString &amp;<i>kind</i>) const</td></tr>
@@ -330,11 +360,11 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#stopLive" translate="no">stopLive</a></b>(int <i>key</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="machine.html#suggestedPresetName" translate="no">suggestedPresetName</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#track-prop" translate="no">track</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#undo" translate="no">undo</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#undo" translate="no">undo</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="machine.html#unityLevel-prop" translate="no">unityLevel</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#useProjectSound" translate="no">useProjectSound</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#userSoundEntries" translate="no">userSoundEntries</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#userSounds-prop" translate="no">userSounds</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#userSounds" translate="no">userSounds</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#viewBar-prop" translate="no">viewBar</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#writeAtCursor" translate="no">writeAtCursor</a></b>(int <i>key</i>, bool <i>accented</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#writeWithPrevious" translate="no">writeWithPrevious</a></b>(int <i>key</i>, bool <i>accented</i>)</td></tr>
@@ -364,6 +394,9 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#canRedo-prop" translate="no">historyChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#keyPressed" translate="no">keyPressed</a></b>(int <i>key</i>, bool <i>accented</i>, int <i>touch</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#keyReleased" translate="no">keyReleased</a></b>(int <i>key</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#keysTargetChanged" translate="no">keysTargetChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#keysTargetLost" translate="no">keysTargetLost</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#label-prop" translate="no">labelChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#level-prop" translate="no">levelChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#loopBar-prop" translate="no">loopBarChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#loopRestarted" translate="no">loopRestarted</a></b>()</td></tr>
@@ -372,16 +405,18 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#once-prop" translate="no">onceChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#pan-prop" translate="no">panChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#paused-prop" translate="no">pausedChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#plateSound-prop" translate="no">plateSoundChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#playPosition-prop" translate="no">playPositionChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#playhead-prop" translate="no">playheadChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#presetEdited-prop" translate="no">presetChanged</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#presets-prop" translate="no">presetsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#presetsChanged" translate="no">presetsChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#quantise-prop" translate="no">quantiseChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#rigChanged" translate="no">rigChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#shapes-prop" translate="no">shapesChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundPreset-prop" translate="no">soundPresetChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundSource-prop" translate="no">soundSourceChanged</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundSources-prop" translate="no">soundSourcesChanged</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#userSounds-prop" translate="no">userSoundsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundSourcesChanged" translate="no">soundSourcesChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#userSoundsChanged" translate="no">userSoundsChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#viewBar-prop" translate="no">viewBarChanged</a></b>()</td></tr>
 </table></div>
 <h2 id="static-public-members">Static Public Members</h2>
@@ -391,6 +426,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#MaxBars-var" translate="no">MaxBars</a></b></td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#SilentVelocity-var" translate="no">SilentVelocity</a></b></td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#StepsPerBar-var" translate="no">StepsPerBar</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#fitsBars" translate="no">fitsBars</a></b>(int <i>position</i>, int <i>bars</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#playOnNames" translate="no">playOnNames</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#pulsed" translate="no">pulsed</a></b>(int <i>velocity</i>, int <i>position</i>, int <i>amount</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#shiftInKey" translate="no">shiftInKey</a></b>(int <i>note</i>, int <i>steps</i>, int <i>root</i>, const QList&lt;int&gt; &amp;<i>scale</i>, bool <i>chromatic</i>)</td></tr>
@@ -406,12 +442,21 @@
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#liveFxVelocity" translate="no">liveFxVelocity</a></b>(int <i>velocity</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual float </td><td class="memItemRight bottomAlign"><b><a href="machine.html#noteGain" translate="no">noteGain</a></b>(int <i>note</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#nudgesHits" translate="no">nudgesHits</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#patternSilenced" translate="no">patternSilenced</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#patternSilenced" translate="no">patternSilenced</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#publishRows" translate="no">publishRows</a></b>(const QStringList &amp;<i>names</i>, const QList&lt;qreal&gt; &amp;<i>levels</i>, const QList&lt;bool&gt; &amp;<i>muted</i>, const QList&lt;bool&gt; &amp;<i>soloed</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#publishSteps" translate="no">publishSteps</a></b>(const QList&lt;QList&lt;bool&gt;&gt; &amp;<i>hits</i>, const QList&lt;bool&gt; &amp;<i>accents</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#putGridHits" translate="no">putGridHits</a></b>(const QList&lt;Machine::GridHit&gt; &amp;<i>clear</i>, const QList&lt;Machine::GridHit&gt; &amp;<i>set</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#refreshSounds" translate="no">refreshSounds</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#reshapeForPlay" translate="no">reshapeForPlay</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual int </td><td class="memItemRight bottomAlign"><b><a href="machine.html#shapeBank" translate="no">shapeBank</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="machine.html#shapeForPlay" translate="no">shapeForPlay</a></b>(int &amp;<i>pattern</i>, const PatternClip &amp;<i>clip</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="machine.html#shapesForPlay" translate="no">shapesForPlay</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QList&lt;QVariantMap&gt; </td><td class="memItemRight bottomAlign"><b><a href="machine.html#soundChoices" translate="no">soundChoices</a></b>() const</td></tr>
+</table></div>
+<h2 id="static-protected-members">Static Protected Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="machine.html#rollStep" translate="no">rollStep</a></b>(int <i>step</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="machine.html#rollStepRoles" translate="no">rollStepRoles</a></b>()</td></tr>
 </table></div>
 <!-- $$$Machine-description -->
 <div class="descr">
@@ -455,6 +500,16 @@
 <tr><td class="topAlign"><code translate="no">Machine::OnlyKick</code></td><td class="topAlign tblval"><code translate="no">2</code></td><td class="topAlign">Only the kick plays.</td></tr>
 </table></div>
 <!-- @@@KickMode -->
+</div>
+<div class="fnitem">
+<!-- $$$Rigs$$$BesideLane$$$Own -->
+<h3 class="fn" translate="no" id="Rigs-enum">enum class Machine::<span class="name">Rigs</span></h3>
+<p>Where a machine's rig sits.</p>
+<div class="table"><table class="valuelist"><tr valign="top" class="odd"><th class="tblConst">Constant</th><th class="tblval">Value</th><th class="tbldscr">Description</th></tr>
+<tr><td class="topAlign"><code translate="no">Machine::Rigs::BesideLane</code></td><td class="topAlign tblval"><code translate="no">0</code></td><td class="topAlign">A loop beside its lane (<a href="machine.html#rigLoop" translate="no">rigLoop</a>): what plays into the lane goes through it.</td></tr>
+<tr><td class="topAlign"><code translate="no">Machine::Rigs::Own</code></td><td class="topAlign tblval"><code translate="no">1</code></td><td class="topAlign">In what the machine plays itself, before its lane (LIVE IN's input, each of TAPE's lanes): it has no <a href="machine.html#rigLoop" translate="no">rigLoop</a>.</td></tr>
+</table></div>
+<!-- @@@Rigs -->
 </div>
 </div>
 <div class="prop">
@@ -523,7 +578,7 @@
 <p>This property holds whether this machine's pattern has an undone change to redo.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>canRedo</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> virtual bool </td><td class="memItemRight bottomAlign"><span class="name"><b>canRedo</b></span>() const</td></tr>
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -534,7 +589,7 @@
 <div class="fnitem">
 <!-- $$$canSavePresets-prop$$$canSavePresets -->
 <h3 class="fn" translate="no" id="canSavePresets-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">canSavePresets</span> : const <span class="type">bool</span></h3>
-<p>This property holds whether user presets can be saved and deleted here; always <code translate="no">true</code>.</p>
+<p>This property holds whether user presets can be saved and deleted here: whenever the machine has a library (LIVE IN has none).</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>canSavePresets</b></span>() const</td></tr>
@@ -548,7 +603,7 @@
 <p>The pattern covers the steps, notes, chords, bars, the samplers' slots and the automation; the mix, the sound, the effects and view state are not part of it. <a href="machine.html#restore" translate="no">restore</a>() clears the history.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>canUndo</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> virtual bool </td><td class="memItemRight bottomAlign"><span class="name"><b>canUndo</b></span>() const</td></tr>
 </table></div>
 <p><b>Notifier signal:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -625,25 +680,24 @@
 <!-- @@@feel -->
 </div>
 <div class="fnitem">
-<!-- $$$feelCards-prop$$$feelCards -->
-<h3 class="fn" translate="no" id="feelCards-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">feelCards</span> : const <span class="type">QVariantList</span></h3>
-<p>This property holds the feel's dials as the cards that show them: each a map with <code translate="no">title</code>, <code translate="no">params</code> (its keys of <a href="machine.html#feelKeys" translate="no">feelKeys</a>(), three at the most so the device's knobs 1 to 3 reach them all) and <code translate="no">choices</code> (a key that is a choice → <a href="machine.html#feelChoices" translate="no">feelChoices</a>()).</p>
+<!-- $$$feelCards-prop$$$feelCardRows -->
+<h3 class="fn" translate="no" id="feelCards-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">feelCards</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the feel's dials as the cards that show them, a list model with a row per card and the roles <code translate="no">title</code>, <code translate="no">params</code> (its keys of <a href="machine.html#feelKeys" translate="no">feelKeys</a>(), three at the most so the device's knobs 1 to 3 reach them all), <code translate="no">choices</code> (a key that is a choice → <a href="machine.html#feelChoices" translate="no">feelChoices</a>()) and <code translate="no">accent</code> (empty: the machine's). Filled from feelCards() the first time it is read.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> virtual QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="machine.html#feelCards" translate="no">feelCards</a></b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>feelCardRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@feelCards -->
 </div>
 <div class="fnitem">
-<!-- $$$feelKeys-prop$$$feelKeys -->
-<h3 class="fn" translate="no" id="feelKeys-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">feelKeys</span> : const <span class="type">QStringList</span></h3>
-<p>This property holds the amounts of the machine's feel, in the order its dials show them; none for a machine that plays as written (the SLOT SAMPLER).</p>
-<p>The drum machines and the PAD SAMPLER have <code translate="no">TIMING</code>, <code translate="no">VELOCITY</code> and <code translate="no">PULSE</code>; CHORDS <code translate="no">STRUM</code>, <code translate="no">DIRECTION</code>, <code translate="no">VELOCITY</code> and <code translate="no">TOP</code>; BASS and LEAD <code translate="no">VELOCITY</code> and <code translate="no">LENGTH</code> (the Feel names: English keys, translated where they are drawn).</p>
+<!-- $$$feelCount-prop$$$feelCount -->
+<h3 class="fn" translate="no" id="feelCount-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">feelCount</span> : const <span class="type">int</span></h3>
+<p>how many amounts the machine's feel has (<a href="machine.html#feelKeys" translate="no">feelKeys</a>()); 0 for a machine that plays as written.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> virtual QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="machine.html#feelKeys" translate="no">feelKeys</a></b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>feelCount</b></span>() const</td></tr>
 </table></div>
-<!-- @@@feelKeys -->
+<!-- @@@feelCount -->
 </div>
 <div class="fnitem">
 <!-- $$$feelStore-prop$$$feelStore -->
@@ -668,6 +722,16 @@
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>followChanged</b></span>()</td></tr>
 </table></div>
 <!-- @@@follow -->
+</div>
+<div class="fnitem">
+<!-- $$$grid-prop$$$grid -->
+<h3 class="fn" translate="no" id="grid-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">grid</span> : <span class="type"><a href="steprows.html" translate="no">StepRows</a></span>* const</h3>
+<p>This property holds the step grid (StepGrid's rows and cells), for the machines that have one: a row per sound with its mix, and the bar in view's cells with each hit's shape.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int *</td><td class="memItemRight bottomAlign"><span class="name"><b>grid</b></span>() const</td></tr>
+</table></div>
+<!-- @@@grid -->
 </div>
 <div class="fnitem">
 <!-- $$$hasAutomation-prop$$$hasAutomation$$$automationChanged -->
@@ -696,6 +760,16 @@
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>hasNotesChanged</b></span>()</td></tr>
 </table></div>
 <!-- @@@hasNotes -->
+</div>
+<div class="fnitem">
+<!-- $$$hasSoundPresets-prop$$$hasSoundPresets -->
+<h3 class="fn" translate="no" id="hasSoundPresets-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">hasSoundPresets</span> : const <span class="type">bool</span></h3>
+<p>This property holds whether the engine has factory sounds (<a href="machine.html#soundPresets" translate="no">soundPresets</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>hasSoundPresets</b></span>() const</td></tr>
+</table></div>
+<!-- @@@hasSoundPresets -->
 </div>
 <div class="fnitem">
 <!-- $$$heldKeys-prop$$$heldKeys$$$heldChanged -->
@@ -734,6 +808,30 @@
 <tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>key</b></span>() const</td></tr>
 </table></div>
 <!-- @@@key -->
+</div>
+<div class="fnitem">
+<!-- $$$kind-prop$$$kind -->
+<h3 class="fn" translate="no" id="kind-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">kind</span> : const <span class="type">QString</span></h3>
+<p>what sort of machine it is, kits.json's <code translate="no">kind</code>: <code translate="no">drum</code>, <code translate="no">mono</code>, <code translate="no">chords</code>, <code translate="no">sampler</code> or <code translate="no">pads</code>. The UI picks the machine's panel by it (page 5's second face shows whichever machine the sixth instrument holds).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>kind</b></span>() const</td></tr>
+</table></div>
+<!-- @@@kind -->
+</div>
+<div class="fnitem">
+<!-- $$$label-prop$$$label$$$labelChanged -->
+<h3 class="fn" translate="no" id="label-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">label</span> : <span class="type">QString</span></h3>
+<p>This property holds the machine's name as the screens say it (DRUMS 1, BASS, PADS), translated: its key's <a href="rolenames.html#label" translate="no">RoleNames::label</a>().</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>label</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>labelChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@label -->
 </div>
 <div class="fnitem">
 <!-- $$$level-prop$$$level$$$setLevelqreal$$$levelChanged -->
@@ -859,6 +957,20 @@
 <!-- @@@paused -->
 </div>
 <div class="fnitem">
+<!-- $$$plateSound-prop$$$plateSound$$$plateSoundChanged -->
+<h3 class="fn" translate="no" id="plateSound-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">plateSound</span> : <span class="type">QString</span></h3>
+<p>what the machine's nameplate says under its name: the sound source picked (a soundfont preset) when it is not the machine's own engine, else the factory sound's title, else the engine's; after &quot;§ &quot; when the section on screen has a sound of its own. Empty for a machine that plays no notes. <a href="drummachine.html" translate="no">DrumMachine</a> says its kit, <a href="livemachine.html" translate="no">LiveMachine</a> its source.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> virtual QString </td><td class="memItemRight bottomAlign"><span class="name"><b>plateSound</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>plateSoundChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@plateSound -->
+</div>
+<div class="fnitem">
 <!-- $$$playPosition-prop$$$playPosition$$$playPositionChanged -->
 <h3 class="fn" translate="no" id="playPosition-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">playPosition</span> : <span class="type">int</span></h3>
 <p>This property holds the step playing in the whole pattern (bar × 16 + step), or -1 while stopped.</p>
@@ -885,6 +997,26 @@
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>playheadChanged</b></span>()</td></tr>
 </table></div>
 <!-- @@@playhead -->
+</div>
+<div class="fnitem">
+<!-- $$$playsNotes-prop$$$playsNotes -->
+<h3 class="fn" translate="no" id="playsNotes-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">playsNotes</span> : const <span class="type">bool</span></h3>
+<p>This property holds whether the machine plays notes: keys, patterns, takes and a controller's expression reach it. <code translate="no">true</code> but for LIVE IN, which plays its input jacks.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> virtual bool </td><td class="memItemRight bottomAlign"><span class="name"><b>playsNotes</b></span>() const</td></tr>
+</table></div>
+<!-- @@@playsNotes -->
+</div>
+<div class="fnitem">
+<!-- $$$playsSections-prop$$$playsSections -->
+<h3 class="fn" translate="no" id="playsSections-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">playsSections</span> : const <span class="type">bool</span></h3>
+<p>This property holds whether the machine plays a part of its own in each section: a pattern's notes, TAPE's regions. ❚❚ pauses it, LOOP | ONCE says how a longer section plays it, CLEAR empties it. <code translate="no">true</code> but for LIVE IN, which plays its input jacks as they come.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> virtual bool </td><td class="memItemRight bottomAlign"><span class="name"><b>playsSections</b></span>() const</td></tr>
+</table></div>
+<!-- @@@playsSections -->
 </div>
 <div class="fnitem">
 <!-- $$$polyphonic-prop$$$polyphonic$$$soundSourceChanged -->
@@ -929,16 +1061,12 @@
 <!-- @@@presetName -->
 </div>
 <div class="fnitem">
-<!-- $$$presets-prop$$$presets$$$presetsChanged -->
-<h3 class="fn" translate="no" id="presets-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">presets</span> : <span class="type">QVariantList</span></h3>
-<p>every preset of its library, as maps with <code translate="no">name</code>, <code translate="no">genre</code>, <code translate="no">bars</code> and <code translate="no">user</code> (<a href="presetlibrary.html" translate="no">PresetLibrary</a>).</p>
+<!-- $$$presets-prop$$$presetChoices -->
+<h3 class="fn" translate="no" id="presets-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">presets</span> : <span class="type"><a href="presetchoices.html" translate="no">PresetChoices</a></span>* const</h3>
+<p>This property holds the PATTERN ▾ picker's list (<a href="presetchoices.html" translate="no">PresetChoices</a>): its library's presets (the device's), or the online catalog's or a USB stick's for it, one source at a time (<a href="presetchoices.html#show" translate="no">PresetChoices::show</a>()). The device's are filled the first time it is read, then kept up to date.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>presets</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>presetsChanged</b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> int *</td><td class="memItemRight bottomAlign"><span class="name"><b>presetChoices</b></span>() const</td></tr>
 </table></div>
 <!-- @@@presets -->
 </div>
@@ -958,6 +1086,16 @@
 <!-- @@@quantise -->
 </div>
 <div class="fnitem">
+<!-- $$$rigLoop-prop$$$rigLoop -->
+<h3 class="fn" translate="no" id="rigLoop-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">rigLoop</span> : <span class="type"><a href="rigloop.html" translate="no">RigLoop</a></span>* const</h3>
+<p>This property holds the machine's rig: a <a href="rigloop.html" translate="no">RigLoop</a> beside its lane, before its effects. What plays into the lane (its engines, its samples) also plays through the rig's rack of the effects' host, and comes back into the lane in place of its own sound while the rig has a pedal on. One for the project, the same in every section (<a href="machine.html#state" translate="no">state</a>() <code translate="no">rig</code>); its edits are steps of the project's history, its own (<code translate="no">KEY-rig</code>). Null for a machine whose sound goes through rigs of its own (<a href="machine.html#Rigs-enum" translate="no">Rigs::Own</a>: LIVE IN's input's, TAPE's lanes').</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RigLoop *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="machine.html#rigLoop" translate="no">rigLoop</a></b></span>() const</td></tr>
+</table></div>
+<!-- @@@rigLoop -->
+</div>
+<div class="fnitem">
 <!-- $$$shapes-prop$$$shapes$$$shapesChanged -->
 <h3 class="fn" translate="no" id="shapes-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">shapes</span> : <span class="type">QVariantMap</span></h3>
 <p>This property holds the hits that do not simply play every time, or at their row's velocity: <code translate="no">&quot;position:note&quot;</code> (an absolute step and a MIDI note) → <code translate="no">chance</code> (%), <code translate="no">ratchets</code>, <code translate="no">decay</code> (%), <code translate="no">playOn</code> (<a href="machine.html#playOnNames" translate="no">playOnNames</a>()) and <code translate="no">velocity</code> (% of the row's; a ghost note is one at <a href="machine.html#GhostCeiling-var" translate="no">GhostCeiling</a> or less).</p>
@@ -970,6 +1108,20 @@
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>shapesChanged</b></span>()</td></tr>
 </table></div>
 <!-- @@@shapes -->
+</div>
+<div class="fnitem">
+<!-- $$$shapesRevision-prop$$$shapesRevision$$$shapesChanged -->
+<h3 class="fn" translate="no" id="shapesRevision-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">shapesRevision</span> : <span class="type">int</span></h3>
+<p>Counts the changes of <a href="machine.html#shapes-prop" translate="no">shapes</a>(): a binding that reads a shape through a call (<a href="machine.html#shapeSettings" translate="no">shapeSettings</a>()) reads it to follow them, without converting <a href="machine.html#shapes-prop" translate="no">shapes</a>() to JavaScript.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>shapesRevision</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="machine.html#shapes-prop" translate="no">shapesChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@shapesRevision -->
 </div>
 <div class="fnitem">
 <!-- $$$sound-prop$$$sound -->
@@ -1010,16 +1162,6 @@
 <!-- @@@soundPreset -->
 </div>
 <div class="fnitem">
-<!-- $$$soundPresets-prop$$$soundPresets -->
-<h3 class="fn" translate="no" id="soundPresets-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">soundPresets</span> : const <span class="type">QVariantList</span></h3>
-<p>This property holds the engine's factory sounds (kits.json <code translate="no">soundPresets</code>, an LV2 presets file), as maps with <code translate="no">name</code> and <code translate="no">category</code>; the categories CHORDS, PADS, KEYS, ARPS, LEADS, BASS, FX and DRUMS come first, in that order.</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>soundPresets</b></span>() const</td></tr>
-</table></div>
-<!-- @@@soundPresets -->
-</div>
-<div class="fnitem">
 <!-- $$$soundSource-prop$$$soundSource$$$setSoundSourceint$$$soundSourceChanged -->
 <h3 class="fn" translate="no" id="soundSource-prop"><span class="name">soundSource</span> : <span class="type">int</span></h3>
 <p>This property holds the index in <a href="machine.html#soundSources-prop" translate="no">soundSources</a> of the source in use; 0 is the machine's own engine. The studio restarts the engine on soundSourceChanged(). Saved with the project by name.</p>
@@ -1049,16 +1191,12 @@
 <!-- @@@soundSourceName -->
 </div>
 <div class="fnitem">
-<!-- $$$soundSources-prop$$$soundSources$$$soundSourcesChanged -->
-<h3 class="fn" translate="no" id="soundSources-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">soundSources</span> : <span class="type">QVariantList</span></h3>
-<p>This property holds the sources the machine can play through, as maps with <code translate="no">name</code> and <code translate="no">kind</code>: its own engine (kits.json <code translate="no">sourceName</code>) first, then kits.json's <code translate="no">sources</code>, then the imported soundfonts (<a href="machine.html#setImportedSources" translate="no">setImportedSources</a>()).</p>
+<!-- $$$soundSources-prop$$$soundSourceRows -->
+<h3 class="fn" translate="no" id="soundSources-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">soundSources</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the sources the machine can play through, a list model with a row per source and the roles <code translate="no">name</code>, <code translate="no">kind</code>, <code translate="no">group</code>, <code translate="no">folder</code>, <code translate="no">family</code>, <code translate="no">genre</code>, <code translate="no">maker</code> and <code translate="no">font</code>: its own engine (kits.json <code translate="no">sourceName</code>) first, then kits.json's <code translate="no">sources</code>, then the imported soundfonts (<a href="machine.html#setImportedSources" translate="no">setImportedSources</a>()). Filled the first time it is read, then kept up to date.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>soundSources</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>soundSourcesChanged</b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>soundSourceRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@soundSources -->
 </div>
@@ -1077,6 +1215,16 @@
 <!-- @@@soundTitle -->
 </div>
 <div class="fnitem">
+<!-- $$$sounds-prop$$$sounds -->
+<h3 class="fn" translate="no" id="sounds-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">sounds</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the sound picker's list: the sounds the user saved for the machine (MY SOUNDS, each picked as &quot;my:&quot; and its name) and then the machine's own choices (<a href="machine.html#soundChoices" translate="no">soundChoices</a>()). Each row has the roles <code translate="no">name</code>, <code translate="no">pick</code> (the value chosen), <code translate="no">category</code> (the subtitle), <code translate="no">group</code>, <code translate="no">folder</code>, <code translate="no">family</code>, <code translate="no">genre</code>, <code translate="no">maker</code>, <code translate="no">font</code>, <code translate="no">kind</code> and <code translate="no">path</code>, empty where a choice has none. Filled the first time it is read, then kept up to date.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>sounds</b></span>() const</td></tr>
+</table></div>
+<!-- @@@sounds -->
+</div>
+<div class="fnitem">
 <!-- $$$stepCount-prop$$$stepCount -->
 <h3 class="fn" translate="no" id="stepCount-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">stepCount</span> : const <span class="type">int</span></h3>
 <p>This property holds the steps per bar: 16.</p>
@@ -1089,7 +1237,7 @@
 <div class="fnitem">
 <!-- $$$track-prop$$$track -->
 <h3 class="fn" translate="no" id="track-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">track</span> : const <span class="type">int</span></h3>
-<p>This property holds the sketchpad track it plays on, 0 to 9; the mixer reads its meter by it.</p>
+<p>This property holds the sketchpad track it plays on (libravving::Sequencer::Tracks of them); the mixer reads its meter by it.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>track</b></span>() const</td></tr>
@@ -1111,20 +1259,6 @@
 <!-- @@@unityLevel -->
 </div>
 <div class="fnitem">
-<!-- $$$userSounds-prop$$$userSounds$$$userSoundsChanged -->
-<h3 class="fn" translate="no" id="userSounds-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">userSounds</span> : <span class="type">QStringList</span></h3>
-<p>This property holds the names of the sounds saved for this machine with <a href="machine.html#saveSound" translate="no">saveSound</a>(); each holds a whole <a href="machine.html#soundState" translate="no">soundState</a>() and is kept across projects (<code translate="no">&lt;key&gt;-sounds.json</code> in <a href="paths.html#presets" translate="no">Paths::presets</a>()).</p>
-<p><b>Access functions:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QStringList </td><td class="memItemRight bottomAlign"><span class="name"><b>userSounds</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>userSoundsChanged</b></span>()</td></tr>
-</table></div>
-<!-- @@@userSounds -->
-</div>
-<div class="fnitem">
 <!-- $$$viewBar-prop$$$viewBar$$$setViewBarint$$$viewBarChanged -->
 <h3 class="fn" translate="no" id="viewBar-prop"><span class="name">viewBar</span> : <span class="type">int</span></h3>
 <p>This property holds the bar being viewed and edited, within bars. While the pattern plays (and <a href="machine.html#loopBar-prop" translate="no">loopBar</a> is off), setting it sets follow to whether the bar set is the one playing.</p>
@@ -1143,9 +1277,9 @@
 <div class="func">
 <h2>Member Function Documentation</h2>
 <div class="fnitem">
-<!-- $$$Machine[overload1]$$$MachineconstQVariantMap&constQVariantMap&PresetLibrary*GlobalEffects*QObject* -->
-<h3 class="fn" translate="no" id="Machine">Machine::<span class="name">Machine</span>(const <span class="type">QVariantMap</span> &amp;<i>config</i>, const <span class="type">QVariantMap</span> &amp;<i>state</i>, <span class="type"><a href="presetlibrary.html" translate="no">PresetLibrary</a></span> *<i>presets</i>, <span class="type"><a href="globaleffects.html" translate="no">GlobalEffects</a></span> *<i>globalEffects</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
-<p>Constructs a machine from <i translate="no">config</i>, its object in kits.json (<code translate="no">key</code>, <code translate="no">track</code>, <code translate="no">zynthianChannel</code>, <code translate="no">engine</code>, the optional <code translate="no">sound</code>, <code translate="no">sources</code>, <code translate="no">soundPresets</code> and <code translate="no">defaultPreset...</code>), and <i translate="no">state</i>, what the project saved for it (<a href="machine.html#state" translate="no">state</a>(); empty for a fresh project). <i translate="no">presets</i> is its preset library and <i translate="no">globalEffects</i> the studio's send effects, which its <a href="trackeffects.html" translate="no">TrackEffects</a> feed. <i translate="no">parent</i> is the QObject parent. The subclass calls restoreContent() from its own constructor.</p>
+<!-- $$$Machine[overload1]$$$MachineconstQVariantMap&constQVariantMap&PresetLibrary*GlobalEffects*QObject*Machine::Rigs -->
+<h3 class="fn" translate="no" id="Machine">Machine::<span class="name">Machine</span>(const <span class="type">QVariantMap</span> &amp;<i>config</i>, const <span class="type">QVariantMap</span> &amp;<i>state</i>, <span class="type"><a href="presetlibrary.html" translate="no">PresetLibrary</a></span> *<i>presets</i>, <span class="type"><a href="globaleffects.html" translate="no">GlobalEffects</a></span> *<i>globalEffects</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr, <span class="type"><a href="machine.html#Rigs-enum" translate="no">Machine::Rigs</a></span> <i>rigs</i> = Rigs::BesideLane)</h3>
+<p>Constructs a machine from <i translate="no">config</i>, its object in kits.json (<code translate="no">key</code>, <code translate="no">track</code>, <code translate="no">zynthianChannel</code>, <code translate="no">engine</code>, the optional <code translate="no">sound</code>, <code translate="no">sources</code>, <code translate="no">soundPresets</code> and <code translate="no">defaultPreset...</code>), and <i translate="no">state</i>, what the project saved for it (<a href="machine.html#state" translate="no">state</a>(); empty for a fresh project). <i translate="no">presets</i> is its preset library and <i translate="no">globalEffects</i> the studio's send effects, which its <a href="trackeffects.html" translate="no">TrackEffects</a> feed. <i translate="no">parent</i> is the QObject parent. <i translate="no">rigs</i> says where its rig sits: beside its lane (<a href="machine.html#rigLoop" translate="no">rigLoop</a>) unless it has rigs of its own. The subclass calls restoreContent() from its own constructor.</p>
 <!-- @@@Machine -->
 </div>
 <div class="fnitem">
@@ -1277,7 +1411,7 @@
 </div>
 <div class="fnitem">
 <!-- $$$copyHits[overload1]$$$copyHitsconstQVariantList&constQVariantList& -->
-<h3 class="fn" translate="no" id="copyHits"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantList</span> Machine::<span class="name">copyHits</span>(const <span class="type">QVariantList</span> &amp;<i>picks</i>, const <span class="type">QVariantList</span> &amp;<i>targets</i>)</h3>
+<h3 class="fn" translate="no" id="copyHits"><code class="details extra" translate="no">[invokable]</code> <span class="type">QList</span>&lt;<span class="type">QList</span>&lt;<span class="type">int</span>&gt;&gt; Machine::<span class="name">copyHits</span>(const <span class="type">QVariantList</span> &amp;<i>picks</i>, const <span class="type">QVariantList</span> &amp;<i>targets</i>)</h3>
 <p>Puts a copy of the step grid's hits in <i translate="no">picks</i> at <i translate="no">targets</i>, as <a href="machine.html#moveHits" translate="no">moveHits</a>() moves them, the originals kept: SELECT's ALT + ◀ ▶ on a drum or sampler grid. Returns the copies, as picks. An undoable edit.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@copyHits -->
@@ -1345,12 +1479,6 @@
 <!-- @@@engineKindFor -->
 </div>
 <div class="fnitem">
-<!-- $$$expectRestart[overload1]$$$expectRestart -->
-<h3 class="fn" translate="no" id="expectRestart"><span class="type">void</span> Machine::<span class="name">expectRestart</span>()</h3>
-<p>Tells the machine its pattern starts again from its first step on the next bar line (<a href="studio.html#restartAtNextBar" translate="no">Studio::restartAtNextBar</a>()): a live hit late in the bar before lands on the first step.</p>
-<!-- @@@expectRestart -->
-</div>
-<div class="fnitem">
 <!-- $$$expressionsOf[overload1]$$$expressionsOfint -->
 <h3 class="fn" translate="no" id="expressionsOf"><span class="type">QVariantMap</span> Machine::<span class="name">expressionsOf</span>(<span class="type">int</span> <i>source</i>) const</h3>
 <p>Returns the live expressions of source <i translate="no">source</i>, as <a href="machine.html#activeExpressions" translate="no">activeExpressions</a>() gives the playing source's.</p>
@@ -1363,11 +1491,10 @@
 <!-- @@@feelCard -->
 </div>
 <div class="fnitem">
-<!-- $$$feelCards -->
+<!-- $$$feelCards[overload1]$$$feelCards -->
 <h3 class="fn" translate="no" id="feelCards"><code class="details extra" translate="no">[virtual]</code> <span class="type">QVariantList</span> Machine::<span class="name">feelCards</span>() const</h3>
 <p>Returns the cards of the feel's dials (feelCards): one, Feel::Title, with every key here; a machine with more than three dials says how they are grouped.</p>
-<div class="admonition note"><p><b>Note: </b>Getter function for property feelCards. </p>
-</div><!-- @@@feelCards -->
+<!-- @@@feelCards -->
 </div>
 <div class="fnitem">
 <!-- $$$feelChanged -->
@@ -1384,11 +1511,11 @@
 </div><!-- @@@feelChoices -->
 </div>
 <div class="fnitem">
-<!-- $$$feelKeys -->
+<!-- $$$feelKeys[overload1]$$$feelKeys -->
 <h3 class="fn" translate="no" id="feelKeys"><code class="details extra" translate="no">[virtual]</code> <span class="type">QStringList</span> Machine::<span class="name">feelKeys</span>() const</h3>
-<p>Returns the amounts of the machine's feel (feelKeys); none here.</p>
-<div class="admonition note"><p><b>Note: </b>Getter function for property feelKeys. </p>
-</div><!-- @@@feelKeys -->
+<p>Returns the amounts of the machine's feel, in the order its dials show them; none here, as for a machine that plays as written (the SLOT SAMPLER).</p>
+<p>The drum machines and the PAD SAMPLER have <code translate="no">TIMING</code>, <code translate="no">VELOCITY</code> and <code translate="no">PULSE</code>; CHORDS <code translate="no">STRUM</code>, <code translate="no">DIRECTION</code>, <code translate="no">VELOCITY</code> and <code translate="no">TOP</code>; BASS and LEAD <code translate="no">VELOCITY</code> and <code translate="no">LENGTH</code> (the Feel names: English keys, translated where they are drawn).</p>
+<!-- @@@feelKeys -->
 </div>
 <div class="fnitem">
 <!-- $$$feelMax[overload1]$$$feelMaxconstQString& -->
@@ -1405,10 +1532,30 @@
 </div><!-- @@@feelValue -->
 </div>
 <div class="fnitem">
+<!-- $$$fitsBars[overload1]$$$fitsBarsintint -->
+<h3 class="fn" translate="no" id="fitsBars"><code class="details extra" translate="no">[static]</code> <span class="type">bool</span> Machine::<span class="name">fitsBars</span>(<span class="type">int</span> <i>position</i>, <span class="type">int</span> <i>bars</i>)</h3>
+<p>Returns whether step <i translate="no">position</i> is inside a pattern of <i translate="no">bars</i> bars (taken as 1 to <a href="machine.html#MaxBars-var" translate="no">MaxBars</a>): what a saved state keeps of its steps when it is opened.</p>
+<!-- @@@fitsBars -->
+</div>
+<div class="fnitem">
+<!-- $$$followPicks[overload1]$$$followPicksconstQList<int>&intint -->
+<h3 class="fn" translate="no" id="followPicks"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> Machine::<span class="name">followPicks</span>(const <span class="type">QList</span>&lt;<span class="type">int</span>&gt; &amp;<i>positions</i>, <span class="type">int</span> <i>stepsPerBar</i>, <span class="type">int</span> <i>dx</i>)</h3>
+<p>Shows the bar picked notes or hits went to, after a move or a copy by <i translate="no">dx</i> steps (negative: back): <i translate="no">positions</i> are their absolute steps, <i translate="no">stepsPerBar</i> the view's bar length. The bar on screen stays while one of them is still in it; else the view goes to the nearest bar they are in, the first one ahead after a move forward, the last one behind after a move back (<a href="machine.html#viewBar-prop" translate="no">setViewBar</a>()). Nothing happens for no positions.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@followPicks -->
+</div>
+<div class="fnitem">
 <!-- $$$gridRows[overload1]$$$gridRows -->
 <h3 class="fn" translate="no" id="gridRows"><code class="details extra" translate="no">[virtual protected]</code> <span class="type">int</span> Machine::<span class="name">gridRows</span>() const</h3>
 <p>Returns the step grid's row count; 0 for a machine without a step grid (the default).</p>
 <!-- @@@gridRows -->
+</div>
+<div class="fnitem">
+<!-- $$$hasPreset[overload1]$$$hasPresetconstQString& -->
+<h3 class="fn" translate="no" id="hasPreset"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> Machine::<span class="name">hasPreset</span>(const <span class="type">QString</span> &amp;<i>name</i>) const</h3>
+<p>Returns whether its library has a preset called <i translate="no">name</i>, the factory's or the user's.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@hasPreset -->
 </div>
 <div class="fnitem">
 <!-- $$$hasSectionSound -->
@@ -1467,7 +1614,7 @@
 </div>
 <div class="fnitem">
 <!-- $$$hitsOf[overload1]$$$hitsOfconstQVariantList& -->
-<h3 class="fn" translate="no" id="hitsOf"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantList</span> Machine::<span class="name">hitsOf</span>(const <span class="type">QVariantList</span> &amp;<i>notes</i>) const</h3>
+<h3 class="fn" translate="no" id="hitsOf"><code class="details extra" translate="no">[invokable]</code> <span class="type">QList</span>&lt;<span class="type">QList</span>&lt;<span class="type">int</span>&gt;&gt; Machine::<span class="name">hitsOf</span>(const <span class="type">QVariantList</span> &amp;<i>notes</i>) const</h3>
 <p>Returns every hit of the MIDI <i translate="no">notes</i> (a step grid's rows) in all the pattern's bars, as picks (<code translate="no">[position, note]</code>), in order: SELECT held on a drum or sampler grid.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@hitsOf -->
@@ -1501,6 +1648,30 @@
 <h3 class="fn" translate="no" id="keyReleased"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> Machine::<span class="name">keyReleased</span>(<span class="type">int</span> <i>key</i>)</h3>
 <p>No pad, step key or controller holds <i translate="no">key</i> now: a take ends its note there.</p>
 <!-- @@@keyReleased -->
+</div>
+<div class="fnitem">
+<!-- $$$keysTarget[overload1]$$$keysTarget -->
+<h3 class="fn" translate="no" id="keysTarget"><code class="details extra" translate="no">[virtual]</code> <span class="type"><a href="keystarget.html" translate="no">KeysTarget</a></span> Machine::<span class="name">keysTarget</span>() const</h3>
+<p>Returns the external instrument a controller's keys play while this machine is the one played, in place of the machine's own keys (<a href="keysout.html" translate="no">KeysOut</a>): none here. A machine that listens to such an instrument (a synth on an input, played over its MIDI device) names it, and says <a href="machine.html#keysTargetChanged" translate="no">keysTargetChanged</a>() when it changes.</p>
+<!-- @@@keysTarget -->
+</div>
+<div class="fnitem">
+<!-- $$$keysTargetChanged[overload1]$$$keysTargetChanged -->
+<h3 class="fn" translate="no" id="keysTargetChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> Machine::<span class="name">keysTargetChanged</span>()</h3>
+<p>Emitted when <a href="machine.html#keysTarget" translate="no">keysTarget</a>() may have changed.</p>
+<!-- @@@keysTargetChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$keysTargetLost[overload1]$$$keysTargetLost -->
+<h3 class="fn" translate="no" id="keysTargetLost"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> Machine::<span class="name">keysTargetLost</span>()</h3>
+<p>Emitted when what <a href="machine.html#keysTarget" translate="no">keysTarget</a>() named is gone (TAPE's lane taken away): what the keys hold there ends (<a href="keysout.html#endHeld" translate="no">KeysOut::endHeld</a>()), even when the target that follows is the same device.</p>
+<!-- @@@keysTargetLost -->
+</div>
+<div class="fnitem">
+<!-- $$$kitNameOf[overload1]$$$kitNameOfconstQString& -->
+<h3 class="fn" translate="no" id="kitNameOf"><code class="details extra" translate="no">[virtual]</code> <span class="type">QString</span> Machine::<span class="name">kitNameOf</span>(const <span class="type">QString</span> &amp;<i>path</i>) const</h3>
+<p>Returns &quot;&quot; for any <i translate="no">path</i>: a machine without drum kits knows no kit's name. <a href="drummachine.html" translate="no">DrumMachine</a> gives its kits'.</p>
+<!-- @@@kitNameOf -->
 </div>
 <div class="fnitem">
 <!-- $$$landSectionMods[overload1]$$$landSectionMods -->
@@ -1557,7 +1728,7 @@
 </div>
 <div class="fnitem">
 <!-- $$$moveHits[overload1]$$$moveHitsconstQVariantList&constQVariantList& -->
-<h3 class="fn" translate="no" id="moveHits"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariantList</span> Machine::<span class="name">moveHits</span>(const <span class="type">QVariantList</span> &amp;<i>picks</i>, const <span class="type">QVariantList</span> &amp;<i>targets</i>)</h3>
+<h3 class="fn" translate="no" id="moveHits"><code class="details extra" translate="no">[invokable]</code> <span class="type">QList</span>&lt;<span class="type">QList</span>&lt;<span class="type">int</span>&gt;&gt; Machine::<span class="name">moveHits</span>(const <span class="type">QVariantList</span> &amp;<i>picks</i>, const <span class="type">QVariantList</span> &amp;<i>targets</i>)</h3>
 <p>Moves the step grid's hits in <i translate="no">picks</i> (each <code translate="no">[position, note]</code>) to <i translate="no">targets</i>, the place for each pick (<code translate="no">[position, note]</code>: a later step, another row's note), with their shapes and nudges: SELECT's moves on a drum or sampler grid. A pick that is no hit, or whose target is off the grid, stays where it is; a hit landing on another becomes one, with the moved one's shape and nudge. Returns the picks where they went. An undoable edit.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@moveHits -->
@@ -1589,7 +1760,7 @@
 </div>
 <div class="fnitem">
 <!-- $$$patternSilenced[overload1]$$$patternSilenced -->
-<h3 class="fn" translate="no" id="patternSilenced"><code class="details extra" translate="no">[protected]</code> <span class="type">bool</span> Machine::<span class="name">patternSilenced</span>() const</h3>
+<h3 class="fn" translate="no" id="patternSilenced"><code class="details extra" translate="no">[virtual protected]</code> <span class="type">bool</span> Machine::<span class="name">patternSilenced</span>() const</h3>
 <p>Returns whether the sequencer skips the machine's pattern: muted (<a href="machine.html#muted-prop" translate="no">Machine::muted</a>), or cut by ONLY KICK (<a href="machine.html#applyKickMode" translate="no">applyKickMode</a>()). Either let go leaves the other in place.</p>
 <!-- @@@patternSilenced -->
 </div>
@@ -1613,6 +1784,12 @@
 <!-- @@@playingSound -->
 </div>
 <div class="fnitem">
+<!-- $$$prepareSectionContent[overload1]$$$prepareSectionContentconstQVariantMap& -->
+<h3 class="fn" translate="no" id="prepareSectionContent"><code class="details extra" translate="no">[virtual]</code> <span class="type">void</span> Machine::<span class="name">prepareSectionContent</span>(const <span class="type">QVariantMap</span> &amp;<i>content</i>)</h3>
+<p>Gets ready for a section's <i translate="no">content</i> that is coming (the next in the queue or the song), before it is cued: what takes long to make can be made ahead. Nothing here; TAPE makes its lanes' next rigs.</p>
+<!-- @@@prepareSectionContent -->
+</div>
+<div class="fnitem">
 <!-- $$$presetEntry[overload1]$$$presetEntryconstQString& -->
 <h3 class="fn" translate="no" id="presetEntry"><span class="type">QVariantMap</span> Machine::<span class="name">presetEntry</span>(const <span class="type">QString</span> &amp;<i>name</i>) const</h3>
 <p>Returns the whole pattern as a preset entry called <i translate="no">name</i>, not stored anywhere (<a href="presetlibrary.html#entryOf" translate="no">PresetLibrary::entryOf</a>()), with the sound heard (<a href="machine.html#playingSound" translate="no">playingSound</a>()) as <a href="machine.html#saveAsPreset" translate="no">saveAsPreset</a>() keeps it. A preset written to a USB stick is made from it.</p>
@@ -1623,6 +1800,18 @@
 <h3 class="fn" translate="no" id="presetLibrary"><span class="type"><a href="presetlibrary.html" translate="no">PresetLibrary</a></span> *Machine::<span class="name">presetLibrary</span>() const</h3>
 <p>Returns the pattern presets it reads and saves into; the three drum machines share one.</p>
 <!-- @@@presetLibrary -->
+</div>
+<div class="fnitem">
+<!-- $$$presets[overload1]$$$presets -->
+<h3 class="fn" translate="no" id="presets"><span class="type">QVariantList</span> Machine::<span class="name">presets</span>() const</h3>
+<p>Returns every preset of its library, as maps with <code translate="no">name</code>, <code translate="no">genre</code>, <code translate="no">bars</code>, <code translate="no">user</code> and the sound one keeps (<a href="presetlibrary.html#presets" translate="no">PresetLibrary::presets</a>()).</p>
+<!-- @@@presets -->
+</div>
+<div class="fnitem">
+<!-- $$$presetsChanged[overload1]$$$presetsChanged -->
+<h3 class="fn" translate="no" id="presetsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> Machine::<span class="name">presetsChanged</span>()</h3>
+<p>Emitted when its library's presets change (<a href="machine.html#presets" translate="no">presets</a> follows).</p>
+<!-- @@@presetsChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$press[overload1]$$$pressMachine::Holdintintboolint -->
@@ -1664,6 +1853,18 @@
 <!-- @@@projectSource -->
 </div>
 <div class="fnitem">
+<!-- $$$publishRows[overload1]$$$publishRowsconstQStringList&constQList<qreal>&constQList<bool>&constQList<bool>& -->
+<h3 class="fn" translate="no" id="publishRows"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> Machine::<span class="name">publishRows</span>(const <span class="type">QStringList</span> &amp;<i>names</i>, const <span class="type">QList</span>&lt;<span class="type">qreal</span>&gt; &amp;<i>levels</i>, const <span class="type">QList</span>&lt;<span class="type">bool</span>&gt; &amp;<i>muted</i>, const <span class="type">QList</span>&lt;<span class="type">bool</span>&gt; &amp;<i>soloed</i>)</h3>
+<p>Hands the rows to <a href="machine.html#grid-prop" translate="no">grid</a>: their sounds' <i translate="no">names</i>, <i translate="no">levels</i>, <i translate="no">muted</i> and <i translate="no">soloed</i>.</p>
+<!-- @@@publishRows -->
+</div>
+<div class="fnitem">
+<!-- $$$publishSteps[overload1]$$$publishStepsconstQList<QList<bool>>&constQList<bool>& -->
+<h3 class="fn" translate="no" id="publishSteps"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> Machine::<span class="name">publishSteps</span>(const <span class="type">QList</span>&lt;<span class="type">QList</span>&lt;<span class="type">bool</span>&gt;&gt; &amp;<i>hits</i>, const <span class="type">QList</span>&lt;<span class="type">bool</span>&gt; &amp;<i>accents</i>)</h3>
+<p>Hands the bar in view to <a href="machine.html#grid-prop" translate="no">grid</a>: <i translate="no">hits</i> by row then step, and the <i translate="no">accents</i>. Each lit cell carries its hit's shape (the row's note from <a href="machine.html#rowNote" translate="no">rowNote</a>(), the step's place from <a href="machine.html#viewBar-prop" translate="no">viewBar</a>). The machine calls it from refresh(); a shape's change calls it again with the same hits.</p>
+<!-- @@@publishSteps -->
+</div>
+<div class="fnitem">
 <!-- $$$pulsed[overload1]$$$pulsedintintint -->
 <h3 class="fn" translate="no" id="pulsed"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> Machine::<span class="name">pulsed</span>(<span class="type">int</span> <i>velocity</i>, <span class="type">int</span> <i>position</i>, <span class="type">int</span> <i>amount</i>)</h3>
 <p>Returns <i translate="no">velocity</i> as the pulse plays it on step <i translate="no">position</i>, by <i translate="no">amount</i> (0: as written, 100: the most): a beat's first 16th as written, its third (the off-beat 8th) softer by 40 % at 100, its second and fourth by 80 %, as a hand playing a stream of them does. A silent hit (0 or less) stays as it is and no hit falls silent.</p>
@@ -1683,6 +1884,12 @@
 </div><!-- @@@recordExpression -->
 </div>
 <div class="fnitem">
+<!-- $$$recordLeadIn[overload1]$$$recordLeadInintboolintdouble -->
+<h3 class="fn" translate="no" id="recordLeadIn"><span class="type">void</span> Machine::<span class="name">recordLeadIn</span>(<span class="type">int</span> <i>key</i>, <span class="type">bool</span> <i>accented</i>, <span class="type">int</span> <i>touch</i>, <span class="type">double</span> <i>into</i>)</h3>
+<p>Records the live <i translate="no">key</i>, accented when <i translate="no">accented</i> is true, struck in a count-in's last 16th with <i translate="no">into</i> (0 to 1) of that 16th gone (<a href="countin.html#intoLastSixteenth" translate="no">CountIn::intoLastSixteenth</a>()): on the step the transport starts from (the first, or the one a pause left it in), early by what is left of the 16th unless quantise is on. A <i translate="no">touch</i> is kept as <a href="machine.html#recordLive" translate="no">recordLive</a>() keeps it; the note is held for as long as the key is (<a href="machine.html#releaseLive" translate="no">releaseLive</a>()).</p>
+<!-- @@@recordLeadIn -->
+</div>
+<div class="fnitem">
 <!-- $$$recordLive[overload1]$$$recordLiveintboolint -->
 <h3 class="fn" translate="no" id="recordLive"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> Machine::<span class="name">recordLive</span>(<span class="type">int</span> <i>key</i>, <span class="type">bool</span> <i>accented</i>, <span class="type">int</span> <i>touch</i> = 0)</h3>
 <p>Plays the live <i translate="no">key</i>, accented when <i translate="no">accented</i> is true, and records it at the step nearest the transport's position; does nothing while stopped. With quantise off the hit keeps its offset from that step. A <i translate="no">touch</i> from 1 to 127 (a controller's velocity, as <a href="machine.html#playLive" translate="no">playLive</a>() takes it) is recorded with the hit, so it plays back at the velocity it was heard at (setHitVelocity()). The hit is written once the playhead has left its step, so the sequencer does not play it a second time.</p>
@@ -1691,10 +1898,16 @@
 </div>
 <div class="fnitem">
 <!-- $$$redo[overload1]$$$redo -->
-<h3 class="fn" translate="no" id="redo"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> Machine::<span class="name">redo</span>()</h3>
+<h3 class="fn" translate="no" id="redo"><code class="details extra" translate="no">[virtual invokable]</code> <span class="type">void</span> Machine::<span class="name">redo</span>()</h3>
 <p>Goes forward again one change of this machine's pattern (<a href="history.html#redoIn" translate="no">History::redoIn</a>()).</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@redo -->
+</div>
+<div class="fnitem">
+<!-- $$$refreshSounds[overload1]$$$refreshSounds -->
+<h3 class="fn" translate="no" id="refreshSounds"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> Machine::<span class="name">refreshSounds</span>() const</h3>
+<p>Fills <a href="machine.html#sounds-prop" translate="no">sounds</a>() again from the saved sounds and <a href="machine.html#soundChoices" translate="no">soundChoices</a>(), once something has read it (until then it is left empty: a picker never opened costs nothing). A machine whose <a href="machine.html#soundChoices" translate="no">soundChoices</a>() changed calls it.</p>
+<!-- @@@refreshSounds -->
 </div>
 <div class="fnitem">
 <!-- $$$release[overload1]$$$releaseMachine::Holdint -->
@@ -1759,7 +1972,7 @@
 <div class="fnitem">
 <!-- $$$restore[overload1]$$$restoreconstQVariantMap& -->
 <h3 class="fn" translate="no" id="restore"><span class="type">void</span> Machine::<span class="name">restore</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>)</h3>
-<p>Replaces everything <a href="machine.html#state" translate="no">state</a>() covers with the saved <i translate="no">state</i>; an empty map resets the machine to its defaults (default preset, kit, sound, effects and level). The machine's history is cleared.</p>
+<p>Replaces everything <a href="machine.html#state" translate="no">state</a>() covers with the saved <i translate="no">state</i>; an empty map resets the machine to its defaults (default preset, kit, sound, effects and level). The machine's history is cleared, and its rigs (<a href="machine.html#rigLoop" translate="no">rigLoop</a>, TAPE's lanes') play again if one was bypassed (<a href="pedalboard.html#bypassed-prop" translate="no">PedalBoard::bypassed</a>).</p>
 <!-- @@@restore -->
 </div>
 <div class="fnitem">
@@ -1767,6 +1980,37 @@
 <h3 class="fn" translate="no" id="restrikeLive"><span class="type">void</span> Machine::<span class="name">restrikeLive</span>(<span class="type">int</span> <i>key</i>)</h3>
 <p>Strikes the live <i translate="no">key</i> again for every holder (a pad sampler's FX restarting the pad, a new clip under a latch), each keeping its hold; a key no one holds is played as the machine's own (<a href="machine.html#playLive" translate="no">playLive</a>()).</p>
 <!-- @@@restrikeLive -->
+</div>
+<div class="fnitem">
+<!-- $$$retranslate[overload1]$$$retranslate -->
+<h3 class="fn" translate="no" id="retranslate"><span class="type">void</span> Machine::<span class="name">retranslate</span>()</h3>
+<p>Announces label and <a href="machine.html#plateSound-prop" translate="no">plateSound</a> again (<a href="machine.html#label-prop" translate="no">labelChanged</a>(), <a href="machine.html#plateSound-prop" translate="no">plateSoundChanged</a>()): the studio calls it when the language changes.</p>
+<!-- @@@retranslate -->
+</div>
+<div class="fnitem">
+<!-- $$$rigChanged[overload1]$$$rigChanged -->
+<h3 class="fn" translate="no" id="rigChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> Machine::<span class="name">rigChanged</span>()</h3>
+<p>Emitted when the rig's kept state changes (<a href="rigloop.html#changed" translate="no">RigLoop::changed</a>()).</p>
+<!-- @@@rigChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$rigLoop -->
+<h3 class="fn" translate="no" id="rigLoop"><span class="type"><a href="rigloop.html" translate="no">RigLoop</a></span> *Machine::<span class="name">rigLoop</span>() const</h3>
+<p>Returns its rig (rigLoop).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property rigLoop. </p>
+</div><!-- @@@rigLoop -->
+</div>
+<div class="fnitem">
+<!-- $$$rollStep[overload1]$$$rollStepint -->
+<h3 class="fn" translate="no" id="rollStep"><code class="details extra" translate="no">[static protected]</code> <span class="type">QVariantMap</span> Machine::<span class="name">rollStep</span>(<span class="type">int</span> <i>step</i>)</h3>
+<p>Returns <i translate="no">step</i>'s row of the piano roll's steps with nothing on it: no line note, nothing held, no notes, no flags.</p>
+<!-- @@@rollStep -->
+</div>
+<div class="fnitem">
+<!-- $$$rollStepRoles[overload1]$$$rollStepRoles -->
+<h3 class="fn" translate="no" id="rollStepRoles"><code class="details extra" translate="no">[static protected]</code> <span class="type">QStringList</span> Machine::<span class="name">rollStepRoles</span>()</h3>
+<p>Returns the roles of the piano roll's steps (<a href="monomachine.html#steps-prop" translate="no">MonoMachine::steps</a>, <a href="chordmachine.html#steps-prop" translate="no">ChordMachine::steps</a>): <code translate="no">step</code>, <code translate="no">lineNote</code>, <code translate="no">hold</code>, <code translate="no">holdStart</code>, <code translate="no">notes</code>, <code translate="no">tails</code>, <code translate="no">noteStarts</code>, <code translate="no">stacked</code>, <code translate="no">accent</code>, <code translate="no">slide</code>, <code translate="no">velocity</code> and <code translate="no">length</code>.</p>
+<!-- @@@rollStepRoles -->
 </div>
 <div class="fnitem">
 <!-- $$$rowNote[overload1]$$$rowNoteint -->
@@ -2011,6 +2255,12 @@
 <!-- @@@soundChoice -->
 </div>
 <div class="fnitem">
+<!-- $$$soundChoices[overload1]$$$soundChoices -->
+<h3 class="fn" translate="no" id="soundChoices"><code class="details extra" translate="no">[virtual protected]</code> <span class="type">QList</span>&lt;<span class="type">QVariantMap</span>&gt; Machine::<span class="name">soundChoices</span>() const</h3>
+<p>Returns the sound picker's choices after the saved sounds, as <a href="machine.html#sounds-prop" translate="no">sounds</a>() rows: the machine's sound sources (soundSources()), each picked by its name, its font (or its kind, for the machine's own engine) as the subtitle. A machine whose picker offers other things (factory sounds, drum kits) overrides it.</p>
+<!-- @@@soundChoices -->
+</div>
+<div class="fnitem">
 <!-- $$$soundControlsOf[overload1]$$$soundControlsOfint -->
 <h3 class="fn" translate="no" id="soundControlsOf"><span class="type"><a href="soundcontrols.html" translate="no">SoundControls</a></span> *Machine::<span class="name">soundControlsOf</span>(<span class="type">int</span> <i>source</i>) const</h3>
 <p>Returns the sound controls (MODS) of source <i translate="no">source</i>: the own engine's, the one set every soundfont source shares, or a synth source's own; null without any.</p>
@@ -2033,6 +2283,24 @@
 <h3 class="fn" translate="no" id="soundPresetControlsOf"><span class="type">QVariantMap</span> Machine::<span class="name">soundPresetControlsOf</span>(const <span class="type">QString</span> &amp;<i>name</i>) const</h3>
 <p>Returns the ports the factory sound <i translate="no">name</i> sets, less those the machine keeps (kits.json <code translate="no">soundPresets.keep</code>) and those that are no sound; empty for an unknown or empty <i translate="no">name</i>.</p>
 <!-- @@@soundPresetControlsOf -->
+</div>
+<div class="fnitem">
+<!-- $$$soundPresets[overload1]$$$soundPresets -->
+<h3 class="fn" translate="no" id="soundPresets"><span class="type">QVariantList</span> Machine::<span class="name">soundPresets</span>() const</h3>
+<p>Returns the engine's factory sounds (kits.json <code translate="no">soundPresets</code>, an LV2 presets file), as maps with <code translate="no">name</code> and <code translate="no">category</code>; the categories CHORDS, PADS, KEYS, ARPS, LEADS, BASS, FX and DRUMS come first, in that order.</p>
+<!-- @@@soundPresets -->
+</div>
+<div class="fnitem">
+<!-- $$$soundSourceOf[overload1]$$$soundSourceOfconstQString& -->
+<h3 class="fn" translate="no" id="soundSourceOf"><span class="type">QString</span> Machine::<span class="name">soundSourceOf</span>(const <span class="type">QString</span> &amp;<i>pick</i>) const</h3>
+<p>Returns the source a sound picker's choice <i translate="no">pick</i> plays on, by its name: a source's own name, or for a factory sound (<a href="machine.html#soundPresets" translate="no">soundPresets</a>(), CHORDS' TAL sounds) the machine's own engine, source 0; &quot;&quot; for neither.</p>
+<!-- @@@soundSourceOf -->
+</div>
+<div class="fnitem">
+<!-- $$$soundSourcesChanged[overload1]$$$soundSourcesChanged -->
+<h3 class="fn" translate="no" id="soundSourcesChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> Machine::<span class="name">soundSourcesChanged</span>()</h3>
+<p>Emitted when the sources the machine can play through changed (soundSources()): the <a href="machine.html#soundSources-prop" translate="no">soundSources</a> and <a href="machine.html#sounds-prop" translate="no">sounds</a> list models follow.</p>
+<!-- @@@soundSourcesChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$soundState[overload1]$$$soundState -->
@@ -2082,7 +2350,7 @@
 </div>
 <div class="fnitem">
 <!-- $$$undo[overload1]$$$undo -->
-<h3 class="fn" translate="no" id="undo"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> Machine::<span class="name">undo</span>()</h3>
+<h3 class="fn" translate="no" id="undo"><code class="details extra" translate="no">[virtual invokable]</code> <span class="type">void</span> Machine::<span class="name">undo</span>()</h3>
 <p>Goes back one change of this machine's pattern (<a href="history.html#undoIn" translate="no">History::undoIn</a>()).</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@undo -->
@@ -2099,6 +2367,18 @@
 <h3 class="fn" translate="no" id="userSoundEntries"><span class="type">QVariantList</span> Machine::<span class="name">userSoundEntries</span>() const</h3>
 <p>Returns the saved sounds as stored, for export: maps with <code translate="no">name</code> and <code translate="no">state</code>.</p>
 <!-- @@@userSoundEntries -->
+</div>
+<div class="fnitem">
+<!-- $$$userSounds[overload1]$$$userSounds -->
+<h3 class="fn" translate="no" id="userSounds"><span class="type">QStringList</span> Machine::<span class="name">userSounds</span>() const</h3>
+<p>Returns the names of the sounds saved for this machine with <a href="machine.html#saveSound" translate="no">saveSound</a>(); each holds a whole <a href="machine.html#soundState" translate="no">soundState</a>() and is kept across projects (<code translate="no">&lt;key&gt;-sounds.json</code> in <a href="paths.html#presets" translate="no">Paths::presets</a>()).</p>
+<!-- @@@userSounds -->
+</div>
+<div class="fnitem">
+<!-- $$$userSoundsChanged[overload1]$$$userSoundsChanged -->
+<h3 class="fn" translate="no" id="userSoundsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> Machine::<span class="name">userSoundsChanged</span>()</h3>
+<p>Emitted when a sound was saved for the machine or removed (<a href="machine.html#userSounds" translate="no">userSounds</a>()): <a href="machine.html#sounds-prop" translate="no">sounds</a> follows.</p>
+<!-- @@@userSoundsChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$usesFlats[overload1]$$$usesFlatsintconstQList<int>& -->
@@ -2144,7 +2424,7 @@
 <div class="fnitem">
 <!-- $$$MaxBars -->
 <h3 class="fn" translate="no" id="MaxBars-var">const <span class="type">int</span> Machine::<span class="name">MaxBars</span></h3>
-<p>This variable holds the longest pattern, in bars: 8.</p>
+<p>This variable holds the longest pattern, in bars: 8, libravving::Pattern::MaxBars (the longest the sequencer plays).</p>
 <!-- @@@MaxBars -->
 </div>
 <div class="fnitem">
@@ -2156,7 +2436,7 @@
 <div class="fnitem">
 <!-- $$$StepsPerBar -->
 <h3 class="fn" translate="no" id="StepsPerBar-var">const <span class="type">int</span> Machine::<span class="name">StepsPerBar</span></h3>
-<p>This variable holds the steps in a bar: 16.</p>
+<p>This variable holds the steps in a bar: 16, libravving::Pattern::StepsPerBar (the sequencer's).</p>
 <!-- @@@StepsPerBar -->
 </div>
 </div>

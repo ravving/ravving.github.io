@@ -5,9 +5,9 @@
 <!-- iconpacks.cpp -->
   <meta name="description" content="The icon packs SETTINGS → LOOK → ICONS offers beside the built-in sets, one JSON file each, and which set the UI draws.">
   <meta name="keywords" content="class">
-  <title>IconPacks Class | ravving C++ API 0.7.0</title>
+  <title>IconPacks Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -85,25 +85,27 @@
 </table></div>
 <ul>
 <li><a href="iconpacks-members.html">List of all members, including inherited members</a></li>
+<li>IconPacks is part of <a href="ravving-system.html">Device, network and files</a>.</li>
 </ul>
 <h2 id="properties">Properties</h2>
 <ul>
 <li class="fn" translate="no"><b><a href="iconpacks.html#chosen-prop" translate="no">chosen</a></b> : QString</li>
-<li class="fn" translate="no"><b><a href="iconpacks.html#packs-prop" translate="no">packs</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="iconpacks.html#packs-prop" translate="no">packs</a></b> : RowsModel* const</li>
 <li class="fn" translate="no"><b><a href="iconpacks.html#set-prop" translate="no">set</a></b> : QString</li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#IconPacks" translate="no">IconPacks</a></b>(QObject *<i>parent</i> = nullptr)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#chosen-prop" translate="no">chosen</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#packs-prop" translate="no">packs</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#packs-prop" translate="no">packRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#packs" translate="no">packs</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#set-prop" translate="no">set</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#chosen-prop" translate="no">setChosen</a></b>(const QString &amp;<i>key</i>)</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#chosen-prop" translate="no">chosenChanged</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#packs-prop" translate="no">packsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#packsChanged" translate="no">packsChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="iconpacks.html#set-prop" translate="no">setChanged</a></b>()</td></tr>
 </table></div>
 <h2 id="static-public-members">Static Public Members</h2>
@@ -151,16 +153,12 @@
 <!-- @@@chosen -->
 </div>
 <div class="fnitem">
-<!-- $$$packs-prop$$$packs$$$packsChanged -->
-<h3 class="fn" translate="no" id="packs-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">packs</span> : <span class="type">QVariantList</span></h3>
-<p>This property holds the packs, by key: maps with <code translate="no">key</code>, <code translate="no">set</code> (the folder drawn, <a href="iconpacks.html#set-prop" translate="no">set</a>), <code translate="no">name</code>, <code translate="no">about</code>, <code translate="no">author</code>, <code translate="no">grid</code> and <code translate="no">count</code> (how many icons it draws). Emits packsChanged() when a file is added, changed or removed.</p>
+<!-- $$$packs-prop$$$packRows -->
+<h3 class="fn" translate="no" id="packs-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">packs</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the packs, by key, with the roles <code translate="no">key</code>, <code translate="no">set</code> (the folder drawn, <a href="iconpacks.html#set-prop" translate="no">set</a>), <code translate="no">name</code>, <code translate="no">about</code>, <code translate="no">author</code>, <code translate="no">grid</code> and <code translate="no">count</code> (how many icons it draws). <a href="iconpacks.html#packsChanged" translate="no">packsChanged</a>() is emitted when a file is added, changed or removed.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>packs</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>packsChanged</b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>packRows</b></span>() const</td></tr>
 </table></div>
 <!-- @@@packs -->
 </div>
@@ -234,6 +232,18 @@
 <h3 class="fn" translate="no" id="keyOf"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> IconPacks::<span class="name">keyOf</span>(const <span class="type">QString</span> &amp;<i>name</i>)</h3>
 <p>Returns the key and file name a pack called <i translate="no">name</i> gets: lower case, every run of other characters than letters and digits a dash (<code translate="no">&quot;Night Bus&quot;</code> → <code translate="no">night-bus</code>).</p>
 <!-- @@@keyOf -->
+</div>
+<div class="fnitem">
+<!-- $$$packs[overload1]$$$packs -->
+<h3 class="fn" translate="no" id="packs"><span class="type">QVariantList</span> IconPacks::<span class="name">packs</span>() const</h3>
+<p>Returns the packs, as maps with the roles <a href="iconpacks.html#packs-prop" translate="no">packRows</a>() has (for C++).</p>
+<!-- @@@packs -->
+</div>
+<div class="fnitem">
+<!-- $$$packsChanged[overload1]$$$packsChanged -->
+<h3 class="fn" translate="no" id="packsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> IconPacks::<span class="name">packsChanged</span>()</h3>
+<p>The packs on the device changed (packs).</p>
+<!-- @@@packsChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$readFile[overload1]$$$readFileconstQString&QStringList* -->

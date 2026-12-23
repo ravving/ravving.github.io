@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Packaging · ravving docs</title>
-<link rel="stylesheet" href="../site.css?v=a5a0ead125">
+<link rel="stylesheet" href="../site.css?v=9af7e9d13b">
 <script src="../assets/theme.js?v=3307b56d38"></script>
 <script src="../assets/icons.js?v=d6def946c7" defer></script>
 <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -120,7 +120,8 @@ places.</p>
 <h3 id="the-setup-page-before-installing">The setup page, before installing</h3>
 <p><code>default-app.sh deps DIR [--install] [--json]</code> runs <code>check-requirements.py</code> from the bundle. It
 checks every requirement, and every library the bundle's ravving links to (<code>ldd</code>'s "not found").
-<code>requirements.json</code>'s <code>libraries</code> names the Debian package of each library ravving links to.</p>
+<code>requirements.json</code>'s <code>libraries</code> names the Debian package of each library ravving and
+<code>ravving-fx</code> link to.</p>
 <ul>
 <li>The page lists what's missing, the feature each costs, and what brings it: a Debian package,
   or "in this bundle" for a file the AppImage carries (ravving's WirePlumber settings).</li>
@@ -193,6 +194,16 @@ checks every requirement, and every library the bundle's ravving links to (<code
 <td>sound at all</td>
 <td>libravving.so, ravving's sound library</td>
 <td>in the bundle (<code>usr/lib</code>): <code>install</code> puts it in <code>/usr/lib</code></td>
+</tr>
+<tr>
+<td>the input effects, LIVE IN's pedals</td>
+<td><code>ravving-fx</code>, the effects' host (it links lilv and FFTW: <code>libraries</code>), and <code>ravving.lv2</code>, ravving's own LV2 plugins (SLICE, REVERSE)</td>
+<td>in the bundle (<code>usr/bin</code>, <code>usr/lib/lv2</code>): <code>install</code> puts them in <code>/usr/bin</code> and <code>/usr/lib/lv2</code> (the bundle replaced as a whole); <code>ravving-fx</code> loads the bundle from <code>../lib/lv2</code> beside itself</td>
+</tr>
+<tr>
+<td>LIVE IN's VOICE pedals: VOX SYNTH, VOCODER, TALKBOX, HARD TUNE, DEGRADE, SHIFT</td>
+<td>mda's vocoder, talkbox and degrader, x42's pitch corrector (fat1), swh's frequency shifter: the LV2 bundles <code>mda.lv2</code>, <code>fat1.lv2</code> and <code>bode_shifter-swh.lv2</code> in <code>/usr/lib/lv2</code></td>
+<td><code>mda-lv2</code>, <code>x42-plugins</code>, <code>swh-lv2</code> (<code>voice-pedals</code>, a <code>feature</code>: without them a board keeps those pedals but does not play them, and their rigs play without them)</td>
 </tr>
 </tbody>
 </table>

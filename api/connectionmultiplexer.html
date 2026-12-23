@@ -5,9 +5,9 @@
 <!-- connectionmultiplexer.cpp -->
   <meta name="description" content="Every controller's messages as one stream (midi(), sysex()), each stamped with its controller and connection, a message come twice over a controller's several connections passed on once: the one reader of what the router says controllers send.">
   <meta name="keywords" content="class">
-  <title>ConnectionMultiplexer Class | ravving C++ API 0.7.0</title>
+  <title>ConnectionMultiplexer Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -100,6 +100,7 @@
 <!-- $$$ConnectionMultiplexer-description -->
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
+<p>What a sound module sends (a device the registry has as no controller, Controller::plays) is dropped: its notes, its knobs, its echo of what is sent to it, its System Exclusive.</p>
 <p>A controller plugged in several ways at once (a cable's two ports, its radio beside its cable; a port bridged twice) sends each message on each. The multiplexer keeps, for each controller, which connection each message last came on and when: the same message from <i>another</i> of its connections within CopyWindowMs is that one come the other way, and dropped. A message from the <i>same</i> connection again is never dropped (an endless knob's identical ticks), nor is anything from a controller with one connection. This is the one place copies are told from repeats; what reads the stream (<a href="midiinput.html" translate="no">MidiInput</a>, the drivers) sees each message once. Time comes from its own clock, or the one given (<a href="connectionmultiplexer.html#setClock" translate="no">setClock</a>()).</p>
 </div>
 <!-- @@@ConnectionMultiplexer -->
@@ -120,13 +121,13 @@
 <div class="fnitem">
 <!-- $$$receive[overload1]$$$receiveconstQString&intquint8quint8quint8 -->
 <h3 class="fn" translate="no" id="receive"><span class="type">void</span> ConnectionMultiplexer::<span class="name">receive</span>(const <span class="type">QString</span> &amp;<i>connection</i>, <span class="type">int</span> <i>size</i>, <span class="type">quint8</span> <i>byte0</i>, <span class="type">quint8</span> <i>byte1</i>, <span class="type">quint8</span> <i>byte2</i>)</h3>
-<p>The message <i translate="no">byte0</i> <i translate="no">byte1</i> <i translate="no">byte2</i> (<i translate="no">size</i> bytes) came on <i translate="no">connection</i>: passed on as <a href="connectionmultiplexer.html#midi" translate="no">midi</a>() unless it is a copy of one come on another connection of the same controller.</p>
+<p>The message <i translate="no">byte0</i> <i translate="no">byte1</i> <i translate="no">byte2</i> (<i translate="no">size</i> bytes) came on <i translate="no">connection</i>: passed on as <a href="connectionmultiplexer.html#midi" translate="no">midi</a>() unless it is a sound module's, or a copy of one come on another connection of the same controller.</p>
 <!-- @@@receive -->
 </div>
 <div class="fnitem">
 <!-- $$$receiveSysex[overload1]$$$receiveSysexconstQString&constQByteArray& -->
 <h3 class="fn" translate="no" id="receiveSysex"><span class="type">void</span> ConnectionMultiplexer::<span class="name">receiveSysex</span>(const <span class="type">QString</span> &amp;<i>connection</i>, const <span class="type">QByteArray</span> &amp;<i>bytes</i>)</h3>
-<p>The System Exclusive message <i translate="no">bytes</i> (what came between 0xF0 and 0xF7) came on <i translate="no">connection</i>: passed on as <a href="connectionmultiplexer.html#sysex" translate="no">sysex</a>() with its controller.</p>
+<p>The System Exclusive message <i translate="no">bytes</i> (what came between 0xF0 and 0xF7) came on <i translate="no">connection</i>: passed on as <a href="connectionmultiplexer.html#sysex" translate="no">sysex</a>() with its controller, unless it is a sound module's.</p>
 <!-- @@@receiveSysex -->
 </div>
 <div class="fnitem">

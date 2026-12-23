@@ -5,9 +5,9 @@
 <!-- controllerdrivers.cpp -->
   <meta name="description" content="The controllers ravving has a driver for (studio&lt;@op&gt;.&lt;/@op&gt;drivers): one ControllerDriver per controller a driver fits, started when the controller is plugged in, stopped when it goes or ravving quits.">
   <meta name="keywords" content="class">
-  <title>ControllerDrivers Class | ravving C++ API 0.7.0</title>
+  <title>ControllerDrivers Class | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -88,7 +88,7 @@
 </ul>
 <h2 id="properties">Properties</h2>
 <ul>
-<li class="fn" translate="no"><b><a href="controllerdrivers.html#devices-prop" translate="no">devices</a></b> : QVariantList</li>
+<li class="fn" translate="no"><b><a href="controllerdrivers.html#devices-prop" translate="no">devices</a></b> : RowsModel* const</li>
 </ul>
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
@@ -98,7 +98,8 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#controllerAdded" translate="no">controllerAdded</a></b>(const ControllerId &amp;<i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#controllerRemoved" translate="no">controllerRemoved</a></b>(const ControllerId &amp;<i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QObject *</td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#device" translate="no">device</a></b>(const QString &amp;<i>id</i>) const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#devices-prop" translate="no">devices</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#deviceRows" translate="no">deviceRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#devices" translate="no">devices</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#enabled" translate="no">enabled</a></b>(const QString &amp;<i>id</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#received" translate="no">received</a></b>(const ControllerId &amp;<i>id</i>, const QByteArray &amp;<i>bytes</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#setEnabled" translate="no">setEnabled</a></b>(const QString &amp;<i>id</i>, bool <i>enabled</i>)</td></tr>
@@ -106,7 +107,7 @@
 </table></div>
 <h2 id="signals">Signals</h2>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#devices-prop" translate="no">devicesChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="controllerdrivers.html#devicesChanged" translate="no">devicesChanged</a></b>()</td></tr>
 </table></div>
 <!-- $$$ControllerDrivers-description -->
 <div class="descr">
@@ -119,16 +120,12 @@
 <div class="prop">
 <h2>Property Documentation</h2>
 <div class="fnitem">
-<!-- $$$devices-prop$$$devices$$$devicesChanged -->
-<h3 class="fn" translate="no" id="devices-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">devices</span> : <span class="type">QVariantList</span></h3>
-<p>This property holds the controllers hosted, one entry per controller plugged in that a driver fits, each a map: <code translate="no">id</code>, <code translate="no">title</code> (the controller's name shown), <code translate="no">protocol</code>, <code translate="no">state</code>, <code translate="no">facts</code>, <code translate="no">enabled</code>.</p>
+<!-- $$$devices-prop$$$deviceRows -->
+<h3 class="fn" translate="no" id="devices-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">devices</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the controllers hosted, as a list model (<a href="controllerdrivers.html#deviceRows" translate="no">deviceRows</a>()): a row per controller plugged in that a driver fits, with the roles <code translate="no">id</code>, <code translate="no">title</code> (the controller's name shown), <code translate="no">protocol</code>, <code translate="no">state</code>, <code translate="no">facts</code>, <code translate="no">enabled</code>.</p>
 <p><b>Access functions:</b></p>
 <div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> QVariantList </td><td class="memItemRight bottomAlign"><span class="name"><b>devices</b></span>() const</td></tr>
-</table></div>
-<p><b>Notifier signal:</b></p>
-<div class="table"><table class="alignedsummary" translate="no">
-<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>devicesChanged</b></span>()</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b><a href="controllerdrivers.html#deviceRows" translate="no">deviceRows</a></b></span>() const</td></tr>
 </table></div>
 <!-- @@@devices -->
 </div>
@@ -156,7 +153,7 @@
 <div class="fnitem">
 <!-- $$$controllerAdded[overload1]$$$controllerAddedconstControllerId& -->
 <h3 class="fn" translate="no" id="controllerAdded"><span class="type">void</span> ControllerDrivers::<span class="name">controllerAdded</span>(const <span class="type"><a href="controllerid.html" translate="no">ControllerId</a></span> &amp;<i>id</i>)</h3>
-<p>The controller <i translate="no">id</i> was plugged in: hosted, if a driver fits it and it is enabled (listed, <a href="controllerdrivers.html#devices-prop" translate="no">devices</a>(), but not started if hosting it is off, so it can be turned on again).</p>
+<p>The controller <i translate="no">id</i> was plugged in: hosted, if a driver fits it and it is enabled (listed, <a href="controllerdrivers.html#devices" translate="no">devices</a>(), but not started if hosting it is off, so it can be turned on again).</p>
 <!-- @@@controllerAdded -->
 </div>
 <div class="fnitem">
@@ -171,6 +168,25 @@
 <p>Returns the <a href="controllerdriver.html" translate="no">ControllerDriver</a> hosting the controller <i translate="no">id</i>, null when none does.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@device -->
+</div>
+<div class="fnitem">
+<!-- $$$deviceRows -->
+<h3 class="fn" translate="no" id="deviceRows"><span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span> *ControllerDrivers::<span class="name">deviceRows</span>() const</h3>
+<p>Returns the controllers hosted as a list model (devices).</p>
+<div class="admonition note"><p><b>Note: </b>Getter function for property <a href="controllerdrivers.html#devices" translate="no">devices</a>. </p>
+</div><!-- @@@deviceRows -->
+</div>
+<div class="fnitem">
+<!-- $$$devices[overload1]$$$devices -->
+<h3 class="fn" translate="no" id="devices"><span class="type">QVariantList</span> ControllerDrivers::<span class="name">devices</span>() const</h3>
+<p>Returns the controllers hosted, one entry per controller plugged in that a driver fits, each a map: <code translate="no">id</code>, <code translate="no">title</code>, <code translate="no">protocol</code>, <code translate="no">state</code>, <code translate="no">facts</code>, <code translate="no">enabled</code> (devices).</p>
+<!-- @@@devices -->
+</div>
+<div class="fnitem">
+<!-- $$$devicesChanged[overload1]$$$devicesChanged -->
+<h3 class="fn" translate="no" id="devicesChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> ControllerDrivers::<span class="name">devicesChanged</span>()</h3>
+<p>Emitted when a device came, went or changed its state or facts (<a href="controllerdrivers.html#devices" translate="no">devices</a>(), the <a href="controllerdrivers.html#devices" translate="no">devices</a> rows).</p>
+<!-- @@@devicesChanged -->
 </div>
 <div class="fnitem">
 <!-- $$$enabled[overload1]$$$enabledconstQString& -->

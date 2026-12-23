@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- rigloop.cpp -->
+  <meta name="description" content="A rig in its owner's sound: a BoardRig, the rack of the effects' host that plays it, where it is patched and the RigBlend that brings it back.">
+  <meta name="keywords" content="class">
+  <title>RigLoop Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>RigLoop</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-types">Public Types</a></li>
+<li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#reimplemented-public-functions">Reimplemented Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">RigLoop Class</h1>
+<!-- $$$RigLoop-brief -->
+<p>A rig in its owner's sound: a <a href="boardrig.html" translate="no">BoardRig</a>, the rack of the effects' host that plays it, where it is patched and the <a href="rigblend.html" translate="no">RigBlend</a> that brings it back. <a href="#details">More...</a></p>
+<!-- @@@RigLoop -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;rigloop.h&gt;</code></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> Inherits:</td><td class="memItemRight bottomAlign"> <a href="historyparticipant.html" translate="no">HistoryParticipant</a> and </td></tr>
+</table></div>
+<ul>
+<li><a href="rigloop-members.html">List of all members, including inherited members</a></li>
+<li>RigLoop is part of <a href="ravving-audio.html">Audio, recording and export</a>.</li>
+</ul>
+<h2 id="public-types">Public Types</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="rigloop-patch.html" translate="no">Patch</a></b></td></tr>
+</table></div>
+<h2 id="properties">Properties</h2>
+<ul>
+<li class="fn" translate="no"><b><a href="rigloop.html#canRedo-prop" translate="no">canRedo</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="rigloop.html#canUndo-prop" translate="no">canUndo</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="rigloop.html#resting-prop" translate="no">resting</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="rigloop.html#rig-prop" translate="no">rig</a></b> : BoardRig* const</li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#RigLoop" translate="no">RigLoop</a></b>(const QString &amp;<i>name</i>, QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#dtor.RigLoop" translate="no">~RigLoop</a></b>() override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> PedalBoard *</td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#board" translate="no">board</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#canRedo-prop" translate="no">canRedo</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#canUndo-prop" translate="no">canUndo</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#inUse" translate="no">inUse</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#isBlank" translate="no">isBlank</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#isHeard" translate="no">isHeard</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#isPatched" translate="no">isPatched</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#resting-prop" translate="no">isResting</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#isSeated" translate="no">isSeated</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#name" translate="no">name</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#playsIn" translate="no">playsIn</a></b>(const QVariantMap &amp;<i>state</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#prepareState" translate="no">prepareState</a></b>(const QVariantMap &amp;<i>state</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#putState" translate="no">putState</a></b>(const QVariantMap &amp;<i>state</i>, std::optional&lt;int&gt; <i>clip</i> = std::nullopt)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> FxRack *</td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#rack" translate="no">rack</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#redo" translate="no">redo</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#restore" translate="no">restore</a></b>(const QVariantMap &amp;<i>state</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> BoardRig *</td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#rig-prop" translate="no">rig</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#setBlend" translate="no">setBlend</a></b>(RigBlend *<i>blend</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#setHeard" translate="no">setHeard</a></b>(bool <i>heard</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#setHistory" translate="no">setHistory</a></b>(History *<i>history</i>, const QString &amp;<i>label</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#setHost" translate="no">setHost</a></b>(FxHost *<i>host</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#setPatch" translate="no">setPatch</a></b>(JackWiring *<i>wiring</i>, const RigLoop::Patch &amp;<i>patch</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#setRack" translate="no">setRack</a></b>(FxRack *<i>rack</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#setReserved" translate="no">setReserved</a></b>(bool <i>reserved</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#state" translate="no">state</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#undo" translate="no">undo</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#wantsSeat" translate="no">wantsSeat</a></b>() const</td></tr>
+</table></div>
+<h2 id="reimplemented-public-functions">Reimplemented Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#applyHistoryState" translate="no">applyHistoryState</a></b>(const QVariantMap &amp;<i>state</i>) override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#historyKey" translate="no">historyKey</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QString </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#historyLabel" translate="no">historyLabel</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#historyMerges" translate="no">historyMerges</a></b>(const QVariantMap &amp;<i>state</i>) const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#historyState" translate="no">historyState</a></b>() const override</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#changed" translate="no">changed</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#edited" translate="no">edited</a></b>(const QString &amp;<i>kind</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#historyChanged" translate="no">historyChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#inUseChanged" translate="no">inUseChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#restingChanged" translate="no">restingChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#wantsSeatChanged" translate="no">wantsSeatChanged</a></b>()</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#LetGoMs-var" translate="no">LetGoMs</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#blankState" translate="no">blankState</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="rigloop.html#hasRig" translate="no">hasRig</a></b>(const QVariantMap &amp;<i>state</i>)</td></tr>
+</table></div>
+<!-- $$$RigLoop-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>Every owner of a rig has one: an input (<a href="inputchannel.html" translate="no">InputChannel</a>), each of TAPE's lanes (<a href="tapemachine.html" translate="no">TapeMachine</a>) and each instrument (<a href="machine.html#rigLoop" translate="no">Machine::rigLoop</a>()). The owner says what only it knows:</p>
+<ul>
+<li>the effects' host (<a href="rigloop.html#setHost" translate="no">setHost</a>()): the library its pedals come from, the key and the tempo they follow are the host's, the same for every rig, and its rack there (<a href="rigloop.html#setRack" translate="no">setRack</a>());</li>
+<li>where the loop sits (<a href="rigloop.html#setPatch" translate="no">setPatch</a>(), a Patch): between send and return ports of its own, or beside its track's lane;</li>
+<li>the blend its return runs (<a href="rigloop.html#setBlend" translate="no">setBlend</a>()): the loop tells it when the board is wet and at what level (<a href="pedalboard.html#isWet" translate="no">PedalBoard::isWet</a>(), <a href="pedalboard.html#heardLevel" translate="no">PedalBoard::heardLevel</a>());</li>
+<li>whether it is heard (<a href="rigloop.html#setHeard" translate="no">setHeard</a>()): the board plays only then, and while it does not rest.</li>
+</ul>
+<p>A loop with a rig (a pedal on its board, switched on or not) asks for a seat among the rigs the effects' host plays at once (<a href="rigloop.html#wantsSeat" translate="no">wantsSeat</a>(); a <a href="rigbudget.html" translate="no">RigBudget</a> it was added to gives them, first come, first seated). With a rig and no seat it rests (<a href="rigloop.html#resting-prop" translate="no">resting</a>): the board is not played and its owner's sound is dry. With no budget every loop plays.</p>
+<p>The rig as kept is <a href="rigloop.html#state" translate="no">state</a>(): the <code translate="no">rig</code> picked, the <code translate="no">pedals</code> as played, the <code translate="no">scene</code> in use and the <code translate="no">level</code>. <a href="rigloop.html#putState" translate="no">putState</a>() puts one on the board (on a clip's marker when given one), <a href="rigloop.html#restore" translate="no">restore</a>() does so for a project opened, <a href="rigloop.html#prepareState" translate="no">prepareState</a>() has the rack make one ahead.</p>
+<p><a href="rigloop.html#edited" translate="no">edited</a>() says the user changed it: a step for whoever keeps steps. Given a history (<a href="rigloop.html#setHistory" translate="no">setHistory</a>()), the loop keeps them itself, as a participant of its own: <a href="rigloop.html#canUndo-prop" translate="no">canUndo</a>, <a href="rigloop.html#undo" translate="no">undo</a>().</p>
+<p>GUI thread only.</p>
+</div>
+<!-- @@@RigLoop -->
+<div class="prop">
+<h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$canRedo-prop$$$canRedo$$$historyChanged -->
+<h3 class="fn" translate="no" id="canRedo-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">canRedo</span> : <span class="type">bool</span></h3>
+<p>This property holds whether a step taken back can be made again (<a href="rigloop.html#redo" translate="no">redo</a>()); <code translate="no">false</code> with no history.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>canRedo</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="rigloop.html#historyChanged" translate="no">historyChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@canRedo -->
+</div>
+<div class="fnitem">
+<!-- $$$canUndo-prop$$$canUndo$$$historyChanged -->
+<h3 class="fn" translate="no" id="canUndo-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">canUndo</span> : <span class="type">bool</span></h3>
+<p>This property holds whether one of its steps can be taken back (<a href="rigloop.html#undo" translate="no">undo</a>()); <code translate="no">false</code> with no history.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>canUndo</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="rigloop.html#historyChanged" translate="no">historyChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@canUndo -->
+</div>
+<div class="fnitem">
+<!-- $$$resting-prop$$$isResting$$$restingChanged -->
+<h3 class="fn" translate="no" id="resting-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">resting</span> : <span class="type">bool</span></h3>
+<p>This property holds whether it rests: it has a rig, but no seat among the rigs the effects' host plays at once (<a href="rigbudget.html" translate="no">RigBudget</a>), so its owner plays dry. It gets the first seat that is freed.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>isResting</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="rigloop.html#restingChanged" translate="no">restingChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@resting -->
+</div>
+<div class="fnitem">
+<!-- $$$rig-prop$$$rig -->
+<h3 class="fn" translate="no" id="rig-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">rig</span> : <span class="type"><a href="boardrig.html" translate="no">BoardRig</a></span>* const</h3>
+<p>its <a href="boardrig.html" translate="no">BoardRig</a>: the board, the rig picked and the rigs offered.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> BoardRig *</td><td class="memItemRight bottomAlign"><span class="name"><b>rig</b></span>() const</td></tr>
+</table></div>
+<!-- @@@rig -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$RigLoop[overload1]$$$RigLoopconstQString&QObject* -->
+<h3 class="fn" translate="no" id="RigLoop"><code class="details extra" translate="no">[explicit]</code> RigLoop::<span class="name">RigLoop</span>(const <span class="type">QString</span> &amp;<i>name</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs the loop <i translate="no">name</i> (its links' and its history's name: <code translate="no">live</code>, <code translate="no">tape1</code>, an instrument's key) with an empty board, no rack and no patch, with the given <i translate="no">parent</i>.</p>
+<!-- @@@RigLoop -->
+</div>
+<div class="fnitem">
+<!-- $$$~RigLoop[overload1]$$$~RigLoop -->
+<h3 class="fn" translate="no" id="dtor.RigLoop"><code class="details extra" translate="no">[override virtual noexcept]</code> RigLoop::<span class="name">~RigLoop</span>()</h3>
+<p>Destroys the loop: its links are taken away first, without a word (who listens may be on its way out with it), and its history forgets it.</p>
+<!-- @@@~RigLoop -->
+</div>
+<div class="fnitem">
+<!-- $$$applyHistoryState[overload1]$$$applyHistoryStateconstQVariantMap& -->
+<h3 class="fn" translate="no" id="applyHistoryState"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> RigLoop::<span class="name">applyHistoryState</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>)</h3>
+<p>Reimplements: <a href="historyparticipant.html#applyHistoryState" translate="no">HistoryParticipant::applyHistoryState</a>(const QVariantMap &amp;state).</p>
+<p>Puts <i translate="no">state</i> on the board (<a href="rigloop.html#putState" translate="no">putState</a>()).</p>
+<!-- @@@applyHistoryState -->
+</div>
+<div class="fnitem">
+<!-- $$$blankState[overload1]$$$blankState -->
+<h3 class="fn" translate="no" id="blankState"><code class="details extra" translate="no">[static]</code> <span class="type">QVariantMap</span> RigLoop::<span class="name">blankState</span>()</h3>
+<p>Returns <a href="rigloop.html#state" translate="no">state</a>() of a loop with nothing on it: no rig, no pedal, the first scene, 0 dB.</p>
+<!-- @@@blankState -->
+</div>
+<div class="fnitem">
+<!-- $$$board[overload1]$$$board -->
+<h3 class="fn" translate="no" id="board"><span class="type"><a href="pedalboard.html" translate="no">PedalBoard</a></span> *RigLoop::<span class="name">board</span>() const</h3>
+<p>Returns its board (<a href="rigloop.html#rig-prop" translate="no">rig</a>()'s).</p>
+<!-- @@@board -->
+</div>
+<div class="fnitem">
+<!-- $$$changed[overload1]$$$changed -->
+<h3 class="fn" translate="no" id="changed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> RigLoop::<span class="name">changed</span>()</h3>
+<p>Emitted when <a href="rigloop.html#state" translate="no">state</a>() may differ: after an edit, a state put on it, an undo or a redo.</p>
+<!-- @@@changed -->
+</div>
+<div class="fnitem">
+<!-- $$$edited[overload1]$$$editedconstQString& -->
+<h3 class="fn" translate="no" id="edited"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> RigLoop::<span class="name">edited</span>(const <span class="type">QString</span> &amp;<i>kind</i>)</h3>
+<p>Emitted after the user changed the rig: a pedal placed, switched, moved or taken off, a rig picked, a board started afresh or saved as a rig (<i translate="no">kind</i> empty: a step of its own), a scene picked (<code translate="no">scene</code>), or a turn (<code translate="no">level</code>, <code translate="no">knob SLOT KNOB</code>…: the turns of one dial follow each other with the same <i translate="no">kind</i> and join one step). Not for <a href="rigloop.html#putState" translate="no">putState</a>(), <a href="rigloop.html#restore" translate="no">restore</a>(), an undo or a redo.</p>
+<!-- @@@edited -->
+</div>
+<div class="fnitem">
+<!-- $$$hasRig[overload1]$$$hasRigconstQVariantMap& -->
+<h3 class="fn" translate="no" id="hasRig"><code class="details extra" translate="no">[static]</code> <span class="type">bool</span> RigLoop::<span class="name">hasRig</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>)</h3>
+<p>Returns whether <i translate="no">state</i> (as <a href="rigloop.html#state" translate="no">state</a>() gives it) has a rig: a pedal on its board, switched on or not. What a loop asks a seat for (<a href="rigloop.html#wantsSeat" translate="no">wantsSeat</a>()).</p>
+<!-- @@@hasRig -->
+</div>
+<div class="fnitem">
+<!-- $$$historyChanged -->
+<h3 class="fn" translate="no" id="historyChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> RigLoop::<span class="name">historyChanged</span>()</h3>
+<p>Emitted when <a href="rigloop.html#canUndo-prop" translate="no">canUndo</a> or <a href="rigloop.html#canRedo-prop" translate="no">canRedo</a> may have changed.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="rigloop.html#canRedo-prop" translate="no">canRedo</a> and <a href="rigloop.html#canUndo-prop" translate="no">canUndo</a>. </p>
+</div><!-- @@@historyChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$historyKey[overload1]$$$historyKey -->
+<h3 class="fn" translate="no" id="historyKey"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QString</span> RigLoop::<span class="name">historyKey</span>() const</h3>
+<p>Reimplements: <a href="historyparticipant.html#historyKey" translate="no">HistoryParticipant::historyKey</a>() const.</p>
+<p>Its name and <code translate="no">-rig</code>: <code translate="no">bass-rig</code>.</p>
+<!-- @@@historyKey -->
+</div>
+<div class="fnitem">
+<!-- $$$historyLabel[overload1]$$$historyLabel -->
+<h3 class="fn" translate="no" id="historyLabel"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QString</span> RigLoop::<span class="name">historyLabel</span>() const</h3>
+<p>Reimplements: <a href="historyparticipant.html#historyLabel" translate="no">HistoryParticipant::historyLabel</a>() const.</p>
+<p>The label <a href="rigloop.html#setHistory" translate="no">setHistory</a>() gave.</p>
+<!-- @@@historyLabel -->
+</div>
+<div class="fnitem">
+<!-- $$$historyMerges[overload1]$$$historyMergesconstQVariantMap& -->
+<h3 class="fn" translate="no" id="historyMerges"><code class="details extra" translate="no">[override virtual]</code> <span class="type">bool</span> RigLoop::<span class="name">historyMerges</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>) const</h3>
+<p>Reimplements: <a href="historyparticipant.html#historyMerges" translate="no">HistoryParticipant::historyMerges</a>(const QVariantMap &amp;state) const.</p>
+<p>The same dial turned again joins its step; any other edit is a step of its own.</p>
+<!-- @@@historyMerges -->
+</div>
+<div class="fnitem">
+<!-- $$$historyState[overload1]$$$historyState -->
+<h3 class="fn" translate="no" id="historyState"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QVariantMap</span> RigLoop::<span class="name">historyState</span>() const</h3>
+<p>Reimplements: <a href="historyparticipant.html#historyState" translate="no">HistoryParticipant::historyState</a>() const.</p>
+<p><a href="rigloop.html#state" translate="no">state</a>().</p>
+<!-- @@@historyState -->
+</div>
+<div class="fnitem">
+<!-- $$$inUse[overload1]$$$inUse -->
+<h3 class="fn" translate="no" id="inUse"><span class="type">bool</span> RigLoop::<span class="name">inUse</span>() const</h3>
+<p>Returns whether the loop is in use: its board has a pedal (switched on or not) or is still wet, and for <a href="rigloop.html#LetGoMs-var" translate="no">LetGoMs</a> after it was emptied; a project opened with no rig on it (<a href="rigloop.html#restore" translate="no">restore</a>()) lets go at once. Whoever brings a loop back only while one is in use reads it (<a href="rigreturns.html" translate="no">RigReturns</a>).</p>
+<!-- @@@inUse -->
+</div>
+<div class="fnitem">
+<!-- $$$inUseChanged[overload1]$$$inUseChanged -->
+<h3 class="fn" translate="no" id="inUseChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> RigLoop::<span class="name">inUseChanged</span>()</h3>
+<p>Emitted when <a href="rigloop.html#inUse" translate="no">inUse</a>() changes.</p>
+<!-- @@@inUseChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$isBlank[overload1]$$$isBlank -->
+<h3 class="fn" translate="no" id="isBlank"><span class="type">bool</span> RigLoop::<span class="name">isBlank</span>() const</h3>
+<p>Returns whether there is nothing to keep: no rig picked, no pedal, the level at 0 dB.</p>
+<!-- @@@isBlank -->
+</div>
+<div class="fnitem">
+<!-- $$$isHeard[overload1]$$$isHeard -->
+<h3 class="fn" translate="no" id="isHeard"><span class="type">bool</span> RigLoop::<span class="name">isHeard</span>() const</h3>
+<p>Returns whether its owner is heard (<a href="rigloop.html#setHeard" translate="no">setHeard</a>()).</p>
+<!-- @@@isHeard -->
+</div>
+<div class="fnitem">
+<!-- $$$isPatched[overload1]$$$isPatched -->
+<h3 class="fn" translate="no" id="isPatched"><span class="type">bool</span> RigLoop::<span class="name">isPatched</span>() const</h3>
+<p>Returns whether its links are asked for now.</p>
+<!-- @@@isPatched -->
+</div>
+<div class="fnitem">
+<!-- $$$isSeated[overload1]$$$isSeated -->
+<h3 class="fn" translate="no" id="isSeated"><span class="type">bool</span> RigLoop::<span class="name">isSeated</span>() const</h3>
+<p>Returns whether it has a seat among the rigs that play at once: given by the <a href="rigbudget.html" translate="no">RigBudget</a> it was added to; with no budget, always.</p>
+<!-- @@@isSeated -->
+</div>
+<div class="fnitem">
+<!-- $$$name[overload1]$$$name -->
+<h3 class="fn" translate="no" id="name"><span class="type">QString</span> RigLoop::<span class="name">name</span>() const</h3>
+<p>Returns its name.</p>
+<!-- @@@name -->
+</div>
+<div class="fnitem">
+<!-- $$$playsIn[overload1]$$$playsInconstQVariantMap& -->
+<h3 class="fn" translate="no" id="playsIn"><span class="type">bool</span> RigLoop::<span class="name">playsIn</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>) const</h3>
+<p>Returns whether <i translate="no">state</i> would have something to play: a pedal of its <code translate="no">pedals</code> played and on in its <code translate="no">scene</code>.</p>
+<!-- @@@playsIn -->
+</div>
+<div class="fnitem">
+<!-- $$$prepareState[overload1]$$$prepareStateconstQVariantMap& -->
+<h3 class="fn" translate="no" id="prepareState"><span class="type">void</span> RigLoop::<span class="name">prepareState</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>)</h3>
+<p>Has the rack make the chain <i translate="no">state</i> would play ready beside the one playing, when it differs from the board's (<a href="pedalboard.html#prepareBoard" translate="no">PedalBoard::prepareBoard</a>()): a <a href="rigloop.html#putState" translate="no">putState</a>() of it on a clip's marker then only has to switch.</p>
+<!-- @@@prepareState -->
+</div>
+<div class="fnitem">
+<!-- $$$putState[overload1]$$$putStateconstQVariantMap&std::optional<int> -->
+<h3 class="fn" translate="no" id="putState"><span class="type">void</span> RigLoop::<span class="name">putState</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>, <span class="type">std::optional</span>&lt;<span class="type">int</span>&gt; <i>clip</i> = std::nullopt)</h3>
+<p>Puts <i translate="no">state</i> (as <a href="rigloop.html#state" translate="no">state</a>() gives it; an empty map: nothing) on the board, no step of any history: the rig it says, and its pedals, scene and level when they differ from the board's, switched whole by the rack (<a href="pedalboard.html#setBoard" translate="no">PedalBoard::setBoard</a>()), or with <i translate="no">clip</i> on that clip's first marker (<a href="pedalboard.html#switchBoard" translate="no">PedalBoard::switchBoard</a>(): a section cued for the next bar).</p>
+<!-- @@@putState -->
+</div>
+<div class="fnitem">
+<!-- $$$rack[overload1]$$$rack -->
+<h3 class="fn" translate="no" id="rack"><span class="type"><a href="fxrack.html" translate="no">FxRack</a></span> *RigLoop::<span class="name">rack</span>() const</h3>
+<p>Returns the rack it plays in.</p>
+<p><b>See also </b><a href="rigloop.html#setRack" translate="no">setRack</a>().</p>
+<!-- @@@rack -->
+</div>
+<div class="fnitem">
+<!-- $$$redo[overload1]$$$redo -->
+<h3 class="fn" translate="no" id="redo"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> RigLoop::<span class="name">redo</span>()</h3>
+<p>Makes the step taken back again (<a href="history.html#redoIn" translate="no">History::redoIn</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@redo -->
+</div>
+<div class="fnitem">
+<!-- $$$restingChanged -->
+<h3 class="fn" translate="no" id="restingChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> RigLoop::<span class="name">restingChanged</span>()</h3>
+<p>Emitted when resting changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="rigloop.html#resting-prop" translate="no">resting</a>. </p>
+</div><!-- @@@restingChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$restore[overload1]$$$restoreconstQVariantMap& -->
+<h3 class="fn" translate="no" id="restore"><span class="type">void</span> RigLoop::<span class="name">restore</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>)</h3>
+<p>Takes <i translate="no">state</i> as a project opened gives it: put on the board (<a href="rigloop.html#putState" translate="no">putState</a>()), its steps forgotten, and in use (<a href="rigloop.html#inUse" translate="no">inUse</a>()) only if the board has a pedal, at once.</p>
+<!-- @@@restore -->
+</div>
+<div class="fnitem">
+<!-- $$$setBlend[overload1]$$$setBlendRigBlend* -->
+<h3 class="fn" translate="no" id="setBlend"><span class="type">void</span> RigLoop::<span class="name">setBlend</span>(<span class="type"><a href="rigblend.html" translate="no">RigBlend</a></span> *<i>blend</i>)</h3>
+<p>Has <i translate="no">blend</i> (the owner's return; null: none) play the board: wet while <a href="pedalboard.html#isWet" translate="no">PedalBoard::isWet</a>(), at <a href="pedalboard.html#heardLevel" translate="no">PedalBoard::heardLevel</a>(). Not owned: it must outlive the loop, or be taken away first.</p>
+<!-- @@@setBlend -->
+</div>
+<div class="fnitem">
+<!-- $$$setHeard[overload1]$$$setHeardbool -->
+<h3 class="fn" translate="no" id="setHeard"><span class="type">void</span> RigLoop::<span class="name">setHeard</span>(<span class="type">bool</span> <i>heard</i>)</h3>
+<p>Says whether its owner is <i translate="no">heard</i> (an input holding its jack, TAPE held and not muted, an instrument attached): only then does the board play (<a href="pedalboard.html#setActive" translate="no">PedalBoard::setActive</a>()). Its seat is not a matter of being heard: a rig keeps it while its owner is put away or muted.</p>
+<p><b>See also </b><a href="rigloop.html#isHeard" translate="no">isHeard</a>().</p>
+<!-- @@@setHeard -->
+</div>
+<div class="fnitem">
+<!-- $$$setHistory[overload1]$$$setHistoryHistory*constQString& -->
+<h3 class="fn" translate="no" id="setHistory"><span class="type">void</span> RigLoop::<span class="name">setHistory</span>(<span class="type"><a href="history.html" translate="no">History</a></span> *<i>history</i>, const <span class="type">QString</span> &amp;<i>label</i>)</h3>
+<p>Keeps its edits as steps of <i translate="no">history</i> (the project's; null: none), a participant of its own named after the loop, its steps said as <i translate="no">label</i>. Each edit is a step; the turns of one dial that follow each other join one. <a href="rigloop.html#undo" translate="no">undo</a>() and <a href="rigloop.html#redo" translate="no">redo</a>() step through them alone.</p>
+<!-- @@@setHistory -->
+</div>
+<div class="fnitem">
+<!-- $$$setHost[overload1]$$$setHostFxHost* -->
+<h3 class="fn" translate="no" id="setHost"><span class="type">void</span> RigLoop::<span class="name">setHost</span>(<span class="type"><a href="fxhost.html" translate="no">FxHost</a></span> *<i>host</i>)</h3>
+<p>Takes what every rig shares from <i translate="no">host</i> (the effects' host; null: nothing): its pedals and rigs (<a href="fxhost.html#library" translate="no">FxHost::library</a>()), the tempo its pedals on the beat follow (<a href="fxhost.html#bpm" translate="no">FxHost::bpm</a>()) and the key its pitch pedals follow (<a href="fxhost.html#keyNotes" translate="no">FxHost::keyNotes</a>()), now and whenever the host is given another. Pedals put on the board before there was a library were kept, not played: they are loaded again, and a rig picked that the library does not offer is forgotten (<a href="boardrig.html#forgetVanishedRig" translate="no">BoardRig::forgetVanishedRig</a>()). Where it plays is <a href="rigloop.html#setRack" translate="no">setRack</a>()'s to say.</p>
+<!-- @@@setHost -->
+</div>
+<div class="fnitem">
+<!-- $$$setPatch[overload1]$$$setPatchJackWiring*constRigLoop::Patch& -->
+<h3 class="fn" translate="no" id="setPatch"><span class="type">void</span> RigLoop::<span class="name">setPatch</span>(<span class="type"><a href="jackwiring.html" translate="no">JackWiring</a></span> *<i>wiring</i>, const <span class="type"><a href="rigloop-patch.html" translate="no">RigLoop::Patch</a></span> &amp;<i>patch</i>)</h3>
+<p>Says where the loop sits: <i translate="no">patch</i>, linked by <i translate="no">wiring</i> (null: nowhere) while the rack is up. Between sends and returns of the owner's (<a href="rigloop-patch.html#between" translate="no">Patch::between</a>()) it is linked from then on. Beside a lane (<a href="rigloop-patch.html#besideLane" translate="no">Patch::besideLane</a>()) it is linked only while in use (<a href="rigloop.html#inUse" translate="no">inUse</a>()): an owner with no rig has no link, and switching a pedal, a scene or a rig moves none.</p>
+<!-- @@@setPatch -->
+</div>
+<div class="fnitem">
+<!-- $$$setRack[overload1]$$$setRackFxRack* -->
+<h3 class="fn" translate="no" id="setRack"><span class="type">void</span> RigLoop::<span class="name">setRack</span>(<span class="type"><a href="fxrack.html" translate="no">FxRack</a></span> *<i>rack</i>)</h3>
+<p>Plays the board in <i translate="no">rack</i> (the effects' host's; null: nowhere). Its links follow the rack: made each time it comes up, taken away when it is gone, so the owner's dry sound never waits for a port that is not there.</p>
+<p><b>See also </b><a href="rigloop.html#rack" translate="no">rack</a>().</p>
+<!-- @@@setRack -->
+</div>
+<div class="fnitem">
+<!-- $$$setReserved[overload1]$$$setReservedbool -->
+<h3 class="fn" translate="no" id="setReserved"><span class="type">void</span> RigLoop::<span class="name">setReserved</span>(<span class="type">bool</span> <i>reserved</i>)</h3>
+<p>Says whether its owner keeps a rig for it that is not on the board now (<i translate="no">reserved</i>: TAPE's lane, whose rig is another section's): it asks for its seat all the same, so the rig does not lose it from one section to the next.</p>
+<!-- @@@setReserved -->
+</div>
+<div class="fnitem">
+<!-- $$$state[overload1]$$$state -->
+<h3 class="fn" translate="no" id="state"><span class="type">QVariantMap</span> RigLoop::<span class="name">state</span>() const</h3>
+<p>Returns the rig as kept: the <code translate="no">rig</code> picked (&quot;&quot; none), the <code translate="no">pedals</code> as played (<a href="pedalboard.html#pedals" translate="no">PedalBoard::pedals</a>()), the <code translate="no">scene</code> in use (<a href="pedalboard.html#scene" translate="no">PedalBoard::scene</a>(): a key's hold is not kept) and the <code translate="no">level</code> in dB.</p>
+<!-- @@@state -->
+</div>
+<div class="fnitem">
+<!-- $$$undo[overload1]$$$undo -->
+<h3 class="fn" translate="no" id="undo"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> RigLoop::<span class="name">undo</span>()</h3>
+<p>Takes back its last step (<a href="history.html#undoIn" translate="no">History::undoIn</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@undo -->
+</div>
+<div class="fnitem">
+<!-- $$$wantsSeat[overload1]$$$wantsSeat -->
+<h3 class="fn" translate="no" id="wantsSeat"><span class="type">bool</span> RigLoop::<span class="name">wantsSeat</span>() const</h3>
+<p>Returns whether it asks for a seat among the rigs that play at once: it has a rig (a pedal on its board, switched on or not), or its owner keeps one for it (<a href="rigloop.html#setReserved" translate="no">setReserved</a>()). Being heard, muted or switched off changes nothing: a seat is given up only with the rig.</p>
+<!-- @@@wantsSeat -->
+</div>
+<div class="fnitem">
+<!-- $$$wantsSeatChanged[overload1]$$$wantsSeatChanged -->
+<h3 class="fn" translate="no" id="wantsSeatChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> RigLoop::<span class="name">wantsSeatChanged</span>()</h3>
+<p>Emitted when <a href="rigloop.html#wantsSeat" translate="no">wantsSeat</a>() changes.</p>
+<!-- @@@wantsSeatChanged -->
+</div>
+</div>
+<div class="vars">
+<h2>Member Variable Documentation</h2>
+<div class="fnitem">
+<!-- $$$LetGoMs -->
+<h3 class="fn" translate="no" id="LetGoMs-var">const <span class="type">int</span> RigLoop::<span class="name">LetGoMs</span></h3>
+<p>How long a loop stays in use after its board was emptied, in ms: its return has glided to dry by then (<a href="rigblend.html#WetMs-var" translate="no">RigBlend::WetMs</a>), so its links can go without a click.</p>
+<!-- @@@LetGoMs -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

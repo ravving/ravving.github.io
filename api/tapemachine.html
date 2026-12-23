@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- tapemachine.cpp -->
+  <meta name="description" content="TAPE: recordings placed in a section's bars and played in time with it, a machine the sixth instrument can hold (kits.json kind tape).">
+  <meta name="keywords" content="class">
+  <title>TapeMachine Class | ravving C++ API 0.8.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
+  <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ravving-api-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark')
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }());
+  </script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="ravving-api.js?v=3135469da3" defer></script>
+</head>
+<body class="api">
+<a class="skip" href="#doc">Skip to the text</a>
+<header class="nav">
+  <div class="wrap">
+    <button class="nav-toggle" type="button" aria-label="Show the classes" aria-controls="api-side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <a class="brand" href="../index.html" aria-label="ravving">
+      <picture><source media="(max-width: 600px)" srcset="../assets/ravv.svg" width="492" height="104"><img class="wordmark" src="../assets/ravving.svg" alt="ravving" width="822" height="104"></picture>
+    </a>
+    <nav class="sections" aria-label="Sections">
+      <a href="../features.html#features">Features</a>
+      <a href="../features.html#shortcuts">Shortcuts</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="index.html" aria-current="true">API reference</a>
+    </nav>
+    <button class="theme-toggle" type="button" title="Light or dark" aria-label="Switch between light and dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.41 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42zM16.24 17.66l1.42-1.42 2.12 2.12-1.42 1.42zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12zM16.24 6.34l2.12-2.12 1.42 1.42-2.12 2.12z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ul class="wrap">
+<li><a href="index.html">ravving C++ API</a></li>
+<li><a href="ravving-module.html" translate="no">C++ Classes</a></li>
+<li>TapeMachine</li>
+  </ul>
+</nav>
+<main class="wrap api-wrap">
+<div class="scrim"></div>
+<aside class="api-side" id="api-side">
+  <form class="api-search" role="search" onsubmit="return false">
+    <input type="search" id="api-search" placeholder="Search the API… Studio, setLevel" aria-label="Search the API reference" autocomplete="off" spellcheck="false">
+    <ol id="api-results" hidden></ol>
+  </form>
+  <nav id="api-nav" aria-label="Classes"></nav>
+</aside>
+<article class="api-doc" id="doc">
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#reimplemented-public-functions">Reimplemented Public Functions</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#protected-functions">Protected Functions</a></li>
+<li class="level1"><a href="#reimplemented-protected-functions">Reimplemented Protected Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+<li class="level2"><a href="#what-is-kept-where">What is kept where</a></li>
+<li class="level2"><a href="#playing">Playing</a></li>
+<li class="level2"><a href="#editing">Editing</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">TapeMachine Class</h1>
+<!-- $$$TapeMachine-brief -->
+<p>TAPE: recordings placed in a section's bars and played in time with it, a machine the sixth instrument can hold (kits.json kind <code translate="no">tape</code>). <a href="#details">More...</a></p>
+<!-- @@@TapeMachine -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;tapemachine.h&gt;</code></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> Inherits:</td><td class="memItemRight bottomAlign"> <a href="machine.html" translate="no">Machine</a></td></tr>
+</table></div>
+<ul>
+<li><a href="tapemachine-members.html">List of all members, including inherited members</a></li>
+<li>TapeMachine is part of <a href="ravving-machines.html">Machines</a>.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<div class="table"><table class="propsummary" translate="no">
+<tr><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="tapemachine.html#canRemoveLane-prop" translate="no">canRemoveLane</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#canRemoveLanes-prop" translate="no">canRemoveLanes</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#focusLane-prop" translate="no">focusLane</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#focusLaneInstrument-prop" translate="no">focusLaneInstrument</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#focusLaneKeysChannel-prop" translate="no">focusLaneKeysChannel</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#focusLaneKeysInKey-prop" translate="no">focusLaneKeysInKey</a></b> : InKey::Mode</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#focusLaneKeysTo-prop" translate="no">focusLaneKeysTo</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#focusLaneName-prop" translate="no">focusLaneName</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#focusRigLoop-prop" translate="no">focusRigLoop</a></b> : RigLoop*</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#focusSteps-prop" translate="no">focusSteps</a></b> : QList&lt;bool&gt;</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#inputPan-prop" translate="no">inputPan</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#inputVolume-prop" translate="no">inputVolume</a></b> : qreal</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#instruments-prop" translate="no">instruments</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#laneCount-prop" translate="no">laneCount</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#lanes-prop" translate="no">lanes</a></b> : RowsModel* const</li>
+</ul></td><td class="topAlign"><ul>
+<li class="fn" translate="no"><b><a href="tapemachine.html#length-prop" translate="no">length</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#lengths-prop" translate="no">lengths</a></b> : const QList&lt;int&gt;</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#maxGain-prop" translate="no">maxGain</a></b> : const qreal</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#maxLaneLevel-prop" translate="no">maxLaneLevel</a></b> : const qreal</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#minGain-prop" translate="no">minGain</a></b> : const qreal</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#minLaneLevel-prop" translate="no">minLaneLevel</a></b> : const qreal</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#playingBar-prop" translate="no">playingBar</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#recorder-prop" translate="no">recorder</a></b> : TapeRecorder* const</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#regions-prop" translate="no">regions</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#selected-prop" translate="no">selected</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#selectedRegion-prop" translate="no">selectedRegion</a></b> : QVariant</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#snap-prop" translate="no">snap</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#snaps-prop" translate="no">snaps</a></b> : RowsModel* const</li>
+<li class="fn" translate="no"><b><a href="tapemachine.html#stepBar-prop" translate="no">stepBar</a></b> : int</li>
+</ul>
+</td></tr>
+</table></div>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#TapeMachine" translate="no">TapeMachine</a></b>(const QVariantMap &amp;<i>config</i>, const QVariantMap &amp;<i>state</i>, GlobalEffects *<i>globalEffects</i>, QObject *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#addBar" translate="no">addBar</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#addLane" translate="no">addLane</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#beginEdit" translate="no">beginEdit</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#canRemoveLane-prop" translate="no">canRemoveLane</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#canRemoveLaneAt" translate="no">canRemoveLaneAt</a></b>(int <i>lane</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#canRemoveLanes-prop" translate="no">canRemoveLanes</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeCore *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#core" translate="no">core</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeDeck *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#deck" translate="no">deck</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#duplicate" translate="no">duplicate</a></b>(int <i>id</i>, int <i>direction</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#endEdit" translate="no">endEdit</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeFiles *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#files" translate="no">files</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusLane-prop" translate="no">focusLane</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusLaneInstrument-prop" translate="no">focusLaneInstrument</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusLaneKeysChannel-prop" translate="no">focusLaneKeysChannel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> InKey::Mode </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusLaneKeysInKey-prop" translate="no">focusLaneKeysInKey</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusLaneKeysTo-prop" translate="no">focusLaneKeysTo</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusLaneName-prop" translate="no">focusLaneName</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RigLoop *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusRigLoop-prop" translate="no">focusRigLoop</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;bool&gt; </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusSteps-prop" translate="no">focusSteps</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#growBar" translate="no">growBar</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#inputPan-prop" translate="no">inputPan</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#inputVolume-prop" translate="no">inputVolume</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#instruments-prop" translate="no">instrumentRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#instruments" translate="no">instruments</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#laneCount-prop" translate="no">laneCount</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#lanes-prop" translate="no">laneRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#lanes" translate="no">lanes</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#length-prop" translate="no">length</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> double </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#lengthBeats" translate="no">lengthBeats</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;int&gt; </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#lengths-prop" translate="no">lengths</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#maxGain-prop" translate="no">maxGain</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#maxLaneLevel-prop" translate="no">maxLaneLevel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#minGain-prop" translate="no">minGain</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> qreal </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#minLaneLevel-prop" translate="no">minLaneLevel</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#move" translate="no">move</a></b>(int <i>id</i>, double <i>beat</i>, int <i>lane</i> = -1)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#nudge" translate="no">nudge</a></b>(int <i>id</i>, double <i>ms</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#openDeck" translate="no">openDeck</a></b>(JackWiring *<i>wiring</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#pickLaneRig" translate="no">pickLaneRig</a></b>(int <i>lane</i>, const QString &amp;<i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#place" translate="no">place</a></b>(TapeRegions::Region <i>region</i>, const std::shared_ptr&lt;const TapeAudio&gt; &amp;<i>take</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#place-1" translate="no">place</a></b>(const QString &amp;<i>path</i>, int <i>lane</i>, double <i>beat</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#playingBar-prop" translate="no">playingBar</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> TapeRecorder *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#recorder-prop" translate="no">recorder</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariant </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#region" translate="no">region</a></b>(int <i>id</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#regionAt" translate="no">regionAt</a></b>(int <i>lane</i>, double <i>beat</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#regions-prop" translate="no">regionRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariantList </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#regions" translate="no">regions</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#remove" translate="no">remove</a></b>(int <i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#removeLaneAt" translate="no">removeLaneAt</a></b>(int <i>lane</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#reserveRigs" translate="no">reserveRigs</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RigLoop *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#rigLoopOf" translate="no">rigLoopOf</a></b>(int <i>lane</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> double </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#roundStartBeat" translate="no">roundStartBeat</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#select" translate="no">select</a></b>(int <i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#selected-prop" translate="no">selected</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QVariant </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#selectedRegion-prop" translate="no">selectedRegion</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setCore" translate="no">setCore</a></b>(TapeCore *<i>core</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setFadeCurve" translate="no">setFadeCurve</a></b>(int <i>id</i>, double <i>curve</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setFadeIn" translate="no">setFadeIn</a></b>(int <i>id</i>, double <i>beats</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setFadeOut" translate="no">setFadeOut</a></b>(int <i>id</i>, double <i>beats</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusLane-prop" translate="no">setFocusLane</a></b>(int <i>lane</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setGain" translate="no">setGain</a></b>(int <i>id</i>, double <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setHeld" translate="no">setHeld</a></b>(bool <i>held</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setInputPan" translate="no">setInputPan</a></b>(double <i>pan</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setInputVolume" translate="no">setInputVolume</a></b>(double <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setLaneInstrument" translate="no">setLaneInstrument</a></b>(int <i>lane</i>, const QString &amp;<i>instrument</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setLaneKeys" translate="no">setLaneKeys</a></b>(int <i>lane</i>, const QString &amp;<i>device</i>, int <i>channel</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setLaneKeysInKey" translate="no">setLaneKeysInKey</a></b>(int <i>lane</i>, InKey::Mode <i>inKey</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setLaneLevel" translate="no">setLaneLevel</a></b>(int <i>lane</i>, double <i>db</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setLaneMuted" translate="no">setLaneMuted</a></b>(int <i>lane</i>, bool <i>muted</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setLaneName" translate="no">setLaneName</a></b>(int <i>lane</i>, const QString &amp;<i>name</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setLanePan" translate="no">setLanePan</a></b>(int <i>lane</i>, double <i>pan</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setLaneSoloed" translate="no">setLaneSoloed</a></b>(int <i>lane</i>, bool <i>soloed</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setLength" translate="no">setLength</a></b>(int <i>bars</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setOtherSections" translate="no">setOtherSections</a></b>(std::function&lt;QVariantMap ()&gt; <i>read</i>, std::function&lt;void (const QVariantMap &amp;)&gt; <i>write</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setProjectSections" translate="no">setProjectSections</a></b>(std::function&lt;QVariantMap ()&gt; <i>read</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setRigs" translate="no">setRigs</a></b>(FxHost *<i>host</i>, RigBudget *<i>budget</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setSnap" translate="no">setSnap</a></b>(const QString &amp;<i>snap</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#stepBar-prop" translate="no">setStepBar</a></b>(int <i>bar</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setTempo" translate="no">setTempo</a></b>(double <i>bpm</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setWriting" translate="no">setWriting</a></b>(const QString &amp;<i>path</i>, bool <i>writing</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#snap-prop" translate="no">snap</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#snaps-prop" translate="no">snapRows</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> double </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#snapped" translate="no">snapped</a></b>(double <i>beat</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#snaps" translate="no">snaps</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#split" translate="no">split</a></b>(int <i>id</i>, double <i>beat</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#stepBar-prop" translate="no">stepBar</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#toSampler" translate="no">toSampler</a></b>(int <i>id</i>, QObject *<i>sampler</i>, int <i>slot</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#toTracks" translate="no">toTracks</a></b>(int <i>id</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#trimEnd" translate="no">trimEnd</a></b>(int <i>id</i>, double <i>beat</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#trimGrowth" translate="no">trimGrowth</a></b>(int <i>least</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#trimStart" translate="no">trimStart</a></b>(int <i>id</i>, double <i>beat</i>)</td></tr>
+</table></div>
+<h2 id="reimplemented-public-functions">Reimplemented Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#applyHistoryState" translate="no">applyHistoryState</a></b>(const QVariantMap &amp;<i>state</i>) override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#checkSaved" translate="no">checkSaved</a></b>(const QVariantMap &amp;<i>state</i>) const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#hasNotes" translate="no">hasNotes</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#historyMerges" translate="no">historyMerges</a></b>(const QVariantMap &amp;<i>state</i>) const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#historyState" translate="no">historyState</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#keyForNote" translate="no">keyForNote</a></b>(int <i>note</i>, int <i>slot</i>, const Machine::KeyboardContext &amp;<i>context</i>) const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual KeysTarget </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#keysTarget" translate="no">keysTarget</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#playsNotes" translate="no">playsNotes</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#prepareSectionContent" translate="no">prepareSectionContent</a></b>(const QVariantMap &amp;<i>content</i>) override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#sectionHasNotes" translate="no">sectionHasNotes</a></b>(const QVariantMap &amp;<i>content</i>) const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#setSwing" translate="no">setSwing</a></b>(int <i>swing</i>) override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#state" translate="no">state</a></b>() const override</td></tr>
+</table></div>
+<h2 id="signals">Signals</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#canRemoveLaneChanged" translate="no">canRemoveLaneChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#inputChanged" translate="no">inputChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#laneCount-prop" translate="no">laneCountChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#lanesChanged" translate="no">lanesChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#lengthChanged" translate="no">lengthChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#playingBarChanged" translate="no">playingBarChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#regionsChanged" translate="no">regionsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#sampleFailed" translate="no">sampleFailed</a></b>(const QString &amp;<i>reason</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#sampleSent" translate="no">sampleSent</a></b>(const QString &amp;<i>name</i>, QObject *<i>sampler</i>, int <i>slot</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#selectedChanged" translate="no">selectedChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#selectedRegionChanged" translate="no">selectedRegionChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#snapChanged" translate="no">snapChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#trackFailed" translate="no">trackFailed</a></b>(const QString &amp;<i>reason</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#trackSent" translate="no">trackSent</a></b>(const QString &amp;<i>name</i>)</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#AutoLength-var" translate="no">AutoLength</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const int </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#Lanes-var" translate="no">Lanes</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const double </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#MaxLaneLevel-var" translate="no">MaxLaneLevel</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const double </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#MinLaneLevel-var" translate="no">MinLaneLevel</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#rigRack" translate="no">rigRack</a></b>(int <i>lane</i>)</td></tr>
+</table></div>
+<h2 id="protected-functions">Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#shapeForPlay" translate="no">shapeForPlay</a></b>(int &amp;<i>pattern</i>, const PatternClip &amp;<i>clip</i>) const override</td></tr>
+</table></div>
+<h2 id="reimplemented-protected-functions">Reimplemented Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#patternSilenced" translate="no">patternSilenced</a></b>() const override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#resetHistory" translate="no">resetHistory</a></b>() override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="tapemachine.html#shapesForPlay" translate="no">shapesForPlay</a></b>() const override</td></tr>
+</table></div>
+<!-- $$$TapeMachine-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>It has no notes, no engine and no presets; what it plays are regions (<a href="taperegions.html" translate="no">TapeRegions</a>): windows on recordings, each on one of its <a href="tapemachine.html#Lanes-var" translate="no">Lanes</a> lanes at a place in musical time. As a Machine it has a lane of the mixer (level, pan, mute, solo, the sound effects, the sends), the pause, the loop bar, ONCE, sections, saving and undo.</p>
+<h3 id="what-is-kept-where">What is kept where</h3>
+<div class="table"><table class="generic">
+ <thead><tr class="qt-style"><th ><a href="tapemachine.html#state" translate="no">state</a>()</th><th >Whose</th><th >What</th></tr></thead>
+<tr valign="top" class="odd"><td ><code translate="no">lanes</code></td><td >the project's</td><td >each lane's <code translate="no">instrument</code>, <code translate="no">level</code> (dB), <code translate="no">pan</code>, <code translate="no">muted</code> and <code translate="no">soloed</code>, where the keys play its instrument (a <a href="keystarget.html" translate="no">KeysTarget</a>, by <a href="keystarget.html#toState" translate="no">KeysTarget::toState</a>(): <code translate="no">keysTo</code>, <code translate="no">keysChannel</code>, <code translate="no">keysInKey</code>), and its <code translate="no">name</code> (empty for none)</td></tr>
+<tr valign="top" class="even"><td ><code translate="no">input</code></td><td >the project's</td><td >what is heard of the input as it plays: its <code translate="no">volume</code> (dB) and <code translate="no">pan</code> (<a href="tapemachine.html#inputVolume-prop" translate="no">inputVolume</a>, <a href="tapemachine.html#inputPan-prop" translate="no">inputPan</a>)</td></tr>
+<tr valign="top" class="odd"><td ><code translate="no">length</code></td><td >the project's</td><td ><code translate="no">auto</code>, or the bars a section is given (1, 2, 4, 8)</td></tr>
+<tr valign="top" class="even"><td ><code translate="no">bars</code>, <code translate="no">regions</code></td><td >the section's</td><td >its length and its regions, sorted so equal lists compare equal</td></tr>
+<tr valign="top" class="odd"><td ><code translate="no">rigs</code></td><td >the section's</td><td >a lane's rig each (<a href="tapemachine.html#rigLoopOf" translate="no">rigLoopOf</a>()): the <code translate="no">rig</code> it was given, its <code translate="no">pedals</code> as played, the <code translate="no">scene</code> played and its <code translate="no">level</code> (dB); left out while no lane has one</td></tr>
+<tr valign="top" class="even"><td ><code translate="no">snap</code></td><td >the view's</td><td >what a move and a split are rounded to</td></tr>
+</table></div>
+<p>A section's content leaves the lanes and the length out (sectionPart()); the selection is not saved.</p>
+<h3 id="playing">Playing</h3>
+<p>The sequencer stays the clock. The pattern as written stays empty, so nothing of it is swung, nudged or announced; on its way to the sequencer each of the track's two clips gets a marker note a 16th for the steps that clip plays (<a href="tapemachine.html#shapeForPlay" translate="no">shapeForPlay</a>(): its number the step, velocity 1), sent again whenever the play length changes. The 16th swing is held straight (<a href="tapemachine.html#setSwing" translate="no">setSwing</a>()), and at attach every sound slot of the track is emptied, so a marker reaches no synth.</p>
+<p>The markers reach a <a href="tapecore.html" translate="no">TapeCore</a>, which plays the regions: the one of the <a href="tapedeck.html" translate="no">TapeDeck</a> <a href="tapemachine.html#openDeck" translate="no">openDeck</a>() makes (the JACK client, wired from the track's sequencer port and into the track's lane), or one <a href="tapemachine.html#setCore" translate="no">setCore</a>() is given. The core's two sides are the track's two clips. After every edit the machine builds what its clip plays (the section's steps and each region whose recording is in memory, <a href="tapefiles.html" translate="no">TapeFiles</a>) and hands it to that clip's side when it differs from what the side has; when the play length changes (the loop bar, ONCE), the side is told the steps its markers now go round. A section cued while playing is written into the clip that waits, so its regions go to the side that does not play, and the core changes side on that clip's first marker. The recordings of both sides stay in memory; any other is let go.</p>
+<h3 id="editing">Editing</h3>
+<p>Each edit is a step of the project's history (Machine::markEdited()). The turns of one dial that follow each other (a trim, a gain, a fade, a lane's level) are one step; everything between <a href="tapemachine.html#beginEdit" translate="no">beginEdit</a>() and <a href="tapemachine.html#endEdit" translate="no">endEdit</a>() is one step, each move or trim in between taken from the regions as they were at <a href="tapemachine.html#beginEdit" translate="no">beginEdit</a>(), so a drag back and forth cuts nothing on its way. A move and a split are rounded to <a href="tapemachine.html#snap-prop" translate="no">snap</a>; a region placed is not.</p>
+<p>A recording that cannot be read (gone, at another rate, too long) keeps its regions, marked <code translate="no">missing</code>: at a project's opening it is a line of the project's issue (<a href="tapemachine.html#checkSaved" translate="no">checkSaved</a>()), and whenever a read fails the <code translate="no">tape-recordings</code> issue lists what is silent.</p>
+</div>
+<!-- @@@TapeMachine -->
+<div class="prop">
+<h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$canRemoveLane-prop$$$canRemoveLane$$$canRemoveLaneChanged -->
+<h3 class="fn" translate="no" id="canRemoveLane-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">canRemoveLane</span> : <span class="type">bool</span></h3>
+<p>This property holds whether − beside + LANE can take the last lane shown away (<a href="tapemachine.html#removeLaneAt" translate="no">removeLaneAt</a>() on it): it can go (<a href="tapemachine.html#canRemoveLaneAt" translate="no">canRemoveLaneAt</a>()) and no region is on it in any section, so − only undoes a + LANE and never takes a recording with it. Its settings and rig go as REMOVE LANE's do.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>canRemoveLane</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#canRemoveLaneChanged" translate="no">canRemoveLaneChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@canRemoveLane -->
+</div>
+<div class="fnitem">
+<!-- $$$canRemoveLanes-prop$$$canRemoveLanes$$$canRemoveLaneChanged -->
+<h3 class="fn" translate="no" id="canRemoveLanes-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">canRemoveLanes</span> : <span class="type">bool</span></h3>
+<p>This property holds whether a lane shown can go (<a href="tapemachine.html#removeLaneAt" translate="no">removeLaneAt</a>(), the lane dialog's REMOVE LANE): another is left, and no take runs (from its count-in: the take's lane is an index the recorder and the region it will place hold, so moving the lanes under it would land it on another).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>canRemoveLanes</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#canRemoveLaneChanged" translate="no">canRemoveLaneChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@canRemoveLanes -->
+</div>
+<div class="fnitem">
+<!-- $$$focusLane-prop$$$focusLane$$$setFocusLaneint$$$focusChanged -->
+<h3 class="fn" translate="no" id="focusLane-prop"><span class="name">focusLane</span> : <span class="type">int</span></h3>
+<p>This property holds the lane in focus on the page (TAPE's panel sets it): <a href="tapemachine.html#focusLaneInstrument-prop" translate="no">focusLaneInstrument</a> and <a href="tapemachine.html#focusSteps-prop" translate="no">focusSteps</a> are its.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>focusLane</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setFocusLane</b></span>(int <i>lane</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@focusLane -->
+</div>
+<div class="fnitem">
+<!-- $$$focusLaneInstrument-prop$$$focusLaneInstrument$$$focusChanged -->
+<h3 class="fn" translate="no" id="focusLaneInstrument-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">focusLaneInstrument</span> : <span class="type">QString</span></h3>
+<p>This property holds the instrument of the lane in focus (<a href="tapemachine.html#focusLane-prop" translate="no">focusLane</a>), one of <a href="tapemachine.html#instruments" translate="no">instruments</a>.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>focusLaneInstrument</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@focusLaneInstrument -->
+</div>
+<div class="fnitem">
+<!-- $$$focusLaneKeysChannel-prop$$$focusLaneKeysChannel$$$focusChanged -->
+<h3 class="fn" translate="no" id="focusLaneKeysChannel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">focusLaneKeysChannel</span> : <span class="type">int</span></h3>
+<p>This property holds the MIDI channel, 1 to 16, the keys play the instrument of the lane in focus on.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>focusLaneKeysChannel</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@focusLaneKeysChannel -->
+</div>
+<div class="fnitem">
+<!-- $$$focusLaneKeysInKey-prop$$$focusLaneKeysInKey$$$focusChanged -->
+<h3 class="fn" translate="no" id="focusLaneKeysInKey-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">focusLaneKeysInKey</span> : <span class="type"><a href="inkey.html#Mode-enum" translate="no">InKey::Mode</a></span></h3>
+<p>what becomes of a key outside the project's key on the instrument of the lane in focus: IN KEY (<a href="tapemachine.html#setLaneKeysInKey" translate="no">setLaneKeysInKey</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> InKey::Mode </td><td class="memItemRight bottomAlign"><span class="name"><b>focusLaneKeysInKey</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@focusLaneKeysInKey -->
+</div>
+<div class="fnitem">
+<!-- $$$focusLaneKeysTo-prop$$$focusLaneKeysTo$$$focusChanged -->
+<h3 class="fn" translate="no" id="focusLaneKeysTo-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">focusLaneKeysTo</span> : <span class="type">QString</span></h3>
+<p>This property holds the MIDI device the keys play the instrument of the lane in focus on (<a href="tapemachine.html#setLaneKeys" translate="no">setLaneKeys</a>()), by its id; empty for none.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>focusLaneKeysTo</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@focusLaneKeysTo -->
+</div>
+<div class="fnitem">
+<!-- $$$focusLaneName-prop$$$focusLaneName$$$focusChanged -->
+<h3 class="fn" translate="no" id="focusLaneName-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">focusLaneName</span> : <span class="type">QString</span></h3>
+<p>This property holds the name the user gave the lane in focus (<a href="tapemachine.html#setLaneName" translate="no">setLaneName</a>()); empty for none.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>focusLaneName</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@focusLaneName -->
+</div>
+<div class="fnitem">
+<!-- $$$focusRigLoop-prop$$$focusRigLoop$$$focusChanged -->
+<h3 class="fn" translate="no" id="focusRigLoop-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">focusRigLoop</span> : <span class="type"><a href="rigloop.html" translate="no">RigLoop</a></span>*</h3>
+<p>This property holds the rig of the lane in focus (<a href="tapemachine.html#rigLoopOf" translate="no">rigLoopOf</a>() of <a href="tapemachine.html#focusLane-prop" translate="no">focusLane</a>): what the page's RIG button names and its rig's dialog works on.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RigLoop *</td><td class="memItemRight bottomAlign"><span class="name"><b>focusRigLoop</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@focusRigLoop -->
+</div>
+<div class="fnitem">
+<!-- $$$focusSteps-prop$$$focusSteps$$$focusChanged -->
+<h3 class="fn" translate="no" id="focusSteps-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">focusSteps</span> : <span class="type">QList</span>&lt;<span class="type">bool</span>&gt;</h3>
+<p>This property holds the sixteen sixteenths of <a href="tapemachine.html#stepBar-prop" translate="no">stepBar</a>, each <code translate="no">true</code> when a region on the lane in focus covers it: what the step keys light.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QList&lt;bool&gt; </td><td class="memItemRight bottomAlign"><span class="name"><b>focusSteps</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@focusSteps -->
+</div>
+<div class="fnitem">
+<!-- $$$inputPan-prop$$$inputPan$$$inputChanged -->
+<h3 class="fn" translate="no" id="inputPan-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">inputPan</span> : <span class="type">qreal</span></h3>
+<p>where the input is heard as it plays, −1 (left) … 1 (right); 0, the centre, at first. A take records it as it comes in.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>inputPan</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#inputChanged" translate="no">inputChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@inputPan -->
+</div>
+<div class="fnitem">
+<!-- $$$inputVolume-prop$$$inputVolume$$$inputChanged -->
+<h3 class="fn" translate="no" id="inputVolume-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">inputVolume</span> : <span class="type">qreal</span></h3>
+<p>This property holds the volume the input is heard at as it plays (the monitor), in dB, within <a href="tapemachine.html#minLaneLevel-prop" translate="no">minLaneLevel</a> (silent) and <a href="tapemachine.html#maxLaneLevel-prop" translate="no">maxLaneLevel</a>; 0 at first. A take records the input as it comes in, whatever this says.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>inputVolume</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#inputChanged" translate="no">inputChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@inputVolume -->
+</div>
+<div class="fnitem">
+<!-- $$$instruments-prop$$$instrumentRows -->
+<h3 class="fn" translate="no" id="instruments-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">instruments</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>what a lane can be for, a list model with the role <code translate="no">instrument</code>: <code translate="no">guitar</code>, <code translate="no">voice</code>, <code translate="no">line</code>.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>instrumentRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@instruments -->
+</div>
+<div class="fnitem">
+<!-- $$$laneCount-prop$$$laneCount$$$laneCountChanged -->
+<h3 class="fn" translate="no" id="laneCount-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">laneCount</span> : <span class="type">int</span></h3>
+<p>This property holds the lanes shown: one at first, more added with <a href="tapemachine.html#addLane" translate="no">addLane</a>() up to <a href="tapemachine.html#Lanes-var" translate="no">Lanes</a>, and at least as many as reach the highest lane a region of the section is on.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>laneCount</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>laneCountChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@laneCount -->
+</div>
+<div class="fnitem">
+<!-- $$$lanes-prop$$$laneRows -->
+<h3 class="fn" translate="no" id="lanes-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">lanes</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the lanes, in order, as a list model keyed by <code translate="no">lane</code> (its number) with the roles <code translate="no">lane</code>, <code translate="no">instrument</code> (one of <a href="tapemachine.html#instruments" translate="no">instruments</a>), <code translate="no">level</code> (dB), <code translate="no">pan</code> (−1 left … 1 right), <code translate="no">muted</code>, <code translate="no">soloed</code>, <code translate="no">silent</code> (muted, or another lane soloed and not it: it plays nothing), <code translate="no">name</code> (the name the user gave it, <a href="tapemachine.html#setLaneName" translate="no">setLaneName</a>(); empty for none) and <code translate="no">resting</code> (its rig has pedals but no seat among the rigs that play at once, <a href="rigloop.html#resting-prop" translate="no">RigLoop::resting</a>: it plays dry); the lanes shown only (<a href="tapemachine.html#laneCount-prop" translate="no">laneCount</a>). KEYS TO is the lane in focus's only (<a href="tapemachine.html#focusLaneKeysTo-prop" translate="no">focusLaneKeysTo</a>, <a href="tapemachine.html#focusLaneKeysChannel-prop" translate="no">focusLaneKeysChannel</a>, <a href="tapemachine.html#focusLaneKeysInKey-prop" translate="no">focusLaneKeysInKey</a>): no lane head shows it.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>laneRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@lanes -->
+</div>
+<div class="fnitem">
+<!-- $$$length-prop$$$length$$$setLengthint$$$lengthChanged -->
+<h3 class="fn" translate="no" id="length-prop"><span class="name">length</span> : <span class="type">int</span></h3>
+<p>This property holds the bars a section is given: 1, 2, 4 or 8, or <a href="tapemachine.html#AutoLength-var" translate="no">AutoLength</a> (0), which leaves the section's bars as they are and lets a take grow them (<a href="tapemachine.html#growBar" translate="no">growBar</a>(), <a href="tapemachine.html#trimGrowth" translate="no">trimGrowth</a>()).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>length</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#setLength" translate="no">setLength</a></b></span>(int <i>bars</i>)</td><td class="memItemRight bottomAlign">[see note below]</td></tr>
+</table></div>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#lengthChanged" translate="no">lengthChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@length -->
+</div>
+<div class="fnitem">
+<!-- $$$lengths-prop$$$lengths -->
+<h3 class="fn" translate="no" id="lengths-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">lengths</span> : const <span class="type">QList</span>&lt;<span class="type">int</span>&gt;</h3>
+<p>This property holds the values <a href="tapemachine.html#length-prop" translate="no">length</a> takes: 0 (<a href="tapemachine.html#AutoLength-var" translate="no">AutoLength</a>), then every number of bars from 1 to 8.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QList&lt;int&gt; </td><td class="memItemRight bottomAlign"><span class="name"><b>lengths</b></span>() const</td></tr>
+</table></div>
+<!-- @@@lengths -->
+</div>
+<div class="fnitem">
+<!-- $$$maxGain-prop$$$maxGain -->
+<h3 class="fn" translate="no" id="maxGain-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">maxGain</span> : const <span class="type">qreal</span></h3>
+<p>This property holds the highest gain a region takes, in dB (<a href="taperegions.html#MaxGain-var" translate="no">TapeRegions::MaxGain</a>).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>maxGain</b></span>() const</td></tr>
+</table></div>
+<!-- @@@maxGain -->
+</div>
+<div class="fnitem">
+<!-- $$$maxLaneLevel-prop$$$maxLaneLevel -->
+<h3 class="fn" translate="no" id="maxLaneLevel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">maxLaneLevel</span> : const <span class="type">qreal</span></h3>
+<p>This property holds the highest level a lane takes, in dB (<a href="tapemachine.html#MaxLaneLevel-var" translate="no">MaxLaneLevel</a>).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>maxLaneLevel</b></span>() const</td></tr>
+</table></div>
+<!-- @@@maxLaneLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$minGain-prop$$$minGain -->
+<h3 class="fn" translate="no" id="minGain-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">minGain</span> : const <span class="type">qreal</span></h3>
+<p>This property holds the lowest gain a region takes, in dB (<a href="taperegions.html#MinGain-var" translate="no">TapeRegions::MinGain</a>).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>minGain</b></span>() const</td></tr>
+</table></div>
+<!-- @@@minGain -->
+</div>
+<div class="fnitem">
+<!-- $$$minLaneLevel-prop$$$minLaneLevel -->
+<h3 class="fn" translate="no" id="minLaneLevel-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">minLaneLevel</span> : const <span class="type">qreal</span></h3>
+<p>This property holds the lowest level a lane takes, in dB (<a href="tapemachine.html#MinLaneLevel-var" translate="no">MinLaneLevel</a>), where it is silent.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> qreal </td><td class="memItemRight bottomAlign"><span class="name"><b>minLaneLevel</b></span>() const</td></tr>
+</table></div>
+<!-- @@@minLaneLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$playingBar-prop$$$playingBar$$$playingBarChanged -->
+<h3 class="fn" translate="no" id="playingBar-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">playingBar</span> : <span class="type">int</span></h3>
+<p>This property holds the bar of the section that plays, from 0; -1 while stopped.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>playingBar</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#playingBarChanged" translate="no">playingBarChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@playingBar -->
+</div>
+<div class="fnitem">
+<!-- $$$recorder-prop$$$recorder -->
+<h3 class="fn" translate="no" id="recorder-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">recorder</span> : <span class="type"><a href="taperecorder.html" translate="no">TapeRecorder</a></span>* const</h3>
+<p>its recorder (<a href="taperecorder.html" translate="no">TapeRecorder</a>): the armed lane, its input and its takes.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> TapeRecorder *</td><td class="memItemRight bottomAlign"><span class="name"><b>recorder</b></span>() const</td></tr>
+</table></div>
+<!-- @@@recorder -->
+</div>
+<div class="fnitem">
+<!-- $$$regions-prop$$$regionRows -->
+<h3 class="fn" translate="no" id="regions-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">regions</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the section's regions, sorted by lane and start, as a list model keyed by <code translate="no">id</code> with the roles <code translate="no">id</code>, <code translate="no">lane</code>, <code translate="no">silent</code> (its lane plays nothing, as <a href="tapemachine.html#lanes" translate="no">lanes</a> says) and <code translate="no">entry</code>, the region's map: its <a href="taperegions-region.html" translate="no">TapeRegions::Region</a> fields plus <code translate="no">name</code> (the recording's file name), <code translate="no">end</code> and <code translate="no">length</code> (beats, at the project's tempo), <code translate="no">loading</code> (its recording is being read), <code translate="no">missing</code> (it could not be read; <code translate="no">problem</code> says why), <code translate="no">saving</code> (a take whose file is still being written: it plays from memory, and a waveform waits for the file), <code translate="no">file</code> (the recording where it was found, <a href="paths.html#relocated" translate="no">Paths::relocated</a>()), <code translate="no">fileStart</code> and <code translate="no">fileEnd</code> (the stretch of it the region plays, in seconds at the graph's rate), <code translate="no">nudgeMs</code> (<code translate="no">nudge</code> in milliseconds), and <code translate="no">fadeInLength</code>, <code translate="no">fadeOutLength</code> (its fades in beats) and <code translate="no">lengthMs</code>, <code translate="no">fadeInMs</code>, <code translate="no">fadeOutMs</code> (it and its fades in milliseconds). <a href="tapemachine.html#region" translate="no">region</a>() gives one by its id.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>regionRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@regions -->
+</div>
+<div class="fnitem">
+<!-- $$$selected-prop$$$selected$$$selectedChanged -->
+<h3 class="fn" translate="no" id="selected-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">selected</span> : <span class="type">int</span></h3>
+<p>This property holds the id of the region <a href="tapemachine.html#select" translate="no">select</a>() picked; 0 for none.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>selected</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#selectedChanged" translate="no">selectedChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@selected -->
+</div>
+<div class="fnitem">
+<!-- $$$selectedRegion-prop$$$selectedRegion$$$selectedRegionChanged -->
+<h3 class="fn" translate="no" id="selectedRegion-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">selectedRegion</span> : <span class="type">QVariant</span></h3>
+<p>This property holds the map of the region picked (<a href="tapemachine.html#selected-prop" translate="no">selected</a>), as <a href="tapemachine.html#region" translate="no">region</a>() gives it; undefined for none.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QVariant </td><td class="memItemRight bottomAlign"><span class="name"><b>selectedRegion</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#selectedRegionChanged" translate="no">selectedRegionChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@selectedRegion -->
+</div>
+<div class="fnitem">
+<!-- $$$snap-prop$$$snap$$$setSnapconstQString&$$$snapChanged -->
+<h3 class="fn" translate="no" id="snap-prop"><span class="name">snap</span> : <span class="type">QString</span></h3>
+<p>what a move and a split are rounded to: one of <a href="tapemachine.html#snaps" translate="no">snaps</a> (<code translate="no">beat</code> at first).</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>snap</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#setSnap" translate="no">setSnap</a></b></span>(const QString &amp;<i>snap</i>)</td><td class="memItemRight bottomAlign">[see note below]</td></tr>
+</table></div>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#snapChanged" translate="no">snapChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@snap -->
+</div>
+<div class="fnitem">
+<!-- $$$snaps-prop$$$snapRows -->
+<h3 class="fn" translate="no" id="snaps-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">snaps</span> : <span class="type"><a href="rowsmodel.html" translate="no">RowsModel</a></span>* const</h3>
+<p>This property holds the snaps by name, a list model with the role <code translate="no">snap</code>: <code translate="no">bar</code>, <code translate="no">beat</code>, <code translate="no">16th</code>, <code translate="no">off</code>.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> RowsModel *</td><td class="memItemRight bottomAlign"><span class="name"><b>snapRows</b></span>() const</td></tr>
+</table></div>
+<!-- @@@snaps -->
+</div>
+<div class="fnitem">
+<!-- $$$stepBar-prop$$$stepBar$$$setStepBarint$$$focusChanged -->
+<h3 class="fn" translate="no" id="stepBar-prop"><span class="name">stepBar</span> : <span class="type">int</span></h3>
+<p>This property holds the bar of the section the step keys show (TAPE's panel sets it: the cursor's), from 0; <a href="tapemachine.html#focusSteps-prop" translate="no">focusSteps</a> are its sixteenths.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>stepBar</b></span>() const</td></tr>
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>setStepBar</b></span>(int <i>bar</i>)</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="tapemachine.html#focusChanged" translate="no">focusChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@stepBar -->
+</div>
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<div class="fnitem">
+<!-- $$$TapeMachine[overload1]$$$TapeMachineconstQVariantMap&constQVariantMap&GlobalEffects*QObject* -->
+<h3 class="fn" translate="no" id="TapeMachine">TapeMachine::<span class="name">TapeMachine</span>(const <span class="type">QVariantMap</span> &amp;<i>config</i>, const <span class="type">QVariantMap</span> &amp;<i>state</i>, <span class="type"><a href="globaleffects.html" translate="no">GlobalEffects</a></span> *<i>globalEffects</i>, <span class="type">QObject</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs TAPE from its kits.json <i translate="no">config</i> and the project's saved <i translate="no">state</i>, its sends going to <i translate="no">globalEffects</i>, with the given <i translate="no">parent</i>. It plays nothing until it is attached and has a core (<a href="tapemachine.html#openDeck" translate="no">openDeck</a>(), <a href="tapemachine.html#setCore" translate="no">setCore</a>()).</p>
+<!-- @@@TapeMachine -->
+</div>
+<div class="fnitem">
+<!-- $$$addBar[overload1]$$$addBar -->
+<h3 class="fn" translate="no" id="addBar"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">addBar</span>()</h3>
+<p>TAPE's +: a bar after the last, up to <a href="machine.html#MaxBars-var" translate="no">MaxBars</a>, the bar playing playing on. A <a href="tapemachine.html#length-prop" translate="no">length</a> set grows with it (<a href="tapemachine.html#setLength" translate="no">setLength</a>()); AUTO stays AUTO. One step of the history. Its −, <a href="machine.html#removeBar" translate="no">Machine::removeBar</a>(), drops a bar and shortens a length set the same way.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@addBar -->
+</div>
+<div class="fnitem">
+<!-- $$$addLane[overload1]$$$addLane -->
+<h3 class="fn" translate="no" id="addLane"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">addLane</span>()</h3>
+<p>Adds a lane under the last one, with the first settings (an instrument, 0 dB, playing), up to <a href="tapemachine.html#Lanes-var" translate="no">Lanes</a>. Returns whether one was added; an edit of the project, undone as one step.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@addLane -->
+</div>
+<div class="fnitem">
+<!-- $$$applyHistoryState[overload1]$$$applyHistoryStateconstQVariantMap& -->
+<h3 class="fn" translate="no" id="applyHistoryState"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> TapeMachine::<span class="name">applyHistoryState</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>)</h3>
+<p>Reimplements: <a href="machine.html#applyHistoryState" translate="no">Machine::applyHistoryState</a>(const QVariantMap &amp;state).</p>
+<p>A REMOVE LANE undone puts the other sections back as they were before it, one redone as they were after (the log's length in <i translate="no">state</i> says which), before Machine's own.</p>
+<!-- @@@applyHistoryState -->
+</div>
+<div class="fnitem">
+<!-- $$$beginEdit[overload1]$$$beginEdit -->
+<h3 class="fn" translate="no" id="beginEdit"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">beginEdit</span>()</h3>
+<p>Opens a drag: until <a href="tapemachine.html#endEdit" translate="no">endEdit</a>() every edit is part of one step of the history, and each <a href="tapemachine.html#move" translate="no">move</a>() or trim is taken from the regions as they are now, so what a region passes over on its way is carved only where the drag ends. Calls nest.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@beginEdit -->
+</div>
+<div class="fnitem">
+<!-- $$$canRemoveLaneAt[overload1]$$$canRemoveLaneAtint -->
+<h3 class="fn" translate="no" id="canRemoveLaneAt"><span class="type">bool</span> TapeMachine::<span class="name">canRemoveLaneAt</span>(<span class="type">int</span> <i>lane</i>) const</h3>
+<p>Returns whether <a href="tapemachine.html#removeLaneAt" translate="no">removeLaneAt</a>() can take <i translate="no">lane</i> away: it is shown and <a href="tapemachine.html#canRemoveLanes-prop" translate="no">canRemoveLanes</a>().</p>
+<!-- @@@canRemoveLaneAt -->
+</div>
+<div class="fnitem">
+<!-- $$$canRemoveLaneChanged -->
+<h3 class="fn" translate="no" id="canRemoveLaneChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">canRemoveLaneChanged</span>()</h3>
+<p>Emitted when <a href="tapemachine.html#canRemoveLane-prop" translate="no">canRemoveLane</a> may have changed: the lanes shown, or the regions changed.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="tapemachine.html#canRemoveLane-prop" translate="no">canRemoveLane</a> and <a href="tapemachine.html#canRemoveLanes-prop" translate="no">canRemoveLanes</a>. </p>
+</div><!-- @@@canRemoveLaneChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$checkSaved[overload1]$$$checkSavedconstQVariantMap& -->
+<h3 class="fn" translate="no" id="checkSaved"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> TapeMachine::<span class="name">checkSaved</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>) const</h3>
+<p>Reimplements: <a href="machine.html#checkSaved" translate="no">Machine::checkSaved</a>(const QVariantMap &amp;state) const.</p>
+<p>Adds every recording the regions in <i translate="no">state</i> name that is not on disk (after <a href="paths.html#relocated" translate="no">Paths::relocated</a>()), once each.</p>
+<!-- @@@checkSaved -->
+</div>
+<div class="fnitem">
+<!-- $$$core[overload1]$$$core -->
+<h3 class="fn" translate="no" id="core"><span class="type"><a href="tapecore.html" translate="no">TapeCore</a></span> *TapeMachine::<span class="name">core</span>() const</h3>
+<p>Returns the core its regions play in (the deck's, or a test's: <a href="tapemachine.html#setCore" translate="no">setCore</a>()); null before.</p>
+<p><b>See also </b><a href="tapemachine.html#setCore" translate="no">setCore</a>().</p>
+<!-- @@@core -->
+</div>
+<div class="fnitem">
+<!-- $$$deck[overload1]$$$deck -->
+<h3 class="fn" translate="no" id="deck"><span class="type"><a href="tapedeck.html" translate="no">TapeDeck</a></span> *TapeMachine::<span class="name">deck</span>() const</h3>
+<p>Returns its JACK client (<a href="tapemachine.html#openDeck" translate="no">openDeck</a>()); null on a desktop.</p>
+<!-- @@@deck -->
+</div>
+<div class="fnitem">
+<!-- $$$duplicate[overload1]$$$duplicateintint -->
+<h3 class="fn" translate="no" id="duplicate"><code class="details extra" translate="no">[invokable]</code> <span class="type">int</span> TapeMachine::<span class="name">duplicate</span>(<span class="type">int</span> <i>id</i>, <span class="type">int</span> <i>direction</i>)</h3>
+<p>Puts a copy of the region <i translate="no">id</i> right after it (<i translate="no">direction</i> over 0) or right before it (under 0), touching it to the frame, so the two play as one longer stretch; the copy carves what it lands on and is picked. Returns its id, or 0 where it would not fit whole between the first beat and the section's end.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@duplicate -->
+</div>
+<div class="fnitem">
+<!-- $$$endEdit[overload1]$$$endEdit -->
+<h3 class="fn" translate="no" id="endEdit"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">endEdit</span>()</h3>
+<p>Closes the drag <a href="tapemachine.html#beginEdit" translate="no">beginEdit</a>() opened; the step is recorded when the outermost closes.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@endEdit -->
+</div>
+<div class="fnitem">
+<!-- $$$files[overload1]$$$files -->
+<h3 class="fn" translate="no" id="files"><span class="type"><a href="tapefiles.html" translate="no">TapeFiles</a></span> *TapeMachine::<span class="name">files</span>() const</h3>
+<p>Returns the recordings it keeps in memory: those its two sections' regions name.</p>
+<!-- @@@files -->
+</div>
+<div class="fnitem">
+<!-- $$$focusChanged -->
+<h3 class="fn" translate="no" id="focusChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">focusChanged</span>()</h3>
+<p>Emitted when <a href="tapemachine.html#focusLane-prop" translate="no">focusLane</a>, <a href="tapemachine.html#stepBar-prop" translate="no">stepBar</a>, <a href="tapemachine.html#focusLaneInstrument-prop" translate="no">focusLaneInstrument</a>, <a href="tapemachine.html#focusLaneKeysTo-prop" translate="no">focusLaneKeysTo</a>, <a href="tapemachine.html#focusLaneKeysChannel-prop" translate="no">focusLaneKeysChannel</a>, <a href="tapemachine.html#focusLaneKeysInKey-prop" translate="no">focusLaneKeysInKey</a>, <a href="tapemachine.html#focusLaneName-prop" translate="no">focusLaneName</a> or <a href="tapemachine.html#focusSteps-prop" translate="no">focusSteps</a> may have changed.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="tapemachine.html#focusLane-prop" translate="no">focusLane</a>, <a href="tapemachine.html#focusLaneInstrument-prop" translate="no">focusLaneInstrument</a>, <a href="tapemachine.html#focusLaneKeysChannel-prop" translate="no">focusLaneKeysChannel</a>, <a href="tapemachine.html#focusLaneKeysInKey-prop" translate="no">focusLaneKeysInKey</a>, <a href="tapemachine.html#focusLaneKeysTo-prop" translate="no">focusLaneKeysTo</a>, <a href="tapemachine.html#focusLaneName-prop" translate="no">focusLaneName</a>, <a href="tapemachine.html#focusRigLoop-prop" translate="no">focusRigLoop</a>, <a href="tapemachine.html#focusSteps-prop" translate="no">focusSteps</a>, and <a href="tapemachine.html#stepBar-prop" translate="no">stepBar</a>. </p>
+</div><!-- @@@focusChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$growBar[overload1]$$$growBar -->
+<h3 class="fn" translate="no" id="growBar"><span class="type">bool</span> TapeMachine::<span class="name">growBar</span>()</h3>
+<p>With <a href="tapemachine.html#length-prop" translate="no">length</a> AUTO, adds a bar after the last, up to <a href="machine.html#MaxBars-var" translate="no">MaxBars</a>: a take reached the last bar (<a href="taperecorder.html" translate="no">TapeRecorder</a>), so it runs on instead of going round. Returns whether a bar was added; an edit of the project, part of the take's step of the history.</p>
+<!-- @@@growBar -->
+</div>
+<div class="fnitem">
+<!-- $$$hasNotes[overload1]$$$hasNotes -->
+<h3 class="fn" translate="no" id="hasNotes"><code class="details extra" translate="no">[override virtual]</code> <span class="type">bool</span> TapeMachine::<span class="name">hasNotes</span>() const</h3>
+<p>Reimplements an access function for property: <a href="machine.html#hasNotes-prop" translate="no">Machine::hasNotes</a>.</p>
+<p>Returns whether the section has a region: what it would sound with.</p>
+<!-- @@@hasNotes -->
+</div>
+<div class="fnitem">
+<!-- $$$historyMerges[overload1]$$$historyMergesconstQVariantMap& -->
+<h3 class="fn" translate="no" id="historyMerges"><code class="details extra" translate="no">[override virtual]</code> <span class="type">bool</span> TapeMachine::<span class="name">historyMerges</span>(const <span class="type">QVariantMap</span> &amp;<i>state</i>) const</h3>
+<p>Reimplements: <a href="machine.html#historyMerges" translate="no">Machine::historyMerges</a>(const QVariantMap &amp;state) const.</p>
+<p>Returns whether the edit being recorded joins the step before it: only when both turned the same dial (a region's trim, gain or nudge, a lane's level). Any other edit is a step of its own, however quick. <i translate="no">state</i> is not read.</p>
+<!-- @@@historyMerges -->
+</div>
+<div class="fnitem">
+<!-- $$$historyState[overload1]$$$historyState -->
+<h3 class="fn" translate="no" id="historyState"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QVariantMap</span> TapeMachine::<span class="name">historyState</span>() const</h3>
+<p>Reimplements: <a href="machine.html#historyState" translate="no">Machine::historyState</a>() const.</p>
+<p>Machine's, with REMOVE LANE's log: each removal's other sections (<a href="tapemachine.html#setOtherSections" translate="no">setOtherSections</a>()) as they were before it and after. Only a removal adds to it, so every other step carries the same list, shared and never copied, and the history tells it apart at once: the other sections are read and kept only for a removal. A section picked forgets the machine's steps (Machine::resetHistory()) and a project opened clears the history, so no step reaches another project's sections, nor another section on screen.</p>
+<!-- @@@historyState -->
+</div>
+<div class="fnitem">
+<!-- $$$inputChanged -->
+<h3 class="fn" translate="no" id="inputChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">inputChanged</span>()</h3>
+<p>Emitted when <a href="tapemachine.html#inputVolume-prop" translate="no">inputVolume</a> or <a href="tapemachine.html#inputPan-prop" translate="no">inputPan</a> changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for properties <a href="tapemachine.html#inputPan-prop" translate="no">inputPan</a> and <a href="tapemachine.html#inputVolume-prop" translate="no">inputVolume</a>. </p>
+</div><!-- @@@inputChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$instruments[overload1]$$$instruments -->
+<h3 class="fn" translate="no" id="instruments"><span class="type">QStringList</span> TapeMachine::<span class="name">instruments</span>() const</h3>
+<p>Returns what a lane can be for, as instruments lists them.</p>
+<!-- @@@instruments -->
+</div>
+<div class="fnitem">
+<!-- $$$keyForNote[overload1]$$$keyForNoteintintconstMachine::KeyboardContext& -->
+<h3 class="fn" translate="no" id="keyForNote"><code class="details extra" translate="no">[override virtual]</code> <span class="type">int</span> TapeMachine::<span class="name">keyForNote</span>(<span class="type">int</span> <i>note</i>, <span class="type">int</span> <i>slot</i>, const <span class="type"><a href="machine-keyboardcontext.html" translate="no">Machine::KeyboardContext</a></span> &amp;<i>context</i>) const</h3>
+<p>Reimplements: <a href="machine.html#keyForNote" translate="no">Machine::keyForNote</a>(int note, int slot, const Machine::KeyboardContext &amp;context) const.</p>
+<p>A controller's notes play nothing here: -1.</p>
+<!-- @@@keyForNote -->
+</div>
+<div class="fnitem">
+<!-- $$$keysTarget[overload1]$$$keysTarget -->
+<h3 class="fn" translate="no" id="keysTarget"><code class="details extra" translate="no">[override virtual]</code> <span class="type"><a href="keystarget.html" translate="no">KeysTarget</a></span> TapeMachine::<span class="name">keysTarget</span>() const</h3>
+<p>Reimplements: <a href="machine.html#keysTarget" translate="no">Machine::keysTarget</a>() const.</p>
+<p>Returns where the keys play the instrument of the lane the input plays on (<a href="taperecorder.html#lane-prop" translate="no">TapeRecorder::lane</a>()): the lane's device and channel (<a href="tapemachine.html#setLaneKeys" translate="no">setLaneKeys</a>()) while its instrument takes keys (<a href="inputsources.html#takesKeys" translate="no">InputSources::takesKeys</a>()), none otherwise or while no lane takes the input.</p>
+<!-- @@@keysTarget -->
+</div>
+<div class="fnitem">
+<!-- $$$lanes[overload1]$$$lanes -->
+<h3 class="fn" translate="no" id="lanes"><span class="type">QVariantList</span> TapeMachine::<span class="name">lanes</span>() const</h3>
+<p>Returns the lanes as maps, in order, with the fields lanes gives (but <code translate="no">lane</code>).</p>
+<!-- @@@lanes -->
+</div>
+<div class="fnitem">
+<!-- $$$lanesChanged[overload1]$$$lanesChanged -->
+<h3 class="fn" translate="no" id="lanesChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">lanesChanged</span>()</h3>
+<p>Emitted when a lane's state changes; <a href="tapemachine.html#lanes" translate="no">lanes</a> follows.</p>
+<!-- @@@lanesChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$lengthBeats[overload1]$$$lengthBeats -->
+<h3 class="fn" translate="no" id="lengthBeats"><span class="type">double</span> TapeMachine::<span class="name">lengthBeats</span>() const</h3>
+<p>Returns the section's length in beats (its bars × 4).</p>
+<!-- @@@lengthBeats -->
+</div>
+<div class="fnitem">
+<!-- $$$lengthChanged -->
+<h3 class="fn" translate="no" id="lengthChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">lengthChanged</span>()</h3>
+<p>Emitted when <a href="tapemachine.html#length-prop" translate="no">length</a> changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="tapemachine.html#length-prop" translate="no">length</a>. </p>
+</div><!-- @@@lengthChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$move[overload1]$$$moveintdoubleint -->
+<h3 class="fn" translate="no" id="move"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">move</span>(<span class="type">int</span> <i>id</i>, <span class="type">double</span> <i>beat</i>, <span class="type">int</span> <i>lane</i> = -1)</h3>
+<p>Moves the region <i translate="no">id</i> to start on beat <i translate="no">beat</i>, rounded to <a href="tapemachine.html#snap-prop" translate="no">snap</a> and kept inside the section, on <i translate="no">lane</i> (-1: the lane it is on). What it covers there is carved out of that lane's other regions. Pushed past the last bar it stops there whole, at the latest start on the snap that still ends by then; only one longer than the section is cut (it starts early enough to have something to play). Returns whether anything changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@move -->
+</div>
+<div class="fnitem">
+<!-- $$$nudge[overload1]$$$nudgeintdouble -->
+<h3 class="fn" translate="no" id="nudge"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">nudge</span>(<span class="type">int</span> <i>id</i>, <span class="type">double</span> <i>ms</i>)</h3>
+<p>Slides the region <i translate="no">id</i>'s recording <i translate="no">ms</i> milliseconds later under it (earlier when negative), for a take that landed a little off: its start and end stay on the grid. Presses in a row are one step to undo. Returns whether it moved (<a href="taperegions.html#nudge" translate="no">TapeRegions::nudge</a>()).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@nudge -->
+</div>
+<div class="fnitem">
+<!-- $$$openDeck[overload1]$$$openDeckJackWiring* -->
+<h3 class="fn" translate="no" id="openDeck"><span class="type">void</span> TapeMachine::<span class="name">openDeck</span>(<span class="type"><a href="jackwiring.html" translate="no">JackWiring</a></span> *<i>wiring</i>)</h3>
+<p>Makes its <a href="tapedeck.html" translate="no">TapeDeck</a> and has <i translate="no">wiring</i> link it: the markers of its track's sequencer port into the deck, each lane from the deck's head into its tail (dry) and through its rig's rack (<a href="tapemachine.html#setRigs" translate="no">setRigs</a>()), the tail's outputs into its track's lane. From then it drives the deck's core (<a href="tapemachine.html#setCore" translate="no">setCore</a>()). Called once, after the machine is attached; a deck that does not open (no JACK) is the <code translate="no">tape-deck</code> issue, and nothing plays.</p>
+<!-- @@@openDeck -->
+</div>
+<div class="fnitem">
+<!-- $$$patternSilenced[overload1]$$$patternSilenced -->
+<h3 class="fn" translate="no" id="patternSilenced"><code class="details extra" translate="no">[override virtual protected]</code> <span class="type">bool</span> TapeMachine::<span class="name">patternSilenced</span>() const</h3>
+<p>Reimplements: <a href="machine.html#patternSilenced" translate="no">Machine::patternSilenced</a>() const.</p>
+<p>Returns <code translate="no">false</code>: TAPE's pattern holds only the markers its core keeps time by, so a mute (its own, or another machine's solo) silences its channel (Machine::channelMuted()) and its rigs, never its clock: a take still starts on its beat, and the regions come back in place.</p>
+<!-- @@@patternSilenced -->
+</div>
+<div class="fnitem">
+<!-- $$$pickLaneRig[overload1]$$$pickLaneRigintconstQString& -->
+<h3 class="fn" translate="no" id="pickLaneRig"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">pickLaneRig</span>(<span class="type">int</span> <i>lane</i>, const <span class="type">QString</span> &amp;<i>id</i>)</h3>
+<p>Puts the rig named <i translate="no">id</i> on <i translate="no">lane</i>'s board (<a href="boardrig.html#pickRig" translate="no">BoardRig::pickRig</a>(): its pedals, its level, its first scene; &quot;&quot; takes every pedal off). A step of the history. Returns <code translate="no">false</code> for a lane it does not have, or a rig not offered for the lane's instrument.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@pickLaneRig -->
+</div>
+<div class="fnitem">
+<!-- $$$place[overload1]$$$placeTapeRegions::Regionconststd::shared_ptr<constTapeAudio>& -->
+<h3 class="fn" translate="no" id="place"><span class="type">int</span> TapeMachine::<span class="name">place</span>(<span class="type"><a href="taperegions-region.html" translate="no">TapeRegions::Region</a></span> <i>region</i>, const <span class="type">std::shared_ptr</span>&lt;const <span class="type"><a href="tapeaudio.html" translate="no">TapeAudio</a></span>&gt; &amp;<i>take</i> = nullptr)</h3>
+<p>Places <i translate="no">region</i> as it is given: its window, its <code translate="no">start</code> (under 0 for one that begins before the section's first beat), what it was recorded with. Its id is given here. The rest is as the other place(): what it covers is carved, what runs past the last bar is cut, it is selected, and its id is returned (0 when nothing was placed).</p>
+<p>This is the entry a take uses. With <i translate="no">take</i>, the recording is already in memory and is played from there until a later run reads the file at <code translate="no">path</code> (<a href="tapefiles.html#adopt" translate="no">TapeFiles::adopt</a>()), so the take sounds on the next pass while its file is still being written. A take keeps a few milliseconds of recording either side of its bars (<a href="tapecore.html#FadeMs-var" translate="no">TapeCore::FadeMs</a> or more: its <code translate="no">offset</code> past the first margin, its <code translate="no">frames</code> the bars' length), so the core has something to fade on at both ends and a take a loop long crossfades at its seam; with no margins it would come in at full level on whatever sample its window opens on.</p>
+<!-- @@@place -->
+</div>
+<div class="fnitem">
+<!-- $$$place$$$placeconstQString&intdouble -->
+<h3 class="fn" translate="no" id="place-1"><code class="details extra" translate="no">[invokable]</code> <span class="type">int</span> TapeMachine::<span class="name">place</span>(const <span class="type">QString</span> &amp;<i>path</i>, <span class="type">int</span> <i>lane</i>, <span class="type">double</span> <i>beat</i>)</h3>
+<p>Places the whole recording at <i translate="no">path</i> on <i translate="no">lane</i> (from 0), starting on beat <i translate="no">beat</i> of the section as given (nothing is snapped), and selects it. What it covers on the lane is carved out of the lane's other regions, and what runs past the section's last bar is cut. Returns the new region's id, or 0 when nothing was placed: no such lane, a file that is not sound, is at another rate than the graph's or is longer than <a href="tapefiles.html#MaxSeconds-var" translate="no">TapeFiles::MaxSeconds</a>, or no room left in the section from <i translate="no">beat</i>.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@place -->
+</div>
+<div class="fnitem">
+<!-- $$$playingBarChanged -->
+<h3 class="fn" translate="no" id="playingBarChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">playingBarChanged</span>()</h3>
+<p>Emitted when <a href="tapemachine.html#playingBar-prop" translate="no">playingBar</a> changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="tapemachine.html#playingBar-prop" translate="no">playingBar</a>. </p>
+</div><!-- @@@playingBarChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$playsNotes[overload1]$$$playsNotes -->
+<h3 class="fn" translate="no" id="playsNotes"><code class="details extra" translate="no">[override virtual]</code> <span class="type">bool</span> TapeMachine::<span class="name">playsNotes</span>() const</h3>
+<p>Reimplements an access function for property: <a href="machine.html#playsNotes-prop" translate="no">Machine::playsNotes</a>.</p>
+<p>It plays recordings, no notes: <code translate="no">false</code>.</p>
+<!-- @@@playsNotes -->
+</div>
+<div class="fnitem">
+<!-- $$$prepareSectionContent[overload1]$$$prepareSectionContentconstQVariantMap& -->
+<h3 class="fn" translate="no" id="prepareSectionContent"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> TapeMachine::<span class="name">prepareSectionContent</span>(const <span class="type">QVariantMap</span> &amp;<i>content</i>)</h3>
+<p>Reimplements: <a href="machine.html#prepareSectionContent" translate="no">Machine::prepareSectionContent</a>(const QVariantMap &amp;content).</p>
+<p>Has each lane's rack make the rig <i translate="no">content</i> (a section coming next) gives it, where it differs from the lane's own and will be heard (<a href="rigloop.html#prepareState" translate="no">RigLoop::prepareState</a>()): its switch at the section's bar then only has to happen. Nothing is made for a lane with no seat (it will rest; a lane with a rig in another section has asked for its seat already, <a href="tapemachine.html#reserveRigs" translate="no">reserveRigs</a>()), nor while TAPE is not heard (put away, muted) or has no core to play through.</p>
+<!-- @@@prepareSectionContent -->
+</div>
+<div class="fnitem">
+<!-- $$$region[overload1]$$$regionint -->
+<h3 class="fn" translate="no" id="region"><code class="details extra" translate="no">[invokable]</code> <span class="type">QVariant</span> TapeMachine::<span class="name">region</span>(<span class="type">int</span> <i>id</i>) const</h3>
+<p>Returns region <i translate="no">id</i>'s map as <a href="tapemachine.html#regions" translate="no">regions</a> gives it, or an invalid QVariant (undefined in QML) when the section has none with that id.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@region -->
+</div>
+<div class="fnitem">
+<!-- $$$regionAt[overload1]$$$regionAtintdouble -->
+<h3 class="fn" translate="no" id="regionAt"><code class="details extra" translate="no">[invokable]</code> <span class="type">int</span> TapeMachine::<span class="name">regionAt</span>(<span class="type">int</span> <i>lane</i>, <span class="type">double</span> <i>beat</i>) const</h3>
+<p>Returns the id of the region of <i translate="no">lane</i> that sounds on beat <i translate="no">beat</i>; 0 for none.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@regionAt -->
+</div>
+<div class="fnitem">
+<!-- $$$regions[overload1]$$$regions -->
+<h3 class="fn" translate="no" id="regions"><span class="type">QVariantList</span> TapeMachine::<span class="name">regions</span>() const</h3>
+<p>Returns the section's regions as maps, as regions gives them.</p>
+<!-- @@@regions -->
+</div>
+<div class="fnitem">
+<!-- $$$regionsChanged[overload1]$$$regionsChanged -->
+<h3 class="fn" translate="no" id="regionsChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">regionsChanged</span>()</h3>
+<p>Emitted when the section's regions change; <a href="tapemachine.html#regions" translate="no">regions</a> follows.</p>
+<!-- @@@regionsChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$remove[overload1]$$$removeint -->
+<h3 class="fn" translate="no" id="remove"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">remove</span>(<span class="type">int</span> <i>id</i>)</h3>
+<p>Takes the region <i translate="no">id</i> out of the section (its recording stays on disk). Returns whether it was there.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@remove -->
+</div>
+<div class="fnitem">
+<!-- $$$removeLaneAt[overload1]$$$removeLaneAtint -->
+<h3 class="fn" translate="no" id="removeLaneAt"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">removeLaneAt</span>(<span class="type">int</span> <i>lane</i>)</h3>
+<p>Takes <i translate="no">lane</i> away with everything on it, in every section (the one on screen, the others and those removed and kept for an undo, <a href="tapemachine.html#setOtherSections" translate="no">setOtherSections</a>()): its regions, its settings (its source, name, KEYS TO and the keys it holds, level, pan, mute, solo) and its rig. The lanes after it move up one, their regions with them; the recordings stay on disk. The focus goes to the lane that took its place, or to the one before when it was the last. Returns whether it was taken (<a href="tapemachine.html#canRemoveLaneAt" translate="no">canRemoveLaneAt</a>()); one step of the history, which brings it all back.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@removeLaneAt -->
+</div>
+<div class="fnitem">
+<!-- $$$reserveRigs[overload1]$$$reserveRigs -->
+<h3 class="fn" translate="no" id="reserveRigs"><span class="type">void</span> TapeMachine::<span class="name">reserveRigs</span>()</h3>
+<p>Has each lane keep its seat among the rigs that play at once while another section of the project has a rig on it (<a href="rigloop.html#setReserved" translate="no">RigLoop::setReserved</a>()): the rigs are a section's, and a lane whose rig is in the next section only must find its seat there when that section plays. Called by itself before a section's rigs are put on the boards and after REMOVE LANE; Studio calls it when the sections changed otherwise (<a href="sections.html#changed" translate="no">Sections::changed</a>(), a project opened).</p>
+<!-- @@@reserveRigs -->
+</div>
+<div class="fnitem">
+<!-- $$$resetHistory[overload1]$$$resetHistory -->
+<h3 class="fn" translate="no" id="resetHistory"><code class="details extra" translate="no">[override virtual protected]</code> <span class="type">void</span> TapeMachine::<span class="name">resetHistory</span>()</h3>
+<p>REMOVE LANE's log goes with the steps: the history starts again from the sections as they are.</p>
+<!-- @@@resetHistory -->
+</div>
+<div class="fnitem">
+<!-- $$$rigLoopOf[overload1]$$$rigLoopOfint -->
+<h3 class="fn" translate="no" id="rigLoopOf"><span class="type"><a href="rigloop.html" translate="no">RigLoop</a></span> *TapeMachine::<span class="name">rigLoopOf</span>(<span class="type">int</span> <i>lane</i>) const</h3>
+<p>Returns <i translate="no">lane</i>'s rig as it sits in the sound (0 to Lanes − 1; null for another): the <a href="rigloop.html" translate="no">RigLoop</a> that plays it in the lane's rack, between the deck's head and tail. Its rig (<a href="rigloop.html#rig-prop" translate="no">RigLoop::rig</a>()) is the board, the rig it was given and the rigs offered for the lane's instrument, as the section has them; its edits are steps of the project's history.</p>
+<!-- @@@rigLoopOf -->
+</div>
+<div class="fnitem">
+<!-- $$$rigRack[overload1]$$$rigRackint -->
+<h3 class="fn" translate="no" id="rigRack"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> TapeMachine::<span class="name">rigRack</span>(<span class="type">int</span> <i>lane</i>)</h3>
+<p>Returns the name of <i translate="no">lane</i>'s rack in the effects' host: <code translate="no">tape1</code> for the first lane.</p>
+<!-- @@@rigRack -->
+</div>
+<div class="fnitem">
+<!-- $$$roundStartBeat[overload1]$$$roundStartBeat -->
+<h3 class="fn" translate="no" id="roundStartBeat"><span class="type">double</span> TapeMachine::<span class="name">roundStartBeat</span>() const</h3>
+<p>Returns the beat the markers' round starts on: 0, or under ⟲ the first beat of the bar looped. No beat before it comes while that round plays.</p>
+<!-- @@@roundStartBeat -->
+</div>
+<div class="fnitem">
+<!-- $$$sampleFailed[overload1]$$$sampleFailedconstQString& -->
+<h3 class="fn" translate="no" id="sampleFailed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">sampleFailed</span>(const <span class="type">QString</span> &amp;<i>reason</i>)</h3>
+<p>Emitted when <a href="tapemachine.html#toSampler" translate="no">toSampler</a>() could not send a region, with the <i translate="no">reason</i>, translated.</p>
+<!-- @@@sampleFailed -->
+</div>
+<div class="fnitem">
+<!-- $$$sampleSent[overload1]$$$sampleSentconstQString&QObject*int -->
+<h3 class="fn" translate="no" id="sampleSent"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">sampleSent</span>(const <span class="type">QString</span> &amp;<i>name</i>, <span class="type">QObject</span> *<i>sampler</i>, <span class="type">int</span> <i>slot</i>)</h3>
+<p>Emitted when <a href="tapemachine.html#toSampler" translate="no">toSampler</a>() has written a region as the sample <i translate="no">name</i> and loaded it into slot or pad <i translate="no">slot</i> of <i translate="no">sampler</i>.</p>
+<!-- @@@sampleSent -->
+</div>
+<div class="fnitem">
+<!-- $$$sectionHasNotes[overload1]$$$sectionHasNotesconstQVariantMap& -->
+<h3 class="fn" translate="no" id="sectionHasNotes"><code class="details extra" translate="no">[override virtual]</code> <span class="type">bool</span> TapeMachine::<span class="name">sectionHasNotes</span>(const <span class="type">QVariantMap</span> &amp;<i>content</i>) const</h3>
+<p>Returns whether a section's <i translate="no">content</i> has a region: it then counts for the section's length and as sounding in it.</p>
+<!-- @@@sectionHasNotes -->
+</div>
+<div class="fnitem">
+<!-- $$$select[overload1]$$$selectint -->
+<h3 class="fn" translate="no" id="select"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">select</span>(<span class="type">int</span> <i>id</i>)</h3>
+<p>Makes the region <i translate="no">id</i> the selected one; 0, or an id the section does not have, selects none.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@select -->
+</div>
+<div class="fnitem">
+<!-- $$$selectedChanged -->
+<h3 class="fn" translate="no" id="selectedChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">selectedChanged</span>()</h3>
+<p>Emitted when <a href="tapemachine.html#selected-prop" translate="no">selected</a> changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="tapemachine.html#selected-prop" translate="no">selected</a>. </p>
+</div><!-- @@@selectedChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$selectedRegionChanged -->
+<h3 class="fn" translate="no" id="selectedRegionChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">selectedRegionChanged</span>()</h3>
+<p>Emitted when <a href="tapemachine.html#selectedRegion-prop" translate="no">selectedRegion</a> may have changed: a pick, or the regions changed.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="tapemachine.html#selectedRegion-prop" translate="no">selectedRegion</a>. </p>
+</div><!-- @@@selectedRegionChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$setCore[overload1]$$$setCoreTapeCore* -->
+<h3 class="fn" translate="no" id="setCore"><span class="type">void</span> TapeMachine::<span class="name">setCore</span>(<span class="type"><a href="tapecore.html" translate="no">TapeCore</a></span> *<i>core</i>)</h3>
+<p>Drives <i translate="no">core</i> from now on: its rate becomes the grid's and the recordings', and it is given the tempo, the lanes' levels and what the machine's clip plays. The core is not owned and must outlive the machine, or be taken away with a null <i translate="no">core</i> first. A test gives one of its own and runs it on made-up periods.</p>
+<p><b>See also </b><a href="tapemachine.html#core" translate="no">core</a>().</p>
+<!-- @@@setCore -->
+</div>
+<div class="fnitem">
+<!-- $$$setFadeCurve[overload1]$$$setFadeCurveintdouble -->
+<h3 class="fn" translate="no" id="setFadeCurve"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">setFadeCurve</span>(<span class="type">int</span> <i>id</i>, <span class="type">double</span> <i>curve</i>)</h3>
+<p>Bends the region <i translate="no">id</i>'s fades by <i translate="no">curve</i>, -1 (rising fast, holding the level) through 0 (straight) to 1 (rising slowly, dying away): <a href="fadecurve.html#level" translate="no">FadeCurve::level</a>(). Turns in a row are one step to undo. Returns whether anything changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setFadeCurve -->
+</div>
+<div class="fnitem">
+<!-- $$$setFadeIn[overload1]$$$setFadeInintdouble -->
+<h3 class="fn" translate="no" id="setFadeIn"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">setFadeIn</span>(<span class="type">int</span> <i>id</i>, <span class="type">double</span> <i>beats</i>)</h3>
+<p>Has the region <i translate="no">id</i> fade in over its first <i translate="no">beats</i> (at the project's tempo, to the nearest frame), from 0 to what its fade out leaves of it (<a href="taperegions.html#setFadeIn" translate="no">TapeRegions::setFadeIn</a>()). Turns or drags in a row are one step to undo. Returns whether anything changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setFadeIn -->
+</div>
+<div class="fnitem">
+<!-- $$$setFadeOut[overload1]$$$setFadeOutintdouble -->
+<h3 class="fn" translate="no" id="setFadeOut"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">setFadeOut</span>(<span class="type">int</span> <i>id</i>, <span class="type">double</span> <i>beats</i>)</h3>
+<p>Has the region <i translate="no">id</i> fade out over its last <i translate="no">beats</i> (at the project's tempo, to the nearest frame), from 0 to what its fade in leaves of it (<a href="taperegions.html#setFadeOut" translate="no">TapeRegions::setFadeOut</a>()). Turns or drags in a row are one step to undo. Returns whether anything changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setFadeOut -->
+</div>
+<div class="fnitem">
+<!-- $$$setGain[overload1]$$$setGainintdouble -->
+<h3 class="fn" translate="no" id="setGain"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">setGain</span>(<span class="type">int</span> <i>id</i>, <span class="type">double</span> <i>db</i>)</h3>
+<p>Sets the region <i translate="no">id</i>'s gain to <i translate="no">db</i>, kept within <a href="tapemachine.html#minGain-prop" translate="no">minGain</a> and <a href="tapemachine.html#maxGain-prop" translate="no">maxGain</a>. Returns whether anything changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setGain -->
+</div>
+<div class="fnitem">
+<!-- $$$setHeld[overload1]$$$setHeldbool -->
+<h3 class="fn" translate="no" id="setHeld"><span class="type">void</span> TapeMachine::<span class="name">setHeld</span>(<span class="type">bool</span> <i>held</i>)</h3>
+<p>Says whether the sixth holds TAPE (<i translate="no">held</i>): put away, its input is let go (<a href="taperecorder.html#setHeld" translate="no">TapeRecorder::setHeld</a>()) and its lanes' rigs run nothing (their racks stop reading), as while it is muted; they play again when it is held and heard.</p>
+<!-- @@@setHeld -->
+</div>
+<div class="fnitem">
+<!-- $$$setInputPan[overload1]$$$setInputPandouble -->
+<h3 class="fn" translate="no" id="setInputPan"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setInputPan</span>(<span class="type">double</span> <i>pan</i>)</h3>
+<p>Sets where the input is heard to <i translate="no">pan</i> (<a href="tapemachine.html#inputPan-prop" translate="no">inputPan</a>), kept within −1 … 1; one step back per turn of the knob.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>See also </b><a href="tapemachine.html#inputPan-prop" translate="no">inputPan</a>().</p>
+<!-- @@@setInputPan -->
+</div>
+<div class="fnitem">
+<!-- $$$setInputVolume[overload1]$$$setInputVolumedouble -->
+<h3 class="fn" translate="no" id="setInputVolume"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setInputVolume</span>(<span class="type">double</span> <i>db</i>)</h3>
+<p>Sets the volume the input is heard at to <i translate="no">db</i> (<a href="tapemachine.html#inputVolume-prop" translate="no">inputVolume</a>), kept within <a href="tapemachine.html#minLaneLevel-prop" translate="no">minLaneLevel</a> and <a href="tapemachine.html#maxLaneLevel-prop" translate="no">maxLaneLevel</a>; one step back per turn of the knob.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><p><b>See also </b><a href="tapemachine.html#inputVolume-prop" translate="no">inputVolume</a>().</p>
+<!-- @@@setInputVolume -->
+</div>
+<div class="fnitem">
+<!-- $$$setLaneInstrument[overload1]$$$setLaneInstrumentintconstQString& -->
+<h3 class="fn" translate="no" id="setLaneInstrument"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setLaneInstrument</span>(<span class="type">int</span> <i>lane</i>, const <span class="type">QString</span> &amp;<i>instrument</i>)</h3>
+<p>Sets what <i translate="no">lane</i> is for to <i translate="no">instrument</i>, one of <a href="tapemachine.html#instruments" translate="no">instruments</a>.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setLaneInstrument -->
+</div>
+<div class="fnitem">
+<!-- $$$setLaneKeys[overload1]$$$setLaneKeysintconstQString&int -->
+<h3 class="fn" translate="no" id="setLaneKeys"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setLaneKeys</span>(<span class="type">int</span> <i>lane</i>, const <span class="type">QString</span> &amp;<i>device</i>, <span class="type">int</span> <i>channel</i>)</h3>
+<p>Sets where the keys play <i translate="no">lane</i>'s instrument: the MIDI device <i translate="no">device</i> (its id, as <a href="keysout.html#devices-prop" translate="no">KeysOut::devices</a> lists it; empty for none) on <i translate="no">channel</i>, kept within 1 to 16 (<a href="keystarget.html#clampChannel" translate="no">KeysTarget::clampChannel</a>()). While the lane is the one the input plays on and its instrument takes keys (<a href="inputsources.html#takesKeys" translate="no">InputSources::takesKeys</a>()), it is the machine's <a href="tapemachine.html#keysTarget" translate="no">keysTarget</a>(). The channel's turns that follow each other are one step of the history.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setLaneKeys -->
+</div>
+<div class="fnitem">
+<!-- $$$setLaneKeysInKey[overload1]$$$setLaneKeysInKeyintInKey::Mode -->
+<h3 class="fn" translate="no" id="setLaneKeysInKey"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setLaneKeysInKey</span>(<span class="type">int</span> <i>lane</i>, <span class="type"><a href="inkey.html#Mode-enum" translate="no">InKey::Mode</a></span> <i>inKey</i>)</h3>
+<p>Sets what becomes of a key outside the project's key on <i translate="no">lane</i>'s instrument (<i translate="no">inKey</i>, IN KEY: as played, snapped to the key's nearest note, or filtered out). Each change is a step of the history.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setLaneKeysInKey -->
+</div>
+<div class="fnitem">
+<!-- $$$setLaneLevel[overload1]$$$setLaneLevelintdouble -->
+<h3 class="fn" translate="no" id="setLaneLevel"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setLaneLevel</span>(<span class="type">int</span> <i>lane</i>, <span class="type">double</span> <i>db</i>)</h3>
+<p>Sets <i translate="no">lane</i>'s level to <i translate="no">db</i>, kept within <a href="tapemachine.html#minLaneLevel-prop" translate="no">minLaneLevel</a> (silent) and <a href="tapemachine.html#maxLaneLevel-prop" translate="no">maxLaneLevel</a>.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setLaneLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$setLaneMuted[overload1]$$$setLaneMutedintbool -->
+<h3 class="fn" translate="no" id="setLaneMuted"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setLaneMuted</span>(<span class="type">int</span> <i>lane</i>, <span class="type">bool</span> <i>muted</i>)</h3>
+<p>Silences <i translate="no">lane</i> when <i translate="no">muted</i>, its level kept.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setLaneMuted -->
+</div>
+<div class="fnitem">
+<!-- $$$setLaneName[overload1]$$$setLaneNameintconstQString& -->
+<h3 class="fn" translate="no" id="setLaneName"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setLaneName</span>(<span class="type">int</span> <i>lane</i>, const <span class="type">QString</span> &amp;<i>name</i>)</h3>
+<p>Gives <i translate="no">lane</i> the name <i translate="no">name</i> (a device's it plays, &quot;EX-800&quot;), shown in place of its instrument's: single spaces, at most twelve characters. Empty, or nothing but spaces, takes the name away. Each name is a step of the history.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setLaneName -->
+</div>
+<div class="fnitem">
+<!-- $$$setLanePan[overload1]$$$setLanePanintdouble -->
+<h3 class="fn" translate="no" id="setLanePan"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setLanePan</span>(<span class="type">int</span> <i>lane</i>, <span class="type">double</span> <i>pan</i>)</h3>
+<p>Pans <i translate="no">lane</i> to <i translate="no">pan</i>, −1 left … 0 centre … 1 right (kept within), after its rig (<a href="tapedeck.html#setLanePan" translate="no">TapeDeck::setLanePan</a>()). The turns that follow each other are one step of the history.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setLanePan -->
+</div>
+<div class="fnitem">
+<!-- $$$setLaneSoloed[overload1]$$$setLaneSoloedintbool -->
+<h3 class="fn" translate="no" id="setLaneSoloed"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setLaneSoloed</span>(<span class="type">int</span> <i>lane</i>, <span class="type">bool</span> <i>soloed</i>)</h3>
+<p>Solos <i translate="no">lane</i> when <i translate="no">soloed</i>: while any lane is soloed only those play, the rest silent (their mutes kept); several may be.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@setLaneSoloed -->
+</div>
+<div class="fnitem">
+<!-- $$$setLength -->
+<h3 class="fn" translate="no" id="setLength"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setLength</span>(<span class="type">int</span> <i>bars</i>)</h3>
+<p>Sets <a href="tapemachine.html#length-prop" translate="no">length</a> to <i translate="no">bars</i>, one of <a href="tapemachine.html#lengths-prop" translate="no">lengths</a>. A number of bars is also the section's from now: its regions are cut to them (<a href="taperegions.html#clip" translate="no">TapeRegions::clip</a>()). One step of the history.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><div class="admonition note"><p><b>Note: </b>Setter function for property <a href="tapemachine.html#length-prop" translate="no">length</a>. </p>
+</div><p><b>See also </b><a href="tapemachine.html#length-prop" translate="no">length</a>().</p>
+<!-- @@@setLength -->
+</div>
+<div class="fnitem">
+<!-- $$$setOtherSections[overload1]$$$setOtherSectionsstd::function<QVariantMap()>std::function<void(constQVariantMap&)> -->
+<h3 class="fn" translate="no" id="setOtherSections"><span class="type">void</span> TapeMachine::<span class="name">setOtherSections</span>(<span class="type">std::function</span>&lt;<span class="type">QVariantMap</span> ()&gt; <i>read</i>, <span class="type">std::function</span>&lt;<span class="type">void</span> (const <span class="type">QVariantMap</span> &amp;)&gt; <i>write</i>)</h3>
+<p>Gives the way to what TAPE keeps in the sections but the one on screen: <i translate="no">read</i> returns them ({section id: content}, <a href="sections.html#machineContents" translate="no">Sections::machineContents</a>()), <i translate="no">write</i> puts them back (<a href="sections.html#setMachineContents" translate="no">Sections::setMachineContents</a>()). REMOVE LANE (<a href="tapemachine.html#removeLaneAt" translate="no">removeLaneAt</a>()) reaches them through it, and logs them before and after for its step (<a href="tapemachine.html#historyState" translate="no">historyState</a>()), so its undo brings every section back.</p>
+<!-- @@@setOtherSections -->
+</div>
+<div class="fnitem">
+<!-- $$$setProjectSections[overload1]$$$setProjectSectionsstd::function<QVariantMap()> -->
+<h3 class="fn" translate="no" id="setProjectSections"><span class="type">void</span> TapeMachine::<span class="name">setProjectSections</span>(<span class="type">std::function</span>&lt;<span class="type">QVariantMap</span> ()&gt; <i>read</i>)</h3>
+<p>Gives the way to what TAPE keeps in the project's sections but the one on screen, the ones removed left out: <i translate="no">read</i> returns them ({section id: content}, <a href="sections.html#machineContents" translate="no">Sections::machineContents</a>() without the removed). A lane with a rig in one of them keeps its seat (<a href="tapemachine.html#reserveRigs" translate="no">reserveRigs</a>()).</p>
+<!-- @@@setProjectSections -->
+</div>
+<div class="fnitem">
+<!-- $$$setRigs[overload1]$$$setRigsFxHost*RigBudget* -->
+<h3 class="fn" translate="no" id="setRigs"><span class="type">void</span> TapeMachine::<span class="name">setRigs</span>(<span class="type"><a href="fxhost.html" translate="no">FxHost</a></span> *<i>host</i>, <span class="type"><a href="rigbudget.html" translate="no">RigBudget</a></span> *<i>budget</i> = nullptr)</h3>
+<p>Plays each lane's rig in its rack of <i translate="no">host</i> (<a href="tapemachine.html#rigRack" translate="no">rigRack</a>(); null: none), its pedals and its tempo the host's (<a href="rigloop.html#setHost" translate="no">RigLoop::setHost</a>()), and has the lanes share <i translate="no">budget</i>'s seats (null: every rig plays), added first to fourth. A lane's rack is linked between the deck's head and tail (<a href="tapemachine.html#openDeck" translate="no">openDeck</a>()) while it is up, and its board turns the tail to it (wet) once it has a pedal on; the host's marker input takes the deck's markers. Called once, at the start, before <a href="tapemachine.html#openDeck" translate="no">openDeck</a>().</p>
+<!-- @@@setRigs -->
+</div>
+<div class="fnitem">
+<!-- $$$setSnap -->
+<h3 class="fn" translate="no" id="setSnap"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> TapeMachine::<span class="name">setSnap</span>(const <span class="type">QString</span> &amp;<i>snap</i>)</h3>
+<p>Sets <a href="tapemachine.html#snap-prop" translate="no">snap</a> to <i translate="no">snap</i>, one of <a href="tapemachine.html#snaps" translate="no">snaps</a>. It is saved with the session and is no step of the history.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><div class="admonition note"><p><b>Note: </b>Setter function for property <a href="tapemachine.html#snap-prop" translate="no">snap</a>. </p>
+</div><p><b>See also </b><a href="tapemachine.html#snap-prop" translate="no">snap</a>().</p>
+<!-- @@@setSnap -->
+</div>
+<div class="fnitem">
+<!-- $$$setSwing[overload1]$$$setSwingint -->
+<h3 class="fn" translate="no" id="setSwing"><code class="details extra" translate="no">[override virtual]</code> <span class="type">void</span> TapeMachine::<span class="name">setSwing</span>(<span class="type">int</span> <i>swing</i>)</h3>
+<p>Reimplements: <a href="machine.html#setSwing" translate="no">Machine::setSwing</a>(int swing).</p>
+<p>Holds the 16th swing straight whatever <i translate="no">swing</i> asks: a marker late is a region late, and a recording is on the clock.</p>
+<!-- @@@setSwing -->
+</div>
+<div class="fnitem">
+<!-- $$$setTempo[overload1]$$$setTempodouble -->
+<h3 class="fn" translate="no" id="setTempo"><span class="type">void</span> TapeMachine::<span class="name">setTempo</span>(<span class="type">double</span> <i>bpm</i>)</h3>
+<p>Sets the project's tempo to <i translate="no">bpm</i>: the regions start by it between markers, and it is what turns a region's frames into beats. A region keeps its speed, so its length in beats follows. (A delay on the beat in a lane's rig follows the effects' host's: <a href="fxhost.html#setBpm" translate="no">FxHost::setBpm</a>().)</p>
+<!-- @@@setTempo -->
+</div>
+<div class="fnitem">
+<!-- $$$setWriting[overload1]$$$setWritingconstQString&bool -->
+<h3 class="fn" translate="no" id="setWriting"><span class="type">void</span> TapeMachine::<span class="name">setWriting</span>(const <span class="type">QString</span> &amp;<i>path</i>, <span class="type">bool</span> <i>writing</i>)</h3>
+<p>Says the file at <i translate="no">path</i> is being written (<i translate="no">writing</i>) or is done: a take plays from memory while its file is written, and its regions say <code translate="no">saving</code> until the file is there (a waveform is read from it after).</p>
+<!-- @@@setWriting -->
+</div>
+<div class="fnitem">
+<!-- $$$shapeForPlay[overload1]$$$shapeForPlayint&constPatternClip& -->
+<h3 class="fn" translate="no" id="shapeForPlay"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> TapeMachine::<span class="name">shapeForPlay</span>(<span class="type">int</span> &amp;<i>pattern</i>, const <span class="type"><a href="patternclip.html" translate="no">PatternClip</a></span> &amp;<i>clip</i>) const</h3>
+<p>Makes <i translate="no">pattern</i> the markers <i translate="no">clip</i> plays: one note on each step of its play length (from the bar it plays from), its number the step counted from the pattern's first, velocity 1, no delay. Whatever <i translate="no">pattern</i> held is dropped.</p>
+<!-- @@@shapeForPlay -->
+</div>
+<div class="fnitem">
+<!-- $$$shapesForPlay[overload1]$$$shapesForPlay -->
+<h3 class="fn" translate="no" id="shapesForPlay"><code class="details extra" translate="no">[override virtual protected]</code> <span class="type">bool</span> TapeMachine::<span class="name">shapesForPlay</span>() const</h3>
+<p>Reimplements: <a href="machine.html#shapesForPlay" translate="no">Machine::shapesForPlay</a>() const.</p>
+<p>Returns true: the markers are written into the pattern on its way to the sequencer (<a href="tapemachine.html#shapeForPlay" translate="no">shapeForPlay</a>()).</p>
+<!-- @@@shapesForPlay -->
+</div>
+<div class="fnitem">
+<!-- $$$snapChanged -->
+<h3 class="fn" translate="no" id="snapChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">snapChanged</span>()</h3>
+<p>Emitted when <a href="tapemachine.html#snap-prop" translate="no">snap</a> changes.</p>
+<div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="tapemachine.html#snap-prop" translate="no">snap</a>. </p>
+</div><!-- @@@snapChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$snapped[overload1]$$$snappeddouble -->
+<h3 class="fn" translate="no" id="snapped"><code class="details extra" translate="no">[invokable]</code> <span class="type">double</span> TapeMachine::<span class="name">snapped</span>(<span class="type">double</span> <i>beat</i>) const</h3>
+<p>Returns <i translate="no">beat</i> rounded to <a href="tapemachine.html#snap-prop" translate="no">snap</a>.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@snapped -->
+</div>
+<div class="fnitem">
+<!-- $$$snaps[overload1]$$$snaps -->
+<h3 class="fn" translate="no" id="snaps"><span class="type">QStringList</span> TapeMachine::<span class="name">snaps</span>() const</h3>
+<p>Returns the snaps by name, as snaps lists them.</p>
+<!-- @@@snaps -->
+</div>
+<div class="fnitem">
+<!-- $$$split[overload1]$$$splitintdouble -->
+<h3 class="fn" translate="no" id="split"><code class="details extra" translate="no">[invokable]</code> <span class="type">int</span> TapeMachine::<span class="name">split</span>(<span class="type">int</span> <i>id</i>, <span class="type">double</span> <i>beat</i>)</h3>
+<p>Cuts the region <i translate="no">id</i> in two on beat <i translate="no">beat</i>, where it is: the cursor was put there on purpose, not rounded to <a href="tapemachine.html#snap-prop" translate="no">snap</a> (<a href="taperegions.html#split" translate="no">TapeRegions::split</a>()). Returns the id of the second half, or 0 when nothing was cut (the place is not inside the region, or too near an end).</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@split -->
+</div>
+<div class="fnitem">
+<!-- $$$state[overload1]$$$state -->
+<h3 class="fn" translate="no" id="state"><code class="details extra" translate="no">[override virtual]</code> <span class="type">QVariantMap</span> TapeMachine::<span class="name">state</span>() const</h3>
+<p>Reimplements: <a href="machine.html#state" translate="no">Machine::state</a>() const.</p>
+<p>Adds the lanes, the length, the snap, the section's bars, its regions and its rigs.</p>
+<!-- @@@state -->
+</div>
+<div class="fnitem">
+<!-- $$$toSampler[overload1]$$$toSamplerintQObject*int -->
+<h3 class="fn" translate="no" id="toSampler"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">toSampler</span>(<span class="type">int</span> <i>id</i>, <span class="type">QObject</span> *<i>sampler</i>, <span class="type">int</span> <i>slot</i>)</h3>
+<p>Writes the region <i translate="no">id</i> as a sample, as TAPE plays it (<a href="taperegions.html#asSample" translate="no">TapeRegions::asSample</a>(): its window, its gain, its fades; not its lane's level), into <a href="paths.html#tapeSamples" translate="no">Paths::tapeSamples</a>() named after it, then loads it whole into slot or pad <i translate="no">slot</i> of <i translate="no">sampler</i> (a machine with <code translate="no">loadSample()</code>: SLOT SAMPLER, PAD SAMPLER), which keeps that slot's level. The file is written in a worker: <a href="tapemachine.html#sampleSent" translate="no">sampleSent</a>() says where it went, <a href="tapemachine.html#sampleFailed" translate="no">sampleFailed</a>() why not. Returns false (and says why) when there is no such region, its recording cannot be read, or there is no sampler.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@toSampler -->
+</div>
+<div class="fnitem">
+<!-- $$$toTracks[overload1]$$$toTracksint -->
+<h3 class="fn" translate="no" id="toTracks"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">toTracks</span>(<span class="type">int</span> <i>id</i>)</h3>
+<p>Writes the region <i translate="no">id</i> as TAPE plays it (as <a href="tapemachine.html#toSampler" translate="no">toSampler</a>() does: its window, its gain, its fades; not its lane's level or rig) into the music library's recordings (<a href="paths.html#recordings" translate="no">Paths::recordings</a>()), named after its recording, where the music player lists it. The file is written in a worker: <a href="tapemachine.html#trackSent" translate="no">trackSent</a>() says its name, <a href="tapemachine.html#trackFailed" translate="no">trackFailed</a>() why not. Returns false (and says why) when there is no such region or its recording cannot be read.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@toTracks -->
+</div>
+<div class="fnitem">
+<!-- $$$trackFailed[overload1]$$$trackFailedconstQString& -->
+<h3 class="fn" translate="no" id="trackFailed"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">trackFailed</span>(const <span class="type">QString</span> &amp;<i>reason</i>)</h3>
+<p>Emitted when <a href="tapemachine.html#toTracks" translate="no">toTracks</a>() could not write a region, with the <i translate="no">reason</i>, translated.</p>
+<!-- @@@trackFailed -->
+</div>
+<div class="fnitem">
+<!-- $$$trackSent[overload1]$$$trackSentconstQString& -->
+<h3 class="fn" translate="no" id="trackSent"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> TapeMachine::<span class="name">trackSent</span>(const <span class="type">QString</span> &amp;<i>name</i>)</h3>
+<p>Emitted when <a href="tapemachine.html#toTracks" translate="no">toTracks</a>() has written a region into the music library's recordings, as <i translate="no">name</i>.</p>
+<!-- @@@trackSent -->
+</div>
+<div class="fnitem">
+<!-- $$$trimEnd[overload1]$$$trimEndintdouble -->
+<h3 class="fn" translate="no" id="trimEnd"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">trimEnd</span>(<span class="type">int</span> <i>id</i>, <span class="type">double</span> <i>beat</i>)</h3>
+<p>Has the region <i translate="no">id</i> end on beat <i translate="no">beat</i>, its start where it is (<a href="taperegions.html#trimEnd" translate="no">TapeRegions::trimEnd</a>()), no later than the section's last bar. Returns whether anything changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@trimEnd -->
+</div>
+<div class="fnitem">
+<!-- $$$trimGrowth[overload1]$$$trimGrowthint -->
+<h3 class="fn" translate="no" id="trimGrowth"><span class="type">void</span> TapeMachine::<span class="name">trimGrowth</span>(<span class="type">int</span> <i>least</i>)</h3>
+<p>With <a href="tapemachine.html#length-prop" translate="no">length</a> AUTO, takes the bars at the end with no recording in them off again, down to <i translate="no">least</i> (the bars the take started with): what <a href="tapemachine.html#growBar" translate="no">growBar</a>() added and the take never reached.</p>
+<!-- @@@trimGrowth -->
+</div>
+<div class="fnitem">
+<!-- $$$trimStart[overload1]$$$trimStartintdouble -->
+<h3 class="fn" translate="no" id="trimStart"><code class="details extra" translate="no">[invokable]</code> <span class="type">bool</span> TapeMachine::<span class="name">trimStart</span>(<span class="type">int</span> <i>id</i>, <span class="type">double</span> <i>beat</i>)</h3>
+<p>Has the region <i translate="no">id</i> start on beat <i translate="no">beat</i>, its end where it is: its window opens earlier or later in its recording (<a href="taperegions.html#trimStart" translate="no">TapeRegions::trimStart</a>()), no earlier than the section's first beat. Returns whether anything changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@trimStart -->
+</div>
+<div class="vars">
+<h2>Member Variable Documentation</h2>
+</div>
+<div class="fnitem">
+<!-- $$$AutoLength -->
+<h3 class="fn" translate="no" id="AutoLength-var">const <span class="type">int</span> TapeMachine::<span class="name">AutoLength</span></h3>
+<p>This variable holds the <a href="tapemachine.html#length-prop" translate="no">length</a> that gives a section no fixed number of bars (0).</p>
+<!-- @@@AutoLength -->
+</div>
+<div class="fnitem">
+<!-- $$$Lanes -->
+<h3 class="fn" translate="no" id="Lanes-var">const <span class="type">int</span> TapeMachine::<span class="name">Lanes</span></h3>
+<p>This variable holds the most lanes it has (4).</p>
+<!-- @@@Lanes -->
+</div>
+<div class="fnitem">
+<!-- $$$MaxLaneLevel -->
+<h3 class="fn" translate="no" id="MaxLaneLevel-var">const <span class="type">double</span> TapeMachine::<span class="name">MaxLaneLevel</span></h3>
+<p>This variable holds the highest level of a lane, in dB (+6).</p>
+<!-- @@@MaxLaneLevel -->
+</div>
+<div class="fnitem">
+<!-- $$$MinLaneLevel -->
+<h3 class="fn" translate="no" id="MinLaneLevel-var">const <span class="type">double</span> TapeMachine::<span class="name">MinLaneLevel</span></h3>
+<p>This variable holds the lowest level of a lane, in dB (-60): silence.</p>
+<!-- @@@MinLaneLevel -->
+</div>
+</div>
+</article>
+</main>
+<footer class="api-footer">
+  <div class="wrap">
+    <p>ravving is by Camilo Higuita: its own source files are GPL-3.0-or-later, the program as a whole GPL-3.0-only (the README says why). This reference is generated from the C++ sources by QDoc (tools/build-api-docs.py); edit the <code>/*! */</code> blocks in the sources, not these pages.</p>
+  </div>
+</footer>
+</body>
+</html>

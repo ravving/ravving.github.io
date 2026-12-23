@@ -5,9 +5,9 @@
 <!-- Toast.qml -->
   <meta name="description" content="A short notice at the bottom centre of the screen, in ravving's toast style.">
   <meta name="keywords" content="qmltype">
-  <title>Toast QML Type | ravving C++ API 0.7.0</title>
+  <title>Toast QML Type | ravving C++ API 0.8.0</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=1bdacbda15">
+  <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=df03485741" defer></script>
-  <script src="search.js?v=e716fa23b8" defer></script>
+  <script src="nav.js?v=0084c0cfb4" defer></script>
+  <script src="search.js?v=a1bd06b7b2" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -69,6 +69,7 @@
 <h3 id="toc">Contents</h3>
 <ul>
 <li class="level1"><a href="#properties">Properties</a></li>
+<li class="level1"><a href="#signals">Signals</a></li>
 <li class="level1"><a href="#methods">Methods</a></li>
 <li class="level1"><a href="#details">Detailed Description</a></li>
 </ul>
@@ -86,13 +87,21 @@
 </ul>
 <h2 id="properties">Properties</h2>
 <ul>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-toast.html#actionDuration-prop" translate="no">actionDuration</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-toast.html#actionKey-prop" translate="no">actionKey</a></b> : string</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-toast.html#duration-prop" translate="no">duration</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-toast.html#lift-prop" translate="no">lift</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-toast.html#shown-prop" translate="no">shown</a></b> : bool</li>
 </ul>
+<h2 id="signals">Signals</h2>
+<ul>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-toast.html#actionClicked-signal" translate="no">actionClicked</a></b>(string <i>key</i>)</li>
+</ul>
 <h2 id="methods">Methods</h2>
 <ul>
 <li class="fn" translate="no"><b><a href="qml-ravving-controls-toast.html#show-method" translate="no">show</a></b>(<i>text</i>, <i>dotColor</i>)</li>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-toast.html#showWithAction-method" translate="no">showWithAction</a></b>(<i>text</i>, <i>dotColor</i>, <i>actionText</i>, <i>key</i>)</li>
+<li class="fn" translate="no"><b><a href="qml-ravving-controls-toast.html#withdraw-method" translate="no">withdraw</a></b>(<i>key</i>)</li>
 </ul>
 <!-- $$$Toast-description -->
 <h2 id="details">Detailed Description</h2>
@@ -100,9 +109,25 @@
 <pre class="cpp" translate="no"><code class="cpp">
  toast<span class="operator">.</span>show(<span class="string">&quot;MIDI CONNECTED · LIGHTPAD&quot;</span><span class="operator">,</span> <span class="string">&quot;#3fd06a&quot;</span>)
 </code></pre>
+<p>A notice can carry a button that does something about it (<a href="qml-ravving-controls-toast.html#showWithAction-method" translate="no">showWithAction</a>()): it stays up longer, and a tap on the button hides the notice and sends <a href="qml-ravving-controls-toast.html#actionClicked-signal" translate="no">actionClicked</a>() with the key it was shown with.</p>
+<pre class="cpp" translate="no"><code class="cpp">
+ toast<span class="operator">.</span>showWithAction(<span class="string">&quot;WARNING · KEYS PLAY IN ANOTHER KEY&quot;</span><span class="operator">,</span> <span class="string">&quot;#ff9a1f&quot;</span><span class="operator">,</span> <span class="string">&quot;TRANSPOSE TO THE KEY&quot;</span><span class="operator">,</span> issueId)
+</code></pre>
 <p>Give it the window's content as parent; it places itself.</p>
 <!-- @@@Toast -->
 <h2>Property Documentation</h2>
+<div class="fnitem">
+<!-- $$$actionDuration -->
+<h3 class="fn qml-member qml-property" translate="no" id="actionDuration-prop"><span class="name">actionDuration</span> : <span class="type">int</span></h3>
+<p>How long a notice with a button stays, in ms.</p>
+<!-- @@@actionDuration -->
+</div>
+<div class="fnitem">
+<!-- $$$actionKey -->
+<h3 class="fn qml-member qml-property" translate="no" id="actionKey-prop"><span class="name">actionKey</span> : <span class="type">string</span> <code class="details extra" translate="no">[read-only]</code></h3>
+<p>The key the notice on show was given by <a href="qml-ravving-controls-toast.html#showWithAction-method" translate="no">showWithAction</a>() (its button's), or empty.</p>
+<!-- @@@actionKey -->
+</div>
 <div class="fnitem">
 <!-- $$$duration -->
 <h3 class="fn qml-member qml-property" translate="no" id="duration-prop"><span class="name">duration</span> : <span class="type">int</span></h3>
@@ -121,12 +146,32 @@
 <p>Whether a notice is up.</p>
 <!-- @@@shown -->
 </div>
+<h2>Signal Documentation</h2>
+<div class="fnitem">
+<!-- $$$actionClicked[overload1]$$$actionClickedstring -->
+<h3 class="fn qml-member qml-method" translate="no" id="actionClicked-signal"><span class="name">actionClicked</span>(<span class="type">string</span> <i>key</i>)</h3>
+<p>Sent when the notice's button is tapped, with the <i translate="no">key</i> <a href="qml-ravving-controls-toast.html#showWithAction-method" translate="no">showWithAction</a>() was given.</p>
+<div class="admonition note"><p><b>Note: </b>The corresponding handler is <code translate="no">onActionClicked</code>.</p>
+</div><!-- @@@actionClicked -->
 <h2>Method Documentation</h2>
+</div>
 <div class="fnitem">
 <!-- $$$show[overload1]$$$show -->
 <h3 class="fn qml-member qml-method" translate="no" id="show-method"><span class="name">show</span>(<i>text</i>, <i>dotColor</i>)</h3>
 <p>Show <i translate="no">text</i> (in capitals) with a dot of <i translate="no">dotColor</i>.</p>
 <!-- @@@show -->
+</div>
+<div class="fnitem">
+<!-- $$$showWithAction[overload1]$$$showWithAction -->
+<h3 class="fn qml-member qml-method" translate="no" id="showWithAction-method"><span class="name">showWithAction</span>(<i>text</i>, <i>dotColor</i>, <i>actionText</i>, <i>key</i>)</h3>
+<p>Show <i translate="no">text</i> with a dot of <i translate="no">dotColor</i> and a button reading <i translate="no">actionText</i>; a tap on it sends <a href="qml-ravving-controls-toast.html#actionClicked-signal" translate="no">actionClicked</a>() with <i translate="no">key</i>. An empty <i translate="no">actionText</i> shows no button.</p>
+<!-- @@@showWithAction -->
+</div>
+<div class="fnitem">
+<!-- $$$withdraw[overload1]$$$withdraw -->
+<h3 class="fn qml-member qml-method" translate="no" id="withdraw-method"><span class="name">withdraw</span>(<i>key</i>)</h3>
+<p>Hide the notice when it is the one <a href="qml-ravving-controls-toast.html#showWithAction-method" translate="no">showWithAction</a>() gave <i translate="no">key</i>: what its button acts on is gone.</p>
+<!-- @@@withdraw -->
 </div>
 </article>
 </main>
