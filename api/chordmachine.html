@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=0084c0cfb4" defer></script>
-  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="nav.js?v=8055030ca2" defer></script>
+  <script src="search.js?v=02fe5f2b5f" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -163,6 +163,8 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#deleteNotes" translate="no">deleteNotes</a></b>(const QVariantList &amp;<i>picked</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#holdChordTo" translate="no">holdChordTo</a></b>(int <i>step</i>, int <i>degree</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#holdNoteTo" translate="no">holdNoteTo</a></b>(int <i>step</i>, int <i>note</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#keepChords" translate="no">keepChords</a></b>(const QVariantList &amp;<i>picked</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#keepNotes" translate="no">keepNotes</a></b>(const QVariantList &amp;<i>picked</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#keepShownChordSet" translate="no">keepShownChordSet</a></b>(const QString &amp;<i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#keyboardPlaysNotes-prop" translate="no">keyboardPlaysNotes</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QList&lt;int&gt; </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#learnChord-prop" translate="no">learnChord</a></b>() const</td></tr>
@@ -186,6 +188,8 @@
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#noteOfKey" translate="no">noteOfKey</a></b>(int <i>key</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#noteSettings" translate="no">noteSettings</a></b>(const QVariantList &amp;<i>picked</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#octave-prop" translate="no">octave</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;int&gt; </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#pasteChords" translate="no">pasteChords</a></b>(int <i>bar</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;QList&lt;int&gt;&gt; </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#pasteNotes" translate="no">pasteNotes</a></b>(int <i>bar</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#removeChordSet" translate="no">removeChordSet</a></b>(const QString &amp;<i>id</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#renameChordSet" translate="no">renameChordSet</a></b>(const QString &amp;<i>id</i>, const QString &amp;<i>name</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="chordmachine.html#resetDegree" translate="no">resetDegree</a></b>(int <i>degree</i>)</td></tr>
@@ -885,6 +889,20 @@
 </div><!-- @@@holdNoteTo -->
 </div>
 <div class="fnitem">
+<!-- $$$keepChords[overload1]$$$keepChordsconstQVariantList& -->
+<h3 class="fn" translate="no" id="keepChords"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> ChordMachine::<span class="name">keepChords</span>(const <span class="type">QVariantList</span> &amp;<i>picked</i>)</h3>
+<p>Keeps the <i translate="no">picked</i> chords (a list of positions, a held chord as one) for <a href="chordmachine.html#pasteChords" translate="no">pasteChords</a>(), each with its length, velocity, nudge, strum and its notes' shapes: SELECT's COPY on the chord roll. The steps are not changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@keepChords -->
+</div>
+<div class="fnitem">
+<!-- $$$keepNotes[overload1]$$$keepNotesconstQVariantList& -->
+<h3 class="fn" translate="no" id="keepNotes"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> ChordMachine::<span class="name">keepNotes</span>(const <span class="type">QVariantList</span> &amp;<i>picked</i>)</h3>
+<p>Keeps the <i translate="no">picked</i> notes (a list of [position, note] pairs, each across the span it is held for) for <a href="chordmachine.html#pasteNotes" translate="no">pasteNotes</a>(): SELECT's COPY on the chords' NOTES. The steps are not changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@keepNotes -->
+</div>
+<div class="fnitem">
 <!-- $$$keepShownChordSet[overload1]$$$keepShownChordSetconstQString& -->
 <h3 class="fn" translate="no" id="keepShownChordSet"><code class="details extra" translate="no">[invokable]</code> <span class="type">QString</span> ChordMachine::<span class="name">keepShownChordSet</span>(const <span class="type">QString</span> &amp;<i>id</i>)</h3>
 <p>Takes another source's shown set <i translate="no">id</i> into the library, among the user's sets (<a href="chordsetlibrary.html#take" translate="no">ChordSetLibrary::take</a>(): the same set again is left as it is, another of its name gets the next free one); in use, the library's set is in use from then on. Returns a translated line on what it came to.</p>
@@ -974,6 +992,20 @@
 <p>Returns the settings of the first of the <i translate="no">picked</i> notes ([position, note] pairs) still there: a map with <code translate="no">length</code> (steps) and <code translate="no">count</code> (the notes picked); an empty map when none is left.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@noteSettings -->
+</div>
+<div class="fnitem">
+<!-- $$$pasteChords[overload1]$$$pasteChordsint -->
+<h3 class="fn" translate="no" id="pasteChords"><code class="details extra" translate="no">[invokable]</code> <span class="type">QList</span>&lt;<span class="type">int</span>&gt; ChordMachine::<span class="name">pasteChords</span>(<span class="type">int</span> <i>bar</i>)</h3>
+<p>Puts the chords <a href="chordmachine.html#keepChords" translate="no">keepChords</a>() kept on the steps from <i translate="no">bar</i> on, each on its step of the bar. A step holds one chord, so a pasted chord replaces what was on its steps; what would fall past the pattern's end is left out. Returns the pasted chords, as picks. One undo step.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@pasteChords -->
+</div>
+<div class="fnitem">
+<!-- $$$pasteNotes[overload1]$$$pasteNotesint -->
+<h3 class="fn" translate="no" id="pasteNotes"><code class="details extra" translate="no">[invokable]</code> <span class="type">QList</span>&lt;<span class="type">QList</span>&lt;<span class="type">int</span>&gt;&gt; ChordMachine::<span class="name">pasteNotes</span>(<span class="type">int</span> <i>bar</i>)</h3>
+<p>Puts the notes <a href="chordmachine.html#keepNotes" translate="no">keepNotes</a>() kept, here or on the bass or lead, on the steps from <i translate="no">bar</i> on, each on its step of the bar and in this machine's register (their velocity and nudge are the line's own and stay behind), joining the notes already there. What would fall past the pattern's end is left out. Returns the pasted notes, as picks. One undo step.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@pasteNotes -->
 </div>
 <div class="fnitem">
 <!-- $$$removeChordSet[overload1]$$$removeChordSetconstQString& -->

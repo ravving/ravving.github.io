@@ -1203,6 +1203,10 @@ window.ravNav = [
     "href": "machine-keyboardcontext.html"
    },
    {
+    "title": "NoteClipboard",
+    "href": "noteclipboard.html"
+   },
+   {
     "title": "ProjectHistory::Limits",
     "href": "projecthistory-limits.html"
    },

@@ -107,6 +107,23 @@ ends), then ends SELECT, closes the open MODS or FXs, or undoes on the grid.</p>
 header hand-off to its <code>panel</code>. An external keyboard plays the machine on screen
 (<code>studio.playedMachine</code>). <code>BassPage</code>, <code>LeadPage</code> and
 <code>ChordsPage</code> only declare their panel.</p>
+<h3 id="the-selection-bar">The selection bar</h3>
+<p>Under every pattern editor sits its selection bar (<code>PickBar</code>), shown while SELECT is on. It
+holds CUT, COPY, PASTE and DELETE (<code>cutPicks</code>, <code>keepPicks</code>, <code>pastePicks</code>,
+<code>deletePicks</code>), and the <code>PickReadout</code> of the editor's <code>pickValues</code> (a <code>PickValues</code>).
+DELETE is a <code>ConfirmButton</code>: AGAIN?, a first tap forgotten when the picks change.</p>
+<p>The readout shows one or two groups of values side by side (<code>items</code>, <code>moreItems</code>). The group the
+knobs set is lit (<code>second</code>).</p>
+<ul>
+<li>The copy is one for all the machines (<code>NoteClipboard</code>, the studio's): the editor's <code>keepPicked()</code> and <code>pastePicked()</code> call <code>keepHits</code> /
+  <code>pasteHits</code>, <code>keepNotes</code> / <code>pasteNotes</code> or <code>keepChords</code> / <code>pasteChords</code>, and
+  <code>Machine.clipKind</code> says which kind it holds. PASTE is for an editor of the same <code>clipKind</code>.</li>
+<li>It comes and goes only with no finger on the editor (<code>PickLasso.touched</code>): the rows make room
+  for it, and a roll may make its cells again as it resizes.</li>
+<li>So hits paste from one drum grid to another, by row, and notes from the bass to the lead, each
+  machine in its own register (<code>baseNote</code>). A grid of one row (a pad's) copies a <code>lane</code>.</li>
+<li>On the PAD SAMPLER it takes the tab card's height: knobs 1–3 are the picks' meanwhile.</li>
+</ul>
 <h3 id="drummachinepanel">DrumMachinePanel</h3>
 <p>The step grid. In LIVE, the pads are the rows and key 9 adds the accent.</p>
 <p><code>DrumsPage</code> holds a panel per drum machine, each in a Loader. The panel on screen is built with

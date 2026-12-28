@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=0084c0cfb4" defer></script>
-  <script src="search.js?v=a1bd06b7b2" defer></script>
+  <script src="nav.js?v=8055030ca2" defer></script>
+  <script src="search.js?v=02fe5f2b5f" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -116,9 +116,11 @@
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#degreeNote" translate="no">degreeNote</a></b>(int <i>degree</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#deleteNotes" translate="no">deleteNotes</a></b>(const QVariantList &amp;<i>picked</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#holdNoteTo" translate="no">holdNoteTo</a></b>(int <i>step</i>, int <i>note</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#keepNotes" translate="no">keepNotes</a></b>(const QVariantList &amp;<i>picked</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QList&lt;QList&lt;int&gt;&gt; </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#moveNotes" translate="no">moveNotes</a></b>(const QVariantList &amp;<i>picked</i>, int <i>steps</i>, bool <i>chromatic</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#noteSettings" translate="no">noteSettings</a></b>(const QVariantList &amp;<i>picked</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#octave-prop" translate="no">octave</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QList&lt;QList&lt;int&gt;&gt; </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#pasteNotes" translate="no">pasteNotes</a></b>(int <i>bar</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#poly-prop" translate="no">poly</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#polyOn-prop" translate="no">polyOn</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="monomachine.html#randomize" translate="no">randomize</a></b>()</td></tr>
@@ -372,6 +374,13 @@
 </div><!-- @@@holdNoteTo -->
 </div>
 <div class="fnitem">
+<!-- $$$keepNotes[overload1]$$$keepNotesconstQVariantList& -->
+<h3 class="fn" translate="no" id="keepNotes"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> MonoMachine::<span class="name">keepNotes</span>(const <span class="type">QVariantList</span> &amp;<i>picked</i>)</h3>
+<p>Keeps the <i translate="no">picked</i> notes (a list of [position, note] pairs, absolute positions) for <a href="monomachine.html#pasteNotes" translate="no">pasteNotes</a>(), each with its length, velocity, nudge and shape and its step's accent and slide: SELECT's COPY on the piano roll. The line is not changed.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@keepNotes -->
+</div>
+<div class="fnitem">
 <!-- $$$keyChanged -->
 <h3 class="fn" translate="no" id="keyChanged"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> MonoMachine::<span class="name">keyChanged</span>()</h3>
 <p>Emitted when root or scale changed.</p>
@@ -411,6 +420,13 @@
 <p>Emitted when octave changed.</p>
 <div class="admonition note"><p><b>Note: </b>Notifier signal for property <a href="monomachine.html#octave-prop" translate="no">octave</a>. </p>
 </div><!-- @@@octaveChanged -->
+</div>
+<div class="fnitem">
+<!-- $$$pasteNotes[overload1]$$$pasteNotesint -->
+<h3 class="fn" translate="no" id="pasteNotes"><code class="details extra" translate="no">[invokable]</code> <span class="type">QList</span>&lt;<span class="type">QList</span>&lt;<span class="type">int</span>&gt;&gt; MonoMachine::<span class="name">pasteNotes</span>(<span class="type">int</span> <i>bar</i>)</h3>
+<p>Puts the notes <a href="monomachine.html#keepNotes" translate="no">keepNotes</a>() kept, here or on another roll that shares the clipboard, on the line from <i translate="no">bar</i> on, each on its step of the bar, in this machine's register (a bass line's lowest octave is the lead's). Without POLY playing a note replaces the one on its step, flags too, as <a href="monomachine.html#shiftNotes" translate="no">shiftNotes</a>() does; with it, it stacks there. What would fall past the pattern's end is left out. Returns the pasted notes, as picks. One undo step.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@pasteNotes -->
 </div>
 <div class="fnitem">
 <!-- $$$polyChanged -->
