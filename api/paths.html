@@ -5,7 +5,7 @@
 <!-- paths.cpp -->
   <meta name="description" content="Where ravving keeps its files: one place that decides every folder.">
   <meta name="keywords" content="class">
-  <title>Paths Class | ravving C++ API 0.8.0</title>
+  <title>Paths Class | ravving C++ API 0.8.1</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=8055030ca2" defer></script>
-  <script src="search.js?v=02fe5f2b5f" defer></script>
+  <script src="nav.js?v=7e2c5a6b5b" defer></script>
+  <script src="search.js?v=6916c5f493" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -109,8 +109,11 @@
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="paths.html#reversedCache" translate="no">reversedCache</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="paths.html#rigs" translate="no">rigs</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="paths.html#samples" translate="no">samples</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="paths.html#setSoundSet" translate="no">setSoundSet</a></b>(const QString &amp;<i>folder</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="paths.html#setSoundfontEquivalents" translate="no">setSoundfontEquivalents</a></b>(const QList&lt;QStringList&gt; &amp;<i>groups</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="paths.html#setSystemSoundfontRoots" translate="no">setSystemSoundfontRoots</a></b>(const QStringList &amp;<i>roots</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="paths.html#soundSet" translate="no">soundSet</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="paths.html#soundSetLibrary" translate="no">soundSetLibrary</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="paths.html#soundfontCache" translate="no">soundfontCache</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="paths.html#soundfontNamed" translate="no">soundfontNamed</a></b>(const QString &amp;<i>fileName</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="paths.html#soundfonts" translate="no">soundfonts</a></b>()</td></tr>
@@ -174,7 +177,7 @@
 <div class="fnitem">
 <!-- $$$forgetSoundfonts[overload1]$$$forgetSoundfonts -->
 <h3 class="fn" translate="no" id="forgetSoundfonts"><code class="details extra" translate="no">[static]</code> <span class="type">void</span> Paths::<span class="name">forgetSoundfonts</span>()</h3>
-<p>Forgets what <a href="paths.html#soundfontNamed" translate="no">soundfontNamed</a>() and <a href="paths.html#relocated" translate="no">relocated</a>() read of the library's and the cache's folders: they are read again at the next lookup. Called by whatever puts a soundfont in them or takes one out. The system's folders, which ravving never changes, stay as read.</p>
+<p>Forgets what <a href="paths.html#soundfontNamed" translate="no">soundfontNamed</a>() and <a href="paths.html#relocated" translate="no">relocated</a>() read of the library's, the cache's and the system's folders: they are read again at the next lookup. Called by whatever puts a soundfont in them or takes one out (a download of the sound set fills <a href="paths.html#soundSet" translate="no">soundSet</a>(), one of the system's).</p>
 <!-- @@@forgetSoundfonts -->
 </div>
 <div class="fnitem">
@@ -198,7 +201,7 @@
 <div class="fnitem">
 <!-- $$$isSystemSoundfont[overload1]$$$isSystemSoundfontconstQString& -->
 <h3 class="fn" translate="no" id="isSystemSoundfont"><code class="details extra" translate="no">[static]</code> <span class="type">bool</span> Paths::<span class="name">isSystemSoundfont</span>(const <span class="type">QString</span> &amp;<i>path</i>)</h3>
-<p>Returns whether <i translate="no">path</i> names a file under one of <a href="paths.html#systemSoundfontRoots" translate="no">systemSoundfontRoots</a>(): a soundfont that comes with the system, named the same in every project whatever machine plays it.</p>
+<p>Returns whether <i translate="no">path</i> names a file under one of <a href="paths.html#systemSoundfontRoots" translate="no">systemSoundfontRoots</a>() or inside one of a Zynthbox's LV2 bundles: a soundfont that comes with the system, named the same in every project whatever machine plays it.</p>
 <!-- @@@isSystemSoundfont -->
 </div>
 <div class="fnitem">
@@ -261,10 +264,11 @@
 <p>Returns where the file a project or <code translate="no">data/kits.json</code> names as <i translate="no">path</i> lives now: the path itself when it exists, else the first of these that does, else the path unchanged.</p>
 <ul>
 <li>A take named in the samples folder: its place in <a href="paths.html#takes" translate="no">takes</a>().</li>
-<li>A soundfont of <a href="paths.html#soundfonts" translate="no">soundfonts</a>() or <a href="paths.html#soundfontCache" translate="no">soundfontCache</a>(): the file of its name wherever it is now (<a href="paths.html#soundfontNamed" translate="no">soundfontNamed</a>()): a cached font the library kept when a project was saved with it, or a font moved into a genre folder.</li>
-<li>A soundfont under one of <a href="paths.html#systemSoundfontRoots" translate="no">systemSoundfontRoots</a>() (a Zynthbox's <code translate="no">/zynthian/zynthian-data/soundfonts</code>, a desktop's <code translate="no">/usr/share/soundfonts</code>): the same place below another root, then a file of its name anywhere in the roots or the library, then a file that stands in for it (<a href="paths.html#setSoundfontEquivalents" translate="no">setSoundfontEquivalents</a>()), found the same way.</li>
+<li>A soundfont of <a href="paths.html#soundfonts" translate="no">soundfonts</a>(), <a href="paths.html#soundfontCache" translate="no">soundfontCache</a>() or <a href="paths.html#soundSetLibrary" translate="no">soundSetLibrary</a>(): the file of its name wherever it is now (<a href="paths.html#soundfontNamed" translate="no">soundfontNamed</a>()): a cached font the library kept when a project was saved with it, a font moved into a genre folder, a font of another device's library that the sound set holds.</li>
+<li>A soundfont inside one of a Zynthbox's LV2 bundles (<code translate="no">/zynthian/zynthian-plugins/lv2/...</code>): the same place under <code translate="no">lv2</code> in <a href="paths.html#soundSet" translate="no">soundSet</a>().</li>
+<li>A soundfont under one of <a href="paths.html#systemSoundfontRoots" translate="no">systemSoundfontRoots</a>() (a Zynthbox's <code translate="no">/zynthian/zynthian-data/soundfonts</code>, the sound set's copy of it, a desktop's <code translate="no">/usr/share/soundfonts</code>): the same place below another root, then a file of its name anywhere in the roots or the library, then a file that stands in for it (<a href="paths.html#setSoundfontEquivalents" translate="no">setSoundfontEquivalents</a>()), found the same way.</li>
 </ul>
-<p>Saved projects keep the paths they were saved with, so one made on a Zynthbox plays on a desktop and back. On a Zynthbox its own fonts are where their paths say, and nothing is searched.</p>
+<p>Saved projects keep the paths they were saved with, so one made on a Zynthbox plays on a desktop and back. A Zynthbox's own fonts are where their paths say, and nothing is searched; one that lacks a font plays ravving's copy.</p>
 <!-- @@@relocated -->
 </div>
 <div class="fnitem">
@@ -286,6 +290,13 @@
 <!-- @@@samples -->
 </div>
 <div class="fnitem">
+<!-- $$$setSoundSet[overload1]$$$setSoundSetconstQString& -->
+<h3 class="fn" translate="no" id="setSoundSet"><code class="details extra" translate="no">[static]</code> <span class="type">void</span> Paths::<span class="name">setSoundSet</span>(const <span class="type">QString</span> &amp;<i>folder</i>)</h3>
+<p>Makes <i translate="no">folder</i> the one <a href="paths.html#soundSet" translate="no">soundSet</a>() returns, and has the system's folders (<a href="paths.html#systemSoundfontRoots" translate="no">systemSoundfontRoots</a>()) and every soundfont read from them and from the libraries read again (<a href="paths.html#initialise" translate="no">initialise</a>(), and the tests).</p>
+<p><b>See also </b><a href="paths.html#soundSet" translate="no">soundSet</a>().</p>
+<!-- @@@setSoundSet -->
+</div>
+<div class="fnitem">
 <!-- $$$setSoundfontEquivalents[overload1]$$$setSoundfontEquivalentsconstQList<QStringList>& -->
 <h3 class="fn" translate="no" id="setSoundfontEquivalents"><code class="details extra" translate="no">[static]</code> <span class="type">void</span> Paths::<span class="name">setSoundfontEquivalents</span>(const <span class="type">QList</span>&lt;<span class="type">QStringList</span>&gt; &amp;<i>groups</i>)</h3>
 <p>Tells <a href="paths.html#relocated" translate="no">relocated</a>() which soundfonts stand in for one another: each of <i translate="no">groups</i> lists the file names of one font in its editions (FluidR3's mono <code translate="no">.sf3</code> on a Zynthbox, the stereo <code translate="no">.sf2</code> a desktop's package brings), the best first. A font of a group that is missing plays from the first other one found. <a href="soundfonttags.html#load" translate="no">SoundfontTags::load</a>() sets them from <code translate="no">data/soundfonts.json</code> (<code translate="no">alike</code>).</p>
@@ -299,6 +310,19 @@
 <!-- @@@setSystemSoundfontRoots -->
 </div>
 <div class="fnitem">
+<!-- $$$soundSet[overload1]$$$soundSet -->
+<h3 class="fn" translate="no" id="soundSet"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> Paths::<span class="name">soundSet</span>()</h3>
+<p>Returns the sound set's own folder, where the fonts ravving plays that the device lacks are kept (<code translate="no">data/sound-set.json</code> lists the set; <code translate="no">sound-set.py</code> downloads into it): <code translate="no">sound-set</code> in <a href="paths.html#library" translate="no">library</a>(), or what <code translate="no">RAVVING_SOUNDFONTS</code> says. Three folders in it, each read where the font it stands in for is missing: <code translate="no">zynthbox</code> (the Zynthbox's soundfont folder as it is there, one of <a href="paths.html#systemSoundfontRoots" translate="no">systemSoundfontRoots</a>()), <code translate="no">lv2</code> (the fonts inside the Zynthbox's LV2 bundles) and <code translate="no">library</code> (<a href="paths.html#soundSetLibrary" translate="no">soundSetLibrary</a>()). The folder need not exist: a device with every font of its own has none.</p>
+<p><b>See also </b><a href="paths.html#setSoundSet" translate="no">setSoundSet</a>().</p>
+<!-- @@@soundSet -->
+</div>
+<div class="fnitem">
+<!-- $$$soundSetLibrary[overload1]$$$soundSetLibrary -->
+<h3 class="fn" translate="no" id="soundSetLibrary"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> Paths::<span class="name">soundSetLibrary</span>()</h3>
+<p>Returns the sound set's own library, <code translate="no">library</code> in <a href="paths.html#soundSet" translate="no">soundSet</a>(): extra fonts kept beside the user's, filed by family folder as <a href="paths.html#soundfonts" translate="no">soundfonts</a>() is and listed with it (a font of the user's library or of the cache of the same name goes first). Read only. A download puts the extra fonts into <a href="paths.html#soundfonts" translate="no">soundfonts</a>() itself; this one serves a whole copy of the set (<code translate="no">RAVVING_SOUNDFONTS</code> on a desktop). Empty while there is no sound set folder.</p>
+<!-- @@@soundSetLibrary -->
+</div>
+<div class="fnitem">
 <!-- $$$soundfontCache[overload1]$$$soundfontCache -->
 <h3 class="fn" translate="no" id="soundfontCache"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> Paths::<span class="name">soundfontCache</span>()</h3>
 <p>Returns where the soundfonts picked from a USB stick play from until a project saved with them copies them into <a href="paths.html#soundfonts" translate="no">soundfonts</a>(): <code translate="no">soundfonts</code> in the cache folder.</p>
@@ -307,7 +331,7 @@
 <div class="fnitem">
 <!-- $$$soundfontNamed[overload1]$$$soundfontNamedconstQString& -->
 <h3 class="fn" translate="no" id="soundfontNamed"><code class="details extra" translate="no">[static]</code> <span class="type">QString</span> Paths::<span class="name">soundfontNamed</span>(const <span class="type">QString</span> &amp;<i>fileName</i>)</h3>
-<p>Returns the soundfont called <i translate="no">fileName</i> (any case) in the library (<a href="paths.html#soundfonts" translate="no">soundfonts</a>(), any family folder), else in the cache (<a href="paths.html#soundfontCache" translate="no">soundfontCache</a>()), else empty. A font is one file by its name across both. The folders are read once and the answer kept; whatever adds or removes a soundfont calls <a href="paths.html#forgetSoundfonts" translate="no">forgetSoundfonts</a>().</p>
+<p>Returns the soundfont called <i translate="no">fileName</i> (any case) in the library (<a href="paths.html#soundfonts" translate="no">soundfonts</a>(), any family folder), else in the cache (<a href="paths.html#soundfontCache" translate="no">soundfontCache</a>()), else in the sound set's library (<a href="paths.html#soundSetLibrary" translate="no">soundSetLibrary</a>()), else empty. A font is one file by its name across the three. The folders are read once and the answer kept; whatever adds or removes a soundfont calls <a href="paths.html#forgetSoundfonts" translate="no">forgetSoundfonts</a>().</p>
 <!-- @@@soundfontNamed -->
 </div>
 <div class="fnitem">
@@ -325,7 +349,7 @@
 <div class="fnitem">
 <!-- $$$systemSoundfontRoots[overload1]$$$systemSoundfontRoots -->
 <h3 class="fn" translate="no" id="systemSoundfontRoots"><code class="details extra" translate="no">[static]</code> <span class="type">QStringList</span> Paths::<span class="name">systemSoundfontRoots</span>()</h3>
-<p>Returns the folders this system keeps soundfonts in, whether they exist or not: the Zynthbox's (<code translate="no">/zynthian/zynthian-data/soundfonts</code>) first, then <code translate="no">soundfonts</code>, <code translate="no">sounds/sf2</code> and <code translate="no">sounds/sf3</code> under each XDG data folder (<code translate="no">~/.local/share</code>, <code translate="no">/usr/local/share</code>, <code translate="no">/usr/share</code>). The list is read from the environment at the first call (<a href="paths.html#initialise" translate="no">initialise</a>() makes it), or is what <a href="paths.html#setSystemSoundfontRoots" translate="no">setSystemSoundfontRoots</a>() gave.</p>
+<p>Returns the folders this system keeps soundfonts in, whether they exist or not: the Zynthbox's (<code translate="no">/zynthian/zynthian-data/soundfonts</code>) first, then ravving's copy of that folder (<code translate="no">zynthbox</code> in <a href="paths.html#soundSet" translate="no">soundSet</a>()), then <code translate="no">soundfonts</code>, <code translate="no">sounds/sf2</code> and <code translate="no">sounds/sf3</code> under each XDG data folder (<code translate="no">~/.local/share</code>, <code translate="no">/usr/local/share</code>, <code translate="no">/usr/share</code>). The list is read from the environment at the first call (<a href="paths.html#initialise" translate="no">initialise</a>() makes it), or is what <a href="paths.html#setSystemSoundfontRoots" translate="no">setSystemSoundfontRoots</a>() gave.</p>
 <p><b>See also </b><a href="paths.html#setSystemSoundfontRoots" translate="no">setSystemSoundfontRoots</a>().</p>
 <!-- @@@systemSoundfontRoots -->
 </div>

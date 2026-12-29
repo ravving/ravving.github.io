@@ -1329,6 +1329,19 @@ machine takes one.</p>
 </ul>
 <p><code>tst_store</code> covers the catalog, installs, checksums, updates and removals, and these single
 presets: listed, fetched, loaded again offline, a bad one dropped, one kept.</p>
+<h4 id="the-sound-set-one-row-of-soundfonts">The sound set: one row of SOUNDFONTS</h4>
+<p><code>SoundSet</code> (<code>src/backend/soundset.h</code>, published as <code>soundSet</code>) is the sound set's state on the
+device (<a href="packaging.html">packaging.md</a>, "The sound set"). It runs the installed <code>sound-set.py</code>,
+never blocking:</p>
+<ul>
+<li><code>check()</code>: <code>status --json</code>, a few seconds after the start. <code>toGet</code>, <code>own</code> and <code>megabytes</code>
+  follow, and a missing font of the Zynthbox's own is reported as an issue.</li>
+<li><code>get()</code>: the download. <code>status</code> and <code>progress</code> follow its lines, <code>message</code> and <code>ok</code> say how
+  it ended, and <code>got(extra, own)</code> has the pickers listed again.</li>
+<li><code>stop()</code>: ends it; what came whole stays.</li>
+</ul>
+<p>GET MORE shows it as <code>SoundSetRow</code>, above the soundfonts. <code>tst_soundset</code> runs it against a
+stand-in script.</p>
   </article>
 </main>
 <footer>

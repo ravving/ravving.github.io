@@ -5,7 +5,7 @@
 <!-- bundle.cpp -->
   <meta name="description" content="The ravving bundle the setup program was started from, and what the device does with it; published to Setup&lt;@op&gt;.&lt;/@op&gt;qml as setup.">
   <meta name="keywords" content="class">
-  <title>Bundle Class | ravving C++ API 0.8.0</title>
+  <title>Bundle Class | ravving C++ API 0.8.1</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" type="text/css" href="style/ravving.css?v=0644f0c32d">
   <link rel="icon" type="image/svg+xml" href="../assets/vv-16-tile.svg">
@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=8055030ca2" defer></script>
-  <script src="search.js?v=02fe5f2b5f" defer></script>
+  <script src="nav.js?v=7e2c5a6b5b" defer></script>
+  <script src="search.js?v=6916c5f493" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -97,11 +97,12 @@
 <li class="fn" translate="no"><b><a href="bundle.html#canStart-prop" translate="no">canStart</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bundle.html#checking-prop" translate="no">checking</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bundle.html#defaultUi-prop" translate="no">defaultUi</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="bundle.html#gettingSounds-prop" translate="no">gettingSounds</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bundle.html#handingOff-prop" translate="no">handingOff</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bundle.html#installedVersion-prop" translate="no">installedVersion</a></b> : QString</li>
-</ul></td><td class="topAlign"><ul>
 <li class="fn" translate="no"><b><a href="bundle.html#installing-prop" translate="no">installing</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bundle.html#logFile-prop" translate="no">logFile</a></b> : const QString</li>
+</ul></td><td class="topAlign"><ul>
 <li class="fn" translate="no"><b><a href="bundle.html#message-prop" translate="no">message</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="bundle.html#messageTone-prop" translate="no">messageTone</a></b> : QString</li>
 <li class="fn" translate="no"><b><a href="bundle.html#missing-prop" translate="no">missing</a></b> : RowsModel* const</li>
@@ -109,6 +110,10 @@
 <li class="fn" translate="no"><b><a href="bundle.html#packageCount-prop" translate="no">packageCount</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="bundle.html#requirementsChecked-prop" translate="no">requirementsChecked</a></b> : bool</li>
 <li class="fn" translate="no"><b><a href="bundle.html#runningUi-prop" translate="no">runningUi</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="bundle.html#soundsChecked-prop" translate="no">soundsChecked</a></b> : bool</li>
+<li class="fn" translate="no"><b><a href="bundle.html#soundsLine-prop" translate="no">soundsLine</a></b> : QString</li>
+<li class="fn" translate="no"><b><a href="bundle.html#soundsOwn-prop" translate="no">soundsOwn</a></b> : int</li>
+<li class="fn" translate="no"><b><a href="bundle.html#soundsToGet-prop" translate="no">soundsToGet</a></b> : int</li>
 <li class="fn" translate="no"><b><a href="bundle.html#valid-prop" translate="no">valid</a></b> : const bool</li>
 </ul>
 </td></tr>
@@ -124,8 +129,11 @@
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#canInstall-prop" translate="no">canInstall</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#canStart-prop" translate="no">canStart</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#checkRequirements" translate="no">checkRequirements</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#checkSounds" translate="no">checkSounds</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#checking-prop" translate="no">checking</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#defaultUi-prop" translate="no">defaultUi</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#getSounds" translate="no">getSounds</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#gettingSounds-prop" translate="no">gettingSounds</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#handingOff-prop" translate="no">handingOff</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#installRequirements" translate="no">installRequirements</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#installedVersion-prop" translate="no">installedVersion</a></b>() const</td></tr>
@@ -142,6 +150,11 @@
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#requirementsChecked-prop" translate="no">requirementsChecked</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#restoreZynthbox" translate="no">restoreZynthbox</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#runningUi-prop" translate="no">runningUi</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#soundsChecked-prop" translate="no">soundsChecked</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QString </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#soundsLine-prop" translate="no">soundsLine</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#soundsOwn-prop" translate="no">soundsOwn</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#soundsToGet-prop" translate="no">soundsToGet</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#stopSounds" translate="no">stopSounds</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#tryIt" translate="no">tryIt</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QStringList </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#unavailable" translate="no">unavailable</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#valid-prop" translate="no">valid</a></b>() const</td></tr>
@@ -151,6 +164,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#busy-prop" translate="no">busyChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#message-prop" translate="no">messageChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#canInstall-prop" translate="no">requirementsChanged</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#gettingSounds-prop" translate="no">soundsChanged</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="bundle.html#defaultUi-prop" translate="no">statusChanged</a></b>()</td></tr>
 </table></div>
 <!-- $$$Bundle-description -->
@@ -271,6 +285,20 @@
 <tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>statusChanged</b></span>()</td></tr>
 </table></div>
 <!-- @@@defaultUi -->
+</div>
+<div class="fnitem">
+<!-- $$$gettingSounds-prop$$$gettingSounds$$$soundsChanged -->
+<h3 class="fn" translate="no" id="gettingSounds-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">gettingSounds</span> : <span class="type">bool</span></h3>
+<p>This property holds whether the sound set is being downloaded.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>gettingSounds</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b>soundsChanged</b></span>()</td></tr>
+</table></div>
+<!-- @@@gettingSounds -->
 </div>
 <div class="fnitem">
 <!-- $$$handingOff-prop$$$handingOff$$$busyChanged -->
@@ -415,6 +443,62 @@
 <!-- @@@runningUi -->
 </div>
 <div class="fnitem">
+<!-- $$$soundsChecked-prop$$$soundsChecked$$$soundsChanged -->
+<h3 class="fn" translate="no" id="soundsChecked-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">soundsChecked</span> : <span class="type">bool</span></h3>
+<p>This property holds whether <code translate="no">sounds status</code> has answered: <code translate="no">false</code> in a bundle without a sound set, which then shows no row for it.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> bool </td><td class="memItemRight bottomAlign"><span class="name"><b>soundsChecked</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="bundle.html#gettingSounds-prop" translate="no">soundsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@soundsChecked -->
+</div>
+<div class="fnitem">
+<!-- $$$soundsLine-prop$$$soundsLine$$$soundsChanged -->
+<h3 class="fn" translate="no" id="soundsLine-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">soundsLine</span> : <span class="type">QString</span></h3>
+<p>This property holds the line that says where the sound set stands: what there is to download and its size, the download's progress, or that every sound is here.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> QString </td><td class="memItemRight bottomAlign"><span class="name"><b>soundsLine</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="bundle.html#gettingSounds-prop" translate="no">soundsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@soundsLine -->
+</div>
+<div class="fnitem">
+<!-- $$$soundsOwn-prop$$$soundsOwn$$$soundsChanged -->
+<h3 class="fn" translate="no" id="soundsOwn-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">soundsOwn</span> : <span class="type">int</span></h3>
+<p>how many of <a href="bundle.html#soundsToGet-prop" translate="no">soundsToGet</a> a Zynthbox brings and this one lacks; the rest are the extra soundfonts.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>soundsOwn</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="bundle.html#gettingSounds-prop" translate="no">soundsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@soundsOwn -->
+</div>
+<div class="fnitem">
+<!-- $$$soundsToGet-prop$$$soundsToGet$$$soundsChanged -->
+<h3 class="fn" translate="no" id="soundsToGet-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">soundsToGet</span> : <span class="type">int</span></h3>
+<p>how many soundfonts of the sound set (<code translate="no">data/sound-set.json</code>) this device lacks.</p>
+<p><b>Access functions:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> int </td><td class="memItemRight bottomAlign"><span class="name"><b>soundsToGet</b></span>() const</td></tr>
+</table></div>
+<p><b>Notifier signal:</b></p>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft topAlign rightAlign"> void </td><td class="memItemRight bottomAlign"><span class="name"><b><a href="bundle.html#gettingSounds-prop" translate="no">soundsChanged</a></b></span>()</td></tr>
+</table></div>
+<!-- @@@soundsToGet -->
+</div>
+<div class="fnitem">
 <!-- $$$valid-prop$$$valid -->
 <h3 class="fn" translate="no" id="valid-prop"><code class="details extra" translate="no">[read-only]</code> <span class="name">valid</span> : const <span class="type">bool</span></h3>
 <p>This property holds whether a ravving bundle is there: a readable <code translate="no">default-app.sh</code>, an executable <code translate="no">usr/bin/ravving</code> and the systemd unit.</p>
@@ -445,6 +529,20 @@
 <p>Checks what the device lacks (<code translate="no">default-app.sh deps &lt;bundle&gt; --json</code>) and updates missing, packages, <a href="bundle.html#canInstall-prop" translate="no">canInstall</a> and <a href="bundle.html#canStart-prop" translate="no">canStart</a>. Does not set busy, so actions stay available while it runs; an install tapped meanwhile waits for it.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@checkRequirements -->
+</div>
+<div class="fnitem">
+<!-- $$$checkSounds[overload1]$$$checkSounds -->
+<h3 class="fn" translate="no" id="checkSounds"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> Bundle::<span class="name">checkSounds</span>()</h3>
+<p>Asks what of the sound set this device lacks (<code translate="no">default-app.sh sounds DIR status</code>): <a href="bundle.html#soundsToGet-prop" translate="no">soundsToGet</a>, <a href="bundle.html#soundsOwn-prop" translate="no">soundsOwn</a> and <a href="bundle.html#soundsLine-prop" translate="no">soundsLine</a> follow.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@checkSounds -->
+</div>
+<div class="fnitem">
+<!-- $$$getSounds[overload1]$$$getSounds -->
+<h3 class="fn" translate="no" id="getSounds"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> Bundle::<span class="name">getSounds</span>()</h3>
+<p>Downloads what is missing (<code translate="no">sounds get</code>). <a href="bundle.html#soundsLine-prop" translate="no">soundsLine</a> follows its progress and the page is busy meanwhile; the message says how it ended, and the set is looked at again.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@getSounds -->
 </div>
 <div class="fnitem">
 <!-- $$$installRequirements[overload1]$$$installRequirements -->
@@ -480,6 +578,13 @@
 <p>Makes Zynthbox the UI that starts at boot again; ravving stays installed.</p>
 <div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
 </div><!-- @@@restoreZynthbox -->
+</div>
+<div class="fnitem">
+<!-- $$$stopSounds[overload1]$$$stopSounds -->
+<h3 class="fn" translate="no" id="stopSounds"><code class="details extra" translate="no">[invokable]</code> <span class="type">void</span> Bundle::<span class="name">stopSounds</span>()</h3>
+<p>Stops a download under way. The soundfonts that came whole stay.</p>
+<div class="admonition note"><p><b>Note: </b>This function can be invoked via the meta-object system and from QML. See Q_INVOKABLE.</p>
+</div><!-- @@@stopSounds -->
 </div>
 <div class="fnitem">
 <!-- $$$tryIt[overload1]$$$tryIt -->

@@ -109,8 +109,8 @@ platform: ravving looks for what it names.</p>
 <h3 id="a-soundfonts-file">A soundfont's file</h3>
 <p>A path stays the font's name everywhere: in <code>kits.json</code>, in a project, in the kit picker.
 <code>Paths::relocated()</code> gives the file that plays for it on this system. A font that is where its
-path says is used as is, so a Zynthbox searches nothing. One that is not is looked for, in
-order:</p>
+path says is used as is, so a Zynthbox that has it searches nothing. One that is not is looked
+for, in order:</p>
 <ol>
 <li>at the same place below another of the system's soundfont folders
    (<code>Paths::systemSoundfontRoots()</code>);</li>
@@ -131,6 +131,10 @@ order:</p>
 <td>a Zynthbox</td>
 </tr>
 <tr>
+<td><code>zynthbox</code> in the sound set's folder</td>
+<td><code>sound-set/zynthbox</code> in ravving's library</td>
+</tr>
+<tr>
 <td><code>soundfonts</code>, <code>sounds/sf2</code>, <code>sounds/sf3</code> under <code>$XDG_DATA_HOME</code></td>
 <td><code>~/.local/share</code></td>
 </tr>
@@ -140,6 +144,41 @@ order:</p>
 </tr>
 </tbody>
 </table>
+<h3 id="the-sound-sets-folder">The sound set's folder</h3>
+<p>A font of the sound set that a device lacks is a download (<a href="packaging.html">packaging.md</a>, "The
+sound set"). An extra font goes into the library. One of the Zynthbox's own goes into
+<code>sound-set</code> in the library (<code>Paths::soundSet()</code>), read only where the font it stands in for is
+missing:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Stands in for</th>
+<th>How it is found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zynthbox/</code></td>
+<td>the Zynthbox's soundfont folder, laid out as it is there</td>
+<td>one of the system's folders, right after the Zynthbox's own</td>
+</tr>
+<tr>
+<td><code>lv2/</code></td>
+<td>the fonts inside the Zynthbox's LV2 bundles (<code>/zynthian/zynthian-plugins/lv2/…</code>): two kits are named there</td>
+<td>at the same place, never by name (every such bundle calls its font <code>FluidPlug.sf2</code>)</td>
+</tr>
+<tr>
+<td><code>library/</code></td>
+<td>extra fonts kept beside the library's, by family folder</td>
+<td>listed with the library's and the cache's (<code>Paths::soundfontNamed()</code>); the user's own file of a name goes first</td>
+</tr>
+</tbody>
+</table>
+<p><code>SoundSet</code> (published as <code>soundSet</code>) asks <code>sound-set.py</code> what is missing a few seconds after the
+start, and downloads it for GET MORE's GET ALL. The extra fonts that came are listed at once
+(<code>Studio::refreshImported()</code>), the Zynthbox's own from the next start. A missing font of the
+Zynthbox's own is an issue (<code>sound-set-own</code>).</p>
 <p>The kit folder (<code>kitFolder</code>) is found the same way: at the same place below another of those
 folders, its kits listed by their Zynthbox paths.</p>
 <p>The engine's config gets the file found just before the engine starts (<code>Studio::syncSlots()</code>,

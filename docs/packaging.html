@@ -82,7 +82,7 @@
 <li><a href="writing-the-guide.html">Writing the guide</a></li>
 <li><a href="writing-code-docs.html">Writing code documentation</a></li>
 <li><a href="building.html">Building</a></li>
-<li class="on"><a href="packaging.html" aria-current="page">Packaging</a><ul><li><a href="#what-the-device-needs">What the device needs</a></li><li><a href="#what-is-in-the-bundle">What is in the bundle</a></li><li><a href="#the-setup-page">The setup page</a></li><li><a href="#building-the-appimage">Building the AppImage</a></li><li><a href="#the-store-pages-assets">The Store page&#x27;s assets</a></li><li><a href="#before-a-release-the-news">Before a release: the news</a></li><li><a href="#before-a-release-the-translations">Before a release: the translations</a></li><li><a href="#the-release-check-toolsappimage-testsh">The release check: tools/appimage-test.sh</a></li><li><a href="#testing-an-appimage-without-the-store">Testing an AppImage without the Store</a></li><li><a href="#bluetooth-on-a-fresh-device">Bluetooth on a fresh device</a></li></ul></li>
+<li class="on"><a href="packaging.html" aria-current="page">Packaging</a><ul><li><a href="#what-the-device-needs">What the device needs</a></li><li><a href="#what-is-in-the-bundle">What is in the bundle</a></li><li><a href="#the-setup-page">The setup page</a></li><li><a href="#the-sound-set">The sound set</a></li><li><a href="#building-the-appimage">Building the AppImage</a></li><li><a href="#the-store-pages-assets">The Store page&#x27;s assets</a></li><li><a href="#before-a-release-the-news">Before a release: the news</a></li><li><a href="#before-a-release-the-translations">Before a release: the translations</a></li><li><a href="#the-release-check-toolsappimage-testsh">The release check: tools/appimage-test.sh</a></li><li><a href="#testing-an-appimage-without-the-store">Testing an AppImage without the Store</a></li><li><a href="#bluetooth-on-a-fresh-device">Bluetooth on a fresh device</a></li></ul></li>
 <li><a href="testing.html">Testing on the device</a></li>
 <li><a href="debugging.html">Debugging</a></li>
 <li><a href="quality.html">Quality</a></li>
@@ -187,8 +187,13 @@ checks every requirement, and every library the bundle's ravving links to (<code
 </tr>
 <tr>
 <td>synths, effects, drums</td>
-<td>jalv, lv2info, FluidSynth, the LV2 plugins and soundfonts</td>
+<td>jalv, lv2info, FluidSynth, the LV2 plugins</td>
 <td>the Zynthbox image's own packages</td>
+</tr>
+<tr>
+<td>the drum kits, the soundfont sounds</td>
+<td>the soundfonts <code>kits.json</code> names and the kit folder's</td>
+<td>the Zynthbox image's own; one that is missing is a download (<a href="#the-sound-set">the sound set</a>)</td>
 </tr>
 <tr>
 <td>sound at all</td>
@@ -280,6 +285,9 @@ usr/bin/ravving-setup           the page the AppImage opens
 usr/share/ravving/              kits.json, engines.json, the presets, requirements.json,
                                 check-requirements.py, start.sh, default-app.sh, VERSION,
                                 skins/, artworks/ (the export covers' artworks, stickers, RAVV)
+usr/share/ravving/sound-set.json, sound-set.py, soundfont-credits.md
+                                the sound set: its list, its downloader, who made the fonts
+                                (no soundfont is in the bundle)
 usr/share/locale/               the translations (the setup page reads them too)
 usr/share/applications, icons   the desktop entry and icon, where they came from
 etc/systemd/user/ravving.service
@@ -385,6 +393,143 @@ touches the services.</p>
   unmasked for the start and masked again.</li>
 <li><code>ravving</code> and <code>zynthbox</code> change what boots.</li>
 </ul>
+<h3 id="the-sounds">The sounds</h3>
+<p>THE SOUNDS, the last of the ways, says where <a href="#the-sound-set">the sound set</a> stands on the
+device. <code>default-app.sh sounds DIR status</code> answers it when the page opens, and after a download.</p>
+<table>
+<thead>
+<tr>
+<th>The device</th>
+<th>The row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>has every soundfont</td>
+<td>"Every sound is here."</td>
+</tr>
+<tr>
+<td>lacks extra soundfonts</td>
+<td>how many and their size, with GET THE EXTRA SOUNDS</td>
+</tr>
+<tr>
+<td>lacks only soundfonts a Zynthbox brings</td>
+<td>the same, with GET THE MISSING SOUNDS</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The button</strong> runs <code>sounds DIR get</code>. The row follows the download file by file, the button
+  reads STOP, and the other choices wait.</li>
+<li><strong>The outcome line</strong> says how it ended: what came, no answer from the network, no room, or a
+  stop. What came whole stays, and the next tap fetches only the rest.</li>
+<li><strong>No install is needed first:</strong> the soundfonts go into the library, where ravving finds them.</li>
+</ul>
+<h2 id="the-sound-set">The sound set</h2>
+<p>The sound set is every soundfont ravving plays: 95 files, 236 MB. None is in the bundle.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What</th>
+<th>Where a device has it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zynthbox/</code></td>
+<td>the kits of <code>kits.json</code>'s <code>kitFolder</code>, and every font <code>kits.json</code> names: the drum machines' kits, the kits picked inside a font, the FluidSynth sound sources</td>
+<td>the Zynthbox's soundfont folder</td>
+</tr>
+<tr>
+<td><code>lv2/</code></td>
+<td>the two fonts kept inside the Zynthbox's LV2 bundles</td>
+<td>the Zynthbox's LV2 folder</td>
+</tr>
+<tr>
+<td><code>library/</code></td>
+<td>the extra soundfonts, by family folder: 21 fonts, 138 MB</td>
+<td>ravving's library, <code>soundfonts/&lt;family&gt;/</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>data/sound-set.json</code> is the list: each font's part and path, its size, its SHA-256, and the
+<code>release</code> its files are at. A Zynthbox brings the first two parts. The fonts of <code>library/</code> are
+the extra sounds, which nothing ravving ships depends on.</p>
+<h3 id="where-its-downloaded-from">Where it's downloaded from</h3>
+<p>Each font is one asset of a release of ravving's public repository of packs
+(<a href="https://github.com/ravving/ravving_repo" rel="noopener" target="_blank">ravving_repo</a>). An asset is named by the first 16
+digits of its font's SHA-256 and the font's extension, and <code>CREDITS.md</code> sits beside them. The
+files are not in ravving's repository.</p>
+<h3 id="the-downloader">The downloader</h3>
+<p><code>tools/sound-set.py</code> is installed beside the list. The setup page and ravving both run it:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status [--json]</code></td>
+<td>what of the list this device lacks: how many, their size, how many are the Zynthbox's own</td>
+</tr>
+<tr>
+<td><code>get [--only own\|extra]</code></td>
+<td>downloads what is missing: a <code>progress</code> line per step, an <code>outcome</code> line at the end</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A font is there</strong> when it's at its place on the device, or already downloaded. A library
+  font counts by its file name, in any folder of the library.</li>
+<li><strong>Where a download goes:</strong> an extra font into the library's <code>soundfonts/&lt;family&gt;/</code>. One of
+  the Zynthbox's own goes into the library's <code>sound-set/</code>, which ravving reads right after the
+  device's own places (<a href="engines.html">engines.md</a>, "The sound set's folder").</li>
+<li><strong>Each file is checked</strong> against its size and SHA-256 before it takes its name. One cut
+  short leaves nothing behind.</li>
+<li><strong>The outcomes:</strong> <code>done</code>, <code>offline</code>, <code>unavailable</code>, <code>no-room</code>, <code>failed</code>, <code>cancelled</code>.</li>
+</ul>
+<h3 id="keeping-the-list">Keeping the list</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Where</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest KITS --library DIR</code></td>
+<td>the build device</td>
+<td>writes the list from <code>kits.json</code>, the kit folder and the library folder <code>DIR</code></td>
+</tr>
+<tr>
+<td><code>collect DEST [--from DIR]…</code></td>
+<td>the build device</td>
+<td>copies every font into <code>DEST</code> under its asset name, checked against its SHA-256</td>
+</tr>
+<tr>
+<td><code>online</code></td>
+<td>anywhere</td>
+<td>every asset of the list answers at the release, at its size</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>ctest <code>sound-set</code></td>
+<td>the list covers every font <code>kits.json</code> names, and each extra font has its credit</td>
+</tr>
+</tbody>
+</table>
+<p>A new sound source or kit in <code>kits.json</code>, or a new extra font, changes the list. Run <code>manifest</code>
+on the device, then <code>collect</code>. Upload the new assets to the release, run <code>online</code>, and commit
+the list. ctest <code>sound-set-download</code> runs the downloader against a stand-in release.</p>
+<h3 id="who-made-them">Who made them</h3>
+<p><code>data/soundfont-credits.md</code> ships beside the list, and is the release's <code>CREDITS.md</code>: the maker
+and the terms of every extra font, and of the Zynthbox's sets. <code>sound-set.py check</code> wants a line
+there for each extra font, so a font joins the set with its credit written.</p>
 <h2 id="building-the-appimage">Building the AppImage</h2>
 <p>The builder is <a href="https://github.com/Nitrux/nx-apphub" rel="noopener" target="_blank">NX AppHub CLI</a> (<code>nx-apphub-cli build</code>),
 the tool the Zynthbox kit's other apps use, driven by <code>packaging/appimage/ravving.yml.in</code>,
@@ -464,7 +609,7 @@ scripts or the unit), from the laptop:</p>
 tools/appimage-test.sh --no-build # the AppImage already in the device's dist/
 tools/appimage-test.sh --keep     # leave the entry in the device's Apps list afterwards
 </code></pre>
-<p>Run it on a freshly booted device. It switches between the two UIs six times in a few minutes.
+<p>Run it on a freshly booted device that is online. It switches between the two UIs six times.
 Several walks in a row can leave zynthbox-qml hung loading its sketchpad ("Starting engine
 …"): a Zynthbox and PipeWire wedge after many fast restarts, which only a reboot clears.</p>
 <p>It:</p>
@@ -479,7 +624,7 @@ Several walks in a row can leave zynthbox-qml hung loading its sketchpad ("Start
 <li>
 <p>TRY IT from a purged system: ravving runs, and <code>installed</code> is the bundle's version.
    <code>/usr/bin/ravving</code> is the bundle's binary, byte for byte, and finds every library (<code>ldd</code>).
-   The boot default is untouched;</p>
+   The boot default is untouched, and <a href="#the-sound-set-on-the-device">the sound set</a> passes;</p>
 </li>
 <li>ravving's POWER → ZYNTHBOX: zynthbox-qml runs;</li>
 <li>MAKE IT THE DEFAULT: ravving runs and boots, zynthbox-qml is masked;</li>
@@ -487,6 +632,17 @@ Several walks in a row can leave zynthbox-qml hung loading its sketchpad ("Start
 <li>ZYNTHBOX AT BOOT AGAIN: zynthbox-qml boots, ravving still installed;</li>
 <li>REMOVE RAVVING twice, then ✕: nothing of ravving left, the page gone.</li>
 </ol>
+<h3 id="the-sound-set-on-the-device">The sound set, on the device</h3>
+<p>The walk checks the download twice:</p>
+<ul>
+<li><strong>Before TRY IT,</strong> on the page: with the library's soundfonts out of the way, a tap on GET THE
+  EXTRA SOUNDS brings the extra ones, and <code>sounds DIR status</code> then counts none missing.</li>
+<li><strong>After TRY IT:</strong> the list, the downloader and the credits are installed, and
+  <code>tools/soundfonts-test.sh</code> passes (<a href="testing.html">testing.md</a>). With the device's own fonts out
+  of the way, the whole set is downloaded, each file the listed one. ravving then lists the
+  same kits and sounds, and plays a kit of each part.</li>
+</ul>
+<p>The bundle itself must carry no soundfont and stay under 80 MB.</p>
 <h3 id="how-the-walk-runs">How the walk runs</h3>
 <ul>
 <li><strong>The launch:</strong> <code>tools/store-launch.sh</code> starts the page in zynthbox-qml's own service cgroup,
@@ -532,6 +688,10 @@ hold in every state but a long list of what is missing, which pushes the ways ba
 <td>605 300</td>
 </tr>
 <tr>
+<td>GET THE EXTRA SOUNDS (on a device that lacks nothing ravving needs)</td>
+<td>687 470</td>
+</tr>
+<tr>
 <td>ZYNTHBOX AT BOOT AGAIN</td>
 <td>283 643</td>
 </tr>
@@ -548,7 +708,8 @@ hold in every state but a long list of what is missing, which pushes the ways ba
 <h3 id="the-setup-page-off-the-device">The setup page off the device</h3>
 <p><code>tools/setup-shots.sh [OUT_DIR]</code> screenshots the page at 1280 × 800 in each state, in English,
 Spanish and Japanese: nothing missing, a fresh device, features missing, ravving unable to
-start, a long list, installing, and each install outcome. Look at every shot after changing the
+start, a long list, installing, and each install outcome. THE SOUNDS row has its states too
+(<code>FAKE_SOUNDS</code>, <code>FAKE_SOUNDS_GET</code>). Look at every shot after changing the
 page: nothing may overlap, and the ✕ must be reachable.</p>
 <p>It runs <code>build/setup/ravving-setup</code> offscreen against <code>tools/setup-fake.sh</code>, a stand-in for
 <code>default-app.sh</code> whose answers its variables set (<code>FAKE_LACKS</code>, <code>FAKE_INSTALL</code>, <code>FAKE_SLOW</code>…).

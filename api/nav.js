@@ -1239,6 +1239,10 @@ window.ravNav = [
     "href": "skins.html"
    },
    {
+    "title": "SoundSet",
+    "href": "soundset.html"
+   },
+   {
     "title": "TapeTail",
     "href": "tapetail.html"
    },
