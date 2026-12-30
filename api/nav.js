@@ -1219,6 +1219,10 @@ window.ravNav = [
     "href": "sections-skipbounds.html"
    },
    {
+    "title": "Sections::Span",
+    "href": "sections-span.html"
+   },
+   {
     "title": "Sketchpad::TrackCue",
     "href": "sketchpad-trackcue.html"
    },

@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=7e2c5a6b5b" defer></script>
-  <script src="search.js?v=6916c5f493" defer></script>
+  <script src="nav.js?v=8587d886bb" defer></script>
+  <script src="search.js?v=7bb8299b72" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -93,13 +93,13 @@
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#Sketchpad" translate="no">Sketchpad</a></b>(int *<i>sequencer</i>, QObject *<i>parent</i> = nullptr)</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#clipPlaying" translate="no">clipPlaying</a></b>(int <i>track</i>, int <i>clip</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#clipHeld" translate="no">clipHeld</a></b>(int <i>track</i>, int <i>clip</i>) const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QList&lt;int&gt; </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#playingTracks" translate="no">playingTracks</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#setPlayingTracks" translate="no">setPlayingTracks</a></b>(const QList&lt;int&gt; &amp;<i>tracks</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#setTrackPaused" translate="no">setTrackPaused</a></b>(int <i>track</i>, bool <i>paused</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#startPlayback" translate="no">startPlayback</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#stopAllAtNextBar" translate="no">stopAllAtNextBar</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#switchClips" translate="no">switchClips</a></b>(const QList&lt;Sketchpad::TrackCue&gt; &amp;<i>cues</i>, int <i>landing</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#switchClips" translate="no">switchClips</a></b>(const QList&lt;Sketchpad::TrackCue&gt; &amp;<i>cues</i>, int <i>landing</i>, const int &amp;<i>span</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="sketchpad.html#trackClip" translate="no">trackClip</a></b>(int <i>track</i>) const</td></tr>
 </table></div>
 <h2 id="signals">Signals</h2>
@@ -110,7 +110,7 @@
 <div class="descr">
 <h2 id="details">Detailed Description</h2>
 <p>Starting playback resets every clip to stopped, so <a href="sketchpad.html#startPlayback" translate="no">startPlayback</a>() launches the clip each playing track uses before the transport starts (<a href="studio.html#play" translate="no">Studio::play</a>()).</p>
-<p>A track plays clip a or clip b: Sections writes the coming section into the one that is not playing and has the two swap on the next bar (<a href="sketchpad.html#switchClips" translate="no">switchClips</a>()), which the playfield does on the bar's first tick, before any pattern schedules a note of it.</p>
+<p>A track plays clip a or clip b: a machine whose part changes with the coming section writes it into the one its track does not hold, and <a href="sketchpad.html#switchClips" translate="no">switchClips</a>() starts the section on the next line, every track of it together (one whose clip stays starts it again), which the sequencer does on that line's tick, before any note of it.</p>
 </div>
 <!-- @@@Sketchpad -->
 <div class="func">
@@ -122,15 +122,15 @@
 <!-- @@@Sketchpad -->
 </div>
 <div class="fnitem">
-<!-- $$$clipPlaying[overload1]$$$clipPlayingintint -->
-<h3 class="fn" translate="no" id="clipPlaying"><span class="type">bool</span> Sketchpad::<span class="name">clipPlaying</span>(<span class="type">int</span> <i>track</i>, <span class="type">int</span> <i>clip</i>) const</h3>
-<p>Returns whether <i translate="no">clip</i> of <i translate="no">track</i> plays now, by the playfield's current state.</p>
-<!-- @@@clipPlaying -->
+<!-- $$$clipHeld[overload1]$$$clipHeldintint -->
+<h3 class="fn" translate="no" id="clipHeld"><span class="type">bool</span> Sketchpad::<span class="name">clipHeld</span>(<span class="type">int</span> <i>track</i>, <span class="type">int</span> <i>clip</i>) const</h3>
+<p>Returns whether <i translate="no">track</i> holds <i translate="no">clip</i>: it plays it, or a pause holds it there and it goes on with it. What cues a section writes into the clip a track does not hold.</p>
+<!-- @@@clipHeld -->
 </div>
 <div class="fnitem">
 <!-- $$$clipSwitchLanded[overload1]$$$clipSwitchLandedintqint64 -->
 <h3 class="fn" translate="no" id="clipSwitchLanded"><code class="details extra" translate="no">[signal]</code> <span class="type">void</span> Sketchpad::<span class="name">clipSwitchLanded</span>(<span class="type">int</span> <i>id</i>, <span class="type">qint64</span> <i>tick</i>)</h3>
-<p>Emitted when the <a href="sketchpad.html#switchClips" translate="no">switchClips</a>() set <i translate="no">id</i> landed on the bar line at clock <i translate="no">tick</i>.</p>
+<p>Emitted when the <a href="sketchpad.html#switchClips" translate="no">switchClips</a>() set <i translate="no">id</i> landed, at clock <i translate="no">tick</i>: its bar line or beat.</p>
 <!-- @@@clipSwitchLanded -->
 </div>
 <div class="fnitem">
@@ -166,9 +166,9 @@
 <!-- @@@stopAllAtNextBar -->
 </div>
 <div class="fnitem">
-<!-- $$$switchClips[overload1]$$$switchClipsconstQList<Sketchpad::TrackCue>&int -->
-<h3 class="fn" translate="no" id="switchClips"><span class="type">int</span> Sketchpad::<span class="name">switchClips</span>(const <span class="type">QList</span>&lt;<span class="type"><a href="sketchpad-trackcue.html" translate="no">Sketchpad::TrackCue</a></span>&gt; &amp;<i>cues</i>, <span class="type">int</span> <i>landing</i>)</h3>
-<p>Cues <i translate="no">cues</i> together: from the next bar each track plays its cue's clip (nothing when the cue is paused) and its other clip stops. The set is applied on the clock's own thread in one step, on the first bar line it has not processed yet (the first beat with <i translate="no">landing</i> NextBeat, each clip playing on from that beat's place in its bar), and <a href="sketchpad.html#clipSwitchLanded" translate="no">clipSwitchLanded</a>() reports it; the returned id names it (0 for an empty set).</p>
+<!-- $$$switchClips[overload1]$$$switchClipsconstQList<Sketchpad::TrackCue>&intconstint& -->
+<h3 class="fn" translate="no" id="switchClips"><span class="type">int</span> Sketchpad::<span class="name">switchClips</span>(const <span class="type">QList</span>&lt;<span class="type"><a href="sketchpad-trackcue.html" translate="no">Sketchpad::TrackCue</a></span>&gt; &amp;<i>cues</i>, <span class="type">int</span> <i>landing</i>, const <span class="type">int</span> &amp;<i>span</i>)</h3>
+<p>Cues <i translate="no">cues</i> together: from the next bar each track plays its cue's clip from its first bar (nothing when the cue is paused) and its other clip stops, its notes ended there. The set is applied on the clock's own thread in one step, on the first bar line it has not processed yet (the first beat with <i translate="no">landing</i> NextBeat, each clip playing on from that beat's place in its bar), and <a href="sketchpad.html#clipSwitchLanded" translate="no">clipSwitchLanded</a>() reports where; from there a skip stays in <i translate="no">span</i>, the section the set starts. The returned id names it (0 for an empty set, or one the sequencer had no room for).</p>
 <!-- @@@switchClips -->
 </div>
 <div class="fnitem">

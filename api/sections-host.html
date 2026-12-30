@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=7e2c5a6b5b" defer></script>
-  <script src="search.js?v=6916c5f493" defer></script>
+  <script src="nav.js?v=8587d886bb" defer></script>
+  <script src="search.js?v=7bb8299b72" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -85,7 +85,7 @@
 <h2 id="public-functions">Public Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> virtual </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#dtor.Host" translate="no">~Host</a></b>()</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#applyMachines" translate="no">applyMachines</a></b>(const QVariantMap &amp;<i>machines</i>, int <i>bars</i>, Sections::Landing <i>landing</i>) = 0</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#applyMachines" translate="no">applyMachines</a></b>(const QVariantMap &amp;<i>machines</i>, const Sections::Span &amp;<i>span</i>, Sections::Landing <i>landing</i>) = 0</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual int </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#barsOf" translate="no">barsOf</a></b>(const QVariantMap &amp;<i>machines</i>) const = 0</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#captureMachines" translate="no">captureMachines</a></b>() const = 0</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#prepareMachines" translate="no">prepareMachines</a></b>(const QVariantMap &amp;<i>machines</i>)</td></tr>
@@ -94,7 +94,6 @@
 <tr><td class="memItemLeft rightAlign topAlign"> virtual QStringList </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#soundingIn" translate="no">soundingIn</a></b>(const QVariantMap &amp;<i>machines</i>) const = 0</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#startPlayback" translate="no">startPlayback</a></b>() = 0</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> virtual void </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#stopAtBarEnd" translate="no">stopAtBarEnd</a></b>() = 0</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> virtual bool </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html#switchesReported" translate="no">switchesReported</a></b>() const</td></tr>
 </table></div>
 <!-- $$$Host-description -->
 <div class="descr">
@@ -110,9 +109,9 @@
 <!-- @@@~Host -->
 </div>
 <div class="fnitem">
-<!-- $$$applyMachines[overload1]$$$applyMachinesconstQVariantMap&intSections::Landing -->
-<h3 class="fn" translate="no" id="applyMachines"><code class="details extra" translate="no">[pure virtual]</code> <span class="type">bool</span> Host::<span class="name">applyMachines</span>(const <span class="type">QVariantMap</span> &amp;<i>machines</i>, <span class="type">int</span> <i>bars</i>, <span class="type"><a href="sections.html#Landing-enum" translate="no">Sections::Landing</a></span> <i>landing</i>)</h3>
-<p>Gives the machines their content from <i translate="no">machines</i> (a machine left out gets an empty pattern) in a section <i translate="no">bars</i> long (the length a machine with <a href="machine.html#once-prop" translate="no">Machine::once</a> plays, then rests through): at once when stopped, else on the next bar, or the next beat by <i translate="no">landing</i>. Returns <code translate="no">true</code> when it waits for the bar (or beat); <a href="sections.html#switchLanded" translate="no">Sections::switchLanded</a>() then reports the arrival.</p>
+<!-- $$$applyMachines[overload1]$$$applyMachinesconstQVariantMap&constSections::Span&Sections::Landing -->
+<h3 class="fn" translate="no" id="applyMachines"><code class="details extra" translate="no">[pure virtual]</code> <span class="type">bool</span> Host::<span class="name">applyMachines</span>(const <span class="type">QVariantMap</span> &amp;<i>machines</i>, const <span class="type"><a href="sections-span.html" translate="no">Sections::Span</a></span> &amp;<i>span</i>, <span class="type"><a href="sections.html#Landing-enum" translate="no">Sections::Landing</a></span> <i>landing</i>)</h3>
+<p>Gives the machines their content from <i translate="no">machines</i> (a machine left out gets an empty pattern) in a section whose passes are <i translate="no">span</i>'s <code translate="no">passBars</code> long (the length a machine with <a href="machine.html#once-prop" translate="no">Machine::once</a> plays, then rests through): at once when stopped, else on the next bar line, or the next beat by <i translate="no">landing</i>, every machine together, one whose part stays the same too. From where it lands a skip stays in <i translate="no">span</i>. Returns <code translate="no">true</code> when it waits for its line; <a href="sections.html#switchLanded" translate="no">Sections::switchLanded</a>() then tells the bar it landed in, and nothing counts on that bar before.</p>
 <!-- @@@applyMachines -->
 </div>
 <div class="fnitem">
@@ -162,12 +161,6 @@
 <h3 class="fn" translate="no" id="stopAtBarEnd"><code class="details extra" translate="no">[pure virtual]</code> <span class="type">void</span> Host::<span class="name">stopAtBarEnd</span>()</h3>
 <p>Stops the transport at the end of the bar playing: every clip silent from the next bar, then the transport stopped.</p>
 <!-- @@@stopAtBarEnd -->
-</div>
-<div class="fnitem">
-<!-- $$$switchesReported[overload1]$$$switchesReported -->
-<h3 class="fn" translate="no" id="switchesReported"><code class="details extra" translate="no">[virtual]</code> <span class="type">bool</span> Host::<span class="name">switchesReported</span>() const</h3>
-<p>Returns whether <a href="sections.html#switchLanded" translate="no">switchLanded</a>() comes from the clock itself (libravving): a switch that reached it after a bar line lands a bar later and is reported then, so it gets a bar more before it is taken as landed. <code translate="no">false</code> by default.</p>
-<!-- @@@switchesReported -->
 </div>
 </div>
 </article>

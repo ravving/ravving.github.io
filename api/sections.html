@@ -21,8 +21,8 @@
       document.documentElement.setAttribute('data-theme', t);
     }());
   </script>
-  <script src="nav.js?v=7e2c5a6b5b" defer></script>
-  <script src="search.js?v=6916c5f493" defer></script>
+  <script src="nav.js?v=8587d886bb" defer></script>
+  <script src="search.js?v=7bb8299b72" defer></script>
   <script src="ravving-api.js?v=3135469da3" defer></script>
 </head>
 <body class="api">
@@ -94,6 +94,7 @@
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> class </td><td class="memItemRight bottomAlign"><b><a href="sections-host.html" translate="no">Host</a></b></td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="sections-skipbounds.html" translate="no">SkipBounds</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="sections-span.html" translate="no">Span</a></b></td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> enum class </td><td class="memItemRight bottomAlign"><b><a href="sections.html#Landing-enum" translate="no">Landing</a></b> { NextBar, NextBeat }</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="sections.html#Mode-typedef" translate="no">Mode</a></b></td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="sections.html#SwitchAt-typedef" translate="no">SwitchAt</a></b></td></tr>
@@ -189,7 +190,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="sections.html#songStarting" translate="no">songStarting</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> QVariantMap </td><td class="memItemRight bottomAlign"><b><a href="sections.html#state" translate="no">state</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="sections.html#switchAt-prop" translate="no">switchAt</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="sections.html#switchLanded" translate="no">switchLanded</a></b>(int <i>bar</i> = -1)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="sections.html#switchLanded" translate="no">switchLanded</a></b>(int <i>bar</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="sections.html#switching-prop" translate="no">switching</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="sections.html#transportStarted" translate="no">transportStarted</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="sections.html#transportStopped" translate="no">transportStopped</a></b>()</td></tr>
@@ -886,8 +887,8 @@
 </div>
 <div class="fnitem">
 <!-- $$$switchLanded[overload1]$$$switchLandedint -->
-<h3 class="fn" translate="no" id="switchLanded"><span class="type">void</span> Sections::<span class="name">switchLanded</span>(<span class="type">int</span> <i>bar</i> = -1)</h3>
-<p>Reports that the cued switch has landed on the bar (or the beat), <i translate="no">bar</i> when the host knows it (-1 when not): the current section is now the one playing. A switch that landed on a beat counts its section from the bar it landed in. The host calls it (see <a href="sections-host.html#applyMachines" translate="no">Host::applyMachines</a>()).</p>
+<h3 class="fn" translate="no" id="switchLanded"><span class="type">void</span> Sections::<span class="name">switchLanded</span>(<span class="type">int</span> <i>bar</i>)</h3>
+<p>Reports that the cued switch has landed, in transport bar <i translate="no">bar</i>: the bar whose line it landed on, or for a landing on a beat the bar it landed in. The current section is the one playing from there: its passes, the song entry it begins and what a skip may reach all count from <i translate="no">bar</i>, never from the bar it was expected on. The host may call it just before or just after it tells that bar began (<a href="sections.html#barStarted" translate="no">barStarted</a>()): the count is the same either way (see <a href="sections-host.html#applyMachines" translate="no">Host::applyMachines</a>()).</p>
 <!-- @@@switchLanded -->
 </div>
 <div class="fnitem">
